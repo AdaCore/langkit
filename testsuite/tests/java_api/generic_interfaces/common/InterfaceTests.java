@@ -1,16 +1,6 @@
-import java.io.File;
-import java.util.Arrays;
-import java.util.function.BiConsumer;
-import java.util.function.Function;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-import java.math.BigInteger;
-
 import com.adacore.langkit_support.LangkitSupport;
 import com.adacore.libfoolang.Libfoolang.*;
+import java.util.Arrays;
 
 public final class InterfaceTests {
 
