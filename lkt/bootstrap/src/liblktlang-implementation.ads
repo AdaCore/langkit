@@ -1096,9 +1096,16 @@ private package Liblktlang.Implementation is
            ("LANGKIT.PROPERTIES", GNATCOLL.Traces.On
            );
 
-   function Node_Sloc_Image (Self : Bare_Lkt_Node) return Text_Type;
-   --  Return the image of the sloc for ``Self``, to be used in
-   --  ``Short_Text_Image``.
+   function Node_Sloc_Image
+     (Self       : Bare_Lkt_Node;
+      Start_Only : Boolean := False) return Text_Type;
+   --  Return the image of the sloc for ``Self`` (start sloc if ``Start_Only``,
+   --  sloc range otherwise), to be used in ``Short_Text_Image``.
+
+   function Default_Node_Sloc_Image
+     (Self       : Bare_Lkt_Node;
+      Start_Only : Boolean := False) return Text_Type;
+   --  Equivalent to ``Node_Sloc_Image``, unless the language spec overrided it
 
    function Short_Text_Image (Self : Bare_Lkt_Node) return Text_Type;
    --  Return a short representation of the node, containing just the kind

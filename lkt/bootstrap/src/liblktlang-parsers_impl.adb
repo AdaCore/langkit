@@ -6387,25 +6387,25 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'args') at parser.lkt:531:13>
+--  BEGIN <List (root of 'args') at parser.lkt:526:13>
 --  pos=List_Pos0, res=List_Res0, nobt=None
     List_Pos0 := Pos;
 Lst_Cpos0 := Pos;
 Tmp_List0 := Get_Parse_List (Parser);
 Diag_Mark0 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'argument') at parser.lkt:531:19>
+--  BEGIN <Defer (for 'argument') at parser.lkt:526:19>
 --  pos=Defer_Pos0, res=Defer_Res0, nobt=None
 Defer_Res0 :=
    Argument_Transform_Parse0 (Parser, Lst_Cpos0);
 Defer_Pos0 := Parser.Current_Pos;
---  END <Defer (for 'argument') at parser.lkt:531:19>
+--  END <Defer (for 'argument') at parser.lkt:526:19>
    exit when Defer_Pos0 = No_Token_Index;
    List_Pos0 := Defer_Pos0;
    Lst_Cpos0 := List_Pos0;
    Diag_Mark0 := Parser.Last_Diag;
    Tmp_List0.Nodes.Append (Defer_Res0);
---  BEGIN <Token(<WithText Comma>, ) (root of 'args') at parser.lkt:531:29>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'args') at parser.lkt:526:29>
 --  pos=Token_Pos0, res=Token_Res0, nobt=None
 Token_Res0 := Lst_Cpos0;
 declare
@@ -6428,7 +6428,7 @@ begin
           Token_Pos0 := Lst_Cpos0 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'args') at parser.lkt:531:29>
+--  END <Token(<WithText Comma>, ) (root of 'args') at parser.lkt:526:29>
       exit when Token_Pos0 = No_Token_Index;
       Lst_Cpos0 := Token_Pos0;
 end loop;
@@ -6470,7 +6470,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List0);
---  END <List (root of 'args') at parser.lkt:531:13>
+--  END <List (root of 'args') at parser.lkt:526:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -6522,32 +6522,32 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType Argument>) (root of 'argument') at parser.lkt:530:17>
+--  BEGIN <Transform(<ASTNodeType Argument>) (root of 'argument') at parser.lkt:525:17>
 --  pos=Row_Pos0, res=Transform_Res0, nobt=None
---  BEGIN <_Row (root of 'argument') at parser.lkt:530:17>
+--  BEGIN <_Row (root of 'argument') at parser.lkt:525:17>
 --  pos=Row_Pos0, res=None, nobt=None
 Row_Pos0 := Pos;
---  BEGIN <Opt (root of 'argument') at parser.lkt:530:26>
+--  BEGIN <Opt (root of 'argument') at parser.lkt:525:26>
 --  pos=Row_Pos1, res=Defer_Res1, nobt=None
 Diag_Mark1 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'argument') at parser.lkt:530:27>
+--  BEGIN <_Extract (root of 'argument') at parser.lkt:525:27>
 --  pos=Row_Pos1, res=Defer_Res1, nobt=None
---  BEGIN <_Row (root of 'argument') at parser.lkt:530:27>
+--  BEGIN <_Row (root of 'argument') at parser.lkt:525:27>
 --  pos=Row_Pos1, res=None, nobt=None
 Row_Pos1 := Row_Pos0;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:530:32>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:525:32>
 --  pos=Defer_Pos1, res=Defer_Res1, nobt=None
 Defer_Res1 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos1);
 Defer_Pos1 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:530:32>
+--  END <Defer (for 'ref_id') at parser.lkt:525:32>
 if Defer_Pos1 /= No_Token_Index then
    Row_Pos1 := Defer_Pos1;
 else
    Row_Pos1 := No_Token_Index;
    goto Exit_Row1_0;
 end if;
---  BEGIN <Token(<WithText Equal>, ) (root of 'argument') at parser.lkt:530:39>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'argument') at parser.lkt:525:39>
 --  pos=Token_Pos1, res=Token_Res1, nobt=None
 Token_Res1 := Row_Pos1;
 declare
@@ -6570,7 +6570,7 @@ begin
           Token_Pos1 := Row_Pos1 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'argument') at parser.lkt:530:39>
+--  END <Token(<WithText Equal>, ) (root of 'argument') at parser.lkt:525:39>
 if Token_Pos1 /= No_Token_Index then
    Row_Pos1 := Token_Pos1;
 else
@@ -6580,26 +6580,26 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row1_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'argument') at parser.lkt:530:27>
---  END <_Extract (root of 'argument') at parser.lkt:530:27>
+--  END <_Row (root of 'argument') at parser.lkt:525:27>
+--  END <_Extract (root of 'argument') at parser.lkt:525:27>
 if Row_Pos1 = No_Token_Index then
    Defer_Res1 := No_Bare_Lkt_Node;
    Row_Pos1 := Row_Pos0;
       Parser.Last_Diag := Diag_Mark1;
 end if;
---  END <Opt (root of 'argument') at parser.lkt:530:26>
+--  END <Opt (root of 'argument') at parser.lkt:525:26>
 if Row_Pos1 /= No_Token_Index then
    Row_Pos0 := Row_Pos1;
 else
    Row_Pos0 := No_Token_Index;
    goto Exit_Row0_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:530:44>
+--  BEGIN <Defer (for 'expr') at parser.lkt:525:44>
 --  pos=Defer_Pos2, res=Defer_Res2, nobt=None
 Defer_Res2 :=
    Expr_Or_Parse0 (Parser, Row_Pos0);
 Defer_Pos2 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:530:44>
+--  END <Defer (for 'expr') at parser.lkt:525:44>
 if Defer_Pos2 /= No_Token_Index then
    Row_Pos0 := Defer_Pos2;
 else
@@ -6609,7 +6609,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row0_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'argument') at parser.lkt:530:17>
+--  END <_Row (root of 'argument') at parser.lkt:525:17>
 if Row_Pos0 /= No_Token_Index then
    Transform_Res0 := Allocate_Argument (Parser.Mem_Pool);
    Initialize
@@ -6635,7 +6635,7 @@ if Row_Pos0 /= No_Token_Index then
             Transform_Res0.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType Argument>) (root of 'argument') at parser.lkt:530:17>
+--  END <Transform(<ASTNodeType Argument>) (root of 'argument') at parser.lkt:525:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -6719,7 +6719,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'arith_1') at parser.lkt:420:16>
+--  BEGIN <Or (root of 'arith_1') at parser.lkt:407:16>
 --  pos=Or_Pos1, res=Or_Res1, nobt=None
 Or_Pos1 := No_Token_Index;
 Or_Res1 := No_Bare_Lkt_Node;
@@ -6729,24 +6729,24 @@ Branch_Diag_Mark1 := Parser.Last_Diag;
 Branch_Last_Fail1 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark3;
     Parser.Last_Fail := Last_Fail1;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'arith_1') at parser.lkt:421:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'arith_1') at parser.lkt:408:11>
 --  pos=Row_Pos2, res=Transform_Res4, nobt=None
---  BEGIN <_Row (root of 'arith_1') at parser.lkt:421:11>
+--  BEGIN <_Row (root of 'arith_1') at parser.lkt:408:11>
 --  pos=Row_Pos2, res=None, nobt=None
 Row_Pos2 := Pos;
---  BEGIN <Defer (for 'arith_1') at parser.lkt:421:17>
+--  BEGIN <Defer (for 'arith_1') at parser.lkt:408:17>
 --  pos=Defer_Pos3, res=Defer_Res3, nobt=None
 Defer_Res3 :=
    Arith_1_Or_Parse1 (Parser, Row_Pos2);
 Defer_Pos3 := Parser.Current_Pos;
---  END <Defer (for 'arith_1') at parser.lkt:421:17>
+--  END <Defer (for 'arith_1') at parser.lkt:408:17>
 if Defer_Pos3 /= No_Token_Index then
    Row_Pos2 := Defer_Pos3;
 else
    Row_Pos2 := No_Token_Index;
    goto Exit_Row2_0;
 end if;
---  BEGIN <Or (root of 'arith_1') at parser.lkt:421:25>
+--  BEGIN <Or (root of 'arith_1') at parser.lkt:408:25>
 --  pos=Or_Pos0, res=Or_Res0, nobt=None
 Or_Pos0 := No_Token_Index;
 Or_Res0 := No_Bare_Lkt_Node;
@@ -6756,12 +6756,12 @@ Branch_Diag_Mark0 := Parser.Last_Diag;
 Branch_Last_Fail0 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark2;
     Parser.Last_Fail := Last_Fail0;
---  BEGIN <Transform(<ASTNodeType Op.Plus>) (root of 'arith_1') at parser.lkt:421:28>
+--  BEGIN <Transform(<ASTNodeType Op.Plus>) (root of 'arith_1') at parser.lkt:408:28>
 --  pos=Row_Pos3, res=Transform_Res1, nobt=None
---  BEGIN <_Row (root of 'arith_1') at parser.lkt:421:28>
+--  BEGIN <_Row (root of 'arith_1') at parser.lkt:408:28>
 --  pos=Row_Pos3, res=None, nobt=None
 Row_Pos3 := Row_Pos2;
---  BEGIN <Token(<WithText Plus>, ) (root of 'arith_1') at parser.lkt:421:36>
+--  BEGIN <Token(<WithText Plus>, ) (root of 'arith_1') at parser.lkt:408:36>
 --  pos=Token_Pos2, res=Token_Res2, nobt=None
 Token_Res2 := Row_Pos3;
 declare
@@ -6784,7 +6784,7 @@ begin
           Token_Pos2 := Row_Pos3 + 1;
    end if;
 end;
---  END <Token(<WithText Plus>, ) (root of 'arith_1') at parser.lkt:421:36>
+--  END <Token(<WithText Plus>, ) (root of 'arith_1') at parser.lkt:408:36>
 if Token_Pos2 /= No_Token_Index then
    Row_Pos3 := Token_Pos2;
 else
@@ -6794,7 +6794,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row3_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_1') at parser.lkt:421:28>
+--  END <_Row (root of 'arith_1') at parser.lkt:408:28>
 if Row_Pos3 /= No_Token_Index then
    Transform_Res1 := Allocate_Op_Plus (Parser.Mem_Pool);
    Initialize
@@ -6806,7 +6806,7 @@ if Row_Pos3 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos3 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Plus>) (root of 'arith_1') at parser.lkt:421:28>
+--  END <Transform(<ASTNodeType Op.Plus>) (root of 'arith_1') at parser.lkt:408:28>
     if Row_Pos3 /= No_Token_Index then
         Or_Pos0 := Row_Pos3;
         Or_Res0 := Transform_Res1;
@@ -6818,12 +6818,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark2;
     Parser.Last_Fail := Last_Fail0;
---  BEGIN <Transform(<ASTNodeType Op.Minus>) (root of 'arith_1') at parser.lkt:421:43>
+--  BEGIN <Transform(<ASTNodeType Op.Minus>) (root of 'arith_1') at parser.lkt:408:43>
 --  pos=Row_Pos4, res=Transform_Res2, nobt=None
---  BEGIN <_Row (root of 'arith_1') at parser.lkt:421:43>
+--  BEGIN <_Row (root of 'arith_1') at parser.lkt:408:43>
 --  pos=Row_Pos4, res=None, nobt=None
 Row_Pos4 := Row_Pos2;
---  BEGIN <Token(<WithText Minus>, ) (root of 'arith_1') at parser.lkt:421:52>
+--  BEGIN <Token(<WithText Minus>, ) (root of 'arith_1') at parser.lkt:408:52>
 --  pos=Token_Pos3, res=Token_Res3, nobt=None
 Token_Res3 := Row_Pos4;
 declare
@@ -6846,7 +6846,7 @@ begin
           Token_Pos3 := Row_Pos4 + 1;
    end if;
 end;
---  END <Token(<WithText Minus>, ) (root of 'arith_1') at parser.lkt:421:52>
+--  END <Token(<WithText Minus>, ) (root of 'arith_1') at parser.lkt:408:52>
 if Token_Pos3 /= No_Token_Index then
    Row_Pos4 := Token_Pos3;
 else
@@ -6856,7 +6856,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row4_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_1') at parser.lkt:421:43>
+--  END <_Row (root of 'arith_1') at parser.lkt:408:43>
 if Row_Pos4 /= No_Token_Index then
    Transform_Res2 := Allocate_Op_Minus (Parser.Mem_Pool);
    Initialize
@@ -6868,7 +6868,7 @@ if Row_Pos4 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos4 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Minus>) (root of 'arith_1') at parser.lkt:421:43>
+--  END <Transform(<ASTNodeType Op.Minus>) (root of 'arith_1') at parser.lkt:408:43>
     if Row_Pos4 /= No_Token_Index then
         Or_Pos0 := Row_Pos4;
         Or_Res0 := Transform_Res2;
@@ -6880,12 +6880,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark2;
     Parser.Last_Fail := Last_Fail0;
---  BEGIN <Transform(<ASTNodeType Op.Amp>) (root of 'arith_1') at parser.lkt:421:59>
+--  BEGIN <Transform(<ASTNodeType Op.Amp>) (root of 'arith_1') at parser.lkt:408:59>
 --  pos=Row_Pos5, res=Transform_Res3, nobt=None
---  BEGIN <_Row (root of 'arith_1') at parser.lkt:421:59>
+--  BEGIN <_Row (root of 'arith_1') at parser.lkt:408:59>
 --  pos=Row_Pos5, res=None, nobt=None
 Row_Pos5 := Row_Pos2;
---  BEGIN <Token(<WithText Amp>, ) (root of 'arith_1') at parser.lkt:421:66>
+--  BEGIN <Token(<WithText Amp>, ) (root of 'arith_1') at parser.lkt:408:66>
 --  pos=Token_Pos4, res=Token_Res4, nobt=None
 Token_Res4 := Row_Pos5;
 declare
@@ -6908,7 +6908,7 @@ begin
           Token_Pos4 := Row_Pos5 + 1;
    end if;
 end;
---  END <Token(<WithText Amp>, ) (root of 'arith_1') at parser.lkt:421:66>
+--  END <Token(<WithText Amp>, ) (root of 'arith_1') at parser.lkt:408:66>
 if Token_Pos4 /= No_Token_Index then
    Row_Pos5 := Token_Pos4;
 else
@@ -6918,7 +6918,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row5_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_1') at parser.lkt:421:59>
+--  END <_Row (root of 'arith_1') at parser.lkt:408:59>
 if Row_Pos5 /= No_Token_Index then
    Transform_Res3 := Allocate_Op_Amp (Parser.Mem_Pool);
    Initialize
@@ -6930,7 +6930,7 @@ if Row_Pos5 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos5 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Amp>) (root of 'arith_1') at parser.lkt:421:59>
+--  END <Transform(<ASTNodeType Op.Amp>) (root of 'arith_1') at parser.lkt:408:59>
     if Row_Pos5 /= No_Token_Index then
         Or_Pos0 := Row_Pos5;
         Or_Res0 := Transform_Res3;
@@ -6943,19 +6943,19 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark0;
 Parser.Last_Fail := Branch_Last_Fail0;
 <<Exit_Or1>>
---  END <Or (root of 'arith_1') at parser.lkt:421:25>
+--  END <Or (root of 'arith_1') at parser.lkt:408:25>
 if Or_Pos0 /= No_Token_Index then
    Row_Pos2 := Or_Pos0;
 else
    Row_Pos2 := No_Token_Index;
    goto Exit_Row2_0;
 end if;
---  BEGIN <Defer (for 'arith_2') at parser.lkt:421:72>
+--  BEGIN <Defer (for 'arith_2') at parser.lkt:408:72>
 --  pos=Defer_Pos4, res=Defer_Res4, nobt=None
 Defer_Res4 :=
    Arith_2_Or_Parse1 (Parser, Row_Pos2);
 Defer_Pos4 := Parser.Current_Pos;
---  END <Defer (for 'arith_2') at parser.lkt:421:72>
+--  END <Defer (for 'arith_2') at parser.lkt:408:72>
 if Defer_Pos4 /= No_Token_Index then
    Row_Pos2 := Defer_Pos4;
 else
@@ -6965,7 +6965,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row2_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_1') at parser.lkt:421:11>
+--  END <_Row (root of 'arith_1') at parser.lkt:408:11>
 if Row_Pos2 /= No_Token_Index then
    Transform_Res4 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -6997,7 +6997,7 @@ if Row_Pos2 /= No_Token_Index then
             Transform_Res4.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'arith_1') at parser.lkt:421:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'arith_1') at parser.lkt:408:11>
     if Row_Pos2 /= No_Token_Index then
         Or_Pos1 := Row_Pos2;
         Or_Res1 := Transform_Res4;
@@ -7009,12 +7009,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark3;
     Parser.Last_Fail := Last_Fail1;
---  BEGIN <Defer (for 'arith_2') at parser.lkt:422:11>
+--  BEGIN <Defer (for 'arith_2') at parser.lkt:409:11>
 --  pos=Defer_Pos5, res=Defer_Res5, nobt=None
 Defer_Res5 :=
    Arith_2_Or_Parse1 (Parser, Pos);
 Defer_Pos5 := Parser.Current_Pos;
---  END <Defer (for 'arith_2') at parser.lkt:422:11>
+--  END <Defer (for 'arith_2') at parser.lkt:409:11>
     if Defer_Pos5 /= No_Token_Index then
         Or_Pos1 := Defer_Pos5;
         Or_Res1 := Defer_Res5;
@@ -7027,7 +7027,7 @@ Defer_Pos5 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark1;
 Parser.Last_Fail := Branch_Last_Fail1;
 <<Exit_Or0>>
---  END <Or (root of 'arith_1') at parser.lkt:420:16>
+--  END <Or (root of 'arith_1') at parser.lkt:407:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -7129,7 +7129,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'arith_2') at parser.lkt:424:16>
+--  BEGIN <Or (root of 'arith_2') at parser.lkt:411:16>
 --  pos=Or_Pos3, res=Or_Res3, nobt=None
 Or_Pos3 := No_Token_Index;
 Or_Res3 := No_Bare_Lkt_Node;
@@ -7139,24 +7139,24 @@ Branch_Diag_Mark3 := Parser.Last_Diag;
 Branch_Last_Fail3 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark5;
     Parser.Last_Fail := Last_Fail3;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'arith_2') at parser.lkt:425:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'arith_2') at parser.lkt:412:11>
 --  pos=Row_Pos6, res=Transform_Res7, nobt=None
---  BEGIN <_Row (root of 'arith_2') at parser.lkt:425:11>
+--  BEGIN <_Row (root of 'arith_2') at parser.lkt:412:11>
 --  pos=Row_Pos6, res=None, nobt=None
 Row_Pos6 := Pos;
---  BEGIN <Defer (for 'arith_2') at parser.lkt:425:17>
+--  BEGIN <Defer (for 'arith_2') at parser.lkt:412:17>
 --  pos=Defer_Pos6, res=Defer_Res6, nobt=None
 Defer_Res6 :=
    Arith_2_Or_Parse1 (Parser, Row_Pos6);
 Defer_Pos6 := Parser.Current_Pos;
---  END <Defer (for 'arith_2') at parser.lkt:425:17>
+--  END <Defer (for 'arith_2') at parser.lkt:412:17>
 if Defer_Pos6 /= No_Token_Index then
    Row_Pos6 := Defer_Pos6;
 else
    Row_Pos6 := No_Token_Index;
    goto Exit_Row6_0;
 end if;
---  BEGIN <Or (root of 'arith_2') at parser.lkt:425:25>
+--  BEGIN <Or (root of 'arith_2') at parser.lkt:412:25>
 --  pos=Or_Pos2, res=Or_Res2, nobt=None
 Or_Pos2 := No_Token_Index;
 Or_Res2 := No_Bare_Lkt_Node;
@@ -7166,12 +7166,12 @@ Branch_Diag_Mark2 := Parser.Last_Diag;
 Branch_Last_Fail2 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark4;
     Parser.Last_Fail := Last_Fail2;
---  BEGIN <Transform(<ASTNodeType Op.Mult>) (root of 'arith_2') at parser.lkt:425:28>
+--  BEGIN <Transform(<ASTNodeType Op.Mult>) (root of 'arith_2') at parser.lkt:412:28>
 --  pos=Row_Pos7, res=Transform_Res5, nobt=None
---  BEGIN <_Row (root of 'arith_2') at parser.lkt:425:28>
+--  BEGIN <_Row (root of 'arith_2') at parser.lkt:412:28>
 --  pos=Row_Pos7, res=None, nobt=None
 Row_Pos7 := Row_Pos6;
---  BEGIN <Token(<WithText Times>, ) (root of 'arith_2') at parser.lkt:425:36>
+--  BEGIN <Token(<WithText Times>, ) (root of 'arith_2') at parser.lkt:412:36>
 --  pos=Token_Pos5, res=Token_Res5, nobt=None
 Token_Res5 := Row_Pos7;
 declare
@@ -7194,7 +7194,7 @@ begin
           Token_Pos5 := Row_Pos7 + 1;
    end if;
 end;
---  END <Token(<WithText Times>, ) (root of 'arith_2') at parser.lkt:425:36>
+--  END <Token(<WithText Times>, ) (root of 'arith_2') at parser.lkt:412:36>
 if Token_Pos5 /= No_Token_Index then
    Row_Pos7 := Token_Pos5;
 else
@@ -7204,7 +7204,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row7_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_2') at parser.lkt:425:28>
+--  END <_Row (root of 'arith_2') at parser.lkt:412:28>
 if Row_Pos7 /= No_Token_Index then
    Transform_Res5 := Allocate_Op_Mult (Parser.Mem_Pool);
    Initialize
@@ -7216,7 +7216,7 @@ if Row_Pos7 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos7 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Mult>) (root of 'arith_2') at parser.lkt:425:28>
+--  END <Transform(<ASTNodeType Op.Mult>) (root of 'arith_2') at parser.lkt:412:28>
     if Row_Pos7 /= No_Token_Index then
         Or_Pos2 := Row_Pos7;
         Or_Res2 := Transform_Res5;
@@ -7228,12 +7228,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark4;
     Parser.Last_Fail := Last_Fail2;
---  BEGIN <Transform(<ASTNodeType Op.Div>) (root of 'arith_2') at parser.lkt:425:43>
+--  BEGIN <Transform(<ASTNodeType Op.Div>) (root of 'arith_2') at parser.lkt:412:43>
 --  pos=Row_Pos8, res=Transform_Res6, nobt=None
---  BEGIN <_Row (root of 'arith_2') at parser.lkt:425:43>
+--  BEGIN <_Row (root of 'arith_2') at parser.lkt:412:43>
 --  pos=Row_Pos8, res=None, nobt=None
 Row_Pos8 := Row_Pos6;
---  BEGIN <Token(<WithText Div>, ) (root of 'arith_2') at parser.lkt:425:50>
+--  BEGIN <Token(<WithText Div>, ) (root of 'arith_2') at parser.lkt:412:50>
 --  pos=Token_Pos6, res=Token_Res6, nobt=None
 Token_Res6 := Row_Pos8;
 declare
@@ -7256,7 +7256,7 @@ begin
           Token_Pos6 := Row_Pos8 + 1;
    end if;
 end;
---  END <Token(<WithText Div>, ) (root of 'arith_2') at parser.lkt:425:50>
+--  END <Token(<WithText Div>, ) (root of 'arith_2') at parser.lkt:412:50>
 if Token_Pos6 /= No_Token_Index then
    Row_Pos8 := Token_Pos6;
 else
@@ -7266,7 +7266,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row8_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_2') at parser.lkt:425:43>
+--  END <_Row (root of 'arith_2') at parser.lkt:412:43>
 if Row_Pos8 /= No_Token_Index then
    Transform_Res6 := Allocate_Op_Div (Parser.Mem_Pool);
    Initialize
@@ -7278,7 +7278,7 @@ if Row_Pos8 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos8 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Div>) (root of 'arith_2') at parser.lkt:425:43>
+--  END <Transform(<ASTNodeType Op.Div>) (root of 'arith_2') at parser.lkt:412:43>
     if Row_Pos8 /= No_Token_Index then
         Or_Pos2 := Row_Pos8;
         Or_Res2 := Transform_Res6;
@@ -7291,19 +7291,19 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark2;
 Parser.Last_Fail := Branch_Last_Fail2;
 <<Exit_Or3>>
---  END <Or (root of 'arith_2') at parser.lkt:425:25>
+--  END <Or (root of 'arith_2') at parser.lkt:412:25>
 if Or_Pos2 /= No_Token_Index then
    Row_Pos6 := Or_Pos2;
 else
    Row_Pos6 := No_Token_Index;
    goto Exit_Row6_0;
 end if;
---  BEGIN <Defer (for 'arith_3') at parser.lkt:425:56>
+--  BEGIN <Defer (for 'arith_3') at parser.lkt:412:56>
 --  pos=Defer_Pos7, res=Defer_Res7, nobt=None
 Defer_Res7 :=
    Arith_3_Or_Parse1 (Parser, Row_Pos6);
 Defer_Pos7 := Parser.Current_Pos;
---  END <Defer (for 'arith_3') at parser.lkt:425:56>
+--  END <Defer (for 'arith_3') at parser.lkt:412:56>
 if Defer_Pos7 /= No_Token_Index then
    Row_Pos6 := Defer_Pos7;
 else
@@ -7313,7 +7313,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row6_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_2') at parser.lkt:425:11>
+--  END <_Row (root of 'arith_2') at parser.lkt:412:11>
 if Row_Pos6 /= No_Token_Index then
    Transform_Res7 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -7345,7 +7345,7 @@ if Row_Pos6 /= No_Token_Index then
             Transform_Res7.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'arith_2') at parser.lkt:425:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'arith_2') at parser.lkt:412:11>
     if Row_Pos6 /= No_Token_Index then
         Or_Pos3 := Row_Pos6;
         Or_Res3 := Transform_Res7;
@@ -7357,12 +7357,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark5;
     Parser.Last_Fail := Last_Fail3;
---  BEGIN <Defer (for 'arith_3') at parser.lkt:426:11>
+--  BEGIN <Defer (for 'arith_3') at parser.lkt:413:11>
 --  pos=Defer_Pos8, res=Defer_Res8, nobt=None
 Defer_Res8 :=
    Arith_3_Or_Parse1 (Parser, Pos);
 Defer_Pos8 := Parser.Current_Pos;
---  END <Defer (for 'arith_3') at parser.lkt:426:11>
+--  END <Defer (for 'arith_3') at parser.lkt:413:11>
     if Defer_Pos8 /= No_Token_Index then
         Or_Pos3 := Defer_Pos8;
         Or_Res3 := Defer_Res8;
@@ -7375,7 +7375,7 @@ Defer_Pos8 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark3;
 Parser.Last_Fail := Branch_Last_Fail3;
 <<Exit_Or2>>
---  END <Or (root of 'arith_2') at parser.lkt:424:16>
+--  END <Or (root of 'arith_2') at parser.lkt:411:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -7465,7 +7465,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'arith_3') at parser.lkt:428:16>
+--  BEGIN <Or (root of 'arith_3') at parser.lkt:415:16>
 --  pos=Or_Pos5, res=Or_Res5, nobt=None
 Or_Pos5 := No_Token_Index;
 Or_Res5 := No_Bare_Lkt_Node;
@@ -7475,12 +7475,12 @@ Branch_Diag_Mark5 := Parser.Last_Diag;
 Branch_Last_Fail5 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark7;
     Parser.Last_Fail := Last_Fail5;
---  BEGIN <Transform(<ASTNodeType UnOp>) (root of 'arith_3') at parser.lkt:429:11>
+--  BEGIN <Transform(<ASTNodeType UnOp>) (root of 'arith_3') at parser.lkt:416:11>
 --  pos=Row_Pos9, res=Transform_Res10, nobt=None
---  BEGIN <_Row (root of 'arith_3') at parser.lkt:429:11>
+--  BEGIN <_Row (root of 'arith_3') at parser.lkt:416:11>
 --  pos=Row_Pos9, res=None, nobt=None
 Row_Pos9 := Pos;
---  BEGIN <Or (root of 'arith_3') at parser.lkt:429:16>
+--  BEGIN <Or (root of 'arith_3') at parser.lkt:416:16>
 --  pos=Or_Pos4, res=Or_Res4, nobt=None
 Or_Pos4 := No_Token_Index;
 Or_Res4 := No_Bare_Lkt_Node;
@@ -7490,12 +7490,12 @@ Branch_Diag_Mark4 := Parser.Last_Diag;
 Branch_Last_Fail4 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark6;
     Parser.Last_Fail := Last_Fail4;
---  BEGIN <Transform(<ASTNodeType Op.Plus>) (root of 'arith_3') at parser.lkt:429:19>
+--  BEGIN <Transform(<ASTNodeType Op.Plus>) (root of 'arith_3') at parser.lkt:416:19>
 --  pos=Row_Pos10, res=Transform_Res8, nobt=None
---  BEGIN <_Row (root of 'arith_3') at parser.lkt:429:19>
+--  BEGIN <_Row (root of 'arith_3') at parser.lkt:416:19>
 --  pos=Row_Pos10, res=None, nobt=None
 Row_Pos10 := Row_Pos9;
---  BEGIN <Token(<WithText Plus>, ) (root of 'arith_3') at parser.lkt:429:27>
+--  BEGIN <Token(<WithText Plus>, ) (root of 'arith_3') at parser.lkt:416:27>
 --  pos=Token_Pos7, res=Token_Res7, nobt=None
 Token_Res7 := Row_Pos10;
 declare
@@ -7518,7 +7518,7 @@ begin
           Token_Pos7 := Row_Pos10 + 1;
    end if;
 end;
---  END <Token(<WithText Plus>, ) (root of 'arith_3') at parser.lkt:429:27>
+--  END <Token(<WithText Plus>, ) (root of 'arith_3') at parser.lkt:416:27>
 if Token_Pos7 /= No_Token_Index then
    Row_Pos10 := Token_Pos7;
 else
@@ -7528,7 +7528,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row10_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_3') at parser.lkt:429:19>
+--  END <_Row (root of 'arith_3') at parser.lkt:416:19>
 if Row_Pos10 /= No_Token_Index then
    Transform_Res8 := Allocate_Op_Plus (Parser.Mem_Pool);
    Initialize
@@ -7540,7 +7540,7 @@ if Row_Pos10 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos10 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Plus>) (root of 'arith_3') at parser.lkt:429:19>
+--  END <Transform(<ASTNodeType Op.Plus>) (root of 'arith_3') at parser.lkt:416:19>
     if Row_Pos10 /= No_Token_Index then
         Or_Pos4 := Row_Pos10;
         Or_Res4 := Transform_Res8;
@@ -7552,12 +7552,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark6;
     Parser.Last_Fail := Last_Fail4;
---  BEGIN <Transform(<ASTNodeType Op.Minus>) (root of 'arith_3') at parser.lkt:429:34>
+--  BEGIN <Transform(<ASTNodeType Op.Minus>) (root of 'arith_3') at parser.lkt:416:34>
 --  pos=Row_Pos11, res=Transform_Res9, nobt=None
---  BEGIN <_Row (root of 'arith_3') at parser.lkt:429:34>
+--  BEGIN <_Row (root of 'arith_3') at parser.lkt:416:34>
 --  pos=Row_Pos11, res=None, nobt=None
 Row_Pos11 := Row_Pos9;
---  BEGIN <Token(<WithText Minus>, ) (root of 'arith_3') at parser.lkt:429:43>
+--  BEGIN <Token(<WithText Minus>, ) (root of 'arith_3') at parser.lkt:416:43>
 --  pos=Token_Pos8, res=Token_Res8, nobt=None
 Token_Res8 := Row_Pos11;
 declare
@@ -7580,7 +7580,7 @@ begin
           Token_Pos8 := Row_Pos11 + 1;
    end if;
 end;
---  END <Token(<WithText Minus>, ) (root of 'arith_3') at parser.lkt:429:43>
+--  END <Token(<WithText Minus>, ) (root of 'arith_3') at parser.lkt:416:43>
 if Token_Pos8 /= No_Token_Index then
    Row_Pos11 := Token_Pos8;
 else
@@ -7590,7 +7590,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row11_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_3') at parser.lkt:429:34>
+--  END <_Row (root of 'arith_3') at parser.lkt:416:34>
 if Row_Pos11 /= No_Token_Index then
    Transform_Res9 := Allocate_Op_Minus (Parser.Mem_Pool);
    Initialize
@@ -7602,7 +7602,7 @@ if Row_Pos11 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos11 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Minus>) (root of 'arith_3') at parser.lkt:429:34>
+--  END <Transform(<ASTNodeType Op.Minus>) (root of 'arith_3') at parser.lkt:416:34>
     if Row_Pos11 /= No_Token_Index then
         Or_Pos4 := Row_Pos11;
         Or_Res4 := Transform_Res9;
@@ -7615,19 +7615,19 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark4;
 Parser.Last_Fail := Branch_Last_Fail4;
 <<Exit_Or5>>
---  END <Or (root of 'arith_3') at parser.lkt:429:16>
+--  END <Or (root of 'arith_3') at parser.lkt:416:16>
 if Or_Pos4 /= No_Token_Index then
    Row_Pos9 := Or_Pos4;
 else
    Row_Pos9 := No_Token_Index;
    goto Exit_Row9_0;
 end if;
---  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:429:49>
+--  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:416:49>
 --  pos=Defer_Pos9, res=Defer_Res9, nobt=None
 Defer_Res9 :=
    Isa_Or_Primary_Or_Parse0 (Parser, Row_Pos9);
 Defer_Pos9 := Parser.Current_Pos;
---  END <Defer (for 'isa_or_primary') at parser.lkt:429:49>
+--  END <Defer (for 'isa_or_primary') at parser.lkt:416:49>
 if Defer_Pos9 /= No_Token_Index then
    Row_Pos9 := Defer_Pos9;
 else
@@ -7637,7 +7637,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row9_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'arith_3') at parser.lkt:429:11>
+--  END <_Row (root of 'arith_3') at parser.lkt:416:11>
 if Row_Pos9 /= No_Token_Index then
    Transform_Res10 := Allocate_Un_Op (Parser.Mem_Pool);
    Initialize
@@ -7663,7 +7663,7 @@ if Row_Pos9 /= No_Token_Index then
             Transform_Res10.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType UnOp>) (root of 'arith_3') at parser.lkt:429:11>
+--  END <Transform(<ASTNodeType UnOp>) (root of 'arith_3') at parser.lkt:416:11>
     if Row_Pos9 /= No_Token_Index then
         Or_Pos5 := Row_Pos9;
         Or_Res5 := Transform_Res10;
@@ -7675,12 +7675,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark7;
     Parser.Last_Fail := Last_Fail5;
---  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:430:11>
+--  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:417:11>
 --  pos=Defer_Pos10, res=Defer_Res10, nobt=None
 Defer_Res10 :=
    Isa_Or_Primary_Or_Parse0 (Parser, Pos);
 Defer_Pos10 := Parser.Current_Pos;
---  END <Defer (for 'isa_or_primary') at parser.lkt:430:11>
+--  END <Defer (for 'isa_or_primary') at parser.lkt:417:11>
     if Defer_Pos10 /= No_Token_Index then
         Or_Pos5 := Defer_Pos10;
         Or_Res5 := Defer_Res10;
@@ -7693,7 +7693,7 @@ Defer_Pos10 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark5;
 Parser.Last_Fail := Branch_Last_Fail5;
 <<Exit_Or4>>
---  END <Or (root of 'arith_3') at parser.lkt:428:16>
+--  END <Or (root of 'arith_3') at parser.lkt:415:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -7760,12 +7760,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType ArrayLiteral>) (root of 'array_literal') at parser.lkt:478:22>
+--  BEGIN <Transform(<ASTNodeType ArrayLiteral>) (root of 'array_literal') at parser.lkt:471:22>
 --  pos=Row_Pos12, res=Transform_Res11, nobt=Nobt0
---  BEGIN <_Row (root of 'array_literal') at parser.lkt:478:22>
+--  BEGIN <_Row (root of 'array_literal') at parser.lkt:471:22>
 --  pos=Row_Pos12, res=None, nobt=Nobt0
 Row_Pos12 := Pos;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'array_literal') at parser.lkt:479:9>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'array_literal') at parser.lkt:472:9>
 --  pos=Token_Pos9, res=Token_Res9, nobt=None
 Token_Res9 := Row_Pos12;
 declare
@@ -7788,7 +7788,7 @@ begin
           Token_Pos9 := Row_Pos12 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'array_literal') at parser.lkt:479:9>
+--  END <Token(<WithText LBrack>, ) (root of 'array_literal') at parser.lkt:472:9>
 Row_Progress0 := 1;
 if Token_Pos9 /= No_Token_Index then
    Row_Pos12 := Token_Pos9;
@@ -7796,10 +7796,10 @@ else
    Row_Pos12 := No_Token_Index;
    goto Exit_Row12_0;
 end if;
---  BEGIN <Cut (root of 'array_literal') at parser.lkt:479:13>
+--  BEGIN <Cut (root of 'array_literal') at parser.lkt:472:13>
 --  pos=Row_Pos12, res=None, nobt=Nobt0
 Nobt0 := True;
---  END <Cut (root of 'array_literal') at parser.lkt:479:13>
+--  END <Cut (root of 'array_literal') at parser.lkt:472:13>
 Row_Progress0 := 2;
 if Row_Pos12 /= No_Token_Index then
    Row_Pos12 := Row_Pos12;
@@ -7807,25 +7807,25 @@ else
    Row_Pos12 := No_Token_Index;
    goto Exit_Row12_0;
 end if;
---  BEGIN <List (root of 'array_literal') at parser.lkt:479:15>
+--  BEGIN <List (root of 'array_literal') at parser.lkt:472:15>
 --  pos=List_Pos1, res=List_Res1, nobt=None
     List_Pos1 := Row_Pos12;
 Lst_Cpos1 := Row_Pos12;
 Tmp_List1 := Get_Parse_List (Parser);
 Diag_Mark8 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'expr') at parser.lkt:479:21>
+--  BEGIN <Defer (for 'expr') at parser.lkt:472:21>
 --  pos=Defer_Pos11, res=Defer_Res11, nobt=None
 Defer_Res11 :=
    Expr_Or_Parse0 (Parser, Lst_Cpos1);
 Defer_Pos11 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:479:21>
+--  END <Defer (for 'expr') at parser.lkt:472:21>
    exit when Defer_Pos11 = No_Token_Index;
    List_Pos1 := Defer_Pos11;
    Lst_Cpos1 := List_Pos1;
    Diag_Mark8 := Parser.Last_Diag;
    Tmp_List1.Nodes.Append (Defer_Res11);
---  BEGIN <Token(<WithText Comma>, ) (root of 'array_literal') at parser.lkt:479:27>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'array_literal') at parser.lkt:472:27>
 --  pos=Token_Pos10, res=Token_Res10, nobt=None
 Token_Res10 := Lst_Cpos1;
 declare
@@ -7848,7 +7848,7 @@ begin
           Token_Pos10 := Lst_Cpos1 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'array_literal') at parser.lkt:479:27>
+--  END <Token(<WithText Comma>, ) (root of 'array_literal') at parser.lkt:472:27>
       exit when Token_Pos10 = No_Token_Index;
       Lst_Cpos1 := Token_Pos10;
 end loop;
@@ -7890,7 +7890,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List1);
---  END <List (root of 'array_literal') at parser.lkt:479:15>
+--  END <List (root of 'array_literal') at parser.lkt:472:15>
 Row_Progress0 := 3;
 if List_Pos1 /= No_Token_Index then
    Row_Pos12 := List_Pos1;
@@ -7898,7 +7898,7 @@ else
    Row_Pos12 := No_Token_Index;
    goto Exit_Row12_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'array_literal') at parser.lkt:479:32>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'array_literal') at parser.lkt:472:32>
 --  pos=Token_Pos11, res=Token_Res11, nobt=None
 Token_Res11 := Row_Pos12;
 declare
@@ -7921,7 +7921,7 @@ begin
           Token_Pos11 := Row_Pos12 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'array_literal') at parser.lkt:479:32>
+--  END <Token(<WithText RBrack>, ) (root of 'array_literal') at parser.lkt:472:32>
 Row_Progress0 := 4;
 if Token_Pos11 /= No_Token_Index then
    Row_Pos12 := Token_Pos11;
@@ -7929,15 +7929,15 @@ else
    Row_Pos12 := No_Token_Index;
    goto Exit_Row12_0;
 end if;
---  BEGIN <Opt (root of 'array_literal') at parser.lkt:479:36>
+--  BEGIN <Opt (root of 'array_literal') at parser.lkt:472:36>
 --  pos=Row_Pos13, res=Defer_Res12, nobt=Nobt1
 Diag_Mark9 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'array_literal') at parser.lkt:479:37>
+--  BEGIN <_Extract (root of 'array_literal') at parser.lkt:472:37>
 --  pos=Row_Pos13, res=Defer_Res12, nobt=Nobt1
---  BEGIN <_Row (root of 'array_literal') at parser.lkt:479:37>
+--  BEGIN <_Row (root of 'array_literal') at parser.lkt:472:37>
 --  pos=Row_Pos13, res=None, nobt=Nobt1
 Row_Pos13 := Row_Pos12;
---  BEGIN <Token(<WithText Colon>, ) (root of 'array_literal') at parser.lkt:479:42>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'array_literal') at parser.lkt:472:42>
 --  pos=Token_Pos12, res=Token_Res12, nobt=None
 Token_Res12 := Row_Pos13;
 declare
@@ -7960,29 +7960,29 @@ begin
           Token_Pos12 := Row_Pos13 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'array_literal') at parser.lkt:479:42>
+--  END <Token(<WithText Colon>, ) (root of 'array_literal') at parser.lkt:472:42>
 if Token_Pos12 /= No_Token_Index then
    Row_Pos13 := Token_Pos12;
 else
    Row_Pos13 := No_Token_Index;
    goto Exit_Row13_0;
 end if;
---  BEGIN <Cut (root of 'array_literal') at parser.lkt:479:46>
+--  BEGIN <Cut (root of 'array_literal') at parser.lkt:472:46>
 --  pos=Row_Pos13, res=None, nobt=Nobt1
 Nobt1 := True;
---  END <Cut (root of 'array_literal') at parser.lkt:479:46>
+--  END <Cut (root of 'array_literal') at parser.lkt:472:46>
 if Row_Pos13 /= No_Token_Index then
    Row_Pos13 := Row_Pos13;
 else
    Row_Pos13 := No_Token_Index;
    goto Exit_Row13_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:479:48>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:472:48>
 --  pos=Defer_Pos12, res=Defer_Res12, nobt=None
 Defer_Res12 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos13);
 Defer_Pos12 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:479:48>
+--  END <Defer (for 'type_ref') at parser.lkt:472:48>
 if Defer_Pos12 /= No_Token_Index then
    Row_Pos13 := Defer_Pos12;
 else
@@ -7992,8 +7992,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row13_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'array_literal') at parser.lkt:479:37>
---  END <_Extract (root of 'array_literal') at parser.lkt:479:37>
+--  END <_Row (root of 'array_literal') at parser.lkt:472:37>
+--  END <_Extract (root of 'array_literal') at parser.lkt:472:37>
 if Row_Pos13 = No_Token_Index then
    if Nobt1 then
       Row_Pos13 := Parser.Last_Fail.Pos;
@@ -8008,7 +8008,7 @@ if Row_Pos13 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark9;
        end if;
 end if;
---  END <Opt (root of 'array_literal') at parser.lkt:479:36>
+--  END <Opt (root of 'array_literal') at parser.lkt:472:36>
    Nobt0 := Nobt1;
 Row_Progress0 := 5;
 if Row_Pos13 /= No_Token_Index then
@@ -8020,7 +8020,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row12_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'array_literal') at parser.lkt:478:22>
+--  END <_Row (root of 'array_literal') at parser.lkt:471:22>
 if Row_Pos12 = No_Token_Index and then Nobt0 then
    Row_Pos12 := Parser.Last_Fail.Pos;
    Transform_Has_Failed0 := True;
@@ -8056,7 +8056,7 @@ if Row_Pos12 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ArrayLiteral>) (root of 'array_literal') at parser.lkt:478:22>
+--  END <Transform(<ASTNodeType ArrayLiteral>) (root of 'array_literal') at parser.lkt:471:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -8130,7 +8130,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'bare_decl') at parser.lkt:269:18>
+--  BEGIN <Or (root of 'bare_decl') at parser.lkt:256:18>
 --  pos=Or_Pos6, res=Or_Res6, nobt=None
 Or_Pos6 := No_Token_Index;
 Or_Res6 := No_Bare_Lkt_Node;
@@ -8140,12 +8140,12 @@ Branch_Diag_Mark6 := Parser.Last_Diag;
 Branch_Last_Fail6 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'generic_decl') at parser.lkt:270:11>
+--  BEGIN <Defer (for 'generic_decl') at parser.lkt:257:11>
 --  pos=Defer_Pos13, res=Defer_Res13, nobt=None
 Defer_Res13 :=
    Generic_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos13 := Parser.Current_Pos;
---  END <Defer (for 'generic_decl') at parser.lkt:270:11>
+--  END <Defer (for 'generic_decl') at parser.lkt:257:11>
     if Defer_Pos13 /= No_Token_Index then
         Or_Pos6 := Defer_Pos13;
         Or_Res6 := Defer_Res13;
@@ -8157,12 +8157,12 @@ Defer_Pos13 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'type_decl') at parser.lkt:271:11>
+--  BEGIN <Defer (for 'type_decl') at parser.lkt:258:11>
 --  pos=Defer_Pos14, res=Defer_Res14, nobt=None
 Defer_Res14 :=
    Type_Decl_Or_Parse0 (Parser, Pos);
 Defer_Pos14 := Parser.Current_Pos;
---  END <Defer (for 'type_decl') at parser.lkt:271:11>
+--  END <Defer (for 'type_decl') at parser.lkt:258:11>
     if Defer_Pos14 /= No_Token_Index then
         Or_Pos6 := Defer_Pos14;
         Or_Res6 := Defer_Res14;
@@ -8174,12 +8174,12 @@ Defer_Pos14 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'fun_decl') at parser.lkt:272:11>
+--  BEGIN <Defer (for 'fun_decl') at parser.lkt:259:11>
 --  pos=Defer_Pos15, res=Defer_Res15, nobt=None
 Defer_Res15 :=
    Fun_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos15 := Parser.Current_Pos;
---  END <Defer (for 'fun_decl') at parser.lkt:272:11>
+--  END <Defer (for 'fun_decl') at parser.lkt:259:11>
     if Defer_Pos15 /= No_Token_Index then
         Or_Pos6 := Defer_Pos15;
         Or_Res6 := Defer_Res15;
@@ -8191,12 +8191,12 @@ Defer_Pos15 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'lexer_decl') at parser.lkt:273:11>
+--  BEGIN <Defer (for 'lexer_decl') at parser.lkt:260:11>
 --  pos=Defer_Pos16, res=Defer_Res16, nobt=None
 Defer_Res16 :=
    Lexer_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos16 := Parser.Current_Pos;
---  END <Defer (for 'lexer_decl') at parser.lkt:273:11>
+--  END <Defer (for 'lexer_decl') at parser.lkt:260:11>
     if Defer_Pos16 /= No_Token_Index then
         Or_Pos6 := Defer_Pos16;
         Or_Res6 := Defer_Res16;
@@ -8208,12 +8208,12 @@ Defer_Pos16 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'grammar_decl') at parser.lkt:274:11>
+--  BEGIN <Defer (for 'grammar_decl') at parser.lkt:261:11>
 --  pos=Defer_Pos17, res=Defer_Res17, nobt=None
 Defer_Res17 :=
    Grammar_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos17 := Parser.Current_Pos;
---  END <Defer (for 'grammar_decl') at parser.lkt:274:11>
+--  END <Defer (for 'grammar_decl') at parser.lkt:261:11>
     if Defer_Pos17 /= No_Token_Index then
         Or_Pos6 := Defer_Pos17;
         Or_Res6 := Defer_Res17;
@@ -8225,12 +8225,12 @@ Defer_Pos17 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'field_decl') at parser.lkt:275:11>
+--  BEGIN <Defer (for 'field_decl') at parser.lkt:262:11>
 --  pos=Defer_Pos18, res=Defer_Res18, nobt=None
 Defer_Res18 :=
    Field_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos18 := Parser.Current_Pos;
---  END <Defer (for 'field_decl') at parser.lkt:275:11>
+--  END <Defer (for 'field_decl') at parser.lkt:262:11>
     if Defer_Pos18 /= No_Token_Index then
         Or_Pos6 := Defer_Pos18;
         Or_Res6 := Defer_Res18;
@@ -8242,12 +8242,12 @@ Defer_Pos18 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'val_decl') at parser.lkt:276:11>
+--  BEGIN <Defer (for 'val_decl') at parser.lkt:263:11>
 --  pos=Defer_Pos19, res=Defer_Res19, nobt=None
 Defer_Res19 :=
    Val_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos19 := Parser.Current_Pos;
---  END <Defer (for 'val_decl') at parser.lkt:276:11>
+--  END <Defer (for 'val_decl') at parser.lkt:263:11>
     if Defer_Pos19 /= No_Token_Index then
         Or_Pos6 := Defer_Pos19;
         Or_Res6 := Defer_Res19;
@@ -8259,12 +8259,12 @@ Defer_Pos19 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'env_spec_decl') at parser.lkt:277:11>
+--  BEGIN <Defer (for 'env_spec_decl') at parser.lkt:264:11>
 --  pos=Defer_Pos20, res=Defer_Res20, nobt=None
 Defer_Res20 :=
    Env_Spec_Decl_Transform_Parse1 (Parser, Pos);
 Defer_Pos20 := Parser.Current_Pos;
---  END <Defer (for 'env_spec_decl') at parser.lkt:277:11>
+--  END <Defer (for 'env_spec_decl') at parser.lkt:264:11>
     if Defer_Pos20 /= No_Token_Index then
         Or_Pos6 := Defer_Pos20;
         Or_Res6 := Defer_Res20;
@@ -8276,12 +8276,12 @@ Defer_Pos20 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'lexer_family_decl') at parser.lkt:278:11>
+--  BEGIN <Defer (for 'lexer_family_decl') at parser.lkt:265:11>
 --  pos=Defer_Pos21, res=Defer_Res21, nobt=None
 Defer_Res21 :=
    Lexer_Family_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos21 := Parser.Current_Pos;
---  END <Defer (for 'lexer_family_decl') at parser.lkt:278:11>
+--  END <Defer (for 'lexer_family_decl') at parser.lkt:265:11>
     if Defer_Pos21 /= No_Token_Index then
         Or_Pos6 := Defer_Pos21;
         Or_Res6 := Defer_Res21;
@@ -8293,12 +8293,12 @@ Defer_Pos21 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'grammar_rule') at parser.lkt:279:11>
+--  BEGIN <Defer (for 'grammar_rule') at parser.lkt:266:11>
 --  pos=Defer_Pos22, res=Defer_Res22, nobt=None
 Defer_Res22 :=
    Grammar_Rule_Transform_Parse0 (Parser, Pos);
 Defer_Pos22 := Parser.Current_Pos;
---  END <Defer (for 'grammar_rule') at parser.lkt:279:11>
+--  END <Defer (for 'grammar_rule') at parser.lkt:266:11>
     if Defer_Pos22 /= No_Token_Index then
         Or_Pos6 := Defer_Pos22;
         Or_Res6 := Defer_Res22;
@@ -8310,12 +8310,12 @@ Defer_Pos22 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Defer (for 'dynvar_decl') at parser.lkt:280:11>
+--  BEGIN <Defer (for 'dynvar_decl') at parser.lkt:267:11>
 --  pos=Defer_Pos23, res=Defer_Res23, nobt=None
 Defer_Res23 :=
    Dynvar_Decl_Transform_Parse0 (Parser, Pos);
 Defer_Pos23 := Parser.Current_Pos;
---  END <Defer (for 'dynvar_decl') at parser.lkt:280:11>
+--  END <Defer (for 'dynvar_decl') at parser.lkt:267:11>
     if Defer_Pos23 /= No_Token_Index then
         Or_Pos6 := Defer_Pos23;
         Or_Res6 := Defer_Res23;
@@ -8327,7 +8327,7 @@ Defer_Pos23 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark10;
     Parser.Last_Fail := Last_Fail6;
---  BEGIN <Skip (root of 'bare_decl') at parser.lkt:281:11>
+--  BEGIN <Skip (root of 'bare_decl') at parser.lkt:268:11>
 --  pos=Skip_Pos0, res=Transform_Res12, nobt=None
 if Get_Token (Parser.TDH.all, Pos).Kind
    = From_Token_Kind (Lkt_Termination)
@@ -8343,15 +8343,15 @@ for Fn of PP.Dont_Skip loop
    end if;
 end loop;
 Skip_Pos0 := Pos + 1;
---  BEGIN <Transform(<ASTNodeType ErrorDecl>) (root of 'bare_decl') at parser.lkt:281:11>
+--  BEGIN <Transform(<ASTNodeType ErrorDecl>) (root of 'bare_decl') at parser.lkt:268:11>
 --  pos=Row_Pos14, res=Transform_Res12, nobt=None
---  BEGIN <_Row (root of 'bare_decl') at parser.lkt:281:11>
+--  BEGIN <_Row (root of 'bare_decl') at parser.lkt:268:11>
 --  pos=Row_Pos14, res=None, nobt=None
 Row_Pos14 := Pos;
 pragma Warnings (Off, "referenced");
 <<Exit_Row14_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'bare_decl') at parser.lkt:281:11>
+--  END <_Row (root of 'bare_decl') at parser.lkt:268:11>
 if Row_Pos14 /= No_Token_Index then
    Transform_Res12 := Allocate_Error_Decl (Parser.Mem_Pool);
    Initialize
@@ -8363,7 +8363,7 @@ if Row_Pos14 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos14 - 1));
 end if;
---  END <Transform(<ASTNodeType ErrorDecl>) (root of 'bare_decl') at parser.lkt:281:11>
+--  END <Transform(<ASTNodeType ErrorDecl>) (root of 'bare_decl') at parser.lkt:268:11>
 Transform_Res12.Token_End_Index := Pos;
 declare
    Tok      : constant Token_Reference :=
@@ -8376,7 +8376,7 @@ begin
    Append (Parser, Pos, "Skipped token " & Image (Tok_Text));
 end;
 <<Exit_Or7>>
---  END <Skip (root of 'bare_decl') at parser.lkt:281:11>
+--  END <Skip (root of 'bare_decl') at parser.lkt:268:11>
     if Skip_Pos0 /= No_Token_Index then
         Or_Pos6 := Skip_Pos0;
         Or_Res6 := Transform_Res12;
@@ -8389,7 +8389,7 @@ end;
 Parser.Last_Diag := Branch_Diag_Mark6;
 Parser.Last_Fail := Branch_Last_Fail6;
 <<Exit_Or6>>
---  END <Or (root of 'bare_decl') at parser.lkt:269:18>
+--  END <Or (root of 'bare_decl') at parser.lkt:256:18>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -8595,7 +8595,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'basic_expr') at parser.lkt:485:19>
+--  BEGIN <Or (root of 'basic_expr') at parser.lkt:479:19>
 --  pos=Or_Pos7, res=Or_Res7, nobt=None
 Or_Pos7 := No_Token_Index;
 Or_Res7 := No_Bare_Lkt_Node;
@@ -8605,17 +8605,17 @@ Branch_Diag_Mark7 := Parser.Last_Diag;
 Branch_Last_Fail7 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:486:11>
+--  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:480:11>
 --  pos=Row_Pos15, res=Transform_Res13, nobt=Nobt2
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:486:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:480:11>
 --  pos=Row_Pos15, res=None, nobt=Nobt2
 Row_Pos15 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:486:20>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:480:20>
 --  pos=Defer_Pos24, res=Defer_Res24, nobt=None
 Defer_Res24 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos15);
 Defer_Pos24 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:486:20>
+--  END <Defer (for 'basic_expr') at parser.lkt:480:20>
 Row_Progress1 := 1;
 if Defer_Pos24 /= No_Token_Index then
    Row_Pos15 := Defer_Pos24;
@@ -8623,7 +8623,7 @@ else
    Row_Pos15 := No_Token_Index;
    goto Exit_Row15_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:486:31>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:480:31>
 --  pos=Token_Pos13, res=Token_Res13, nobt=None
 Token_Res13 := Row_Pos15;
 declare
@@ -8646,7 +8646,7 @@ begin
           Token_Pos13 := Row_Pos15 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:486:31>
+--  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:480:31>
 Row_Progress1 := 2;
 if Token_Pos13 /= No_Token_Index then
    Row_Pos15 := Token_Pos13;
@@ -8654,10 +8654,10 @@ else
    Row_Pos15 := No_Token_Index;
    goto Exit_Row15_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:486:35>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:480:35>
 --  pos=Row_Pos15, res=None, nobt=Nobt2
 Nobt2 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:486:35>
+--  END <Cut (root of 'basic_expr') at parser.lkt:480:35>
 Row_Progress1 := 3;
 if Row_Pos15 /= No_Token_Index then
    Row_Pos15 := Row_Pos15;
@@ -8665,12 +8665,12 @@ else
    Row_Pos15 := No_Token_Index;
    goto Exit_Row15_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:486:37>
+--  BEGIN <Defer (for 'args') at parser.lkt:480:37>
 --  pos=Defer_Pos25, res=Defer_Res25, nobt=None
 Defer_Res25 :=
    Args_List_Parse0 (Parser, Row_Pos15);
 Defer_Pos25 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:486:37>
+--  END <Defer (for 'args') at parser.lkt:480:37>
 Row_Progress1 := 4;
 if Defer_Pos25 /= No_Token_Index then
    Row_Pos15 := Defer_Pos25;
@@ -8678,7 +8678,7 @@ else
    Row_Pos15 := No_Token_Index;
    goto Exit_Row15_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:486:42>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:480:42>
 --  pos=Token_Pos14, res=Token_Res14, nobt=None
 Token_Res14 := Row_Pos15;
 declare
@@ -8701,7 +8701,7 @@ begin
           Token_Pos14 := Row_Pos15 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:486:42>
+--  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:480:42>
 Row_Progress1 := 5;
 if Token_Pos14 /= No_Token_Index then
    Row_Pos15 := Token_Pos14;
@@ -8712,7 +8712,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row15_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:486:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:480:11>
 if Row_Pos15 = No_Token_Index and then Nobt2 then
    Row_Pos15 := Parser.Last_Fail.Pos;
    Transform_Has_Failed1 := True;
@@ -8748,7 +8748,7 @@ if Row_Pos15 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:486:11>
+--  END <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:480:11>
     if Row_Pos15 /= No_Token_Index then
         Or_Pos7 := Row_Pos15;
         Or_Res7 := Transform_Res13;
@@ -8760,24 +8760,24 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType GenericInstantiation>) (root of 'basic_expr') at parser.lkt:487:11>
+--  BEGIN <Transform(<ASTNodeType GenericInstantiation>) (root of 'basic_expr') at parser.lkt:481:11>
 --  pos=Row_Pos16, res=Transform_Res14, nobt=None
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:487:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:481:11>
 --  pos=Row_Pos16, res=None, nobt=None
 Row_Pos16 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:487:32>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:481:32>
 --  pos=Defer_Pos26, res=Defer_Res26, nobt=None
 Defer_Res26 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos16);
 Defer_Pos26 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:487:32>
+--  END <Defer (for 'basic_expr') at parser.lkt:481:32>
 if Defer_Pos26 /= No_Token_Index then
    Row_Pos16 := Defer_Pos26;
 else
    Row_Pos16 := No_Token_Index;
    goto Exit_Row16_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:487:43>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:481:43>
 --  pos=Token_Pos15, res=Token_Res15, nobt=None
 Token_Res15 := Row_Pos16;
 declare
@@ -8800,26 +8800,26 @@ begin
           Token_Pos15 := Row_Pos16 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:487:43>
+--  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:481:43>
 if Token_Pos15 /= No_Token_Index then
    Row_Pos16 := Token_Pos15;
 else
    Row_Pos16 := No_Token_Index;
    goto Exit_Row16_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:487:47>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:481:47>
 --  pos=Defer_Pos27, res=Defer_Res27, nobt=None
 Defer_Res27 :=
    Type_List_List_Parse0 (Parser, Row_Pos16);
 Defer_Pos27 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:487:47>
+--  END <Defer (for 'type_list') at parser.lkt:481:47>
 if Defer_Pos27 /= No_Token_Index then
    Row_Pos16 := Defer_Pos27;
 else
    Row_Pos16 := No_Token_Index;
    goto Exit_Row16_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:487:57>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:481:57>
 --  pos=Token_Pos16, res=Token_Res16, nobt=None
 Token_Res16 := Row_Pos16;
 declare
@@ -8842,7 +8842,7 @@ begin
           Token_Pos16 := Row_Pos16 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:487:57>
+--  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:481:57>
 if Token_Pos16 /= No_Token_Index then
    Row_Pos16 := Token_Pos16;
 else
@@ -8852,7 +8852,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row16_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:487:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:481:11>
 if Row_Pos16 /= No_Token_Index then
    Transform_Res14 := Allocate_Generic_Instantiation (Parser.Mem_Pool);
    Initialize
@@ -8878,7 +8878,7 @@ if Row_Pos16 /= No_Token_Index then
             Transform_Res14.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GenericInstantiation>) (root of 'basic_expr') at parser.lkt:487:11>
+--  END <Transform(<ASTNodeType GenericInstantiation>) (root of 'basic_expr') at parser.lkt:481:11>
     if Row_Pos16 /= No_Token_Index then
         Or_Pos7 := Row_Pos16;
         Or_Res7 := Transform_Res14;
@@ -8890,17 +8890,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType SubscriptExpr>) (root of 'basic_expr') at parser.lkt:488:11>
+--  BEGIN <Transform(<ASTNodeType SubscriptExpr>) (root of 'basic_expr') at parser.lkt:482:11>
 --  pos=Row_Pos17, res=Transform_Res15, nobt=Nobt3
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:488:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:482:11>
 --  pos=Row_Pos17, res=None, nobt=Nobt3
 Row_Pos17 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:488:25>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:482:25>
 --  pos=Defer_Pos28, res=Defer_Res28, nobt=None
 Defer_Res28 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos17);
 Defer_Pos28 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:488:25>
+--  END <Defer (for 'basic_expr') at parser.lkt:482:25>
 Row_Progress2 := 1;
 if Defer_Pos28 /= No_Token_Index then
    Row_Pos17 := Defer_Pos28;
@@ -8908,12 +8908,12 @@ else
    Row_Pos17 := No_Token_Index;
    goto Exit_Row17_0;
 end if;
---  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:488:36>
+--  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:482:36>
 --  pos=Defer_Pos29, res=Defer_Res29, nobt=None
 Defer_Res29 :=
    Null_Cond_Qual_Opt_Parse0 (Parser, Row_Pos17);
 Defer_Pos29 := Parser.Current_Pos;
---  END <Defer (for 'null_cond_qual') at parser.lkt:488:36>
+--  END <Defer (for 'null_cond_qual') at parser.lkt:482:36>
 Row_Progress2 := 2;
 if Defer_Pos29 /= No_Token_Index then
    Row_Pos17 := Defer_Pos29;
@@ -8921,7 +8921,7 @@ else
    Row_Pos17 := No_Token_Index;
    goto Exit_Row17_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:488:51>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:482:51>
 --  pos=Token_Pos17, res=Token_Res17, nobt=None
 Token_Res17 := Row_Pos17;
 declare
@@ -8944,7 +8944,7 @@ begin
           Token_Pos17 := Row_Pos17 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:488:51>
+--  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:482:51>
 Row_Progress2 := 3;
 if Token_Pos17 /= No_Token_Index then
    Row_Pos17 := Token_Pos17;
@@ -8952,10 +8952,10 @@ else
    Row_Pos17 := No_Token_Index;
    goto Exit_Row17_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:488:55>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:482:55>
 --  pos=Row_Pos17, res=None, nobt=Nobt3
 Nobt3 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:488:55>
+--  END <Cut (root of 'basic_expr') at parser.lkt:482:55>
 Row_Progress2 := 4;
 if Row_Pos17 /= No_Token_Index then
    Row_Pos17 := Row_Pos17;
@@ -8963,12 +8963,12 @@ else
    Row_Pos17 := No_Token_Index;
    goto Exit_Row17_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:488:57>
+--  BEGIN <Defer (for 'expr') at parser.lkt:482:57>
 --  pos=Defer_Pos30, res=Defer_Res30, nobt=None
 Defer_Res30 :=
    Expr_Or_Parse0 (Parser, Row_Pos17);
 Defer_Pos30 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:488:57>
+--  END <Defer (for 'expr') at parser.lkt:482:57>
 Row_Progress2 := 5;
 if Defer_Pos30 /= No_Token_Index then
    Row_Pos17 := Defer_Pos30;
@@ -8976,7 +8976,7 @@ else
    Row_Pos17 := No_Token_Index;
    goto Exit_Row17_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:488:62>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:482:62>
 --  pos=Token_Pos18, res=Token_Res18, nobt=None
 Token_Res18 := Row_Pos17;
 declare
@@ -8999,7 +8999,7 @@ begin
           Token_Pos18 := Row_Pos17 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:488:62>
+--  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:482:62>
 Row_Progress2 := 6;
 if Token_Pos18 /= No_Token_Index then
    Row_Pos17 := Token_Pos18;
@@ -9010,7 +9010,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row17_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:488:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:482:11>
 if Row_Pos17 = No_Token_Index and then Nobt3 then
    Row_Pos17 := Parser.Last_Fail.Pos;
    Transform_Has_Failed2 := True;
@@ -9052,7 +9052,7 @@ if Row_Pos17 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType SubscriptExpr>) (root of 'basic_expr') at parser.lkt:488:11>
+--  END <Transform(<ASTNodeType SubscriptExpr>) (root of 'basic_expr') at parser.lkt:482:11>
     if Row_Pos17 /= No_Token_Index then
         Or_Pos7 := Row_Pos17;
         Or_Res7 := Transform_Res15;
@@ -9064,24 +9064,24 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType ErrorOnNull>) (root of 'basic_expr') at parser.lkt:489:11>
+--  BEGIN <Transform(<ASTNodeType ErrorOnNull>) (root of 'basic_expr') at parser.lkt:483:11>
 --  pos=Row_Pos18, res=Transform_Res16, nobt=None
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:489:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:483:11>
 --  pos=Row_Pos18, res=None, nobt=None
 Row_Pos18 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:489:23>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:483:23>
 --  pos=Defer_Pos31, res=Defer_Res31, nobt=None
 Defer_Res31 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos18);
 Defer_Pos31 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:489:23>
+--  END <Defer (for 'basic_expr') at parser.lkt:483:23>
 if Defer_Pos31 /= No_Token_Index then
    Row_Pos18 := Defer_Pos31;
 else
    Row_Pos18 := No_Token_Index;
    goto Exit_Row18_0;
 end if;
---  BEGIN <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:489:34>
+--  BEGIN <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:483:34>
 --  pos=Token_Pos19, res=Token_Res19, nobt=None
 Token_Res19 := Row_Pos18;
 declare
@@ -9104,7 +9104,7 @@ begin
           Token_Pos19 := Row_Pos18 + 1;
    end if;
 end;
---  END <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:489:34>
+--  END <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:483:34>
 if Token_Pos19 /= No_Token_Index then
    Row_Pos18 := Token_Pos19;
 else
@@ -9114,7 +9114,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row18_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:489:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:483:11>
 if Row_Pos18 /= No_Token_Index then
    Transform_Res16 := Allocate_Error_On_Null (Parser.Mem_Pool);
    Initialize
@@ -9134,7 +9134,7 @@ if Row_Pos18 /= No_Token_Index then
             Transform_Res16.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ErrorOnNull>) (root of 'basic_expr') at parser.lkt:489:11>
+--  END <Transform(<ASTNodeType ErrorOnNull>) (root of 'basic_expr') at parser.lkt:483:11>
     if Row_Pos18 /= No_Token_Index then
         Or_Pos7 := Row_Pos18;
         Or_Res7 := Transform_Res16;
@@ -9146,36 +9146,36 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType KeepExpr>) (root of 'basic_expr') at parser.lkt:490:11>
+--  BEGIN <Transform(<ASTNodeType KeepExpr>) (root of 'basic_expr') at parser.lkt:484:11>
 --  pos=Row_Pos19, res=Transform_Res17, nobt=None
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:490:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:484:11>
 --  pos=Row_Pos19, res=None, nobt=None
 Row_Pos19 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:491:13>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:485:13>
 --  pos=Defer_Pos32, res=Defer_Res32, nobt=None
 Defer_Res32 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos19);
 Defer_Pos32 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:491:13>
+--  END <Defer (for 'basic_expr') at parser.lkt:485:13>
 if Defer_Pos32 /= No_Token_Index then
    Row_Pos19 := Defer_Pos32;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:491:24>
+--  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:485:24>
 --  pos=Defer_Pos33, res=Defer_Res33, nobt=None
 Defer_Res33 :=
    Null_Cond_Qual_Opt_Parse0 (Parser, Row_Pos19);
 Defer_Pos33 := Parser.Current_Pos;
---  END <Defer (for 'null_cond_qual') at parser.lkt:491:24>
+--  END <Defer (for 'null_cond_qual') at parser.lkt:485:24>
 if Defer_Pos33 /= No_Token_Index then
    Row_Pos19 := Defer_Pos33;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:491:39>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:485:39>
 --  pos=Token_Pos20, res=Token_Res20, nobt=None
 Token_Res20 := Row_Pos19;
 declare
@@ -9198,14 +9198,14 @@ begin
           Token_Pos20 := Row_Pos19 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:491:39>
+--  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:485:39>
 if Token_Pos20 /= No_Token_Index then
    Row_Pos19 := Token_Pos20;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Token(<WithSymbol Identifier>, keep) (root of 'basic_expr') at parser.lkt:491:43>
+--  BEGIN <Token(<WithSymbol Identifier>, keep) (root of 'basic_expr') at parser.lkt:485:43>
 --  pos=Token_Pos21, res=Token_Res21, nobt=None
 Token_Res21 := Row_Pos19;
 declare
@@ -9231,14 +9231,14 @@ begin
           Token_Pos21 := Row_Pos19 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, keep) (root of 'basic_expr') at parser.lkt:491:43>
+--  END <Token(<WithSymbol Identifier>, keep) (root of 'basic_expr') at parser.lkt:485:43>
 if Token_Pos21 /= No_Token_Index then
    Row_Pos19 := Token_Pos21;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:491:63>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:485:63>
 --  pos=Token_Pos22, res=Token_Res22, nobt=None
 Token_Res22 := Row_Pos19;
 declare
@@ -9261,26 +9261,26 @@ begin
           Token_Pos22 := Row_Pos19 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:491:63>
+--  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:485:63>
 if Token_Pos22 /= No_Token_Index then
    Row_Pos19 := Token_Pos22;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:491:67>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:485:67>
 --  pos=Defer_Pos34, res=Defer_Res34, nobt=None
 Defer_Res34 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos19);
 Defer_Pos34 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:491:67>
+--  END <Defer (for 'type_ref') at parser.lkt:485:67>
 if Defer_Pos34 /= No_Token_Index then
    Row_Pos19 := Defer_Pos34;
 else
    Row_Pos19 := No_Token_Index;
    goto Exit_Row19_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:491:76>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:485:76>
 --  pos=Token_Pos23, res=Token_Res23, nobt=None
 Token_Res23 := Row_Pos19;
 declare
@@ -9303,7 +9303,7 @@ begin
           Token_Pos23 := Row_Pos19 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:491:76>
+--  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:485:76>
 if Token_Pos23 /= No_Token_Index then
    Row_Pos19 := Token_Pos23;
 else
@@ -9313,7 +9313,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row19_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:490:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:484:11>
 if Row_Pos19 /= No_Token_Index then
    Transform_Res17 := Allocate_Keep_Expr (Parser.Mem_Pool);
    Initialize
@@ -9345,7 +9345,7 @@ if Row_Pos19 /= No_Token_Index then
             Transform_Res17.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType KeepExpr>) (root of 'basic_expr') at parser.lkt:490:11>
+--  END <Transform(<ASTNodeType KeepExpr>) (root of 'basic_expr') at parser.lkt:484:11>
     if Row_Pos19 /= No_Token_Index then
         Or_Pos7 := Row_Pos19;
         Or_Res7 := Transform_Res17;
@@ -9357,17 +9357,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType CastExpr>) (root of 'basic_expr') at parser.lkt:493:11>
+--  BEGIN <Transform(<ASTNodeType CastExpr>) (root of 'basic_expr') at parser.lkt:487:11>
 --  pos=Row_Pos20, res=Transform_Res18, nobt=Nobt4
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:493:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:487:11>
 --  pos=Row_Pos20, res=None, nobt=Nobt4
 Row_Pos20 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:494:13>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:488:13>
 --  pos=Defer_Pos35, res=Defer_Res35, nobt=None
 Defer_Res35 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos20);
 Defer_Pos35 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:494:13>
+--  END <Defer (for 'basic_expr') at parser.lkt:488:13>
 Row_Progress3 := 1;
 if Defer_Pos35 /= No_Token_Index then
    Row_Pos20 := Defer_Pos35;
@@ -9375,12 +9375,12 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:495:13>
+--  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:489:13>
 --  pos=Defer_Pos36, res=Defer_Res36, nobt=None
 Defer_Res36 :=
    Null_Cond_Qual_Opt_Parse0 (Parser, Row_Pos20);
 Defer_Pos36 := Parser.Current_Pos;
---  END <Defer (for 'null_cond_qual') at parser.lkt:495:13>
+--  END <Defer (for 'null_cond_qual') at parser.lkt:489:13>
 Row_Progress3 := 2;
 if Defer_Pos36 /= No_Token_Index then
    Row_Pos20 := Defer_Pos36;
@@ -9388,7 +9388,7 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:496:13>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:490:13>
 --  pos=Token_Pos24, res=Token_Res24, nobt=None
 Token_Res24 := Row_Pos20;
 declare
@@ -9411,7 +9411,7 @@ begin
           Token_Pos24 := Row_Pos20 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:496:13>
+--  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:490:13>
 Row_Progress3 := 3;
 if Token_Pos24 /= No_Token_Index then
    Row_Pos20 := Token_Pos24;
@@ -9419,7 +9419,7 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Token(<WithSymbol Identifier>, as) (root of 'basic_expr') at parser.lkt:497:13>
+--  BEGIN <Token(<WithSymbol Identifier>, as) (root of 'basic_expr') at parser.lkt:491:13>
 --  pos=Token_Pos25, res=Token_Res25, nobt=None
 Token_Res25 := Row_Pos20;
 declare
@@ -9445,7 +9445,7 @@ begin
           Token_Pos25 := Row_Pos20 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, as) (root of 'basic_expr') at parser.lkt:497:13>
+--  END <Token(<WithSymbol Identifier>, as) (root of 'basic_expr') at parser.lkt:491:13>
 Row_Progress3 := 4;
 if Token_Pos25 /= No_Token_Index then
    Row_Pos20 := Token_Pos25;
@@ -9453,10 +9453,10 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:498:13>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:492:13>
 --  pos=Row_Pos20, res=None, nobt=Nobt4
 Nobt4 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:498:13>
+--  END <Cut (root of 'basic_expr') at parser.lkt:492:13>
 Row_Progress3 := 5;
 if Row_Pos20 /= No_Token_Index then
    Row_Pos20 := Row_Pos20;
@@ -9464,10 +9464,10 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Opt (root of 'basic_expr') at parser.lkt:499:13>
+--  BEGIN <Opt (root of 'basic_expr') at parser.lkt:493:13>
 --  pos=Token_Pos26, res=Opt_Res0, nobt=None
 Diag_Mark11 := Parser.Last_Diag;
---  BEGIN <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:499:26>
+--  BEGIN <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:493:26>
 --  pos=Token_Pos26, res=Token_Res26, nobt=None
 Token_Res26 := Row_Pos20;
 declare
@@ -9490,7 +9490,7 @@ begin
           Token_Pos26 := Row_Pos20 + 1;
    end if;
 end;
---  END <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:499:26>
+--  END <Token(<WithText ExclMark>, ) (root of 'basic_expr') at parser.lkt:493:26>
 if Token_Pos26 = No_Token_Index then
          Opt_Res0 := Allocate_Excludes_Null_Absent (Parser.Mem_Pool);
          Initialize
@@ -9510,7 +9510,7 @@ else
          Token_Start_Index => Row_Pos20,
          Token_End_Index   => Token_Pos26 - 1);
 end if;
---  END <Opt (root of 'basic_expr') at parser.lkt:499:13>
+--  END <Opt (root of 'basic_expr') at parser.lkt:493:13>
 Row_Progress3 := 6;
 if Token_Pos26 /= No_Token_Index then
    Row_Pos20 := Token_Pos26;
@@ -9518,7 +9518,7 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:500:13>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:494:13>
 --  pos=Token_Pos27, res=Token_Res27, nobt=None
 Token_Res27 := Row_Pos20;
 declare
@@ -9541,7 +9541,7 @@ begin
           Token_Pos27 := Row_Pos20 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:500:13>
+--  END <Token(<WithText LBrack>, ) (root of 'basic_expr') at parser.lkt:494:13>
 Row_Progress3 := 7;
 if Token_Pos27 /= No_Token_Index then
    Row_Pos20 := Token_Pos27;
@@ -9549,12 +9549,12 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:501:13>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:495:13>
 --  pos=Defer_Pos37, res=Defer_Res37, nobt=None
 Defer_Res37 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos20);
 Defer_Pos37 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:501:13>
+--  END <Defer (for 'type_ref') at parser.lkt:495:13>
 Row_Progress3 := 8;
 if Defer_Pos37 /= No_Token_Index then
    Row_Pos20 := Defer_Pos37;
@@ -9562,7 +9562,7 @@ else
    Row_Pos20 := No_Token_Index;
    goto Exit_Row20_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:502:13>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:496:13>
 --  pos=Token_Pos28, res=Token_Res28, nobt=None
 Token_Res28 := Row_Pos20;
 declare
@@ -9585,7 +9585,7 @@ begin
           Token_Pos28 := Row_Pos20 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:502:13>
+--  END <Token(<WithText RBrack>, ) (root of 'basic_expr') at parser.lkt:496:13>
 Row_Progress3 := 9;
 if Token_Pos28 /= No_Token_Index then
    Row_Pos20 := Token_Pos28;
@@ -9596,7 +9596,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row20_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:493:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:487:11>
 if Row_Pos20 = No_Token_Index and then Nobt4 then
    Row_Pos20 := Parser.Last_Fail.Pos;
    Transform_Has_Failed3 := True;
@@ -9644,7 +9644,7 @@ if Row_Pos20 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType CastExpr>) (root of 'basic_expr') at parser.lkt:493:11>
+--  END <Transform(<ASTNodeType CastExpr>) (root of 'basic_expr') at parser.lkt:487:11>
     if Row_Pos20 /= No_Token_Index then
         Or_Pos7 := Row_Pos20;
         Or_Res7 := Transform_Res18;
@@ -9656,17 +9656,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType LogicPredicate>) (root of 'basic_expr') at parser.lkt:504:11>
+--  BEGIN <Transform(<ASTNodeType LogicPredicate>) (root of 'basic_expr') at parser.lkt:498:11>
 --  pos=Row_Pos21, res=Transform_Res19, nobt=Nobt5
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:504:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:498:11>
 --  pos=Row_Pos21, res=None, nobt=Nobt5
 Row_Pos21 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:504:26>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:498:26>
 --  pos=Defer_Pos38, res=Defer_Res38, nobt=None
 Defer_Res38 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos21);
 Defer_Pos38 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:504:26>
+--  END <Defer (for 'basic_expr') at parser.lkt:498:26>
 Row_Progress4 := 1;
 if Defer_Pos38 /= No_Token_Index then
    Row_Pos21 := Defer_Pos38;
@@ -9674,7 +9674,7 @@ else
    Row_Pos21 := No_Token_Index;
    goto Exit_Row21_0;
 end if;
---  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:504:37>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:498:37>
 --  pos=Token_Pos29, res=Token_Res29, nobt=None
 Token_Res29 := Row_Pos21;
 declare
@@ -9697,7 +9697,7 @@ begin
           Token_Pos29 := Row_Pos21 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:504:37>
+--  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:498:37>
 Row_Progress4 := 2;
 if Token_Pos29 /= No_Token_Index then
    Row_Pos21 := Token_Pos29;
@@ -9705,7 +9705,7 @@ else
    Row_Pos21 := No_Token_Index;
    goto Exit_Row21_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:504:41>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:498:41>
 --  pos=Token_Pos30, res=Token_Res30, nobt=None
 Token_Res30 := Row_Pos21;
 declare
@@ -9728,7 +9728,7 @@ begin
           Token_Pos30 := Row_Pos21 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:504:41>
+--  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:498:41>
 Row_Progress4 := 3;
 if Token_Pos30 /= No_Token_Index then
    Row_Pos21 := Token_Pos30;
@@ -9736,10 +9736,10 @@ else
    Row_Pos21 := No_Token_Index;
    goto Exit_Row21_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:504:45>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:498:45>
 --  pos=Row_Pos21, res=None, nobt=Nobt5
 Nobt5 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:504:45>
+--  END <Cut (root of 'basic_expr') at parser.lkt:498:45>
 Row_Progress4 := 4;
 if Row_Pos21 /= No_Token_Index then
    Row_Pos21 := Row_Pos21;
@@ -9747,12 +9747,12 @@ else
    Row_Pos21 := No_Token_Index;
    goto Exit_Row21_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:504:47>
+--  BEGIN <Defer (for 'args') at parser.lkt:498:47>
 --  pos=Defer_Pos39, res=Defer_Res39, nobt=None
 Defer_Res39 :=
    Args_List_Parse0 (Parser, Row_Pos21);
 Defer_Pos39 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:504:47>
+--  END <Defer (for 'args') at parser.lkt:498:47>
 Row_Progress4 := 5;
 if Defer_Pos39 /= No_Token_Index then
    Row_Pos21 := Defer_Pos39;
@@ -9760,7 +9760,7 @@ else
    Row_Pos21 := No_Token_Index;
    goto Exit_Row21_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:504:52>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:498:52>
 --  pos=Token_Pos31, res=Token_Res31, nobt=None
 Token_Res31 := Row_Pos21;
 declare
@@ -9783,7 +9783,7 @@ begin
           Token_Pos31 := Row_Pos21 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:504:52>
+--  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:498:52>
 Row_Progress4 := 6;
 if Token_Pos31 /= No_Token_Index then
    Row_Pos21 := Token_Pos31;
@@ -9794,7 +9794,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row21_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:504:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:498:11>
 if Row_Pos21 = No_Token_Index and then Nobt5 then
    Row_Pos21 := Parser.Last_Fail.Pos;
    Transform_Has_Failed4 := True;
@@ -9830,7 +9830,7 @@ if Row_Pos21 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LogicPredicate>) (root of 'basic_expr') at parser.lkt:504:11>
+--  END <Transform(<ASTNodeType LogicPredicate>) (root of 'basic_expr') at parser.lkt:498:11>
     if Row_Pos21 /= No_Token_Index then
         Or_Pos7 := Row_Pos21;
         Or_Res7 := Transform_Res19;
@@ -9842,17 +9842,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'basic_expr') at parser.lkt:505:11>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'basic_expr') at parser.lkt:499:11>
 --  pos=Row_Pos22, res=Transform_Res20, nobt=Nobt6
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:505:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:499:11>
 --  pos=Row_Pos22, res=None, nobt=Nobt6
 Row_Pos22 := Pos;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:505:19>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:499:19>
 --  pos=Defer_Pos40, res=Defer_Res40, nobt=None
 Defer_Res40 :=
    Basic_Expr_Or_Parse0 (Parser, Row_Pos22);
 Defer_Pos40 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:505:19>
+--  END <Defer (for 'basic_expr') at parser.lkt:499:19>
 Row_Progress5 := 1;
 if Defer_Pos40 /= No_Token_Index then
    Row_Pos22 := Defer_Pos40;
@@ -9860,12 +9860,12 @@ else
    Row_Pos22 := No_Token_Index;
    goto Exit_Row22_0;
 end if;
---  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:505:30>
+--  BEGIN <Defer (for 'null_cond_qual') at parser.lkt:499:30>
 --  pos=Defer_Pos41, res=Defer_Res41, nobt=None
 Defer_Res41 :=
    Null_Cond_Qual_Opt_Parse0 (Parser, Row_Pos22);
 Defer_Pos41 := Parser.Current_Pos;
---  END <Defer (for 'null_cond_qual') at parser.lkt:505:30>
+--  END <Defer (for 'null_cond_qual') at parser.lkt:499:30>
 Row_Progress5 := 2;
 if Defer_Pos41 /= No_Token_Index then
    Row_Pos22 := Defer_Pos41;
@@ -9873,7 +9873,7 @@ else
    Row_Pos22 := No_Token_Index;
    goto Exit_Row22_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:505:45>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:499:45>
 --  pos=Token_Pos32, res=Token_Res32, nobt=None
 Token_Res32 := Row_Pos22;
 declare
@@ -9896,7 +9896,7 @@ begin
           Token_Pos32 := Row_Pos22 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:505:45>
+--  END <Token(<WithText Dot>, ) (root of 'basic_expr') at parser.lkt:499:45>
 Row_Progress5 := 3;
 if Token_Pos32 /= No_Token_Index then
    Row_Pos22 := Token_Pos32;
@@ -9904,10 +9904,10 @@ else
    Row_Pos22 := No_Token_Index;
    goto Exit_Row22_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:505:49>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:499:49>
 --  pos=Row_Pos22, res=None, nobt=Nobt6
 Nobt6 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:505:49>
+--  END <Cut (root of 'basic_expr') at parser.lkt:499:49>
 Row_Progress5 := 4;
 if Row_Pos22 /= No_Token_Index then
    Row_Pos22 := Row_Pos22;
@@ -9915,12 +9915,12 @@ else
    Row_Pos22 := No_Token_Index;
    goto Exit_Row22_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:505:51>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:499:51>
 --  pos=Defer_Pos42, res=Defer_Res42, nobt=None
 Defer_Res42 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos22);
 Defer_Pos42 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:505:51>
+--  END <Defer (for 'ref_id') at parser.lkt:499:51>
 Row_Progress5 := 5;
 if Defer_Pos42 /= No_Token_Index then
    Row_Pos22 := Defer_Pos42;
@@ -9931,7 +9931,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row22_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:505:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:499:11>
 if Row_Pos22 = No_Token_Index and then Nobt6 then
    Row_Pos22 := Parser.Last_Fail.Pos;
    Transform_Has_Failed5 := True;
@@ -9973,7 +9973,7 @@ if Row_Pos22 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'basic_expr') at parser.lkt:505:11>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'basic_expr') at parser.lkt:499:11>
     if Row_Pos22 /= No_Token_Index then
         Or_Pos7 := Row_Pos22;
         Or_Res7 := Transform_Res20;
@@ -9985,12 +9985,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:506:11>
+--  BEGIN <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:500:11>
 --  pos=Row_Pos23, res=Transform_Res22, nobt=Nobt7
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:506:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:500:11>
 --  pos=Row_Pos23, res=None, nobt=Nobt7
 Row_Pos23 := Pos;
---  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:506:21>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:500:21>
 --  pos=Token_Pos33, res=Token_Res33, nobt=None
 Token_Res33 := Row_Pos23;
 declare
@@ -10013,7 +10013,7 @@ begin
           Token_Pos33 := Row_Pos23 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:506:21>
+--  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:500:21>
 Row_Progress7 := 1;
 if Token_Pos33 /= No_Token_Index then
    Row_Pos23 := Token_Pos33;
@@ -10021,17 +10021,17 @@ else
    Row_Pos23 := No_Token_Index;
    goto Exit_Row23_0;
 end if;
---  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:506:25>
+--  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:500:25>
 --  pos=Row_Pos24, res=Transform_Res21, nobt=Nobt7
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:506:25>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:500:25>
 --  pos=Row_Pos24, res=None, nobt=Nobt7
 Row_Pos24 := Row_Pos23;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:506:34>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:500:34>
 --  pos=Defer_Pos43, res=Defer_Res43, nobt=None
 Defer_Res43 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos24);
 Defer_Pos43 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:506:34>
+--  END <Defer (for 'ref_id') at parser.lkt:500:34>
 Row_Progress6 := 1;
 if Defer_Pos43 /= No_Token_Index then
    Row_Pos24 := Defer_Pos43;
@@ -10039,7 +10039,7 @@ else
    Row_Pos24 := No_Token_Index;
    goto Exit_Row24_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:506:41>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:500:41>
 --  pos=Token_Pos34, res=Token_Res34, nobt=None
 Token_Res34 := Row_Pos24;
 declare
@@ -10062,7 +10062,7 @@ begin
           Token_Pos34 := Row_Pos24 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:506:41>
+--  END <Token(<WithText LPar>, ) (root of 'basic_expr') at parser.lkt:500:41>
 Row_Progress6 := 2;
 if Token_Pos34 /= No_Token_Index then
    Row_Pos24 := Token_Pos34;
@@ -10070,10 +10070,10 @@ else
    Row_Pos24 := No_Token_Index;
    goto Exit_Row24_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:506:45>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:500:45>
 --  pos=Row_Pos24, res=None, nobt=Nobt7
 Nobt7 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:506:45>
+--  END <Cut (root of 'basic_expr') at parser.lkt:500:45>
 Row_Progress6 := 3;
 if Row_Pos24 /= No_Token_Index then
    Row_Pos24 := Row_Pos24;
@@ -10081,12 +10081,12 @@ else
    Row_Pos24 := No_Token_Index;
    goto Exit_Row24_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:506:47>
+--  BEGIN <Defer (for 'args') at parser.lkt:500:47>
 --  pos=Defer_Pos44, res=Defer_Res44, nobt=None
 Defer_Res44 :=
    Args_List_Parse0 (Parser, Row_Pos24);
 Defer_Pos44 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:506:47>
+--  END <Defer (for 'args') at parser.lkt:500:47>
 Row_Progress6 := 4;
 if Defer_Pos44 /= No_Token_Index then
    Row_Pos24 := Defer_Pos44;
@@ -10094,7 +10094,7 @@ else
    Row_Pos24 := No_Token_Index;
    goto Exit_Row24_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:506:52>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:500:52>
 --  pos=Token_Pos35, res=Token_Res35, nobt=None
 Token_Res35 := Row_Pos24;
 declare
@@ -10117,7 +10117,7 @@ begin
           Token_Pos35 := Row_Pos24 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:506:52>
+--  END <Token(<WithText RPar>, ) (root of 'basic_expr') at parser.lkt:500:52>
 Row_Progress6 := 5;
 if Token_Pos35 /= No_Token_Index then
    Row_Pos24 := Token_Pos35;
@@ -10128,7 +10128,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row24_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:506:25>
+--  END <_Row (root of 'basic_expr') at parser.lkt:500:25>
 if Row_Pos24 = No_Token_Index and then Nobt7 then
    Row_Pos24 := Parser.Last_Fail.Pos;
    Transform_Has_Failed6 := True;
@@ -10164,7 +10164,7 @@ if Row_Pos24 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:506:25>
+--  END <Transform(<ASTNodeType CallExpr>) (root of 'basic_expr') at parser.lkt:500:25>
 Row_Progress7 := 2;
 if Row_Pos24 /= No_Token_Index then
    Row_Pos23 := Row_Pos24;
@@ -10175,7 +10175,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row23_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:506:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:500:11>
 if Row_Pos23 = No_Token_Index and then Nobt7 then
    Row_Pos23 := Parser.Last_Fail.Pos;
    Transform_Has_Failed7 := True;
@@ -10205,7 +10205,7 @@ if Row_Pos23 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:506:11>
+--  END <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:500:11>
     if Row_Pos23 /= No_Token_Index then
         Or_Pos7 := Row_Pos23;
         Or_Res7 := Transform_Res22;
@@ -10217,12 +10217,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:507:11>
+--  BEGIN <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:501:11>
 --  pos=Row_Pos25, res=Transform_Res23, nobt=Nobt8
---  BEGIN <_Row (root of 'basic_expr') at parser.lkt:507:11>
+--  BEGIN <_Row (root of 'basic_expr') at parser.lkt:501:11>
 --  pos=Row_Pos25, res=None, nobt=Nobt8
 Row_Pos25 := Pos;
---  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:507:21>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:501:21>
 --  pos=Token_Pos36, res=Token_Res36, nobt=None
 Token_Res36 := Row_Pos25;
 declare
@@ -10245,7 +10245,7 @@ begin
           Token_Pos36 := Row_Pos25 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:507:21>
+--  END <Token(<WithText Percent>, ) (root of 'basic_expr') at parser.lkt:501:21>
 Row_Progress8 := 1;
 if Token_Pos36 /= No_Token_Index then
    Row_Pos25 := Token_Pos36;
@@ -10253,10 +10253,10 @@ else
    Row_Pos25 := No_Token_Index;
    goto Exit_Row25_0;
 end if;
---  BEGIN <Cut (root of 'basic_expr') at parser.lkt:507:25>
+--  BEGIN <Cut (root of 'basic_expr') at parser.lkt:501:25>
 --  pos=Row_Pos25, res=None, nobt=Nobt8
 Nobt8 := True;
---  END <Cut (root of 'basic_expr') at parser.lkt:507:25>
+--  END <Cut (root of 'basic_expr') at parser.lkt:501:25>
 Row_Progress8 := 2;
 if Row_Pos25 /= No_Token_Index then
    Row_Pos25 := Row_Pos25;
@@ -10264,12 +10264,12 @@ else
    Row_Pos25 := No_Token_Index;
    goto Exit_Row25_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:507:27>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:501:27>
 --  pos=Defer_Pos45, res=Defer_Res45, nobt=None
 Defer_Res45 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos25);
 Defer_Pos45 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:507:27>
+--  END <Defer (for 'ref_id') at parser.lkt:501:27>
 Row_Progress8 := 3;
 if Defer_Pos45 /= No_Token_Index then
    Row_Pos25 := Defer_Pos45;
@@ -10280,7 +10280,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row25_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_expr') at parser.lkt:507:11>
+--  END <_Row (root of 'basic_expr') at parser.lkt:501:11>
 if Row_Pos25 = No_Token_Index and then Nobt8 then
    Row_Pos25 := Parser.Last_Fail.Pos;
    Transform_Has_Failed8 := True;
@@ -10310,7 +10310,7 @@ if Row_Pos25 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:507:11>
+--  END <Transform(<ASTNodeType LogicExpr>) (root of 'basic_expr') at parser.lkt:501:11>
     if Row_Pos25 /= No_Token_Index then
         Or_Pos7 := Row_Pos25;
         Or_Res7 := Transform_Res23;
@@ -10322,12 +10322,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark12;
     Parser.Last_Fail := Last_Fail7;
---  BEGIN <Defer (for 'term') at parser.lkt:508:11>
+--  BEGIN <Defer (for 'term') at parser.lkt:502:11>
 --  pos=Defer_Pos46, res=Defer_Res46, nobt=None
 Defer_Res46 :=
    Term_Or_Parse0 (Parser, Pos);
 Defer_Pos46 := Parser.Current_Pos;
---  END <Defer (for 'term') at parser.lkt:508:11>
+--  END <Defer (for 'term') at parser.lkt:502:11>
     if Defer_Pos46 /= No_Token_Index then
         Or_Pos7 := Defer_Pos46;
         Or_Res7 := Defer_Res46;
@@ -10340,7 +10340,7 @@ Defer_Pos46 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark7;
 Parser.Last_Fail := Branch_Last_Fail7;
 <<Exit_Or8>>
---  END <Or (root of 'basic_expr') at parser.lkt:485:19>
+--  END <Or (root of 'basic_expr') at parser.lkt:479:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -10435,7 +10435,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'basic_name') at parser.lkt:523:19>
+--  BEGIN <Or (root of 'basic_name') at parser.lkt:517:19>
 --  pos=Or_Pos8, res=Or_Res8, nobt=None
 Or_Pos8 := No_Token_Index;
 Or_Res8 := No_Bare_Lkt_Node;
@@ -10445,17 +10445,17 @@ Branch_Diag_Mark8 := Parser.Last_Diag;
 Branch_Last_Fail8 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark13;
     Parser.Last_Fail := Last_Fail8;
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'basic_name') at parser.lkt:524:9>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'basic_name') at parser.lkt:518:9>
 --  pos=Row_Pos26, res=Transform_Res24, nobt=Nobt9
---  BEGIN <_Row (root of 'basic_name') at parser.lkt:524:9>
+--  BEGIN <_Row (root of 'basic_name') at parser.lkt:518:9>
 --  pos=Row_Pos26, res=None, nobt=Nobt9
 Row_Pos26 := Pos;
---  BEGIN <Defer (for 'basic_name') at parser.lkt:524:17>
+--  BEGIN <Defer (for 'basic_name') at parser.lkt:518:17>
 --  pos=Defer_Pos47, res=Defer_Res47, nobt=None
 Defer_Res47 :=
    Basic_Name_Or_Parse0 (Parser, Row_Pos26);
 Defer_Pos47 := Parser.Current_Pos;
---  END <Defer (for 'basic_name') at parser.lkt:524:17>
+--  END <Defer (for 'basic_name') at parser.lkt:518:17>
 Row_Progress9 := 1;
 if Defer_Pos47 /= No_Token_Index then
    Row_Pos26 := Defer_Pos47;
@@ -10463,7 +10463,7 @@ else
    Row_Pos26 := No_Token_Index;
    goto Exit_Row26_0;
 end if;
---  BEGIN <Null (root of 'basic_name') at parser.lkt:524:28>
+--  BEGIN <Null (root of 'basic_name') at parser.lkt:518:28>
 --  pos=Row_Pos26, res=Null_Res0, nobt=None
    Null_Res0 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
    Initialize
@@ -10472,7 +10472,7 @@ end if;
       Unit              => Parser.Unit,
       Token_Start_Index => Row_Pos26,
       Token_End_Index   => No_Token_Index);
---  END <Null (root of 'basic_name') at parser.lkt:524:28>
+--  END <Null (root of 'basic_name') at parser.lkt:518:28>
 Row_Progress9 := 2;
 if Row_Pos26 /= No_Token_Index then
    Row_Pos26 := Row_Pos26;
@@ -10480,7 +10480,7 @@ else
    Row_Pos26 := No_Token_Index;
    goto Exit_Row26_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'basic_name') at parser.lkt:524:52>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'basic_name') at parser.lkt:518:52>
 --  pos=Token_Pos37, res=Token_Res37, nobt=None
 Token_Res37 := Row_Pos26;
 declare
@@ -10503,7 +10503,7 @@ begin
           Token_Pos37 := Row_Pos26 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'basic_name') at parser.lkt:524:52>
+--  END <Token(<WithText Dot>, ) (root of 'basic_name') at parser.lkt:518:52>
 Row_Progress9 := 3;
 if Token_Pos37 /= No_Token_Index then
    Row_Pos26 := Token_Pos37;
@@ -10511,10 +10511,10 @@ else
    Row_Pos26 := No_Token_Index;
    goto Exit_Row26_0;
 end if;
---  BEGIN <Cut (root of 'basic_name') at parser.lkt:524:56>
+--  BEGIN <Cut (root of 'basic_name') at parser.lkt:518:56>
 --  pos=Row_Pos26, res=None, nobt=Nobt9
 Nobt9 := True;
---  END <Cut (root of 'basic_name') at parser.lkt:524:56>
+--  END <Cut (root of 'basic_name') at parser.lkt:518:56>
 Row_Progress9 := 4;
 if Row_Pos26 /= No_Token_Index then
    Row_Pos26 := Row_Pos26;
@@ -10522,12 +10522,12 @@ else
    Row_Pos26 := No_Token_Index;
    goto Exit_Row26_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:524:58>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:518:58>
 --  pos=Defer_Pos48, res=Defer_Res48, nobt=None
 Defer_Res48 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos26);
 Defer_Pos48 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:524:58>
+--  END <Defer (for 'ref_id') at parser.lkt:518:58>
 Row_Progress9 := 5;
 if Defer_Pos48 /= No_Token_Index then
    Row_Pos26 := Defer_Pos48;
@@ -10538,7 +10538,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row26_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'basic_name') at parser.lkt:524:9>
+--  END <_Row (root of 'basic_name') at parser.lkt:518:9>
 if Row_Pos26 = No_Token_Index and then Nobt9 then
    Row_Pos26 := Parser.Last_Fail.Pos;
    Transform_Has_Failed9 := True;
@@ -10580,7 +10580,7 @@ if Row_Pos26 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'basic_name') at parser.lkt:524:9>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'basic_name') at parser.lkt:518:9>
     if Row_Pos26 /= No_Token_Index then
         Or_Pos8 := Row_Pos26;
         Or_Res8 := Transform_Res24;
@@ -10592,12 +10592,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark13;
     Parser.Last_Fail := Last_Fail8;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:524:68>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:519:11>
 --  pos=Defer_Pos49, res=Defer_Res49, nobt=None
 Defer_Res49 :=
    Ref_Id_Transform_Parse0 (Parser, Pos);
 Defer_Pos49 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:524:68>
+--  END <Defer (for 'ref_id') at parser.lkt:519:11>
     if Defer_Pos49 /= No_Token_Index then
         Or_Pos8 := Defer_Pos49;
         Or_Res8 := Defer_Res49;
@@ -10610,7 +10610,7 @@ Defer_Pos49 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark8;
 Parser.Last_Fail := Branch_Last_Fail8;
 <<Exit_Or9>>
---  END <Or (root of 'basic_name') at parser.lkt:523:19>
+--  END <Or (root of 'basic_name') at parser.lkt:517:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -10678,12 +10678,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType BigNumLit>) (root of 'big_num_lit') at parser.lkt:456:20>
+--  BEGIN <Transform(<ASTNodeType BigNumLit>) (root of 'big_num_lit') at parser.lkt:449:20>
 --  pos=Row_Pos27, res=Transform_Res25, nobt=None
---  BEGIN <_Row (root of 'big_num_lit') at parser.lkt:456:20>
+--  BEGIN <_Row (root of 'big_num_lit') at parser.lkt:449:20>
 --  pos=Row_Pos27, res=None, nobt=None
 Row_Pos27 := Pos;
---  BEGIN <Token(<WithText BigNumber>, ) (root of 'big_num_lit') at parser.lkt:456:30>
+--  BEGIN <Token(<WithText BigNumber>, ) (root of 'big_num_lit') at parser.lkt:449:30>
 --  pos=Token_Pos38, res=Token_Res38, nobt=None
 Token_Res38 := Row_Pos27;
 declare
@@ -10706,7 +10706,7 @@ begin
           Token_Pos38 := Row_Pos27 + 1;
    end if;
 end;
---  END <Token(<WithText BigNumber>, ) (root of 'big_num_lit') at parser.lkt:456:30>
+--  END <Token(<WithText BigNumber>, ) (root of 'big_num_lit') at parser.lkt:449:30>
 if Token_Pos38 /= No_Token_Index then
    Row_Pos27 := Token_Pos38;
 else
@@ -10716,7 +10716,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row27_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'big_num_lit') at parser.lkt:456:20>
+--  END <_Row (root of 'big_num_lit') at parser.lkt:449:20>
 if Row_Pos27 /= No_Token_Index then
    Transform_Res25 := Allocate_Big_Num_Lit (Parser.Mem_Pool);
    Initialize
@@ -10730,7 +10730,7 @@ if Row_Pos27 /= No_Token_Index then
       Initialize_Fields_For_Big_Num_Lit
         (Self => Transform_Res25);
 end if;
---  END <Transform(<ASTNodeType BigNumLit>) (root of 'big_num_lit') at parser.lkt:456:20>
+--  END <Transform(<ASTNodeType BigNumLit>) (root of 'big_num_lit') at parser.lkt:449:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -10812,12 +10812,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType BlockExpr>) (root of 'block') at parser.lkt:305:14>
+--  BEGIN <Transform(<ASTNodeType BlockExpr>) (root of 'block') at parser.lkt:294:14>
 --  pos=Row_Pos28, res=Transform_Res28, nobt=Nobt10
---  BEGIN <_Row (root of 'block') at parser.lkt:305:14>
+--  BEGIN <_Row (root of 'block') at parser.lkt:294:14>
 --  pos=Row_Pos28, res=None, nobt=Nobt10
 Row_Pos28 := Pos;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'block') at parser.lkt:306:9>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'block') at parser.lkt:295:9>
 --  pos=Token_Pos39, res=Token_Res39, nobt=None
 Token_Res39 := Row_Pos28;
 declare
@@ -10840,7 +10840,7 @@ begin
           Token_Pos39 := Row_Pos28 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'block') at parser.lkt:306:9>
+--  END <Token(<WithText LBrace>, ) (root of 'block') at parser.lkt:295:9>
 Row_Progress10 := 1;
 if Token_Pos39 /= No_Token_Index then
    Row_Pos28 := Token_Pos39;
@@ -10848,10 +10848,10 @@ else
    Row_Pos28 := No_Token_Index;
    goto Exit_Row28_0;
 end if;
---  BEGIN <Cut (root of 'block') at parser.lkt:307:9>
+--  BEGIN <Cut (root of 'block') at parser.lkt:296:9>
 --  pos=Row_Pos28, res=None, nobt=Nobt10
 Nobt10 := True;
---  END <Cut (root of 'block') at parser.lkt:307:9>
+--  END <Cut (root of 'block') at parser.lkt:296:9>
 Row_Progress10 := 2;
 if Row_Pos28 /= No_Token_Index then
    Row_Pos28 := Row_Pos28;
@@ -10859,17 +10859,17 @@ else
    Row_Pos28 := No_Token_Index;
    goto Exit_Row28_0;
 end if;
---  BEGIN <DontSkip (root of 'block') at parser.lkt:308:9>
+--  BEGIN <DontSkip (root of 'block') at parser.lkt:297:9>
 --  pos=List_Pos2, res=List_Res2, nobt=None
         PP.Dont_Skip.Append (Dontskip_Block0_Extract_Parse0'Access);
---  BEGIN <List (root of 'block') at parser.lkt:308:9>
+--  BEGIN <List (root of 'block') at parser.lkt:297:9>
 --  pos=List_Pos2, res=List_Res2, nobt=None
     List_Pos2 := No_Token_Index;
 Lst_Cpos2 := Row_Pos28;
 Tmp_List2 := Get_Parse_List (Parser);
 Diag_Mark16 := Parser.Last_Diag;
 loop
---  BEGIN <Or (root of 'block') at parser.lkt:309:13>
+--  BEGIN <Or (root of 'block') at parser.lkt:298:13>
 --  pos=Or_Pos10, res=Or_Res10, nobt=None
 Or_Pos10 := No_Token_Index;
 Or_Res10 := No_Bare_Lkt_Node;
@@ -10879,12 +10879,12 @@ Branch_Diag_Mark10 := Parser.Last_Diag;
 Branch_Last_Fail10 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark15;
     Parser.Last_Fail := Last_Fail10;
---  BEGIN <Transform(<ASTNodeType BlockExprClause>) (root of 'block') at parser.lkt:310:19>
+--  BEGIN <Transform(<ASTNodeType BlockExprClause>) (root of 'block') at parser.lkt:299:19>
 --  pos=Row_Pos29, res=Transform_Res26, nobt=None
---  BEGIN <_Row (root of 'block') at parser.lkt:310:19>
+--  BEGIN <_Row (root of 'block') at parser.lkt:299:19>
 --  pos=Row_Pos29, res=None, nobt=None
 Row_Pos29 := Lst_Cpos2;
---  BEGIN <Or (root of 'block') at parser.lkt:310:35>
+--  BEGIN <Or (root of 'block') at parser.lkt:299:35>
 --  pos=Or_Pos9, res=Or_Res9, nobt=None
 Or_Pos9 := No_Token_Index;
 Or_Res9 := No_Bare_Lkt_Node;
@@ -10894,12 +10894,12 @@ Branch_Diag_Mark9 := Parser.Last_Diag;
 Branch_Last_Fail9 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark14;
     Parser.Last_Fail := Last_Fail9;
---  BEGIN <Defer (for 'var_bind') at parser.lkt:310:38>
+--  BEGIN <Defer (for 'var_bind') at parser.lkt:299:38>
 --  pos=Defer_Pos50, res=Defer_Res50, nobt=None
 Defer_Res50 :=
    Var_Bind_Transform_Parse0 (Parser, Row_Pos29);
 Defer_Pos50 := Parser.Current_Pos;
---  END <Defer (for 'var_bind') at parser.lkt:310:38>
+--  END <Defer (for 'var_bind') at parser.lkt:299:38>
     if Defer_Pos50 /= No_Token_Index then
         Or_Pos9 := Defer_Pos50;
         Or_Res9 := Defer_Res50;
@@ -10911,12 +10911,12 @@ Defer_Pos50 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark14;
     Parser.Last_Fail := Last_Fail9;
---  BEGIN <Defer (for 'decl') at parser.lkt:310:49>
+--  BEGIN <Defer (for 'decl') at parser.lkt:299:49>
 --  pos=Defer_Pos51, res=Defer_Res51, nobt=None
 Defer_Res51 :=
    Decl_Transform_Parse0 (Parser, Row_Pos29);
 Defer_Pos51 := Parser.Current_Pos;
---  END <Defer (for 'decl') at parser.lkt:310:49>
+--  END <Defer (for 'decl') at parser.lkt:299:49>
     if Defer_Pos51 /= No_Token_Index then
         Or_Pos9 := Defer_Pos51;
         Or_Res9 := Defer_Res51;
@@ -10929,14 +10929,14 @@ Defer_Pos51 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark9;
 Parser.Last_Fail := Branch_Last_Fail9;
 <<Exit_Or11>>
---  END <Or (root of 'block') at parser.lkt:310:35>
+--  END <Or (root of 'block') at parser.lkt:299:35>
 if Or_Pos9 /= No_Token_Index then
    Row_Pos29 := Or_Pos9;
 else
    Row_Pos29 := No_Token_Index;
    goto Exit_Row29_0;
 end if;
---  BEGIN <Token(<WithText Semicolon>, ) (root of 'block') at parser.lkt:310:55>
+--  BEGIN <Token(<WithText Semicolon>, ) (root of 'block') at parser.lkt:299:55>
 --  pos=Token_Pos40, res=Token_Res40, nobt=None
 Token_Res40 := Row_Pos29;
 declare
@@ -10959,7 +10959,7 @@ begin
           Token_Pos40 := Row_Pos29 + 1;
    end if;
 end;
---  END <Token(<WithText Semicolon>, ) (root of 'block') at parser.lkt:310:55>
+--  END <Token(<WithText Semicolon>, ) (root of 'block') at parser.lkt:299:55>
 if Token_Pos40 /= No_Token_Index then
    Row_Pos29 := Token_Pos40;
 else
@@ -10969,7 +10969,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row29_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'block') at parser.lkt:310:19>
+--  END <_Row (root of 'block') at parser.lkt:299:19>
 if Row_Pos29 /= No_Token_Index then
    Transform_Res26 := Allocate_Block_Expr_Clause (Parser.Mem_Pool);
    Initialize
@@ -10989,7 +10989,7 @@ if Row_Pos29 /= No_Token_Index then
             Transform_Res26.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BlockExprClause>) (root of 'block') at parser.lkt:310:19>
+--  END <Transform(<ASTNodeType BlockExprClause>) (root of 'block') at parser.lkt:299:19>
     if Row_Pos29 /= No_Token_Index then
         Or_Pos10 := Row_Pos29;
         Or_Res10 := Transform_Res26;
@@ -11001,12 +11001,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark15;
     Parser.Last_Fail := Last_Fail10;
---  BEGIN <Defer (for 'expr') at parser.lkt:311:19>
+--  BEGIN <Defer (for 'expr') at parser.lkt:300:19>
 --  pos=Defer_Pos52, res=Defer_Res52, nobt=None
 Defer_Res52 :=
    Expr_Or_Parse0 (Parser, Lst_Cpos2);
 Defer_Pos52 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:311:19>
+--  END <Defer (for 'expr') at parser.lkt:300:19>
     if Defer_Pos52 /= No_Token_Index then
         Or_Pos10 := Defer_Pos52;
         Or_Res10 := Defer_Res52;
@@ -11018,7 +11018,7 @@ Defer_Pos52 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark15;
     Parser.Last_Fail := Last_Fail10;
---  BEGIN <Skip (root of 'block') at parser.lkt:312:19>
+--  BEGIN <Skip (root of 'block') at parser.lkt:301:19>
 --  pos=Skip_Pos1, res=Transform_Res27, nobt=None
 if Get_Token (Parser.TDH.all, Lst_Cpos2).Kind
    = From_Token_Kind (Lkt_Termination)
@@ -11034,15 +11034,15 @@ for Fn of PP.Dont_Skip loop
    end if;
 end loop;
 Skip_Pos1 := Lst_Cpos2 + 1;
---  BEGIN <Transform(<ASTNodeType ErrorDecl>) (root of 'block') at parser.lkt:312:19>
+--  BEGIN <Transform(<ASTNodeType ErrorDecl>) (root of 'block') at parser.lkt:301:19>
 --  pos=Row_Pos30, res=Transform_Res27, nobt=None
---  BEGIN <_Row (root of 'block') at parser.lkt:312:19>
+--  BEGIN <_Row (root of 'block') at parser.lkt:301:19>
 --  pos=Row_Pos30, res=None, nobt=None
 Row_Pos30 := Lst_Cpos2;
 pragma Warnings (Off, "referenced");
 <<Exit_Row30_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'block') at parser.lkt:312:19>
+--  END <_Row (root of 'block') at parser.lkt:301:19>
 if Row_Pos30 /= No_Token_Index then
    Transform_Res27 := Allocate_Error_Decl (Parser.Mem_Pool);
    Initialize
@@ -11054,7 +11054,7 @@ if Row_Pos30 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos30 - 1));
 end if;
---  END <Transform(<ASTNodeType ErrorDecl>) (root of 'block') at parser.lkt:312:19>
+--  END <Transform(<ASTNodeType ErrorDecl>) (root of 'block') at parser.lkt:301:19>
 Transform_Res27.Token_End_Index := Lst_Cpos2;
 declare
    Tok      : constant Token_Reference :=
@@ -11067,7 +11067,7 @@ begin
    Append (Parser, Lst_Cpos2, "Skipped token " & Image (Tok_Text));
 end;
 <<Exit_Or12>>
---  END <Skip (root of 'block') at parser.lkt:312:19>
+--  END <Skip (root of 'block') at parser.lkt:301:19>
     if Skip_Pos1 /= No_Token_Index then
         Or_Pos10 := Skip_Pos1;
         Or_Res10 := Transform_Res27;
@@ -11080,7 +11080,7 @@ end;
 Parser.Last_Diag := Branch_Diag_Mark10;
 Parser.Last_Fail := Branch_Last_Fail10;
 <<Exit_Or10>>
---  END <Or (root of 'block') at parser.lkt:309:13>
+--  END <Or (root of 'block') at parser.lkt:298:13>
    exit when Or_Pos10 = No_Token_Index;
    List_Pos2 := Or_Pos10;
    Lst_Cpos2 := List_Pos2;
@@ -11125,9 +11125,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List2);
---  END <List (root of 'block') at parser.lkt:308:9>
+--  END <List (root of 'block') at parser.lkt:297:9>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'block') at parser.lkt:308:9>
+--  END <DontSkip (root of 'block') at parser.lkt:297:9>
 Row_Progress10 := 3;
 if List_Pos2 /= No_Token_Index then
    Row_Pos28 := List_Pos2;
@@ -11135,7 +11135,7 @@ else
    Row_Pos28 := No_Token_Index;
    goto Exit_Row28_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'block') at parser.lkt:315:9>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'block') at parser.lkt:304:9>
 --  pos=Token_Pos41, res=Token_Res41, nobt=None
 Token_Res41 := Row_Pos28;
 declare
@@ -11158,7 +11158,7 @@ begin
           Token_Pos41 := Row_Pos28 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'block') at parser.lkt:315:9>
+--  END <Token(<WithText RBrace>, ) (root of 'block') at parser.lkt:304:9>
 Row_Progress10 := 4;
 if Token_Pos41 /= No_Token_Index then
    Row_Pos28 := Token_Pos41;
@@ -11169,7 +11169,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row28_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'block') at parser.lkt:305:14>
+--  END <_Row (root of 'block') at parser.lkt:294:14>
 if Row_Pos28 = No_Token_Index and then Nobt10 then
    Row_Pos28 := Parser.Last_Fail.Pos;
    Transform_Has_Failed10 := True;
@@ -11199,7 +11199,7 @@ if Row_Pos28 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType BlockExpr>) (root of 'block') at parser.lkt:305:14>
+--  END <Transform(<ASTNodeType BlockExpr>) (root of 'block') at parser.lkt:294:14>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -11252,24 +11252,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType BlockStringLit>) (root of 'block_string_lit') at parser.lkt:462:25>
+--  BEGIN <Transform(<ASTNodeType BlockStringLit>) (root of 'block_string_lit') at parser.lkt:455:25>
 --  pos=Row_Pos31, res=Transform_Res30, nobt=None
---  BEGIN <_Row (root of 'block_string_lit') at parser.lkt:462:25>
+--  BEGIN <_Row (root of 'block_string_lit') at parser.lkt:455:25>
 --  pos=Row_Pos31, res=None, nobt=None
 Row_Pos31 := Pos;
---  BEGIN <List (root of 'block_string_lit') at parser.lkt:463:9>
+--  BEGIN <List (root of 'block_string_lit') at parser.lkt:456:9>
 --  pos=List_Pos3, res=List_Res3, nobt=None
     List_Pos3 := No_Token_Index;
 Lst_Cpos3 := Row_Pos31;
 Tmp_List3 := Get_Parse_List (Parser);
 Diag_Mark17 := Parser.Last_Diag;
 loop
---  BEGIN <Transform(<ASTNodeType BlockStringLine>) (root of 'block_string_lit') at parser.lkt:463:15>
+--  BEGIN <Transform(<ASTNodeType BlockStringLine>) (root of 'block_string_lit') at parser.lkt:456:15>
 --  pos=Row_Pos32, res=Transform_Res29, nobt=None
---  BEGIN <_Row (root of 'block_string_lit') at parser.lkt:463:15>
+--  BEGIN <_Row (root of 'block_string_lit') at parser.lkt:456:15>
 --  pos=Row_Pos32, res=None, nobt=None
 Row_Pos32 := Lst_Cpos3;
---  BEGIN <Token(<WithText BlockStringLine>, ) (root of 'block_string_lit') at parser.lkt:463:31>
+--  BEGIN <Token(<WithText BlockStringLine>, ) (root of 'block_string_lit') at parser.lkt:456:31>
 --  pos=Token_Pos42, res=Token_Res42, nobt=None
 Token_Res42 := Row_Pos32;
 declare
@@ -11292,7 +11292,7 @@ begin
           Token_Pos42 := Row_Pos32 + 1;
    end if;
 end;
---  END <Token(<WithText BlockStringLine>, ) (root of 'block_string_lit') at parser.lkt:463:31>
+--  END <Token(<WithText BlockStringLine>, ) (root of 'block_string_lit') at parser.lkt:456:31>
 if Token_Pos42 /= No_Token_Index then
    Row_Pos32 := Token_Pos42;
 else
@@ -11302,7 +11302,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row32_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'block_string_lit') at parser.lkt:463:15>
+--  END <_Row (root of 'block_string_lit') at parser.lkt:456:15>
 if Row_Pos32 /= No_Token_Index then
    Transform_Res29 := Allocate_Block_String_Line (Parser.Mem_Pool);
    Initialize
@@ -11314,7 +11314,7 @@ if Row_Pos32 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos32 - 1));
 end if;
---  END <Transform(<ASTNodeType BlockStringLine>) (root of 'block_string_lit') at parser.lkt:463:15>
+--  END <Transform(<ASTNodeType BlockStringLine>) (root of 'block_string_lit') at parser.lkt:456:15>
    exit when Row_Pos32 = No_Token_Index;
    List_Pos3 := Row_Pos32;
    Lst_Cpos3 := List_Pos3;
@@ -11359,7 +11359,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List3);
---  END <List (root of 'block_string_lit') at parser.lkt:463:9>
+--  END <List (root of 'block_string_lit') at parser.lkt:456:9>
 if List_Pos3 /= No_Token_Index then
    Row_Pos31 := List_Pos3;
 else
@@ -11369,7 +11369,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row31_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'block_string_lit') at parser.lkt:462:25>
+--  END <_Row (root of 'block_string_lit') at parser.lkt:455:25>
 if Row_Pos31 /= No_Token_Index then
    Transform_Res30 := Allocate_Block_String_Lit (Parser.Mem_Pool);
    Initialize
@@ -11389,7 +11389,7 @@ if Row_Pos31 /= No_Token_Index then
             Transform_Res30.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BlockStringLit>) (root of 'block_string_lit') at parser.lkt:462:25>
+--  END <Transform(<ASTNodeType BlockStringLit>) (root of 'block_string_lit') at parser.lkt:455:25>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -11445,7 +11445,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'bool_pattern') at parser.lkt:365:21>
+--  BEGIN <Or (root of 'bool_pattern') at parser.lkt:354:21>
 --  pos=Or_Pos11, res=Or_Res11, nobt=None
 Or_Pos11 := No_Token_Index;
 Or_Res11 := No_Bare_Lkt_Node;
@@ -11455,12 +11455,12 @@ Branch_Diag_Mark11 := Parser.Last_Diag;
 Branch_Last_Fail11 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark18;
     Parser.Last_Fail := Last_Fail11;
---  BEGIN <Transform(<ASTNodeType BoolPattern.True>) (root of 'bool_pattern') at parser.lkt:366:11>
+--  BEGIN <Transform(<ASTNodeType BoolPattern.True>) (root of 'bool_pattern') at parser.lkt:355:11>
 --  pos=Row_Pos33, res=Transform_Res31, nobt=None
---  BEGIN <_Row (root of 'bool_pattern') at parser.lkt:366:11>
+--  BEGIN <_Row (root of 'bool_pattern') at parser.lkt:355:11>
 --  pos=Row_Pos33, res=None, nobt=None
 Row_Pos33 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, true) (root of 'bool_pattern') at parser.lkt:366:28>
+--  BEGIN <Token(<WithSymbol Identifier>, true) (root of 'bool_pattern') at parser.lkt:355:28>
 --  pos=Token_Pos43, res=Token_Res43, nobt=None
 Token_Res43 := Row_Pos33;
 declare
@@ -11486,7 +11486,7 @@ begin
           Token_Pos43 := Row_Pos33 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, true) (root of 'bool_pattern') at parser.lkt:366:28>
+--  END <Token(<WithSymbol Identifier>, true) (root of 'bool_pattern') at parser.lkt:355:28>
 if Token_Pos43 /= No_Token_Index then
    Row_Pos33 := Token_Pos43;
 else
@@ -11496,7 +11496,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row33_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'bool_pattern') at parser.lkt:366:11>
+--  END <_Row (root of 'bool_pattern') at parser.lkt:355:11>
 if Row_Pos33 /= No_Token_Index then
    Transform_Res31 := Allocate_Bool_Pattern_True (Parser.Mem_Pool);
    Initialize
@@ -11508,7 +11508,7 @@ if Row_Pos33 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos33 - 1));
 end if;
---  END <Transform(<ASTNodeType BoolPattern.True>) (root of 'bool_pattern') at parser.lkt:366:11>
+--  END <Transform(<ASTNodeType BoolPattern.True>) (root of 'bool_pattern') at parser.lkt:355:11>
     if Row_Pos33 /= No_Token_Index then
         Or_Pos11 := Row_Pos33;
         Or_Res11 := Transform_Res31;
@@ -11520,12 +11520,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark18;
     Parser.Last_Fail := Last_Fail11;
---  BEGIN <Transform(<ASTNodeType BoolPattern.False>) (root of 'bool_pattern') at parser.lkt:367:11>
+--  BEGIN <Transform(<ASTNodeType BoolPattern.False>) (root of 'bool_pattern') at parser.lkt:356:11>
 --  pos=Row_Pos34, res=Transform_Res32, nobt=None
---  BEGIN <_Row (root of 'bool_pattern') at parser.lkt:367:11>
+--  BEGIN <_Row (root of 'bool_pattern') at parser.lkt:356:11>
 --  pos=Row_Pos34, res=None, nobt=None
 Row_Pos34 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, false) (root of 'bool_pattern') at parser.lkt:367:29>
+--  BEGIN <Token(<WithSymbol Identifier>, false) (root of 'bool_pattern') at parser.lkt:356:29>
 --  pos=Token_Pos44, res=Token_Res44, nobt=None
 Token_Res44 := Row_Pos34;
 declare
@@ -11551,7 +11551,7 @@ begin
           Token_Pos44 := Row_Pos34 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, false) (root of 'bool_pattern') at parser.lkt:367:29>
+--  END <Token(<WithSymbol Identifier>, false) (root of 'bool_pattern') at parser.lkt:356:29>
 if Token_Pos44 /= No_Token_Index then
    Row_Pos34 := Token_Pos44;
 else
@@ -11561,7 +11561,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row34_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'bool_pattern') at parser.lkt:367:11>
+--  END <_Row (root of 'bool_pattern') at parser.lkt:356:11>
 if Row_Pos34 /= No_Token_Index then
    Transform_Res32 := Allocate_Bool_Pattern_False (Parser.Mem_Pool);
    Initialize
@@ -11573,7 +11573,7 @@ if Row_Pos34 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos34 - 1));
 end if;
---  END <Transform(<ASTNodeType BoolPattern.False>) (root of 'bool_pattern') at parser.lkt:367:11>
+--  END <Transform(<ASTNodeType BoolPattern.False>) (root of 'bool_pattern') at parser.lkt:356:11>
     if Row_Pos34 /= No_Token_Index then
         Or_Pos11 := Row_Pos34;
         Or_Res11 := Transform_Res32;
@@ -11586,7 +11586,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark11;
 Parser.Last_Fail := Branch_Last_Fail11;
 <<Exit_Or13>>
---  END <Or (root of 'bool_pattern') at parser.lkt:365:21>
+--  END <Or (root of 'bool_pattern') at parser.lkt:354:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -11655,7 +11655,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'callable_ref') at parser.lkt:481:21>
+--  BEGIN <Or (root of 'callable_ref') at parser.lkt:474:21>
 --  pos=Or_Pos12, res=Or_Res12, nobt=None
 Or_Pos12 := No_Token_Index;
 Or_Res12 := No_Bare_Lkt_Node;
@@ -11665,24 +11665,24 @@ Branch_Diag_Mark12 := Parser.Last_Diag;
 Branch_Last_Fail12 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark19;
     Parser.Last_Fail := Last_Fail12;
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'callable_ref') at parser.lkt:482:9>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'callable_ref') at parser.lkt:475:9>
 --  pos=Row_Pos35, res=Transform_Res33, nobt=None
---  BEGIN <_Row (root of 'callable_ref') at parser.lkt:482:9>
+--  BEGIN <_Row (root of 'callable_ref') at parser.lkt:475:9>
 --  pos=Row_Pos35, res=None, nobt=None
 Row_Pos35 := Pos;
---  BEGIN <Defer (for 'callable_ref') at parser.lkt:482:17>
+--  BEGIN <Defer (for 'callable_ref') at parser.lkt:475:17>
 --  pos=Defer_Pos53, res=Defer_Res53, nobt=None
 Defer_Res53 :=
    Callable_Ref_Or_Parse0 (Parser, Row_Pos35);
 Defer_Pos53 := Parser.Current_Pos;
---  END <Defer (for 'callable_ref') at parser.lkt:482:17>
+--  END <Defer (for 'callable_ref') at parser.lkt:475:17>
 if Defer_Pos53 /= No_Token_Index then
    Row_Pos35 := Defer_Pos53;
 else
    Row_Pos35 := No_Token_Index;
    goto Exit_Row35_0;
 end if;
---  BEGIN <Null (root of 'callable_ref') at parser.lkt:482:30>
+--  BEGIN <Null (root of 'callable_ref') at parser.lkt:475:30>
 --  pos=Row_Pos35, res=Null_Res1, nobt=None
    Null_Res1 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
    Initialize
@@ -11691,14 +11691,14 @@ end if;
       Unit              => Parser.Unit,
       Token_Start_Index => Row_Pos35,
       Token_End_Index   => No_Token_Index);
---  END <Null (root of 'callable_ref') at parser.lkt:482:30>
+--  END <Null (root of 'callable_ref') at parser.lkt:475:30>
 if Row_Pos35 /= No_Token_Index then
    Row_Pos35 := Row_Pos35;
 else
    Row_Pos35 := No_Token_Index;
    goto Exit_Row35_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'callable_ref') at parser.lkt:482:54>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'callable_ref') at parser.lkt:475:54>
 --  pos=Token_Pos45, res=Token_Res45, nobt=None
 Token_Res45 := Row_Pos35;
 declare
@@ -11721,19 +11721,19 @@ begin
           Token_Pos45 := Row_Pos35 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'callable_ref') at parser.lkt:482:54>
+--  END <Token(<WithText Dot>, ) (root of 'callable_ref') at parser.lkt:475:54>
 if Token_Pos45 /= No_Token_Index then
    Row_Pos35 := Token_Pos45;
 else
    Row_Pos35 := No_Token_Index;
    goto Exit_Row35_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:482:58>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:475:58>
 --  pos=Defer_Pos54, res=Defer_Res54, nobt=None
 Defer_Res54 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos35);
 Defer_Pos54 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:482:58>
+--  END <Defer (for 'ref_id') at parser.lkt:475:58>
 if Defer_Pos54 /= No_Token_Index then
    Row_Pos35 := Defer_Pos54;
 else
@@ -11743,7 +11743,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row35_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'callable_ref') at parser.lkt:482:9>
+--  END <_Row (root of 'callable_ref') at parser.lkt:475:9>
 if Row_Pos35 /= No_Token_Index then
    Transform_Res33 := Allocate_Dot_Expr (Parser.Mem_Pool);
    Initialize
@@ -11775,7 +11775,7 @@ if Row_Pos35 /= No_Token_Index then
             Transform_Res33.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'callable_ref') at parser.lkt:482:9>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'callable_ref') at parser.lkt:475:9>
     if Row_Pos35 /= No_Token_Index then
         Or_Pos12 := Row_Pos35;
         Or_Res12 := Transform_Res33;
@@ -11787,12 +11787,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark19;
     Parser.Last_Fail := Last_Fail12;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:482:68>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:476:11>
 --  pos=Defer_Pos55, res=Defer_Res55, nobt=None
 Defer_Res55 :=
    Ref_Id_Transform_Parse0 (Parser, Pos);
 Defer_Pos55 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:482:68>
+--  END <Defer (for 'ref_id') at parser.lkt:476:11>
     if Defer_Pos55 /= No_Token_Index then
         Or_Pos12 := Defer_Pos55;
         Or_Res12 := Defer_Res55;
@@ -11805,7 +11805,7 @@ Defer_Pos55 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark12;
 Parser.Last_Fail := Branch_Last_Fail12;
 <<Exit_Or14>>
---  END <Or (root of 'callable_ref') at parser.lkt:481:21>
+--  END <Or (root of 'callable_ref') at parser.lkt:474:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -11873,12 +11873,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType CharLit>) (root of 'char_lit') at parser.lkt:465:17>
+--  BEGIN <Transform(<ASTNodeType CharLit>) (root of 'char_lit') at parser.lkt:458:17>
 --  pos=Row_Pos36, res=Transform_Res34, nobt=None
---  BEGIN <_Row (root of 'char_lit') at parser.lkt:465:17>
+--  BEGIN <_Row (root of 'char_lit') at parser.lkt:458:17>
 --  pos=Row_Pos36, res=None, nobt=None
 Row_Pos36 := Pos;
---  BEGIN <Token(<WithText Char>, ) (root of 'char_lit') at parser.lkt:465:25>
+--  BEGIN <Token(<WithText Char>, ) (root of 'char_lit') at parser.lkt:458:25>
 --  pos=Token_Pos46, res=Token_Res46, nobt=None
 Token_Res46 := Row_Pos36;
 declare
@@ -11901,7 +11901,7 @@ begin
           Token_Pos46 := Row_Pos36 + 1;
    end if;
 end;
---  END <Token(<WithText Char>, ) (root of 'char_lit') at parser.lkt:465:25>
+--  END <Token(<WithText Char>, ) (root of 'char_lit') at parser.lkt:458:25>
 if Token_Pos46 /= No_Token_Index then
    Row_Pos36 := Token_Pos46;
 else
@@ -11911,7 +11911,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row36_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'char_lit') at parser.lkt:465:17>
+--  END <_Row (root of 'char_lit') at parser.lkt:458:17>
 if Row_Pos36 /= No_Token_Index then
    Transform_Res34 := Allocate_Char_Lit (Parser.Mem_Pool);
    Initialize
@@ -11925,7 +11925,7 @@ if Row_Pos36 /= No_Token_Index then
       Initialize_Fields_For_Char_Lit
         (Self => Transform_Res34);
 end if;
---  END <Transform(<ASTNodeType CharLit>) (root of 'char_lit') at parser.lkt:465:17>
+--  END <Transform(<ASTNodeType CharLit>) (root of 'char_lit') at parser.lkt:458:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -12084,7 +12084,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'complex_pattern') at parser.lkt:326:24>
+--  BEGIN <Or (root of 'complex_pattern') at parser.lkt:312:24>
 --  pos=Or_Pos13, res=Or_Res13, nobt=None
 Or_Pos13 := No_Token_Index;
 Or_Res13 := No_Bare_Lkt_Node;
@@ -12094,15 +12094,15 @@ Branch_Diag_Mark13 := Parser.Last_Diag;
 Branch_Last_Fail13 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark31;
     Parser.Last_Fail := Last_Fail13;
---  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:327:11>
+--  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:313:11>
 --  pos=Row_Pos37, res=Transform_Res35, nobt=Nobt12
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:327:11>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:313:11>
 --  pos=Row_Pos37, res=None, nobt=Nobt12
 Row_Pos37 := Pos;
---  BEGIN <Null (root of 'complex_pattern') at parser.lkt:328:17>
+--  BEGIN <Null (root of 'complex_pattern') at parser.lkt:314:13>
 --  pos=Row_Pos37, res=Null_Res2, nobt=None
    Null_Res2 := No_Bare_Lkt_Node;
---  END <Null (root of 'complex_pattern') at parser.lkt:328:17>
+--  END <Null (root of 'complex_pattern') at parser.lkt:314:13>
 Row_Progress11 := 1;
 if Row_Pos37 /= No_Token_Index then
    Row_Pos37 := Row_Pos37;
@@ -12110,12 +12110,12 @@ else
    Row_Pos37 := No_Token_Index;
    goto Exit_Row37_0;
 end if;
---  BEGIN <Defer (for 'value_pattern') at parser.lkt:329:17>
+--  BEGIN <Defer (for 'value_pattern') at parser.lkt:315:13>
 --  pos=Defer_Pos56, res=Defer_Res56, nobt=None
 Defer_Res56 :=
    Value_Pattern_Or_Parse0 (Parser, Row_Pos37);
 Defer_Pos56 := Parser.Current_Pos;
---  END <Defer (for 'value_pattern') at parser.lkt:329:17>
+--  END <Defer (for 'value_pattern') at parser.lkt:315:13>
 Row_Progress11 := 2;
 if Defer_Pos56 /= No_Token_Index then
    Row_Pos37 := Defer_Pos56;
@@ -12123,15 +12123,15 @@ else
    Row_Pos37 := No_Token_Index;
    goto Exit_Row37_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:330:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:316:13>
 --  pos=Row_Pos38, res=List_Res4, nobt=Nobt11
 Diag_Mark21 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:330:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:316:14>
 --  pos=Row_Pos38, res=List_Res4, nobt=Nobt11
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:330:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:316:14>
 --  pos=Row_Pos38, res=None, nobt=Nobt11
 Row_Pos38 := Row_Pos37;
---  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:330:23>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:316:19>
 --  pos=Token_Pos47, res=Token_Res47, nobt=None
 Token_Res47 := Row_Pos38;
 declare
@@ -12154,42 +12154,42 @@ begin
           Token_Pos47 := Row_Pos38 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:330:23>
+--  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:316:19>
 if Token_Pos47 /= No_Token_Index then
    Row_Pos38 := Token_Pos47;
 else
    Row_Pos38 := No_Token_Index;
    goto Exit_Row38_0;
 end if;
---  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:330:27>
+--  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:316:23>
 --  pos=Row_Pos38, res=None, nobt=Nobt11
 Nobt11 := True;
---  END <Cut (root of 'complex_pattern') at parser.lkt:330:27>
+--  END <Cut (root of 'complex_pattern') at parser.lkt:316:23>
 if Row_Pos38 /= No_Token_Index then
    Row_Pos38 := Row_Pos38;
 else
    Row_Pos38 := No_Token_Index;
    goto Exit_Row38_0;
 end if;
---  BEGIN <List (root of 'complex_pattern') at parser.lkt:330:29>
+--  BEGIN <List (root of 'complex_pattern') at parser.lkt:316:25>
 --  pos=List_Pos4, res=List_Res4, nobt=None
     List_Pos4 := No_Token_Index;
 Lst_Cpos4 := Row_Pos38;
 Tmp_List4 := Get_Parse_List (Parser);
 Diag_Mark20 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'pattern_arg') at parser.lkt:330:35>
+--  BEGIN <Defer (for 'pattern_arg') at parser.lkt:316:31>
 --  pos=Defer_Pos57, res=Defer_Res57, nobt=None
 Defer_Res57 :=
    Pattern_Arg_Or_Parse0 (Parser, Lst_Cpos4);
 Defer_Pos57 := Parser.Current_Pos;
---  END <Defer (for 'pattern_arg') at parser.lkt:330:35>
+--  END <Defer (for 'pattern_arg') at parser.lkt:316:31>
    exit when Defer_Pos57 = No_Token_Index;
    List_Pos4 := Defer_Pos57;
    Lst_Cpos4 := List_Pos4;
    Diag_Mark20 := Parser.Last_Diag;
    Tmp_List4.Nodes.Append (Defer_Res57);
---  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:330:48>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:316:44>
 --  pos=Token_Pos48, res=Token_Res48, nobt=None
 Token_Res48 := Lst_Cpos4;
 declare
@@ -12212,7 +12212,7 @@ begin
           Token_Pos48 := Lst_Cpos4 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:330:48>
+--  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:316:44>
       exit when Token_Pos48 = No_Token_Index;
       Lst_Cpos4 := Token_Pos48;
 end loop;
@@ -12254,14 +12254,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List4);
---  END <List (root of 'complex_pattern') at parser.lkt:330:29>
+--  END <List (root of 'complex_pattern') at parser.lkt:316:25>
 if List_Pos4 /= No_Token_Index then
    Row_Pos38 := List_Pos4;
 else
    Row_Pos38 := No_Token_Index;
    goto Exit_Row38_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:330:53>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:316:49>
 --  pos=Token_Pos49, res=Token_Res49, nobt=None
 Token_Res49 := Row_Pos38;
 declare
@@ -12284,7 +12284,7 @@ begin
           Token_Pos49 := Row_Pos38 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:330:53>
+--  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:316:49>
 if Token_Pos49 /= No_Token_Index then
    Row_Pos38 := Token_Pos49;
 else
@@ -12294,8 +12294,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row38_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:330:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:330:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:316:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:316:14>
 if Row_Pos38 = No_Token_Index then
    if Nobt11 then
       Row_Pos38 := Parser.Last_Fail.Pos;
@@ -12321,7 +12321,7 @@ if Row_Pos38 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark21;
        end if;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:330:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:316:13>
    Nobt12 := Nobt11;
 Row_Progress11 := 3;
 if Row_Pos38 /= No_Token_Index then
@@ -12330,15 +12330,15 @@ else
    Row_Pos37 := No_Token_Index;
    goto Exit_Row37_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:331:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:317:13>
 --  pos=Row_Pos39, res=Defer_Res58, nobt=None
 Diag_Mark22 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:331:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:317:14>
 --  pos=Row_Pos39, res=Defer_Res58, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:331:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:317:14>
 --  pos=Row_Pos39, res=None, nobt=None
 Row_Pos39 := Row_Pos37;
---  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:331:23>
+--  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:317:19>
 --  pos=Token_Pos50, res=Token_Res50, nobt=None
 Token_Res50 := Row_Pos39;
 declare
@@ -12361,19 +12361,19 @@ begin
           Token_Pos50 := Row_Pos39 + 1;
    end if;
 end;
---  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:331:23>
+--  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:317:19>
 if Token_Pos50 /= No_Token_Index then
    Row_Pos39 := Token_Pos50;
 else
    Row_Pos39 := No_Token_Index;
    goto Exit_Row39_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:331:30>
+--  BEGIN <Defer (for 'expr') at parser.lkt:317:26>
 --  pos=Defer_Pos58, res=Defer_Res58, nobt=None
 Defer_Res58 :=
    Expr_Or_Parse0 (Parser, Row_Pos39);
 Defer_Pos58 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:331:30>
+--  END <Defer (for 'expr') at parser.lkt:317:26>
 if Defer_Pos58 /= No_Token_Index then
    Row_Pos39 := Defer_Pos58;
 else
@@ -12383,14 +12383,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row39_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:331:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:331:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:317:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:317:14>
 if Row_Pos39 = No_Token_Index then
    Defer_Res58 := No_Bare_Lkt_Node;
    Row_Pos39 := Row_Pos37;
       Parser.Last_Diag := Diag_Mark22;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:331:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:317:13>
 Row_Progress11 := 4;
 if Row_Pos39 /= No_Token_Index then
    Row_Pos37 := Row_Pos39;
@@ -12401,7 +12401,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row37_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:327:11>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:313:11>
 if Row_Pos37 = No_Token_Index and then Nobt12 then
    Row_Pos37 := Parser.Last_Fail.Pos;
    Transform_Has_Failed11 := True;
@@ -12449,7 +12449,7 @@ if Row_Pos37 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:327:11>
+--  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:313:11>
     if Row_Pos37 /= No_Token_Index then
         Or_Pos13 := Row_Pos37;
         Or_Res13 := Transform_Res35;
@@ -12461,32 +12461,32 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark31;
     Parser.Last_Fail := Last_Fail13;
---  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:333:11>
+--  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:319:11>
 --  pos=Row_Pos40, res=Transform_Res36, nobt=Nobt14
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:333:11>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:319:11>
 --  pos=Row_Pos40, res=None, nobt=Nobt14
 Row_Pos40 := Pos;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:334:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:320:13>
 --  pos=Row_Pos41, res=Defer_Res59, nobt=None
 Diag_Mark23 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:334:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:320:14>
 --  pos=Row_Pos41, res=Defer_Res59, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:334:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:320:14>
 --  pos=Row_Pos41, res=None, nobt=None
 Row_Pos41 := Row_Pos40;
---  BEGIN <Defer (for 'pattern_binding') at parser.lkt:334:23>
+--  BEGIN <Defer (for 'pattern_binding') at parser.lkt:320:19>
 --  pos=Defer_Pos59, res=Defer_Res59, nobt=None
 Defer_Res59 :=
    Pattern_Binding_Transform_Parse0 (Parser, Row_Pos41);
 Defer_Pos59 := Parser.Current_Pos;
---  END <Defer (for 'pattern_binding') at parser.lkt:334:23>
+--  END <Defer (for 'pattern_binding') at parser.lkt:320:19>
 if Defer_Pos59 /= No_Token_Index then
    Row_Pos41 := Defer_Pos59;
 else
    Row_Pos41 := No_Token_Index;
    goto Exit_Row41_0;
 end if;
---  BEGIN <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:334:39>
+--  BEGIN <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:320:35>
 --  pos=Token_Pos51, res=Token_Res51, nobt=None
 Token_Res51 := Row_Pos41;
 declare
@@ -12509,7 +12509,7 @@ begin
           Token_Pos51 := Row_Pos41 + 1;
    end if;
 end;
---  END <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:334:39>
+--  END <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:320:35>
 if Token_Pos51 /= No_Token_Index then
    Row_Pos41 := Token_Pos51;
 else
@@ -12519,14 +12519,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row41_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:334:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:334:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:320:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:320:14>
 if Row_Pos41 = No_Token_Index then
    Defer_Res59 := No_Bare_Lkt_Node;
    Row_Pos41 := Row_Pos40;
       Parser.Last_Diag := Diag_Mark23;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:334:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:320:13>
 Row_Progress12 := 1;
 if Row_Pos41 /= No_Token_Index then
    Row_Pos40 := Row_Pos41;
@@ -12534,12 +12534,12 @@ else
    Row_Pos40 := No_Token_Index;
    goto Exit_Row40_0;
 end if;
---  BEGIN <Defer (for 'value_pattern') at parser.lkt:335:17>
+--  BEGIN <Defer (for 'value_pattern') at parser.lkt:321:13>
 --  pos=Defer_Pos60, res=Defer_Res60, nobt=None
 Defer_Res60 :=
    Value_Pattern_Or_Parse0 (Parser, Row_Pos40);
 Defer_Pos60 := Parser.Current_Pos;
---  END <Defer (for 'value_pattern') at parser.lkt:335:17>
+--  END <Defer (for 'value_pattern') at parser.lkt:321:13>
 Row_Progress12 := 2;
 if Defer_Pos60 /= No_Token_Index then
    Row_Pos40 := Defer_Pos60;
@@ -12547,15 +12547,15 @@ else
    Row_Pos40 := No_Token_Index;
    goto Exit_Row40_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:336:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:322:13>
 --  pos=Row_Pos42, res=List_Res5, nobt=Nobt13
 Diag_Mark25 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:336:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:322:14>
 --  pos=Row_Pos42, res=List_Res5, nobt=Nobt13
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:336:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:322:14>
 --  pos=Row_Pos42, res=None, nobt=Nobt13
 Row_Pos42 := Row_Pos40;
---  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:336:23>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:322:19>
 --  pos=Token_Pos52, res=Token_Res52, nobt=None
 Token_Res52 := Row_Pos42;
 declare
@@ -12578,42 +12578,42 @@ begin
           Token_Pos52 := Row_Pos42 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:336:23>
+--  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:322:19>
 if Token_Pos52 /= No_Token_Index then
    Row_Pos42 := Token_Pos52;
 else
    Row_Pos42 := No_Token_Index;
    goto Exit_Row42_0;
 end if;
---  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:336:27>
+--  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:322:23>
 --  pos=Row_Pos42, res=None, nobt=Nobt13
 Nobt13 := True;
---  END <Cut (root of 'complex_pattern') at parser.lkt:336:27>
+--  END <Cut (root of 'complex_pattern') at parser.lkt:322:23>
 if Row_Pos42 /= No_Token_Index then
    Row_Pos42 := Row_Pos42;
 else
    Row_Pos42 := No_Token_Index;
    goto Exit_Row42_0;
 end if;
---  BEGIN <List (root of 'complex_pattern') at parser.lkt:336:29>
+--  BEGIN <List (root of 'complex_pattern') at parser.lkt:322:25>
 --  pos=List_Pos5, res=List_Res5, nobt=None
     List_Pos5 := No_Token_Index;
 Lst_Cpos5 := Row_Pos42;
 Tmp_List5 := Get_Parse_List (Parser);
 Diag_Mark24 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'pattern_arg') at parser.lkt:336:35>
+--  BEGIN <Defer (for 'pattern_arg') at parser.lkt:322:31>
 --  pos=Defer_Pos61, res=Defer_Res61, nobt=None
 Defer_Res61 :=
    Pattern_Arg_Or_Parse0 (Parser, Lst_Cpos5);
 Defer_Pos61 := Parser.Current_Pos;
---  END <Defer (for 'pattern_arg') at parser.lkt:336:35>
+--  END <Defer (for 'pattern_arg') at parser.lkt:322:31>
    exit when Defer_Pos61 = No_Token_Index;
    List_Pos5 := Defer_Pos61;
    Lst_Cpos5 := List_Pos5;
    Diag_Mark24 := Parser.Last_Diag;
    Tmp_List5.Nodes.Append (Defer_Res61);
---  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:336:48>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:322:44>
 --  pos=Token_Pos53, res=Token_Res53, nobt=None
 Token_Res53 := Lst_Cpos5;
 declare
@@ -12636,7 +12636,7 @@ begin
           Token_Pos53 := Lst_Cpos5 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:336:48>
+--  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:322:44>
       exit when Token_Pos53 = No_Token_Index;
       Lst_Cpos5 := Token_Pos53;
 end loop;
@@ -12678,14 +12678,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List5);
---  END <List (root of 'complex_pattern') at parser.lkt:336:29>
+--  END <List (root of 'complex_pattern') at parser.lkt:322:25>
 if List_Pos5 /= No_Token_Index then
    Row_Pos42 := List_Pos5;
 else
    Row_Pos42 := No_Token_Index;
    goto Exit_Row42_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:336:53>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:322:49>
 --  pos=Token_Pos54, res=Token_Res54, nobt=None
 Token_Res54 := Row_Pos42;
 declare
@@ -12708,7 +12708,7 @@ begin
           Token_Pos54 := Row_Pos42 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:336:53>
+--  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:322:49>
 if Token_Pos54 /= No_Token_Index then
    Row_Pos42 := Token_Pos54;
 else
@@ -12718,8 +12718,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row42_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:336:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:336:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:322:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:322:14>
 if Row_Pos42 = No_Token_Index then
    if Nobt13 then
       Row_Pos42 := Parser.Last_Fail.Pos;
@@ -12745,7 +12745,7 @@ if Row_Pos42 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark25;
        end if;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:336:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:322:13>
    Nobt14 := Nobt13;
 Row_Progress12 := 3;
 if Row_Pos42 /= No_Token_Index then
@@ -12754,15 +12754,15 @@ else
    Row_Pos40 := No_Token_Index;
    goto Exit_Row40_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:337:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:323:13>
 --  pos=Row_Pos43, res=Defer_Res62, nobt=None
 Diag_Mark26 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:337:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:323:14>
 --  pos=Row_Pos43, res=Defer_Res62, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:337:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:323:14>
 --  pos=Row_Pos43, res=None, nobt=None
 Row_Pos43 := Row_Pos40;
---  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:337:23>
+--  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:323:19>
 --  pos=Token_Pos55, res=Token_Res55, nobt=None
 Token_Res55 := Row_Pos43;
 declare
@@ -12785,19 +12785,19 @@ begin
           Token_Pos55 := Row_Pos43 + 1;
    end if;
 end;
---  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:337:23>
+--  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:323:19>
 if Token_Pos55 /= No_Token_Index then
    Row_Pos43 := Token_Pos55;
 else
    Row_Pos43 := No_Token_Index;
    goto Exit_Row43_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:337:30>
+--  BEGIN <Defer (for 'expr') at parser.lkt:323:26>
 --  pos=Defer_Pos62, res=Defer_Res62, nobt=None
 Defer_Res62 :=
    Expr_Or_Parse0 (Parser, Row_Pos43);
 Defer_Pos62 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:337:30>
+--  END <Defer (for 'expr') at parser.lkt:323:26>
 if Defer_Pos62 /= No_Token_Index then
    Row_Pos43 := Defer_Pos62;
 else
@@ -12807,14 +12807,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row43_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:337:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:337:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:323:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:323:14>
 if Row_Pos43 = No_Token_Index then
    Defer_Res62 := No_Bare_Lkt_Node;
    Row_Pos43 := Row_Pos40;
       Parser.Last_Diag := Diag_Mark26;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:337:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:323:13>
 Row_Progress12 := 4;
 if Row_Pos43 /= No_Token_Index then
    Row_Pos40 := Row_Pos43;
@@ -12825,7 +12825,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row40_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:333:11>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:319:11>
 if Row_Pos40 = No_Token_Index and then Nobt14 then
    Row_Pos40 := Parser.Last_Fail.Pos;
    Transform_Has_Failed12 := True;
@@ -12873,7 +12873,7 @@ if Row_Pos40 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:333:11>
+--  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:319:11>
     if Row_Pos40 /= No_Token_Index then
         Or_Pos13 := Row_Pos40;
         Or_Res13 := Transform_Res36;
@@ -12885,32 +12885,32 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark31;
     Parser.Last_Fail := Last_Fail13;
---  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:339:11>
+--  BEGIN <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:325:11>
 --  pos=Row_Pos44, res=Transform_Res38, nobt=Nobt15
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:339:11>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:325:11>
 --  pos=Row_Pos44, res=None, nobt=Nobt15
 Row_Pos44 := Pos;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:340:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:326:13>
 --  pos=Row_Pos45, res=Defer_Res63, nobt=None
 Diag_Mark27 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:340:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:326:14>
 --  pos=Row_Pos45, res=Defer_Res63, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:340:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:326:14>
 --  pos=Row_Pos45, res=None, nobt=None
 Row_Pos45 := Row_Pos44;
---  BEGIN <Defer (for 'pattern_binding') at parser.lkt:340:23>
+--  BEGIN <Defer (for 'pattern_binding') at parser.lkt:326:19>
 --  pos=Defer_Pos63, res=Defer_Res63, nobt=None
 Defer_Res63 :=
    Pattern_Binding_Transform_Parse0 (Parser, Row_Pos45);
 Defer_Pos63 := Parser.Current_Pos;
---  END <Defer (for 'pattern_binding') at parser.lkt:340:23>
+--  END <Defer (for 'pattern_binding') at parser.lkt:326:19>
 if Defer_Pos63 /= No_Token_Index then
    Row_Pos45 := Defer_Pos63;
 else
    Row_Pos45 := No_Token_Index;
    goto Exit_Row45_0;
 end if;
---  BEGIN <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:340:39>
+--  BEGIN <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:326:35>
 --  pos=Token_Pos56, res=Token_Res56, nobt=None
 Token_Res56 := Row_Pos45;
 declare
@@ -12933,7 +12933,7 @@ begin
           Token_Pos56 := Row_Pos45 + 1;
    end if;
 end;
---  END <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:340:39>
+--  END <Token(<WithText At>, ) (root of 'complex_pattern') at parser.lkt:326:35>
 if Token_Pos56 /= No_Token_Index then
    Row_Pos45 := Token_Pos56;
 else
@@ -12943,14 +12943,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row45_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:340:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:340:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:326:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:326:14>
 if Row_Pos45 = No_Token_Index then
    Defer_Res63 := No_Bare_Lkt_Node;
    Row_Pos45 := Row_Pos44;
       Parser.Last_Diag := Diag_Mark27;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:340:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:326:13>
 Row_Progress13 := 1;
 if Row_Pos45 /= No_Token_Index then
    Row_Pos44 := Row_Pos45;
@@ -12958,12 +12958,12 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <Transform(<ASTNodeType AnyTypePattern>) (root of 'complex_pattern') at parser.lkt:341:17>
+--  BEGIN <Transform(<ASTNodeType AnyTypePattern>) (root of 'complex_pattern') at parser.lkt:327:13>
 --  pos=Row_Pos46, res=Transform_Res37, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:341:17>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:327:13>
 --  pos=Row_Pos46, res=None, nobt=None
 Row_Pos46 := Row_Pos44;
---  BEGIN <Token(<WithText Times>, ) (root of 'complex_pattern') at parser.lkt:341:32>
+--  BEGIN <Token(<WithText Times>, ) (root of 'complex_pattern') at parser.lkt:327:28>
 --  pos=Token_Pos57, res=Token_Res57, nobt=None
 Token_Res57 := Row_Pos46;
 declare
@@ -12986,7 +12986,7 @@ begin
           Token_Pos57 := Row_Pos46 + 1;
    end if;
 end;
---  END <Token(<WithText Times>, ) (root of 'complex_pattern') at parser.lkt:341:32>
+--  END <Token(<WithText Times>, ) (root of 'complex_pattern') at parser.lkt:327:28>
 if Token_Pos57 /= No_Token_Index then
    Row_Pos46 := Token_Pos57;
 else
@@ -12996,7 +12996,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row46_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:341:17>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:327:13>
 if Row_Pos46 /= No_Token_Index then
    Transform_Res37 := Allocate_Any_Type_Pattern (Parser.Mem_Pool);
    Initialize
@@ -13008,7 +13008,7 @@ if Row_Pos46 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos46 - 1));
 end if;
---  END <Transform(<ASTNodeType AnyTypePattern>) (root of 'complex_pattern') at parser.lkt:341:17>
+--  END <Transform(<ASTNodeType AnyTypePattern>) (root of 'complex_pattern') at parser.lkt:327:13>
 Row_Progress13 := 2;
 if Row_Pos46 /= No_Token_Index then
    Row_Pos44 := Row_Pos46;
@@ -13016,7 +13016,7 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:342:17>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:328:13>
 --  pos=Token_Pos58, res=Token_Res58, nobt=None
 Token_Res58 := Row_Pos44;
 declare
@@ -13039,7 +13039,7 @@ begin
           Token_Pos58 := Row_Pos44 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:342:17>
+--  END <Token(<WithText LPar>, ) (root of 'complex_pattern') at parser.lkt:328:13>
 Row_Progress13 := 3;
 if Token_Pos58 /= No_Token_Index then
    Row_Pos44 := Token_Pos58;
@@ -13047,10 +13047,10 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:342:21>
+--  BEGIN <Cut (root of 'complex_pattern') at parser.lkt:329:13>
 --  pos=Row_Pos44, res=None, nobt=Nobt15
 Nobt15 := True;
---  END <Cut (root of 'complex_pattern') at parser.lkt:342:21>
+--  END <Cut (root of 'complex_pattern') at parser.lkt:329:13>
 Row_Progress13 := 4;
 if Row_Pos44 /= No_Token_Index then
    Row_Pos44 := Row_Pos44;
@@ -13058,25 +13058,25 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <List (root of 'complex_pattern') at parser.lkt:342:23>
+--  BEGIN <List (root of 'complex_pattern') at parser.lkt:330:13>
 --  pos=List_Pos6, res=List_Res6, nobt=None
     List_Pos6 := No_Token_Index;
 Lst_Cpos6 := Row_Pos44;
 Tmp_List6 := Get_Parse_List (Parser);
 Diag_Mark28 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'pattern_arg') at parser.lkt:342:29>
+--  BEGIN <Defer (for 'pattern_arg') at parser.lkt:330:19>
 --  pos=Defer_Pos64, res=Defer_Res64, nobt=None
 Defer_Res64 :=
    Pattern_Arg_Or_Parse0 (Parser, Lst_Cpos6);
 Defer_Pos64 := Parser.Current_Pos;
---  END <Defer (for 'pattern_arg') at parser.lkt:342:29>
+--  END <Defer (for 'pattern_arg') at parser.lkt:330:19>
    exit when Defer_Pos64 = No_Token_Index;
    List_Pos6 := Defer_Pos64;
    Lst_Cpos6 := List_Pos6;
    Diag_Mark28 := Parser.Last_Diag;
    Tmp_List6.Nodes.Append (Defer_Res64);
---  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:342:42>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:330:32>
 --  pos=Token_Pos59, res=Token_Res59, nobt=None
 Token_Res59 := Lst_Cpos6;
 declare
@@ -13099,7 +13099,7 @@ begin
           Token_Pos59 := Lst_Cpos6 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:342:42>
+--  END <Token(<WithText Comma>, ) (root of 'complex_pattern') at parser.lkt:330:32>
       exit when Token_Pos59 = No_Token_Index;
       Lst_Cpos6 := Token_Pos59;
 end loop;
@@ -13141,7 +13141,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List6);
---  END <List (root of 'complex_pattern') at parser.lkt:342:23>
+--  END <List (root of 'complex_pattern') at parser.lkt:330:13>
 Row_Progress13 := 5;
 if List_Pos6 /= No_Token_Index then
    Row_Pos44 := List_Pos6;
@@ -13149,7 +13149,7 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:342:47>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:331:13>
 --  pos=Token_Pos60, res=Token_Res60, nobt=None
 Token_Res60 := Row_Pos44;
 declare
@@ -13172,7 +13172,7 @@ begin
           Token_Pos60 := Row_Pos44 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:342:47>
+--  END <Token(<WithText RPar>, ) (root of 'complex_pattern') at parser.lkt:331:13>
 Row_Progress13 := 6;
 if Token_Pos60 /= No_Token_Index then
    Row_Pos44 := Token_Pos60;
@@ -13180,15 +13180,15 @@ else
    Row_Pos44 := No_Token_Index;
    goto Exit_Row44_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:343:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:332:13>
 --  pos=Row_Pos47, res=Defer_Res65, nobt=None
 Diag_Mark29 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:343:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:332:14>
 --  pos=Row_Pos47, res=Defer_Res65, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:343:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:332:14>
 --  pos=Row_Pos47, res=None, nobt=None
 Row_Pos47 := Row_Pos44;
---  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:343:23>
+--  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:332:19>
 --  pos=Token_Pos61, res=Token_Res61, nobt=None
 Token_Res61 := Row_Pos47;
 declare
@@ -13211,19 +13211,19 @@ begin
           Token_Pos61 := Row_Pos47 + 1;
    end if;
 end;
---  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:343:23>
+--  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:332:19>
 if Token_Pos61 /= No_Token_Index then
    Row_Pos47 := Token_Pos61;
 else
    Row_Pos47 := No_Token_Index;
    goto Exit_Row47_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:343:30>
+--  BEGIN <Defer (for 'expr') at parser.lkt:332:26>
 --  pos=Defer_Pos65, res=Defer_Res65, nobt=None
 Defer_Res65 :=
    Expr_Or_Parse0 (Parser, Row_Pos47);
 Defer_Pos65 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:343:30>
+--  END <Defer (for 'expr') at parser.lkt:332:26>
 if Defer_Pos65 /= No_Token_Index then
    Row_Pos47 := Defer_Pos65;
 else
@@ -13233,14 +13233,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row47_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:343:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:343:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:332:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:332:14>
 if Row_Pos47 = No_Token_Index then
    Defer_Res65 := No_Bare_Lkt_Node;
    Row_Pos47 := Row_Pos44;
       Parser.Last_Diag := Diag_Mark29;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:343:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:332:13>
 Row_Progress13 := 7;
 if Row_Pos47 /= No_Token_Index then
    Row_Pos44 := Row_Pos47;
@@ -13251,7 +13251,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row44_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:339:11>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:325:11>
 if Row_Pos44 = No_Token_Index and then Nobt15 then
    Row_Pos44 := Parser.Last_Fail.Pos;
    Transform_Has_Failed13 := True;
@@ -13299,7 +13299,7 @@ if Row_Pos44 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:339:11>
+--  END <Transform(<ASTNodeType ComplexPattern>) (root of 'complex_pattern') at parser.lkt:325:11>
     if Row_Pos44 /= No_Token_Index then
         Or_Pos13 := Row_Pos44;
         Or_Res13 := Transform_Res38;
@@ -13311,34 +13311,34 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark31;
     Parser.Last_Fail := Last_Fail13;
---  BEGIN <Transform(<ASTNodeType RenamingComplexPattern>) (root of 'complex_pattern') at parser.lkt:345:11>
+--  BEGIN <Transform(<ASTNodeType RenamingComplexPattern>) (root of 'complex_pattern') at parser.lkt:334:11>
 --  pos=Row_Pos48, res=Transform_Res39, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:345:11>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:334:11>
 --  pos=Row_Pos48, res=None, nobt=None
 Row_Pos48 := Pos;
---  BEGIN <Defer (for 'pattern_binding') at parser.lkt:346:17>
+--  BEGIN <Defer (for 'pattern_binding') at parser.lkt:335:13>
 --  pos=Defer_Pos66, res=Defer_Res66, nobt=None
 Defer_Res66 :=
    Pattern_Binding_Transform_Parse0 (Parser, Row_Pos48);
 Defer_Pos66 := Parser.Current_Pos;
---  END <Defer (for 'pattern_binding') at parser.lkt:346:17>
+--  END <Defer (for 'pattern_binding') at parser.lkt:335:13>
 if Defer_Pos66 /= No_Token_Index then
    Row_Pos48 := Defer_Pos66;
 else
    Row_Pos48 := No_Token_Index;
    goto Exit_Row48_0;
 end if;
---  BEGIN <Null (root of 'complex_pattern') at parser.lkt:347:17>
+--  BEGIN <Null (root of 'complex_pattern') at parser.lkt:336:13>
 --  pos=Row_Pos48, res=Null_Res3, nobt=None
    Null_Res3 := No_Bare_Lkt_Node;
---  END <Null (root of 'complex_pattern') at parser.lkt:347:17>
+--  END <Null (root of 'complex_pattern') at parser.lkt:336:13>
 if Row_Pos48 /= No_Token_Index then
    Row_Pos48 := Row_Pos48;
 else
    Row_Pos48 := No_Token_Index;
    goto Exit_Row48_0;
 end if;
---  BEGIN <Null (root of 'complex_pattern') at parser.lkt:348:17>
+--  BEGIN <Null (root of 'complex_pattern') at parser.lkt:337:13>
 --  pos=Row_Pos48, res=Null_Res4, nobt=None
    Null_Res4 := Allocate_Pattern_Detail_List (Parser.Mem_Pool);
    Initialize
@@ -13351,22 +13351,22 @@ end if;
      (Self   => Null_Res4,
       Parser => Parser,
       Count  => 0);
---  END <Null (root of 'complex_pattern') at parser.lkt:348:17>
+--  END <Null (root of 'complex_pattern') at parser.lkt:337:13>
 if Row_Pos48 /= No_Token_Index then
    Row_Pos48 := Row_Pos48;
 else
    Row_Pos48 := No_Token_Index;
    goto Exit_Row48_0;
 end if;
---  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:349:17>
+--  BEGIN <Opt (root of 'complex_pattern') at parser.lkt:338:13>
 --  pos=Row_Pos49, res=Defer_Res67, nobt=None
 Diag_Mark30 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:349:18>
+--  BEGIN <_Extract (root of 'complex_pattern') at parser.lkt:338:14>
 --  pos=Row_Pos49, res=Defer_Res67, nobt=None
---  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:349:18>
+--  BEGIN <_Row (root of 'complex_pattern') at parser.lkt:338:14>
 --  pos=Row_Pos49, res=None, nobt=None
 Row_Pos49 := Row_Pos48;
---  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:349:23>
+--  BEGIN <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:338:19>
 --  pos=Token_Pos62, res=Token_Res62, nobt=None
 Token_Res62 := Row_Pos49;
 declare
@@ -13389,19 +13389,19 @@ begin
           Token_Pos62 := Row_Pos49 + 1;
    end if;
 end;
---  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:349:23>
+--  END <Token(<WithText WhenKw>, ) (root of 'complex_pattern') at parser.lkt:338:19>
 if Token_Pos62 /= No_Token_Index then
    Row_Pos49 := Token_Pos62;
 else
    Row_Pos49 := No_Token_Index;
    goto Exit_Row49_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:349:30>
+--  BEGIN <Defer (for 'expr') at parser.lkt:338:26>
 --  pos=Defer_Pos67, res=Defer_Res67, nobt=None
 Defer_Res67 :=
    Expr_Or_Parse0 (Parser, Row_Pos49);
 Defer_Pos67 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:349:30>
+--  END <Defer (for 'expr') at parser.lkt:338:26>
 if Defer_Pos67 /= No_Token_Index then
    Row_Pos49 := Defer_Pos67;
 else
@@ -13411,14 +13411,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row49_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:349:18>
---  END <_Extract (root of 'complex_pattern') at parser.lkt:349:18>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:338:14>
+--  END <_Extract (root of 'complex_pattern') at parser.lkt:338:14>
 if Row_Pos49 = No_Token_Index then
    Defer_Res67 := No_Bare_Lkt_Node;
    Row_Pos49 := Row_Pos48;
       Parser.Last_Diag := Diag_Mark30;
 end if;
---  END <Opt (root of 'complex_pattern') at parser.lkt:349:17>
+--  END <Opt (root of 'complex_pattern') at parser.lkt:338:13>
 if Row_Pos49 /= No_Token_Index then
    Row_Pos48 := Row_Pos49;
 else
@@ -13428,7 +13428,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row48_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'complex_pattern') at parser.lkt:345:11>
+--  END <_Row (root of 'complex_pattern') at parser.lkt:334:11>
 if Row_Pos48 /= No_Token_Index then
    Transform_Res39 := Allocate_Renaming_Complex_Pattern (Parser.Mem_Pool);
    Initialize
@@ -13466,7 +13466,7 @@ if Row_Pos48 /= No_Token_Index then
             Transform_Res39.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType RenamingComplexPattern>) (root of 'complex_pattern') at parser.lkt:345:11>
+--  END <Transform(<ASTNodeType RenamingComplexPattern>) (root of 'complex_pattern') at parser.lkt:334:11>
     if Row_Pos48 /= No_Token_Index then
         Or_Pos13 := Row_Pos48;
         Or_Res13 := Transform_Res39;
@@ -13479,7 +13479,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark13;
 Parser.Last_Fail := Branch_Last_Fail13;
 <<Exit_Or15>>
---  END <Or (root of 'complex_pattern') at parser.lkt:326:24>
+--  END <Or (root of 'complex_pattern') at parser.lkt:312:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -13534,36 +13534,36 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType FullDecl>) (root of 'decl') at parser.lkt:283:13>
+--  BEGIN <Transform(<ASTNodeType FullDecl>) (root of 'decl') at parser.lkt:270:13>
 --  pos=Row_Pos50, res=Transform_Res40, nobt=None
---  BEGIN <_Row (root of 'decl') at parser.lkt:283:13>
+--  BEGIN <_Row (root of 'decl') at parser.lkt:270:13>
 --  pos=Row_Pos50, res=None, nobt=None
 Row_Pos50 := Pos;
---  BEGIN <Defer (for 'doc') at parser.lkt:283:22>
+--  BEGIN <Defer (for 'doc') at parser.lkt:270:22>
 --  pos=Defer_Pos68, res=Defer_Res68, nobt=None
 Defer_Res68 :=
    Doc_Opt_Parse0 (Parser, Row_Pos50);
 Defer_Pos68 := Parser.Current_Pos;
---  END <Defer (for 'doc') at parser.lkt:283:22>
+--  END <Defer (for 'doc') at parser.lkt:270:22>
 if Defer_Pos68 /= No_Token_Index then
    Row_Pos50 := Defer_Pos68;
 else
    Row_Pos50 := No_Token_Index;
    goto Exit_Row50_0;
 end if;
---  BEGIN <List (root of 'decl') at parser.lkt:283:26>
+--  BEGIN <List (root of 'decl') at parser.lkt:270:26>
 --  pos=List_Pos7, res=List_Res7, nobt=None
     List_Pos7 := Row_Pos50;
 Lst_Cpos7 := Row_Pos50;
 Tmp_List7 := Get_Parse_List (Parser);
 Diag_Mark32 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl_annotation') at parser.lkt:283:32>
+--  BEGIN <Defer (for 'decl_annotation') at parser.lkt:270:32>
 --  pos=Defer_Pos69, res=Defer_Res69, nobt=None
 Defer_Res69 :=
    Decl_Annotation_Transform_Parse0 (Parser, Lst_Cpos7);
 Defer_Pos69 := Parser.Current_Pos;
---  END <Defer (for 'decl_annotation') at parser.lkt:283:32>
+--  END <Defer (for 'decl_annotation') at parser.lkt:270:32>
    exit when Defer_Pos69 = No_Token_Index;
    List_Pos7 := Defer_Pos69;
    Lst_Cpos7 := List_Pos7;
@@ -13608,19 +13608,19 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List7);
---  END <List (root of 'decl') at parser.lkt:283:26>
+--  END <List (root of 'decl') at parser.lkt:270:26>
 if List_Pos7 /= No_Token_Index then
    Row_Pos50 := List_Pos7;
 else
    Row_Pos50 := No_Token_Index;
    goto Exit_Row50_0;
 end if;
---  BEGIN <Defer (for 'bare_decl') at parser.lkt:283:49>
+--  BEGIN <Defer (for 'bare_decl') at parser.lkt:270:49>
 --  pos=Defer_Pos70, res=Defer_Res70, nobt=None
 Defer_Res70 :=
    Bare_Decl_Or_Parse0 (Parser, Row_Pos50);
 Defer_Pos70 := Parser.Current_Pos;
---  END <Defer (for 'bare_decl') at parser.lkt:283:49>
+--  END <Defer (for 'bare_decl') at parser.lkt:270:49>
 if Defer_Pos70 /= No_Token_Index then
    Row_Pos50 := Defer_Pos70;
 else
@@ -13630,7 +13630,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row50_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'decl') at parser.lkt:283:13>
+--  END <_Row (root of 'decl') at parser.lkt:270:13>
 if Row_Pos50 /= No_Token_Index then
    Transform_Res40 := Allocate_Full_Decl (Parser.Mem_Pool);
    Initialize
@@ -13662,7 +13662,7 @@ if Row_Pos50 /= No_Token_Index then
             Transform_Res40.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType FullDecl>) (root of 'decl') at parser.lkt:283:13>
+--  END <Transform(<ASTNodeType FullDecl>) (root of 'decl') at parser.lkt:270:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -13715,12 +13715,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType DeclAnnotation>) (root of 'decl_annotation') at parser.lkt:533:24>
+--  BEGIN <Transform(<ASTNodeType DeclAnnotation>) (root of 'decl_annotation') at parser.lkt:528:24>
 --  pos=Row_Pos51, res=Transform_Res41, nobt=Nobt16
---  BEGIN <_Row (root of 'decl_annotation') at parser.lkt:533:24>
+--  BEGIN <_Row (root of 'decl_annotation') at parser.lkt:528:24>
 --  pos=Row_Pos51, res=None, nobt=Nobt16
 Row_Pos51 := Pos;
---  BEGIN <Token(<WithText At>, ) (root of 'decl_annotation') at parser.lkt:533:39>
+--  BEGIN <Token(<WithText At>, ) (root of 'decl_annotation') at parser.lkt:528:39>
 --  pos=Token_Pos63, res=Token_Res63, nobt=None
 Token_Res63 := Row_Pos51;
 declare
@@ -13743,7 +13743,7 @@ begin
           Token_Pos63 := Row_Pos51 + 1;
    end if;
 end;
---  END <Token(<WithText At>, ) (root of 'decl_annotation') at parser.lkt:533:39>
+--  END <Token(<WithText At>, ) (root of 'decl_annotation') at parser.lkt:528:39>
 Row_Progress14 := 1;
 if Token_Pos63 /= No_Token_Index then
    Row_Pos51 := Token_Pos63;
@@ -13751,10 +13751,10 @@ else
    Row_Pos51 := No_Token_Index;
    goto Exit_Row51_0;
 end if;
---  BEGIN <Cut (root of 'decl_annotation') at parser.lkt:533:43>
+--  BEGIN <Cut (root of 'decl_annotation') at parser.lkt:528:43>
 --  pos=Row_Pos51, res=None, nobt=Nobt16
 Nobt16 := True;
---  END <Cut (root of 'decl_annotation') at parser.lkt:533:43>
+--  END <Cut (root of 'decl_annotation') at parser.lkt:528:43>
 Row_Progress14 := 2;
 if Row_Pos51 /= No_Token_Index then
    Row_Pos51 := Row_Pos51;
@@ -13762,12 +13762,12 @@ else
    Row_Pos51 := No_Token_Index;
    goto Exit_Row51_0;
 end if;
---  BEGIN <Defer (for 'id') at parser.lkt:533:45>
+--  BEGIN <Defer (for 'id') at parser.lkt:528:45>
 --  pos=Defer_Pos71, res=Defer_Res71, nobt=None
 Defer_Res71 :=
    Id_Transform_Parse0 (Parser, Row_Pos51);
 Defer_Pos71 := Parser.Current_Pos;
---  END <Defer (for 'id') at parser.lkt:533:45>
+--  END <Defer (for 'id') at parser.lkt:528:45>
 Row_Progress14 := 3;
 if Defer_Pos71 /= No_Token_Index then
    Row_Pos51 := Defer_Pos71;
@@ -13775,12 +13775,12 @@ else
    Row_Pos51 := No_Token_Index;
    goto Exit_Row51_0;
 end if;
---  BEGIN <Defer (for 'decl_annotation_args') at parser.lkt:533:48>
+--  BEGIN <Defer (for 'decl_annotation_args') at parser.lkt:528:48>
 --  pos=Defer_Pos72, res=Defer_Res72, nobt=None
 Defer_Res72 :=
    Decl_Annotation_Args_Opt_Parse0 (Parser, Row_Pos51);
 Defer_Pos72 := Parser.Current_Pos;
---  END <Defer (for 'decl_annotation_args') at parser.lkt:533:48>
+--  END <Defer (for 'decl_annotation_args') at parser.lkt:528:48>
 Row_Progress14 := 4;
 if Defer_Pos72 /= No_Token_Index then
    Row_Pos51 := Defer_Pos72;
@@ -13791,7 +13791,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row51_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'decl_annotation') at parser.lkt:533:24>
+--  END <_Row (root of 'decl_annotation') at parser.lkt:528:24>
 if Row_Pos51 = No_Token_Index and then Nobt16 then
    Row_Pos51 := Parser.Last_Fail.Pos;
    Transform_Has_Failed14 := True;
@@ -13827,7 +13827,7 @@ if Row_Pos51 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DeclAnnotation>) (root of 'decl_annotation') at parser.lkt:533:24>
+--  END <Transform(<ASTNodeType DeclAnnotation>) (root of 'decl_annotation') at parser.lkt:528:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -13878,15 +13878,15 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Opt (root of 'decl_annotation_args') at parser.lkt:532:29>
+--  BEGIN <Opt (root of 'decl_annotation_args') at parser.lkt:527:29>
 --  pos=Row_Pos52, res=Transform_Res42, nobt=None
 Diag_Mark33 := Parser.Last_Diag;
---  BEGIN <Transform(<ASTNodeType DeclAnnotationArgs>) (root of 'decl_annotation_args') at parser.lkt:532:30>
+--  BEGIN <Transform(<ASTNodeType DeclAnnotationArgs>) (root of 'decl_annotation_args') at parser.lkt:527:30>
 --  pos=Row_Pos52, res=Transform_Res42, nobt=None
---  BEGIN <_Row (root of 'decl_annotation_args') at parser.lkt:532:30>
+--  BEGIN <_Row (root of 'decl_annotation_args') at parser.lkt:527:30>
 --  pos=Row_Pos52, res=None, nobt=None
 Row_Pos52 := Pos;
---  BEGIN <Token(<WithText LPar>, ) (root of 'decl_annotation_args') at parser.lkt:532:49>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'decl_annotation_args') at parser.lkt:527:49>
 --  pos=Token_Pos64, res=Token_Res64, nobt=None
 Token_Res64 := Row_Pos52;
 declare
@@ -13909,26 +13909,26 @@ begin
           Token_Pos64 := Row_Pos52 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'decl_annotation_args') at parser.lkt:532:49>
+--  END <Token(<WithText LPar>, ) (root of 'decl_annotation_args') at parser.lkt:527:49>
 if Token_Pos64 /= No_Token_Index then
    Row_Pos52 := Token_Pos64;
 else
    Row_Pos52 := No_Token_Index;
    goto Exit_Row52_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:532:53>
+--  BEGIN <Defer (for 'args') at parser.lkt:527:53>
 --  pos=Defer_Pos73, res=Defer_Res73, nobt=None
 Defer_Res73 :=
    Args_List_Parse0 (Parser, Row_Pos52);
 Defer_Pos73 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:532:53>
+--  END <Defer (for 'args') at parser.lkt:527:53>
 if Defer_Pos73 /= No_Token_Index then
    Row_Pos52 := Defer_Pos73;
 else
    Row_Pos52 := No_Token_Index;
    goto Exit_Row52_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'decl_annotation_args') at parser.lkt:532:58>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'decl_annotation_args') at parser.lkt:527:58>
 --  pos=Token_Pos65, res=Token_Res65, nobt=None
 Token_Res65 := Row_Pos52;
 declare
@@ -13951,7 +13951,7 @@ begin
           Token_Pos65 := Row_Pos52 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'decl_annotation_args') at parser.lkt:532:58>
+--  END <Token(<WithText RPar>, ) (root of 'decl_annotation_args') at parser.lkt:527:58>
 if Token_Pos65 /= No_Token_Index then
    Row_Pos52 := Token_Pos65;
 else
@@ -13961,7 +13961,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row52_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'decl_annotation_args') at parser.lkt:532:30>
+--  END <_Row (root of 'decl_annotation_args') at parser.lkt:527:30>
 if Row_Pos52 /= No_Token_Index then
    Transform_Res42 := Allocate_Decl_Annotation_Args (Parser.Mem_Pool);
    Initialize
@@ -13981,13 +13981,13 @@ if Row_Pos52 /= No_Token_Index then
             Transform_Res42.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType DeclAnnotationArgs>) (root of 'decl_annotation_args') at parser.lkt:532:30>
+--  END <Transform(<ASTNodeType DeclAnnotationArgs>) (root of 'decl_annotation_args') at parser.lkt:527:30>
 if Row_Pos52 = No_Token_Index then
    Transform_Res42 := No_Bare_Lkt_Node;
    Row_Pos52 := Pos;
       Parser.Last_Diag := Diag_Mark33;
 end if;
---  END <Opt (root of 'decl_annotation_args') at parser.lkt:532:29>
+--  END <Opt (root of 'decl_annotation_args') at parser.lkt:527:29>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14036,19 +14036,19 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'decl_block') at parser.lkt:297:19>
+--  BEGIN <List (root of 'decl_block') at parser.lkt:286:19>
 --  pos=List_Pos8, res=List_Res8, nobt=None
     List_Pos8 := Pos;
 Lst_Cpos8 := Pos;
 Tmp_List8 := Get_Parse_List (Parser);
 Diag_Mark34 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl') at parser.lkt:297:30>
+--  BEGIN <Defer (for 'decl') at parser.lkt:286:30>
 --  pos=Defer_Pos74, res=Defer_Res74, nobt=None
 Defer_Res74 :=
    Decl_Transform_Parse0 (Parser, Lst_Cpos8);
 Defer_Pos74 := Parser.Current_Pos;
---  END <Defer (for 'decl') at parser.lkt:297:30>
+--  END <Defer (for 'decl') at parser.lkt:286:30>
    exit when Defer_Pos74 = No_Token_Index;
    List_Pos8 := Defer_Pos74;
    Lst_Cpos8 := List_Pos8;
@@ -14093,7 +14093,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List8);
---  END <List (root of 'decl_block') at parser.lkt:297:19>
+--  END <List (root of 'decl_block') at parser.lkt:286:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14142,22 +14142,22 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <DontSkip (root of 'decls') at parser.lkt:296:14>
+--  BEGIN <DontSkip (root of 'decls') at parser.lkt:285:14>
 --  pos=List_Pos9, res=List_Res9, nobt=None
         PP.Dont_Skip.Append (Dontskip_Decls0_Extract_Parse0'Access);
---  BEGIN <List (root of 'decls') at parser.lkt:296:14>
+--  BEGIN <List (root of 'decls') at parser.lkt:285:14>
 --  pos=List_Pos9, res=List_Res9, nobt=None
     List_Pos9 := Pos;
 Lst_Cpos9 := Pos;
 Tmp_List9 := Get_Parse_List (Parser);
 Diag_Mark35 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl') at parser.lkt:296:20>
+--  BEGIN <Defer (for 'decl') at parser.lkt:285:20>
 --  pos=Defer_Pos75, res=Defer_Res75, nobt=None
 Defer_Res75 :=
    Decl_Transform_Parse0 (Parser, Lst_Cpos9);
 Defer_Pos75 := Parser.Current_Pos;
---  END <Defer (for 'decl') at parser.lkt:296:20>
+--  END <Defer (for 'decl') at parser.lkt:285:20>
    exit when Defer_Pos75 = No_Token_Index;
    List_Pos9 := Defer_Pos75;
    Lst_Cpos9 := List_Pos9;
@@ -14202,9 +14202,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List9);
---  END <List (root of 'decls') at parser.lkt:296:14>
+--  END <List (root of 'decls') at parser.lkt:285:14>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'decls') at parser.lkt:296:14>
+--  END <DontSkip (root of 'decls') at parser.lkt:285:14>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14407,12 +14407,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_block0') at parser.lkt:308:9>
+--  BEGIN <_Extract (root of 'dontskip_block0') at parser.lkt:297:9>
 --  pos=Row_Pos54, res=Null_Res5, nobt=None
---  BEGIN <_Row (root of 'dontskip_block0') at parser.lkt:308:9>
+--  BEGIN <_Row (root of 'dontskip_block0') at parser.lkt:297:9>
 --  pos=Row_Pos54, res=None, nobt=None
 Row_Pos54 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_block0') at parser.lkt:314:21>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_block0') at parser.lkt:303:21>
 --  pos=Token_Pos67, res=Token_Res67, nobt=None
 Token_Res67 := Row_Pos54;
 declare
@@ -14435,7 +14435,7 @@ begin
           Token_Pos67 := Row_Pos54 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_block0') at parser.lkt:314:21>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_block0') at parser.lkt:303:21>
 if Token_Pos67 /= No_Token_Index then
    Row_Pos54 := Token_Pos67;
 else
@@ -14455,8 +14455,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row54_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_block0') at parser.lkt:308:9>
---  END <_Extract (root of 'dontskip_block0') at parser.lkt:308:9>
+--  END <_Row (root of 'dontskip_block0') at parser.lkt:297:9>
+--  END <_Extract (root of 'dontskip_block0') at parser.lkt:297:9>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14502,12 +14502,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_decls0') at parser.lkt:296:14>
+--  BEGIN <_Extract (root of 'dontskip_decls0') at parser.lkt:285:14>
 --  pos=Row_Pos55, res=Null_Res6, nobt=None
---  BEGIN <_Row (root of 'dontskip_decls0') at parser.lkt:296:14>
+--  BEGIN <_Row (root of 'dontskip_decls0') at parser.lkt:285:14>
 --  pos=Row_Pos55, res=None, nobt=None
 Row_Pos55 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_decls0') at parser.lkt:296:36>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_decls0') at parser.lkt:285:36>
 --  pos=Token_Pos68, res=Token_Res68, nobt=None
 Token_Res68 := Row_Pos55;
 declare
@@ -14530,7 +14530,7 @@ begin
           Token_Pos68 := Row_Pos55 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_decls0') at parser.lkt:296:36>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_decls0') at parser.lkt:285:36>
 if Token_Pos68 /= No_Token_Index then
    Row_Pos55 := Token_Pos68;
 else
@@ -14550,8 +14550,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row55_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_decls0') at parser.lkt:296:14>
---  END <_Extract (root of 'dontskip_decls0') at parser.lkt:296:14>
+--  END <_Row (root of 'dontskip_decls0') at parser.lkt:285:14>
+--  END <_Extract (root of 'dontskip_decls0') at parser.lkt:285:14>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14597,12 +14597,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:9>
+--  BEGIN <_Extract (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:9>
 --  pos=Row_Pos56, res=Null_Res7, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:9>
+--  BEGIN <_Row (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:9>
 --  pos=Row_Pos56, res=None, nobt=None
 Row_Pos56 := Pos;
---  BEGIN <Token(<WithText Comma>, ) (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:75>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:75>
 --  pos=Token_Pos69, res=Token_Res69, nobt=None
 Token_Res69 := Row_Pos56;
 declare
@@ -14625,7 +14625,7 @@ begin
           Token_Pos69 := Row_Pos56 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:75>
+--  END <Token(<WithText Comma>, ) (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:75>
 if Token_Pos69 /= No_Token_Index then
    Row_Pos56 := Token_Pos69;
 else
@@ -14645,8 +14645,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row56_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:9>
---  END <_Extract (root of 'dontskip_grammar_list_expr0') at parser.lkt:142:9>
+--  END <_Row (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:9>
+--  END <_Extract (root of 'dontskip_grammar_list_expr0') at parser.lkt:136:9>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14692,12 +14692,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:9>
+--  BEGIN <_Extract (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:9>
 --  pos=Row_Pos57, res=Null_Res8, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:9>
+--  BEGIN <_Row (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:9>
 --  pos=Row_Pos57, res=None, nobt=None
 Row_Pos57 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:60>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:60>
 --  pos=Token_Pos70, res=Token_Res70, nobt=None
 Token_Res70 := Row_Pos57;
 declare
@@ -14720,7 +14720,7 @@ begin
           Token_Pos70 := Row_Pos57 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:60>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:60>
 if Token_Pos70 /= No_Token_Index then
    Row_Pos57 := Token_Pos70;
 else
@@ -14740,8 +14740,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row57_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:9>
---  END <_Extract (root of 'dontskip_grammar_list_expr1') at parser.lkt:142:9>
+--  END <_Row (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:9>
+--  END <_Extract (root of 'dontskip_grammar_list_expr1') at parser.lkt:136:9>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14787,12 +14787,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_opt0') at parser.lkt:94:37>
+--  BEGIN <_Extract (root of 'dontskip_grammar_opt0') at parser.lkt:90:37>
 --  pos=Row_Pos58, res=Null_Res9, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_opt0') at parser.lkt:94:37>
+--  BEGIN <_Row (root of 'dontskip_grammar_opt0') at parser.lkt:90:37>
 --  pos=Row_Pos58, res=None, nobt=None
 Row_Pos58 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt0') at parser.lkt:94:67>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt0') at parser.lkt:90:67>
 --  pos=Token_Pos71, res=Token_Res71, nobt=None
 Token_Res71 := Row_Pos58;
 declare
@@ -14815,7 +14815,7 @@ begin
           Token_Pos71 := Row_Pos58 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt0') at parser.lkt:94:67>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt0') at parser.lkt:90:67>
 if Token_Pos71 /= No_Token_Index then
    Row_Pos58 := Token_Pos71;
 else
@@ -14835,8 +14835,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row58_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_opt0') at parser.lkt:94:37>
---  END <_Extract (root of 'dontskip_grammar_opt0') at parser.lkt:94:37>
+--  END <_Row (root of 'dontskip_grammar_opt0') at parser.lkt:90:37>
+--  END <_Extract (root of 'dontskip_grammar_opt0') at parser.lkt:90:37>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14882,12 +14882,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:23>
+--  BEGIN <_Extract (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:23>
 --  pos=Row_Pos59, res=Null_Res10, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:23>
+--  BEGIN <_Row (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:23>
 --  pos=Row_Pos59, res=None, nobt=None
 Row_Pos59 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:53>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:53>
 --  pos=Token_Pos72, res=Token_Res72, nobt=None
 Token_Res72 := Row_Pos59;
 declare
@@ -14910,7 +14910,7 @@ begin
           Token_Pos72 := Row_Pos59 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:53>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:53>
 if Token_Pos72 /= No_Token_Index then
    Row_Pos59 := Token_Pos72;
 else
@@ -14930,8 +14930,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row59_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:23>
---  END <_Extract (root of 'dontskip_grammar_opt_error0') at parser.lkt:99:23>
+--  END <_Row (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:23>
+--  END <_Extract (root of 'dontskip_grammar_opt_error0') at parser.lkt:95:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -14977,12 +14977,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:9>
+--  BEGIN <_Extract (root of 'dontskip_grammar_or_expr0') at parser.lkt:106:9>
 --  pos=Row_Pos60, res=Null_Res11, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:9>
+--  BEGIN <_Row (root of 'dontskip_grammar_or_expr0') at parser.lkt:106:9>
 --  pos=Row_Pos60, res=None, nobt=None
 Row_Pos60 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_or_expr0') at parser.lkt:112:21>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:21>
 --  pos=Token_Pos73, res=Token_Res73, nobt=None
 Token_Res73 := Row_Pos60;
 declare
@@ -15005,7 +15005,7 @@ begin
           Token_Pos73 := Row_Pos60 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_or_expr0') at parser.lkt:112:21>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:21>
 if Token_Pos73 /= No_Token_Index then
    Row_Pos60 := Token_Pos73;
 else
@@ -15025,8 +15025,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row60_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:9>
---  END <_Extract (root of 'dontskip_grammar_or_expr0') at parser.lkt:110:9>
+--  END <_Row (root of 'dontskip_grammar_or_expr0') at parser.lkt:106:9>
+--  END <_Extract (root of 'dontskip_grammar_or_expr0') at parser.lkt:106:9>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15072,12 +15072,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:13>
+--  BEGIN <_Extract (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:13>
 --  pos=Row_Pos61, res=Null_Res12, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:13>
+--  BEGIN <_Row (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:13>
 --  pos=Row_Pos61, res=None, nobt=None
 Row_Pos61 := Pos;
---  BEGIN <Token(<WithText Pipe>, ) (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:43>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:43>
 --  pos=Token_Pos74, res=Token_Res74, nobt=None
 Token_Res74 := Row_Pos61;
 declare
@@ -15100,7 +15100,7 @@ begin
           Token_Pos74 := Row_Pos61 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:43>
+--  END <Token(<WithText Pipe>, ) (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:43>
 if Token_Pos74 /= No_Token_Index then
    Row_Pos61 := Token_Pos74;
 else
@@ -15120,8 +15120,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row61_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:13>
---  END <_Extract (root of 'dontskip_grammar_or_expr1') at parser.lkt:111:13>
+--  END <_Row (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:13>
+--  END <_Extract (root of 'dontskip_grammar_or_expr1') at parser.lkt:107:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15167,12 +15167,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_grammar_pick0') at parser.lkt:90:33>
+--  BEGIN <_Extract (root of 'dontskip_grammar_pick0') at parser.lkt:86:33>
 --  pos=Row_Pos62, res=Null_Res13, nobt=None
---  BEGIN <_Row (root of 'dontskip_grammar_pick0') at parser.lkt:90:33>
+--  BEGIN <_Row (root of 'dontskip_grammar_pick0') at parser.lkt:86:33>
 --  pos=Row_Pos62, res=None, nobt=None
 Row_Pos62 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_pick0') at parser.lkt:90:63>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_grammar_pick0') at parser.lkt:86:63>
 --  pos=Token_Pos75, res=Token_Res75, nobt=None
 Token_Res75 := Row_Pos62;
 declare
@@ -15195,7 +15195,7 @@ begin
           Token_Pos75 := Row_Pos62 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_pick0') at parser.lkt:90:63>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_grammar_pick0') at parser.lkt:86:63>
 if Token_Pos75 /= No_Token_Index then
    Row_Pos62 := Token_Pos75;
 else
@@ -15215,8 +15215,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row62_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_grammar_pick0') at parser.lkt:90:33>
---  END <_Extract (root of 'dontskip_grammar_pick0') at parser.lkt:90:33>
+--  END <_Row (root of 'dontskip_grammar_pick0') at parser.lkt:86:33>
+--  END <_Extract (root of 'dontskip_grammar_pick0') at parser.lkt:86:33>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15262,12 +15262,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:39>
+--  BEGIN <_Extract (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:39>
 --  pos=Row_Pos63, res=Null_Res14, nobt=None
---  BEGIN <_Row (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:39>
+--  BEGIN <_Row (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:39>
 --  pos=Row_Pos63, res=None, nobt=None
 Row_Pos63 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:71>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:71>
 --  pos=Token_Pos76, res=Token_Res76, nobt=None
 Token_Res76 := Row_Pos63;
 declare
@@ -15290,7 +15290,7 @@ begin
           Token_Pos76 := Row_Pos63 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:71>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:71>
 if Token_Pos76 /= No_Token_Index then
    Row_Pos63 := Token_Pos76;
 else
@@ -15310,8 +15310,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row63_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:39>
---  END <_Extract (root of 'dontskip_lexer_case_rule0') at parser.lkt:43:39>
+--  END <_Row (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:39>
+--  END <_Extract (root of 'dontskip_lexer_case_rule0') at parser.lkt:41:39>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15357,12 +15357,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_lexer_decl0') at parser.lkt:37:9>
+--  BEGIN <_Extract (root of 'dontskip_lexer_decl0') at parser.lkt:35:9>
 --  pos=Row_Pos64, res=Null_Res15, nobt=None
---  BEGIN <_Row (root of 'dontskip_lexer_decl0') at parser.lkt:37:9>
+--  BEGIN <_Row (root of 'dontskip_lexer_decl0') at parser.lkt:35:9>
 --  pos=Row_Pos64, res=None, nobt=None
 Row_Pos64 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_decl0') at parser.lkt:37:53>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_decl0') at parser.lkt:35:53>
 --  pos=Token_Pos77, res=Token_Res77, nobt=None
 Token_Res77 := Row_Pos64;
 declare
@@ -15385,7 +15385,7 @@ begin
           Token_Pos77 := Row_Pos64 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_decl0') at parser.lkt:37:53>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_decl0') at parser.lkt:35:53>
 if Token_Pos77 /= No_Token_Index then
    Row_Pos64 := Token_Pos77;
 else
@@ -15405,8 +15405,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row64_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_lexer_decl0') at parser.lkt:37:9>
---  END <_Extract (root of 'dontskip_lexer_decl0') at parser.lkt:37:9>
+--  END <_Row (root of 'dontskip_lexer_decl0') at parser.lkt:35:9>
+--  END <_Extract (root of 'dontskip_lexer_decl0') at parser.lkt:35:9>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15452,12 +15452,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:44>
+--  BEGIN <_Extract (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:44>
 --  pos=Row_Pos65, res=Null_Res16, nobt=None
---  BEGIN <_Row (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:44>
+--  BEGIN <_Row (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:44>
 --  pos=Row_Pos65, res=None, nobt=None
 Row_Pos65 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:66>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:66>
 --  pos=Token_Pos78, res=Token_Res78, nobt=None
 Token_Res78 := Row_Pos65;
 declare
@@ -15480,7 +15480,7 @@ begin
           Token_Pos78 := Row_Pos65 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:66>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:66>
 if Token_Pos78 /= No_Token_Index then
    Row_Pos65 := Token_Pos78;
 else
@@ -15500,8 +15500,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row65_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:44>
---  END <_Extract (root of 'dontskip_lexer_family_decl0') at parser.lkt:267:44>
+--  END <_Row (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:44>
+--  END <_Extract (root of 'dontskip_lexer_family_decl0') at parser.lkt:254:44>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15547,12 +15547,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_parse_node_expr0') at parser.lkt:129:9>
+--  BEGIN <_Extract (root of 'dontskip_parse_node_expr0') at parser.lkt:124:24>
 --  pos=Row_Pos66, res=Null_Res17, nobt=None
---  BEGIN <_Row (root of 'dontskip_parse_node_expr0') at parser.lkt:129:9>
+--  BEGIN <_Row (root of 'dontskip_parse_node_expr0') at parser.lkt:124:24>
 --  pos=Row_Pos66, res=None, nobt=None
 Row_Pos66 := Pos;
---  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_parse_node_expr0') at parser.lkt:129:39>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'dontskip_parse_node_expr0') at parser.lkt:124:54>
 --  pos=Token_Pos79, res=Token_Res79, nobt=None
 Token_Res79 := Row_Pos66;
 declare
@@ -15575,7 +15575,7 @@ begin
           Token_Pos79 := Row_Pos66 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'dontskip_parse_node_expr0') at parser.lkt:129:39>
+--  END <Token(<WithText RPar>, ) (root of 'dontskip_parse_node_expr0') at parser.lkt:124:54>
 if Token_Pos79 /= No_Token_Index then
    Row_Pos66 := Token_Pos79;
 else
@@ -15595,8 +15595,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row66_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_parse_node_expr0') at parser.lkt:129:9>
---  END <_Extract (root of 'dontskip_parse_node_expr0') at parser.lkt:129:9>
+--  END <_Row (root of 'dontskip_parse_node_expr0') at parser.lkt:124:24>
+--  END <_Extract (root of 'dontskip_parse_node_expr0') at parser.lkt:124:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15642,12 +15642,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_type_decl0') at parser.lkt:159:13>
+--  BEGIN <_Extract (root of 'dontskip_type_decl0') at parser.lkt:153:13>
 --  pos=Row_Pos67, res=Null_Res18, nobt=None
---  BEGIN <_Row (root of 'dontskip_type_decl0') at parser.lkt:159:13>
+--  BEGIN <_Row (root of 'dontskip_type_decl0') at parser.lkt:153:13>
 --  pos=Row_Pos67, res=None, nobt=None
 Row_Pos67 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl0') at parser.lkt:159:34>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl0') at parser.lkt:153:34>
 --  pos=Token_Pos80, res=Token_Res80, nobt=None
 Token_Res80 := Row_Pos67;
 declare
@@ -15670,7 +15670,7 @@ begin
           Token_Pos80 := Row_Pos67 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl0') at parser.lkt:159:34>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl0') at parser.lkt:153:34>
 if Token_Pos80 /= No_Token_Index then
    Row_Pos67 := Token_Pos80;
 else
@@ -15690,8 +15690,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row67_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_type_decl0') at parser.lkt:159:13>
---  END <_Extract (root of 'dontskip_type_decl0') at parser.lkt:159:13>
+--  END <_Row (root of 'dontskip_type_decl0') at parser.lkt:153:13>
+--  END <_Extract (root of 'dontskip_type_decl0') at parser.lkt:153:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15737,12 +15737,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_type_decl1') at parser.lkt:180:13>
+--  BEGIN <_Extract (root of 'dontskip_type_decl1') at parser.lkt:174:13>
 --  pos=Row_Pos68, res=Null_Res19, nobt=None
---  BEGIN <_Row (root of 'dontskip_type_decl1') at parser.lkt:180:13>
+--  BEGIN <_Row (root of 'dontskip_type_decl1') at parser.lkt:174:13>
 --  pos=Row_Pos68, res=None, nobt=None
 Row_Pos68 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl1') at parser.lkt:180:34>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl1') at parser.lkt:174:34>
 --  pos=Token_Pos81, res=Token_Res81, nobt=None
 Token_Res81 := Row_Pos68;
 declare
@@ -15765,7 +15765,7 @@ begin
           Token_Pos81 := Row_Pos68 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl1') at parser.lkt:180:34>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl1') at parser.lkt:174:34>
 if Token_Pos81 /= No_Token_Index then
    Row_Pos68 := Token_Pos81;
 else
@@ -15785,8 +15785,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row68_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_type_decl1') at parser.lkt:180:13>
---  END <_Extract (root of 'dontskip_type_decl1') at parser.lkt:180:13>
+--  END <_Row (root of 'dontskip_type_decl1') at parser.lkt:174:13>
+--  END <_Extract (root of 'dontskip_type_decl1') at parser.lkt:174:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15832,12 +15832,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_type_decl2') at parser.lkt:190:13>
+--  BEGIN <_Extract (root of 'dontskip_type_decl2') at parser.lkt:184:13>
 --  pos=Row_Pos69, res=Null_Res20, nobt=None
---  BEGIN <_Row (root of 'dontskip_type_decl2') at parser.lkt:190:13>
+--  BEGIN <_Row (root of 'dontskip_type_decl2') at parser.lkt:184:13>
 --  pos=Row_Pos69, res=None, nobt=None
 Row_Pos69 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl2') at parser.lkt:190:34>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl2') at parser.lkt:184:34>
 --  pos=Token_Pos82, res=Token_Res82, nobt=None
 Token_Res82 := Row_Pos69;
 declare
@@ -15860,7 +15860,7 @@ begin
           Token_Pos82 := Row_Pos69 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl2') at parser.lkt:190:34>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl2') at parser.lkt:184:34>
 if Token_Pos82 /= No_Token_Index then
    Row_Pos69 := Token_Pos82;
 else
@@ -15880,8 +15880,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row69_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_type_decl2') at parser.lkt:190:13>
---  END <_Extract (root of 'dontskip_type_decl2') at parser.lkt:190:13>
+--  END <_Row (root of 'dontskip_type_decl2') at parser.lkt:184:13>
+--  END <_Extract (root of 'dontskip_type_decl2') at parser.lkt:184:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -15927,12 +15927,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_type_decl3') at parser.lkt:201:13>
+--  BEGIN <_Extract (root of 'dontskip_type_decl3') at parser.lkt:195:13>
 --  pos=Row_Pos70, res=Null_Res21, nobt=None
---  BEGIN <_Row (root of 'dontskip_type_decl3') at parser.lkt:201:13>
+--  BEGIN <_Row (root of 'dontskip_type_decl3') at parser.lkt:195:13>
 --  pos=Row_Pos70, res=None, nobt=None
 Row_Pos70 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl3') at parser.lkt:201:34>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl3') at parser.lkt:195:34>
 --  pos=Token_Pos83, res=Token_Res83, nobt=None
 Token_Res83 := Row_Pos70;
 declare
@@ -15955,7 +15955,7 @@ begin
           Token_Pos83 := Row_Pos70 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl3') at parser.lkt:201:34>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl3') at parser.lkt:195:34>
 if Token_Pos83 /= No_Token_Index then
    Row_Pos70 := Token_Pos83;
 else
@@ -15975,8 +15975,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row70_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_type_decl3') at parser.lkt:201:13>
---  END <_Extract (root of 'dontskip_type_decl3') at parser.lkt:201:13>
+--  END <_Row (root of 'dontskip_type_decl3') at parser.lkt:195:13>
+--  END <_Extract (root of 'dontskip_type_decl3') at parser.lkt:195:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16022,12 +16022,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <_Extract (root of 'dontskip_type_decl4') at parser.lkt:210:13>
+--  BEGIN <_Extract (root of 'dontskip_type_decl4') at parser.lkt:204:13>
 --  pos=Row_Pos71, res=Null_Res22, nobt=None
---  BEGIN <_Row (root of 'dontskip_type_decl4') at parser.lkt:210:13>
+--  BEGIN <_Row (root of 'dontskip_type_decl4') at parser.lkt:204:13>
 --  pos=Row_Pos71, res=None, nobt=None
 Row_Pos71 := Pos;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl4') at parser.lkt:210:34>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl4') at parser.lkt:204:34>
 --  pos=Token_Pos84, res=Token_Res84, nobt=None
 Token_Res84 := Row_Pos71;
 declare
@@ -16050,7 +16050,7 @@ begin
           Token_Pos84 := Row_Pos71 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl4') at parser.lkt:210:34>
+--  END <Token(<WithText RBrace>, ) (root of 'dontskip_type_decl4') at parser.lkt:204:34>
 if Token_Pos84 /= No_Token_Index then
    Row_Pos71 := Token_Pos84;
 else
@@ -16070,8 +16070,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row71_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dontskip_type_decl4') at parser.lkt:210:13>
---  END <_Extract (root of 'dontskip_type_decl4') at parser.lkt:210:13>
+--  END <_Row (root of 'dontskip_type_decl4') at parser.lkt:204:13>
+--  END <_Extract (root of 'dontskip_type_decl4') at parser.lkt:204:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16123,12 +16123,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType DynVarDecl>) (root of 'dynvar_decl') at parser.lkt:299:20>
+--  BEGIN <Transform(<ASTNodeType DynVarDecl>) (root of 'dynvar_decl') at parser.lkt:288:20>
 --  pos=Row_Pos72, res=Transform_Res44, nobt=None
---  BEGIN <_Row (root of 'dynvar_decl') at parser.lkt:299:20>
+--  BEGIN <_Row (root of 'dynvar_decl') at parser.lkt:288:20>
 --  pos=Row_Pos72, res=None, nobt=None
 Row_Pos72 := Pos;
---  BEGIN <Token(<WithText DynVarKw>, ) (root of 'dynvar_decl') at parser.lkt:299:31>
+--  BEGIN <Token(<WithText DynVarKw>, ) (root of 'dynvar_decl') at parser.lkt:288:31>
 --  pos=Token_Pos85, res=Token_Res85, nobt=None
 Token_Res85 := Row_Pos72;
 declare
@@ -16151,26 +16151,26 @@ begin
           Token_Pos85 := Row_Pos72 + 1;
    end if;
 end;
---  END <Token(<WithText DynVarKw>, ) (root of 'dynvar_decl') at parser.lkt:299:31>
+--  END <Token(<WithText DynVarKw>, ) (root of 'dynvar_decl') at parser.lkt:288:31>
 if Token_Pos85 /= No_Token_Index then
    Row_Pos72 := Token_Pos85;
 else
    Row_Pos72 := No_Token_Index;
    goto Exit_Row72_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:299:40>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:288:40>
 --  pos=Defer_Pos77, res=Defer_Res77, nobt=None
 Defer_Res77 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos72);
 Defer_Pos77 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:299:40>
+--  END <Defer (for 'def_id') at parser.lkt:288:40>
 if Defer_Pos77 /= No_Token_Index then
    Row_Pos72 := Defer_Pos77;
 else
    Row_Pos72 := No_Token_Index;
    goto Exit_Row72_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'dynvar_decl') at parser.lkt:299:47>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'dynvar_decl') at parser.lkt:288:47>
 --  pos=Token_Pos86, res=Token_Res86, nobt=None
 Token_Res86 := Row_Pos72;
 declare
@@ -16193,19 +16193,19 @@ begin
           Token_Pos86 := Row_Pos72 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'dynvar_decl') at parser.lkt:299:47>
+--  END <Token(<WithText Colon>, ) (root of 'dynvar_decl') at parser.lkt:288:47>
 if Token_Pos86 /= No_Token_Index then
    Row_Pos72 := Token_Pos86;
 else
    Row_Pos72 := No_Token_Index;
    goto Exit_Row72_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:299:51>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:288:51>
 --  pos=Defer_Pos78, res=Defer_Res78, nobt=None
 Defer_Res78 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos72);
 Defer_Pos78 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:299:51>
+--  END <Defer (for 'type_ref') at parser.lkt:288:51>
 if Defer_Pos78 /= No_Token_Index then
    Row_Pos72 := Defer_Pos78;
 else
@@ -16215,7 +16215,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row72_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'dynvar_decl') at parser.lkt:299:20>
+--  END <_Row (root of 'dynvar_decl') at parser.lkt:288:20>
 if Row_Pos72 /= No_Token_Index then
    Transform_Res44 := Allocate_Dyn_Var_Decl (Parser.Mem_Pool);
    Initialize
@@ -16241,7 +16241,7 @@ if Row_Pos72 /= No_Token_Index then
             Transform_Res44.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType DynVarDecl>) (root of 'dynvar_decl') at parser.lkt:299:20>
+--  END <Transform(<ASTNodeType DynVarDecl>) (root of 'dynvar_decl') at parser.lkt:288:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16293,32 +16293,32 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType EllipsisPattern>) (root of 'ellipsis_pattern') at parser.lkt:370:25>
+--  BEGIN <Transform(<ASTNodeType EllipsisPattern>) (root of 'ellipsis_pattern') at parser.lkt:359:25>
 --  pos=Row_Pos73, res=Transform_Res45, nobt=None
---  BEGIN <_Row (root of 'ellipsis_pattern') at parser.lkt:370:25>
+--  BEGIN <_Row (root of 'ellipsis_pattern') at parser.lkt:359:25>
 --  pos=Row_Pos73, res=None, nobt=None
 Row_Pos73 := Pos;
---  BEGIN <Opt (root of 'ellipsis_pattern') at parser.lkt:370:41>
+--  BEGIN <Opt (root of 'ellipsis_pattern') at parser.lkt:359:41>
 --  pos=Row_Pos74, res=Defer_Res79, nobt=None
 Diag_Mark37 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'ellipsis_pattern') at parser.lkt:370:42>
+--  BEGIN <_Extract (root of 'ellipsis_pattern') at parser.lkt:359:42>
 --  pos=Row_Pos74, res=Defer_Res79, nobt=None
---  BEGIN <_Row (root of 'ellipsis_pattern') at parser.lkt:370:42>
+--  BEGIN <_Row (root of 'ellipsis_pattern') at parser.lkt:359:42>
 --  pos=Row_Pos74, res=None, nobt=None
 Row_Pos74 := Row_Pos73;
---  BEGIN <Defer (for 'pattern_binding') at parser.lkt:370:47>
+--  BEGIN <Defer (for 'pattern_binding') at parser.lkt:359:47>
 --  pos=Defer_Pos79, res=Defer_Res79, nobt=None
 Defer_Res79 :=
    Pattern_Binding_Transform_Parse0 (Parser, Row_Pos74);
 Defer_Pos79 := Parser.Current_Pos;
---  END <Defer (for 'pattern_binding') at parser.lkt:370:47>
+--  END <Defer (for 'pattern_binding') at parser.lkt:359:47>
 if Defer_Pos79 /= No_Token_Index then
    Row_Pos74 := Defer_Pos79;
 else
    Row_Pos74 := No_Token_Index;
    goto Exit_Row74_0;
 end if;
---  BEGIN <Token(<WithText At>, ) (root of 'ellipsis_pattern') at parser.lkt:370:63>
+--  BEGIN <Token(<WithText At>, ) (root of 'ellipsis_pattern') at parser.lkt:359:63>
 --  pos=Token_Pos87, res=Token_Res87, nobt=None
 Token_Res87 := Row_Pos74;
 declare
@@ -16341,7 +16341,7 @@ begin
           Token_Pos87 := Row_Pos74 + 1;
    end if;
 end;
---  END <Token(<WithText At>, ) (root of 'ellipsis_pattern') at parser.lkt:370:63>
+--  END <Token(<WithText At>, ) (root of 'ellipsis_pattern') at parser.lkt:359:63>
 if Token_Pos87 /= No_Token_Index then
    Row_Pos74 := Token_Pos87;
 else
@@ -16351,21 +16351,21 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row74_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'ellipsis_pattern') at parser.lkt:370:42>
---  END <_Extract (root of 'ellipsis_pattern') at parser.lkt:370:42>
+--  END <_Row (root of 'ellipsis_pattern') at parser.lkt:359:42>
+--  END <_Extract (root of 'ellipsis_pattern') at parser.lkt:359:42>
 if Row_Pos74 = No_Token_Index then
    Defer_Res79 := No_Bare_Lkt_Node;
    Row_Pos74 := Row_Pos73;
       Parser.Last_Diag := Diag_Mark37;
 end if;
---  END <Opt (root of 'ellipsis_pattern') at parser.lkt:370:41>
+--  END <Opt (root of 'ellipsis_pattern') at parser.lkt:359:41>
 if Row_Pos74 /= No_Token_Index then
    Row_Pos73 := Row_Pos74;
 else
    Row_Pos73 := No_Token_Index;
    goto Exit_Row73_0;
 end if;
---  BEGIN <Token(<WithText Ellipsis>, ) (root of 'ellipsis_pattern') at parser.lkt:370:68>
+--  BEGIN <Token(<WithText Ellipsis>, ) (root of 'ellipsis_pattern') at parser.lkt:359:68>
 --  pos=Token_Pos88, res=Token_Res88, nobt=None
 Token_Res88 := Row_Pos73;
 declare
@@ -16388,7 +16388,7 @@ begin
           Token_Pos88 := Row_Pos73 + 1;
    end if;
 end;
---  END <Token(<WithText Ellipsis>, ) (root of 'ellipsis_pattern') at parser.lkt:370:68>
+--  END <Token(<WithText Ellipsis>, ) (root of 'ellipsis_pattern') at parser.lkt:359:68>
 if Token_Pos88 /= No_Token_Index then
    Row_Pos73 := Token_Pos88;
 else
@@ -16398,7 +16398,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row73_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'ellipsis_pattern') at parser.lkt:370:25>
+--  END <_Row (root of 'ellipsis_pattern') at parser.lkt:359:25>
 if Row_Pos73 /= No_Token_Index then
    Transform_Res45 := Allocate_Ellipsis_Pattern (Parser.Mem_Pool);
    Initialize
@@ -16418,7 +16418,7 @@ if Row_Pos73 /= No_Token_Index then
             Transform_Res45.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType EllipsisPattern>) (root of 'ellipsis_pattern') at parser.lkt:370:25>
+--  END <Transform(<ASTNodeType EllipsisPattern>) (root of 'ellipsis_pattern') at parser.lkt:359:25>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16464,17 +16464,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType EnumLitDecl>) (root of 'enum_lit_decl') at parser.lkt:238:22>
+--  BEGIN <Transform(<ASTNodeType EnumLitDecl>) (root of 'enum_lit_decl') at parser.lkt:229:22>
 --  pos=Row_Pos75, res=Transform_Res46, nobt=None
---  BEGIN <_Row (root of 'enum_lit_decl') at parser.lkt:238:22>
+--  BEGIN <_Row (root of 'enum_lit_decl') at parser.lkt:229:22>
 --  pos=Row_Pos75, res=None, nobt=None
 Row_Pos75 := Pos;
---  BEGIN <Defer (for 'def_id') at parser.lkt:238:34>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:229:34>
 --  pos=Defer_Pos80, res=Defer_Res80, nobt=None
 Defer_Res80 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos75);
 Defer_Pos80 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:238:34>
+--  END <Defer (for 'def_id') at parser.lkt:229:34>
 if Defer_Pos80 /= No_Token_Index then
    Row_Pos75 := Defer_Pos80;
 else
@@ -16484,7 +16484,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row75_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'enum_lit_decl') at parser.lkt:238:22>
+--  END <_Row (root of 'enum_lit_decl') at parser.lkt:229:22>
 if Row_Pos75 /= No_Token_Index then
    Transform_Res46 := Allocate_Enum_Lit_Decl (Parser.Mem_Pool);
    Initialize
@@ -16504,7 +16504,7 @@ if Row_Pos75 /= No_Token_Index then
             Transform_Res46.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType EnumLitDecl>) (root of 'enum_lit_decl') at parser.lkt:238:22>
+--  END <Transform(<ASTNodeType EnumLitDecl>) (root of 'enum_lit_decl') at parser.lkt:229:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16558,17 +16558,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'env_spec_action') at parser.lkt:301:24>
+--  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'env_spec_action') at parser.lkt:290:24>
 --  pos=Row_Pos76, res=Transform_Res48, nobt=None
---  BEGIN <_Row (root of 'env_spec_action') at parser.lkt:301:24>
+--  BEGIN <_Row (root of 'env_spec_action') at parser.lkt:290:24>
 --  pos=Row_Pos76, res=None, nobt=None
 Row_Pos76 := Pos;
---  BEGIN <Transform(<ASTNodeType RefId>) (root of 'env_spec_action') at parser.lkt:301:33>
+--  BEGIN <Transform(<ASTNodeType RefId>) (root of 'env_spec_action') at parser.lkt:290:33>
 --  pos=Row_Pos77, res=Transform_Res47, nobt=None
---  BEGIN <_Row (root of 'env_spec_action') at parser.lkt:301:33>
+--  BEGIN <_Row (root of 'env_spec_action') at parser.lkt:290:33>
 --  pos=Row_Pos77, res=None, nobt=None
 Row_Pos77 := Row_Pos76;
---  BEGIN <Token(<WithSymbol Identifier>, ) (root of 'env_spec_action') at parser.lkt:301:39>
+--  BEGIN <Token(<WithSymbol Identifier>, ) (root of 'env_spec_action') at parser.lkt:290:39>
 --  pos=Token_Pos89, res=Token_Res89, nobt=None
 Token_Res89 := Row_Pos77;
 declare
@@ -16591,7 +16591,7 @@ begin
           Token_Pos89 := Row_Pos77 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, ) (root of 'env_spec_action') at parser.lkt:301:39>
+--  END <Token(<WithSymbol Identifier>, ) (root of 'env_spec_action') at parser.lkt:290:39>
 if Token_Pos89 /= No_Token_Index then
    Row_Pos77 := Token_Pos89;
 else
@@ -16601,7 +16601,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row77_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'env_spec_action') at parser.lkt:301:33>
+--  END <_Row (root of 'env_spec_action') at parser.lkt:290:33>
 if Row_Pos77 /= No_Token_Index then
    Transform_Res47 := Allocate_Ref_Id (Parser.Mem_Pool);
    Initialize
@@ -16615,14 +16615,14 @@ if Row_Pos77 /= No_Token_Index then
       Initialize_Fields_For_Ref_Id
         (Self => Transform_Res47);
 end if;
---  END <Transform(<ASTNodeType RefId>) (root of 'env_spec_action') at parser.lkt:301:33>
+--  END <Transform(<ASTNodeType RefId>) (root of 'env_spec_action') at parser.lkt:290:33>
 if Row_Pos77 /= No_Token_Index then
    Row_Pos76 := Row_Pos77;
 else
    Row_Pos76 := No_Token_Index;
    goto Exit_Row76_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'env_spec_action') at parser.lkt:301:52>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'env_spec_action') at parser.lkt:290:52>
 --  pos=Token_Pos90, res=Token_Res90, nobt=None
 Token_Res90 := Row_Pos76;
 declare
@@ -16645,26 +16645,26 @@ begin
           Token_Pos90 := Row_Pos76 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'env_spec_action') at parser.lkt:301:52>
+--  END <Token(<WithText LPar>, ) (root of 'env_spec_action') at parser.lkt:290:52>
 if Token_Pos90 /= No_Token_Index then
    Row_Pos76 := Token_Pos90;
 else
    Row_Pos76 := No_Token_Index;
    goto Exit_Row76_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:301:56>
+--  BEGIN <Defer (for 'args') at parser.lkt:290:56>
 --  pos=Defer_Pos81, res=Defer_Res81, nobt=None
 Defer_Res81 :=
    Args_List_Parse0 (Parser, Row_Pos76);
 Defer_Pos81 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:301:56>
+--  END <Defer (for 'args') at parser.lkt:290:56>
 if Defer_Pos81 /= No_Token_Index then
    Row_Pos76 := Defer_Pos81;
 else
    Row_Pos76 := No_Token_Index;
    goto Exit_Row76_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'env_spec_action') at parser.lkt:301:61>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'env_spec_action') at parser.lkt:290:61>
 --  pos=Token_Pos91, res=Token_Res91, nobt=None
 Token_Res91 := Row_Pos76;
 declare
@@ -16687,7 +16687,7 @@ begin
           Token_Pos91 := Row_Pos76 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'env_spec_action') at parser.lkt:301:61>
+--  END <Token(<WithText RPar>, ) (root of 'env_spec_action') at parser.lkt:290:61>
 if Token_Pos91 /= No_Token_Index then
    Row_Pos76 := Token_Pos91;
 else
@@ -16697,7 +16697,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row76_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'env_spec_action') at parser.lkt:301:24>
+--  END <_Row (root of 'env_spec_action') at parser.lkt:290:24>
 if Row_Pos76 /= No_Token_Index then
    Transform_Res48 := Allocate_Call_Expr (Parser.Mem_Pool);
    Initialize
@@ -16723,7 +16723,7 @@ if Row_Pos76 /= No_Token_Index then
             Transform_Res48.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType CallExpr>) (root of 'env_spec_action') at parser.lkt:301:24>
+--  END <Transform(<ASTNodeType CallExpr>) (root of 'env_spec_action') at parser.lkt:290:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -16782,17 +16782,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType EnvSpecDecl>) (root of 'env_spec_decl') at parser.lkt:302:22>
+--  BEGIN <Transform(<ASTNodeType EnvSpecDecl>) (root of 'env_spec_decl') at parser.lkt:291:22>
 --  pos=Row_Pos78, res=Transform_Res50, nobt=None
---  BEGIN <_Row (root of 'env_spec_decl') at parser.lkt:302:22>
+--  BEGIN <_Row (root of 'env_spec_decl') at parser.lkt:291:22>
 --  pos=Row_Pos78, res=None, nobt=None
 Row_Pos78 := Pos;
---  BEGIN <Transform(<ASTNodeType DefId>) (root of 'env_spec_decl') at parser.lkt:303:9>
+--  BEGIN <Transform(<ASTNodeType DefId>) (root of 'env_spec_decl') at parser.lkt:292:9>
 --  pos=Row_Pos79, res=Transform_Res49, nobt=None
---  BEGIN <_Row (root of 'env_spec_decl') at parser.lkt:303:9>
+--  BEGIN <_Row (root of 'env_spec_decl') at parser.lkt:292:9>
 --  pos=Row_Pos79, res=None, nobt=None
 Row_Pos79 := Row_Pos78;
---  BEGIN <Token(<WithSymbol Identifier>, env_spec) (root of 'env_spec_decl') at parser.lkt:303:15>
+--  BEGIN <Token(<WithSymbol Identifier>, env_spec) (root of 'env_spec_decl') at parser.lkt:292:15>
 --  pos=Token_Pos92, res=Token_Res92, nobt=None
 Token_Res92 := Row_Pos79;
 declare
@@ -16818,7 +16818,7 @@ begin
           Token_Pos92 := Row_Pos79 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, env_spec) (root of 'env_spec_decl') at parser.lkt:303:15>
+--  END <Token(<WithSymbol Identifier>, env_spec) (root of 'env_spec_decl') at parser.lkt:292:15>
 if Token_Pos92 /= No_Token_Index then
    Row_Pos79 := Token_Pos92;
 else
@@ -16828,7 +16828,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row79_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'env_spec_decl') at parser.lkt:303:9>
+--  END <_Row (root of 'env_spec_decl') at parser.lkt:292:9>
 if Row_Pos79 /= No_Token_Index then
    Transform_Res49 := Allocate_Def_Id (Parser.Mem_Pool);
    Initialize
@@ -16842,14 +16842,14 @@ if Row_Pos79 /= No_Token_Index then
       Initialize_Fields_For_Def_Id
         (Self => Transform_Res49);
 end if;
---  END <Transform(<ASTNodeType DefId>) (root of 'env_spec_decl') at parser.lkt:303:9>
+--  END <Transform(<ASTNodeType DefId>) (root of 'env_spec_decl') at parser.lkt:292:9>
 if Row_Pos79 /= No_Token_Index then
    Row_Pos78 := Row_Pos79;
 else
    Row_Pos78 := No_Token_Index;
    goto Exit_Row78_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'env_spec_decl') at parser.lkt:303:40>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'env_spec_decl') at parser.lkt:292:40>
 --  pos=Token_Pos93, res=Token_Res93, nobt=None
 Token_Res93 := Row_Pos78;
 declare
@@ -16872,26 +16872,26 @@ begin
           Token_Pos93 := Row_Pos78 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'env_spec_decl') at parser.lkt:303:40>
+--  END <Token(<WithText LBrace>, ) (root of 'env_spec_decl') at parser.lkt:292:40>
 if Token_Pos93 /= No_Token_Index then
    Row_Pos78 := Token_Pos93;
 else
    Row_Pos78 := No_Token_Index;
    goto Exit_Row78_0;
 end if;
---  BEGIN <List (root of 'env_spec_decl') at parser.lkt:303:44>
+--  BEGIN <List (root of 'env_spec_decl') at parser.lkt:292:44>
 --  pos=List_Pos10, res=List_Res10, nobt=None
     List_Pos10 := Row_Pos78;
 Lst_Cpos10 := Row_Pos78;
 Tmp_List10 := Get_Parse_List (Parser);
 Diag_Mark38 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'env_spec_action') at parser.lkt:303:50>
+--  BEGIN <Defer (for 'env_spec_action') at parser.lkt:292:50>
 --  pos=Defer_Pos82, res=Defer_Res82, nobt=None
 Defer_Res82 :=
    Env_Spec_Action_Transform_Parse1 (Parser, Lst_Cpos10);
 Defer_Pos82 := Parser.Current_Pos;
---  END <Defer (for 'env_spec_action') at parser.lkt:303:50>
+--  END <Defer (for 'env_spec_action') at parser.lkt:292:50>
    exit when Defer_Pos82 = No_Token_Index;
    List_Pos10 := Defer_Pos82;
    Lst_Cpos10 := List_Pos10;
@@ -16936,14 +16936,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List10);
---  END <List (root of 'env_spec_decl') at parser.lkt:303:44>
+--  END <List (root of 'env_spec_decl') at parser.lkt:292:44>
 if List_Pos10 /= No_Token_Index then
    Row_Pos78 := List_Pos10;
 else
    Row_Pos78 := No_Token_Index;
    goto Exit_Row78_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'env_spec_decl') at parser.lkt:303:67>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'env_spec_decl') at parser.lkt:292:67>
 --  pos=Token_Pos94, res=Token_Res94, nobt=None
 Token_Res94 := Row_Pos78;
 declare
@@ -16966,7 +16966,7 @@ begin
           Token_Pos94 := Row_Pos78 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'env_spec_decl') at parser.lkt:303:67>
+--  END <Token(<WithText RBrace>, ) (root of 'env_spec_decl') at parser.lkt:292:67>
 if Token_Pos94 /= No_Token_Index then
    Row_Pos78 := Token_Pos94;
 else
@@ -16976,7 +16976,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row78_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'env_spec_decl') at parser.lkt:302:22>
+--  END <_Row (root of 'env_spec_decl') at parser.lkt:291:22>
 if Row_Pos78 /= No_Token_Index then
    Transform_Res50 := Allocate_Env_Spec_Decl (Parser.Mem_Pool);
    Initialize
@@ -17002,7 +17002,7 @@ if Row_Pos78 /= No_Token_Index then
             Transform_Res50.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType EnvSpecDecl>) (root of 'env_spec_decl') at parser.lkt:302:22>
+--  END <Transform(<ASTNodeType EnvSpecDecl>) (root of 'env_spec_decl') at parser.lkt:291:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -17098,7 +17098,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'eq') at parser.lkt:405:11>
+--  BEGIN <Or (root of 'eq') at parser.lkt:392:11>
 --  pos=Or_Pos15, res=Or_Res15, nobt=None
 Or_Pos15 := No_Token_Index;
 Or_Res15 := No_Bare_Lkt_Node;
@@ -17108,24 +17108,24 @@ Branch_Diag_Mark15 := Parser.Last_Diag;
 Branch_Last_Fail15 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark40;
     Parser.Last_Fail := Last_Fail15;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'eq') at parser.lkt:406:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'eq') at parser.lkt:393:11>
 --  pos=Row_Pos80, res=Transform_Res57, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:406:11>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:393:11>
 --  pos=Row_Pos80, res=None, nobt=None
 Row_Pos80 := Pos;
---  BEGIN <Defer (for 'eq') at parser.lkt:407:13>
+--  BEGIN <Defer (for 'eq') at parser.lkt:394:13>
 --  pos=Defer_Pos83, res=Defer_Res83, nobt=None
 Defer_Res83 :=
    Eq_Or_Parse1 (Parser, Row_Pos80);
 Defer_Pos83 := Parser.Current_Pos;
---  END <Defer (for 'eq') at parser.lkt:407:13>
+--  END <Defer (for 'eq') at parser.lkt:394:13>
 if Defer_Pos83 /= No_Token_Index then
    Row_Pos80 := Defer_Pos83;
 else
    Row_Pos80 := No_Token_Index;
    goto Exit_Row80_0;
 end if;
---  BEGIN <Or (root of 'eq') at parser.lkt:408:13>
+--  BEGIN <Or (root of 'eq') at parser.lkt:395:13>
 --  pos=Or_Pos14, res=Or_Res14, nobt=None
 Or_Pos14 := No_Token_Index;
 Or_Res14 := No_Bare_Lkt_Node;
@@ -17135,12 +17135,12 @@ Branch_Diag_Mark14 := Parser.Last_Diag;
 Branch_Last_Fail14 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Lte>) (root of 'eq') at parser.lkt:409:19>
+--  BEGIN <Transform(<ASTNodeType Op.Lte>) (root of 'eq') at parser.lkt:396:19>
 --  pos=Row_Pos81, res=Transform_Res51, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:409:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:396:19>
 --  pos=Row_Pos81, res=None, nobt=None
 Row_Pos81 := Row_Pos80;
---  BEGIN <Token(<WithText LTE>, ) (root of 'eq') at parser.lkt:409:26>
+--  BEGIN <Token(<WithText LTE>, ) (root of 'eq') at parser.lkt:396:26>
 --  pos=Token_Pos95, res=Token_Res95, nobt=None
 Token_Res95 := Row_Pos81;
 declare
@@ -17163,7 +17163,7 @@ begin
           Token_Pos95 := Row_Pos81 + 1;
    end if;
 end;
---  END <Token(<WithText LTE>, ) (root of 'eq') at parser.lkt:409:26>
+--  END <Token(<WithText LTE>, ) (root of 'eq') at parser.lkt:396:26>
 if Token_Pos95 /= No_Token_Index then
    Row_Pos81 := Token_Pos95;
 else
@@ -17173,7 +17173,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row81_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:409:19>
+--  END <_Row (root of 'eq') at parser.lkt:396:19>
 if Row_Pos81 /= No_Token_Index then
    Transform_Res51 := Allocate_Op_Lte (Parser.Mem_Pool);
    Initialize
@@ -17185,7 +17185,7 @@ if Row_Pos81 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos81 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Lte>) (root of 'eq') at parser.lkt:409:19>
+--  END <Transform(<ASTNodeType Op.Lte>) (root of 'eq') at parser.lkt:396:19>
     if Row_Pos81 /= No_Token_Index then
         Or_Pos14 := Row_Pos81;
         Or_Res14 := Transform_Res51;
@@ -17197,12 +17197,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Lt>) (root of 'eq') at parser.lkt:410:19>
+--  BEGIN <Transform(<ASTNodeType Op.Lt>) (root of 'eq') at parser.lkt:397:19>
 --  pos=Row_Pos82, res=Transform_Res52, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:410:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:397:19>
 --  pos=Row_Pos82, res=None, nobt=None
 Row_Pos82 := Row_Pos80;
---  BEGIN <Token(<WithText LT>, ) (root of 'eq') at parser.lkt:410:25>
+--  BEGIN <Token(<WithText LT>, ) (root of 'eq') at parser.lkt:397:25>
 --  pos=Token_Pos96, res=Token_Res96, nobt=None
 Token_Res96 := Row_Pos82;
 declare
@@ -17225,7 +17225,7 @@ begin
           Token_Pos96 := Row_Pos82 + 1;
    end if;
 end;
---  END <Token(<WithText LT>, ) (root of 'eq') at parser.lkt:410:25>
+--  END <Token(<WithText LT>, ) (root of 'eq') at parser.lkt:397:25>
 if Token_Pos96 /= No_Token_Index then
    Row_Pos82 := Token_Pos96;
 else
@@ -17235,7 +17235,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row82_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:410:19>
+--  END <_Row (root of 'eq') at parser.lkt:397:19>
 if Row_Pos82 /= No_Token_Index then
    Transform_Res52 := Allocate_Op_Lt (Parser.Mem_Pool);
    Initialize
@@ -17247,7 +17247,7 @@ if Row_Pos82 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos82 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Lt>) (root of 'eq') at parser.lkt:410:19>
+--  END <Transform(<ASTNodeType Op.Lt>) (root of 'eq') at parser.lkt:397:19>
     if Row_Pos82 /= No_Token_Index then
         Or_Pos14 := Row_Pos82;
         Or_Res14 := Transform_Res52;
@@ -17259,12 +17259,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Gte>) (root of 'eq') at parser.lkt:411:19>
+--  BEGIN <Transform(<ASTNodeType Op.Gte>) (root of 'eq') at parser.lkt:398:19>
 --  pos=Row_Pos83, res=Transform_Res53, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:411:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:398:19>
 --  pos=Row_Pos83, res=None, nobt=None
 Row_Pos83 := Row_Pos80;
---  BEGIN <Token(<WithText GTE>, ) (root of 'eq') at parser.lkt:411:26>
+--  BEGIN <Token(<WithText GTE>, ) (root of 'eq') at parser.lkt:398:26>
 --  pos=Token_Pos97, res=Token_Res97, nobt=None
 Token_Res97 := Row_Pos83;
 declare
@@ -17287,7 +17287,7 @@ begin
           Token_Pos97 := Row_Pos83 + 1;
    end if;
 end;
---  END <Token(<WithText GTE>, ) (root of 'eq') at parser.lkt:411:26>
+--  END <Token(<WithText GTE>, ) (root of 'eq') at parser.lkt:398:26>
 if Token_Pos97 /= No_Token_Index then
    Row_Pos83 := Token_Pos97;
 else
@@ -17297,7 +17297,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row83_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:411:19>
+--  END <_Row (root of 'eq') at parser.lkt:398:19>
 if Row_Pos83 /= No_Token_Index then
    Transform_Res53 := Allocate_Op_Gte (Parser.Mem_Pool);
    Initialize
@@ -17309,7 +17309,7 @@ if Row_Pos83 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos83 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Gte>) (root of 'eq') at parser.lkt:411:19>
+--  END <Transform(<ASTNodeType Op.Gte>) (root of 'eq') at parser.lkt:398:19>
     if Row_Pos83 /= No_Token_Index then
         Or_Pos14 := Row_Pos83;
         Or_Res14 := Transform_Res53;
@@ -17321,12 +17321,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Gt>) (root of 'eq') at parser.lkt:412:19>
+--  BEGIN <Transform(<ASTNodeType Op.Gt>) (root of 'eq') at parser.lkt:399:19>
 --  pos=Row_Pos84, res=Transform_Res54, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:412:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:399:19>
 --  pos=Row_Pos84, res=None, nobt=None
 Row_Pos84 := Row_Pos80;
---  BEGIN <Token(<WithText GT>, ) (root of 'eq') at parser.lkt:412:25>
+--  BEGIN <Token(<WithText GT>, ) (root of 'eq') at parser.lkt:399:25>
 --  pos=Token_Pos98, res=Token_Res98, nobt=None
 Token_Res98 := Row_Pos84;
 declare
@@ -17349,7 +17349,7 @@ begin
           Token_Pos98 := Row_Pos84 + 1;
    end if;
 end;
---  END <Token(<WithText GT>, ) (root of 'eq') at parser.lkt:412:25>
+--  END <Token(<WithText GT>, ) (root of 'eq') at parser.lkt:399:25>
 if Token_Pos98 /= No_Token_Index then
    Row_Pos84 := Token_Pos98;
 else
@@ -17359,7 +17359,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row84_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:412:19>
+--  END <_Row (root of 'eq') at parser.lkt:399:19>
 if Row_Pos84 /= No_Token_Index then
    Transform_Res54 := Allocate_Op_Gt (Parser.Mem_Pool);
    Initialize
@@ -17371,7 +17371,7 @@ if Row_Pos84 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos84 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Gt>) (root of 'eq') at parser.lkt:412:19>
+--  END <Transform(<ASTNodeType Op.Gt>) (root of 'eq') at parser.lkt:399:19>
     if Row_Pos84 /= No_Token_Index then
         Or_Pos14 := Row_Pos84;
         Or_Res14 := Transform_Res54;
@@ -17383,12 +17383,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Eq>) (root of 'eq') at parser.lkt:413:19>
+--  BEGIN <Transform(<ASTNodeType Op.Eq>) (root of 'eq') at parser.lkt:400:19>
 --  pos=Row_Pos85, res=Transform_Res55, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:413:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:400:19>
 --  pos=Row_Pos85, res=None, nobt=None
 Row_Pos85 := Row_Pos80;
---  BEGIN <Token(<WithText EQ>, ) (root of 'eq') at parser.lkt:413:25>
+--  BEGIN <Token(<WithText EQ>, ) (root of 'eq') at parser.lkt:400:25>
 --  pos=Token_Pos99, res=Token_Res99, nobt=None
 Token_Res99 := Row_Pos85;
 declare
@@ -17411,7 +17411,7 @@ begin
           Token_Pos99 := Row_Pos85 + 1;
    end if;
 end;
---  END <Token(<WithText EQ>, ) (root of 'eq') at parser.lkt:413:25>
+--  END <Token(<WithText EQ>, ) (root of 'eq') at parser.lkt:400:25>
 if Token_Pos99 /= No_Token_Index then
    Row_Pos85 := Token_Pos99;
 else
@@ -17421,7 +17421,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row85_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:413:19>
+--  END <_Row (root of 'eq') at parser.lkt:400:19>
 if Row_Pos85 /= No_Token_Index then
    Transform_Res55 := Allocate_Op_Eq (Parser.Mem_Pool);
    Initialize
@@ -17433,7 +17433,7 @@ if Row_Pos85 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos85 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Eq>) (root of 'eq') at parser.lkt:413:19>
+--  END <Transform(<ASTNodeType Op.Eq>) (root of 'eq') at parser.lkt:400:19>
     if Row_Pos85 /= No_Token_Index then
         Or_Pos14 := Row_Pos85;
         Or_Res14 := Transform_Res55;
@@ -17445,12 +17445,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark39;
     Parser.Last_Fail := Last_Fail14;
---  BEGIN <Transform(<ASTNodeType Op.Ne>) (root of 'eq') at parser.lkt:414:19>
+--  BEGIN <Transform(<ASTNodeType Op.Ne>) (root of 'eq') at parser.lkt:401:19>
 --  pos=Row_Pos86, res=Transform_Res56, nobt=None
---  BEGIN <_Row (root of 'eq') at parser.lkt:414:19>
+--  BEGIN <_Row (root of 'eq') at parser.lkt:401:19>
 --  pos=Row_Pos86, res=None, nobt=None
 Row_Pos86 := Row_Pos80;
---  BEGIN <Token(<WithText NE>, ) (root of 'eq') at parser.lkt:414:25>
+--  BEGIN <Token(<WithText NE>, ) (root of 'eq') at parser.lkt:401:25>
 --  pos=Token_Pos100, res=Token_Res100, nobt=None
 Token_Res100 := Row_Pos86;
 declare
@@ -17473,7 +17473,7 @@ begin
           Token_Pos100 := Row_Pos86 + 1;
    end if;
 end;
---  END <Token(<WithText NE>, ) (root of 'eq') at parser.lkt:414:25>
+--  END <Token(<WithText NE>, ) (root of 'eq') at parser.lkt:401:25>
 if Token_Pos100 /= No_Token_Index then
    Row_Pos86 := Token_Pos100;
 else
@@ -17483,7 +17483,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row86_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:414:19>
+--  END <_Row (root of 'eq') at parser.lkt:401:19>
 if Row_Pos86 /= No_Token_Index then
    Transform_Res56 := Allocate_Op_Ne (Parser.Mem_Pool);
    Initialize
@@ -17495,7 +17495,7 @@ if Row_Pos86 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos86 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Ne>) (root of 'eq') at parser.lkt:414:19>
+--  END <Transform(<ASTNodeType Op.Ne>) (root of 'eq') at parser.lkt:401:19>
     if Row_Pos86 /= No_Token_Index then
         Or_Pos14 := Row_Pos86;
         Or_Res14 := Transform_Res56;
@@ -17508,19 +17508,19 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark14;
 Parser.Last_Fail := Branch_Last_Fail14;
 <<Exit_Or17>>
---  END <Or (root of 'eq') at parser.lkt:408:13>
+--  END <Or (root of 'eq') at parser.lkt:395:13>
 if Or_Pos14 /= No_Token_Index then
    Row_Pos80 := Or_Pos14;
 else
    Row_Pos80 := No_Token_Index;
    goto Exit_Row80_0;
 end if;
---  BEGIN <Defer (for 'arith_1') at parser.lkt:416:13>
+--  BEGIN <Defer (for 'arith_1') at parser.lkt:403:13>
 --  pos=Defer_Pos84, res=Defer_Res84, nobt=None
 Defer_Res84 :=
    Arith_1_Or_Parse1 (Parser, Row_Pos80);
 Defer_Pos84 := Parser.Current_Pos;
---  END <Defer (for 'arith_1') at parser.lkt:416:13>
+--  END <Defer (for 'arith_1') at parser.lkt:403:13>
 if Defer_Pos84 /= No_Token_Index then
    Row_Pos80 := Defer_Pos84;
 else
@@ -17530,7 +17530,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row80_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'eq') at parser.lkt:406:11>
+--  END <_Row (root of 'eq') at parser.lkt:393:11>
 if Row_Pos80 /= No_Token_Index then
    Transform_Res57 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -17562,7 +17562,7 @@ if Row_Pos80 /= No_Token_Index then
             Transform_Res57.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'eq') at parser.lkt:406:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'eq') at parser.lkt:393:11>
     if Row_Pos80 /= No_Token_Index then
         Or_Pos15 := Row_Pos80;
         Or_Res15 := Transform_Res57;
@@ -17574,12 +17574,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark40;
     Parser.Last_Fail := Last_Fail15;
---  BEGIN <Defer (for 'arith_1') at parser.lkt:418:11>
+--  BEGIN <Defer (for 'arith_1') at parser.lkt:405:11>
 --  pos=Defer_Pos85, res=Defer_Res85, nobt=None
 Defer_Res85 :=
    Arith_1_Or_Parse1 (Parser, Pos);
 Defer_Pos85 := Parser.Current_Pos;
---  END <Defer (for 'arith_1') at parser.lkt:418:11>
+--  END <Defer (for 'arith_1') at parser.lkt:405:11>
     if Defer_Pos85 /= No_Token_Index then
         Or_Pos15 := Defer_Pos85;
         Or_Res15 := Defer_Res85;
@@ -17592,7 +17592,7 @@ Defer_Pos85 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark15;
 Parser.Last_Fail := Branch_Last_Fail15;
 <<Exit_Or16>>
---  END <Or (root of 'eq') at parser.lkt:405:11>
+--  END <Or (root of 'eq') at parser.lkt:392:11>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -17674,7 +17674,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'expr') at parser.lkt:382:13>
+--  BEGIN <Or (root of 'expr') at parser.lkt:369:13>
 --  pos=Or_Pos16, res=Or_Res16, nobt=None
 Or_Pos16 := No_Token_Index;
 Or_Res16 := No_Bare_Lkt_Node;
@@ -17684,29 +17684,29 @@ Branch_Diag_Mark16 := Parser.Last_Diag;
 Branch_Last_Fail16 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark41;
     Parser.Last_Fail := Last_Fail16;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'expr') at parser.lkt:383:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'expr') at parser.lkt:370:11>
 --  pos=Row_Pos87, res=Transform_Res59, nobt=None
---  BEGIN <_Row (root of 'expr') at parser.lkt:383:11>
+--  BEGIN <_Row (root of 'expr') at parser.lkt:370:11>
 --  pos=Row_Pos87, res=None, nobt=None
 Row_Pos87 := Pos;
---  BEGIN <Defer (for 'stream_concat') at parser.lkt:383:17>
+--  BEGIN <Defer (for 'stream_concat') at parser.lkt:370:17>
 --  pos=Defer_Pos86, res=Defer_Res86, nobt=None
 Defer_Res86 :=
    Stream_Concat_Or_Parse0 (Parser, Row_Pos87);
 Defer_Pos86 := Parser.Current_Pos;
---  END <Defer (for 'stream_concat') at parser.lkt:383:17>
+--  END <Defer (for 'stream_concat') at parser.lkt:370:17>
 if Defer_Pos86 /= No_Token_Index then
    Row_Pos87 := Defer_Pos86;
 else
    Row_Pos87 := No_Token_Index;
    goto Exit_Row87_0;
 end if;
---  BEGIN <Transform(<ASTNodeType Op.StreamConcat>) (root of 'expr') at parser.lkt:383:31>
+--  BEGIN <Transform(<ASTNodeType Op.StreamConcat>) (root of 'expr') at parser.lkt:370:31>
 --  pos=Row_Pos88, res=Transform_Res58, nobt=None
---  BEGIN <_Row (root of 'expr') at parser.lkt:383:31>
+--  BEGIN <_Row (root of 'expr') at parser.lkt:370:31>
 --  pos=Row_Pos88, res=None, nobt=None
 Row_Pos88 := Row_Pos87;
---  BEGIN <Token(<WithText TripleColon>, ) (root of 'expr') at parser.lkt:383:47>
+--  BEGIN <Token(<WithText TripleColon>, ) (root of 'expr') at parser.lkt:370:47>
 --  pos=Token_Pos101, res=Token_Res101, nobt=None
 Token_Res101 := Row_Pos88;
 declare
@@ -17729,7 +17729,7 @@ begin
           Token_Pos101 := Row_Pos88 + 1;
    end if;
 end;
---  END <Token(<WithText TripleColon>, ) (root of 'expr') at parser.lkt:383:47>
+--  END <Token(<WithText TripleColon>, ) (root of 'expr') at parser.lkt:370:47>
 if Token_Pos101 /= No_Token_Index then
    Row_Pos88 := Token_Pos101;
 else
@@ -17739,7 +17739,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row88_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'expr') at parser.lkt:383:31>
+--  END <_Row (root of 'expr') at parser.lkt:370:31>
 if Row_Pos88 /= No_Token_Index then
    Transform_Res58 := Allocate_Op_Stream_Concat (Parser.Mem_Pool);
    Initialize
@@ -17751,19 +17751,19 @@ if Row_Pos88 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos88 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.StreamConcat>) (root of 'expr') at parser.lkt:383:31>
+--  END <Transform(<ASTNodeType Op.StreamConcat>) (root of 'expr') at parser.lkt:370:31>
 if Row_Pos88 /= No_Token_Index then
    Row_Pos87 := Row_Pos88;
 else
    Row_Pos87 := No_Token_Index;
    goto Exit_Row87_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:383:54>
+--  BEGIN <Defer (for 'expr') at parser.lkt:370:54>
 --  pos=Defer_Pos87, res=Defer_Res87, nobt=None
 Defer_Res87 :=
    Expr_Or_Parse0 (Parser, Row_Pos87);
 Defer_Pos87 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:383:54>
+--  END <Defer (for 'expr') at parser.lkt:370:54>
 if Defer_Pos87 /= No_Token_Index then
    Row_Pos87 := Defer_Pos87;
 else
@@ -17773,7 +17773,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row87_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'expr') at parser.lkt:383:11>
+--  END <_Row (root of 'expr') at parser.lkt:370:11>
 if Row_Pos87 /= No_Token_Index then
    Transform_Res59 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -17805,7 +17805,7 @@ if Row_Pos87 /= No_Token_Index then
             Transform_Res59.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'expr') at parser.lkt:383:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'expr') at parser.lkt:370:11>
     if Row_Pos87 /= No_Token_Index then
         Or_Pos16 := Row_Pos87;
         Or_Res16 := Transform_Res59;
@@ -17817,12 +17817,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark41;
     Parser.Last_Fail := Last_Fail16;
---  BEGIN <Defer (for 'stream_concat') at parser.lkt:384:11>
+--  BEGIN <Defer (for 'stream_concat') at parser.lkt:371:11>
 --  pos=Defer_Pos88, res=Defer_Res88, nobt=None
 Defer_Res88 :=
    Stream_Concat_Or_Parse0 (Parser, Pos);
 Defer_Pos88 := Parser.Current_Pos;
---  END <Defer (for 'stream_concat') at parser.lkt:384:11>
+--  END <Defer (for 'stream_concat') at parser.lkt:371:11>
     if Defer_Pos88 /= No_Token_Index then
         Or_Pos16 := Defer_Pos88;
         Or_Res16 := Defer_Res88;
@@ -17835,7 +17835,7 @@ Defer_Pos88 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark16;
 Parser.Last_Fail := Branch_Last_Fail16;
 <<Exit_Or18>>
---  END <Or (root of 'expr') at parser.lkt:382:13>
+--  END <Or (root of 'expr') at parser.lkt:369:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -17897,24 +17897,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType FieldDecl>) (root of 'field_decl') at parser.lkt:259:19>
+--  BEGIN <Transform(<ASTNodeType FieldDecl>) (root of 'field_decl') at parser.lkt:250:19>
 --  pos=Row_Pos89, res=Transform_Res60, nobt=None
---  BEGIN <_Row (root of 'field_decl') at parser.lkt:259:19>
+--  BEGIN <_Row (root of 'field_decl') at parser.lkt:250:19>
 --  pos=Row_Pos89, res=None, nobt=None
 Row_Pos89 := Pos;
---  BEGIN <Defer (for 'def_id') at parser.lkt:260:9>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:251:9>
 --  pos=Defer_Pos89, res=Defer_Res89, nobt=None
 Defer_Res89 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos89);
 Defer_Pos89 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:260:9>
+--  END <Defer (for 'def_id') at parser.lkt:251:9>
 if Defer_Pos89 /= No_Token_Index then
    Row_Pos89 := Defer_Pos89;
 else
    Row_Pos89 := No_Token_Index;
    goto Exit_Row89_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'field_decl') at parser.lkt:261:9>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'field_decl') at parser.lkt:251:16>
 --  pos=Token_Pos102, res=Token_Res102, nobt=None
 Token_Res102 := Row_Pos89;
 declare
@@ -17937,34 +17937,34 @@ begin
           Token_Pos102 := Row_Pos89 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'field_decl') at parser.lkt:261:9>
+--  END <Token(<WithText Colon>, ) (root of 'field_decl') at parser.lkt:251:16>
 if Token_Pos102 /= No_Token_Index then
    Row_Pos89 := Token_Pos102;
 else
    Row_Pos89 := No_Token_Index;
    goto Exit_Row89_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:262:9>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:251:20>
 --  pos=Defer_Pos90, res=Defer_Res90, nobt=None
 Defer_Res90 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos89);
 Defer_Pos90 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:262:9>
+--  END <Defer (for 'type_ref') at parser.lkt:251:20>
 if Defer_Pos90 /= No_Token_Index then
    Row_Pos89 := Defer_Pos90;
 else
    Row_Pos89 := No_Token_Index;
    goto Exit_Row89_0;
 end if;
---  BEGIN <Opt (root of 'field_decl') at parser.lkt:263:9>
+--  BEGIN <Opt (root of 'field_decl') at parser.lkt:251:29>
 --  pos=Row_Pos90, res=Defer_Res91, nobt=None
 Diag_Mark42 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'field_decl') at parser.lkt:263:10>
+--  BEGIN <_Extract (root of 'field_decl') at parser.lkt:251:30>
 --  pos=Row_Pos90, res=Defer_Res91, nobt=None
---  BEGIN <_Row (root of 'field_decl') at parser.lkt:263:10>
+--  BEGIN <_Row (root of 'field_decl') at parser.lkt:251:30>
 --  pos=Row_Pos90, res=None, nobt=None
 Row_Pos90 := Row_Pos89;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'field_decl') at parser.lkt:263:15>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'field_decl') at parser.lkt:251:35>
 --  pos=Token_Pos103, res=Token_Res103, nobt=None
 Token_Res103 := Row_Pos90;
 declare
@@ -17987,19 +17987,19 @@ begin
           Token_Pos103 := Row_Pos90 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'field_decl') at parser.lkt:263:15>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'field_decl') at parser.lkt:251:35>
 if Token_Pos103 /= No_Token_Index then
    Row_Pos90 := Token_Pos103;
 else
    Row_Pos90 := No_Token_Index;
    goto Exit_Row90_0;
 end if;
---  BEGIN <Defer (for 'type_member_ref') at parser.lkt:263:28>
+--  BEGIN <Defer (for 'type_member_ref') at parser.lkt:251:48>
 --  pos=Defer_Pos91, res=Defer_Res91, nobt=None
 Defer_Res91 :=
    Type_Member_Ref_Transform_Parse0 (Parser, Row_Pos90);
 Defer_Pos91 := Parser.Current_Pos;
---  END <Defer (for 'type_member_ref') at parser.lkt:263:28>
+--  END <Defer (for 'type_member_ref') at parser.lkt:251:48>
 if Defer_Pos91 /= No_Token_Index then
    Row_Pos90 := Defer_Pos91;
 else
@@ -18009,29 +18009,29 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row90_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'field_decl') at parser.lkt:263:10>
---  END <_Extract (root of 'field_decl') at parser.lkt:263:10>
+--  END <_Row (root of 'field_decl') at parser.lkt:251:30>
+--  END <_Extract (root of 'field_decl') at parser.lkt:251:30>
 if Row_Pos90 = No_Token_Index then
    Defer_Res91 := No_Bare_Lkt_Node;
    Row_Pos90 := Row_Pos89;
       Parser.Last_Diag := Diag_Mark42;
 end if;
---  END <Opt (root of 'field_decl') at parser.lkt:263:9>
+--  END <Opt (root of 'field_decl') at parser.lkt:251:29>
 if Row_Pos90 /= No_Token_Index then
    Row_Pos89 := Row_Pos90;
 else
    Row_Pos89 := No_Token_Index;
    goto Exit_Row89_0;
 end if;
---  BEGIN <Opt (root of 'field_decl') at parser.lkt:264:9>
+--  BEGIN <Opt (root of 'field_decl') at parser.lkt:251:65>
 --  pos=Row_Pos91, res=Defer_Res92, nobt=None
 Diag_Mark43 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'field_decl') at parser.lkt:264:10>
+--  BEGIN <_Extract (root of 'field_decl') at parser.lkt:251:66>
 --  pos=Row_Pos91, res=Defer_Res92, nobt=None
---  BEGIN <_Row (root of 'field_decl') at parser.lkt:264:10>
+--  BEGIN <_Row (root of 'field_decl') at parser.lkt:251:66>
 --  pos=Row_Pos91, res=None, nobt=None
 Row_Pos91 := Row_Pos89;
---  BEGIN <Token(<WithText Equal>, ) (root of 'field_decl') at parser.lkt:264:15>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'field_decl') at parser.lkt:251:71>
 --  pos=Token_Pos104, res=Token_Res104, nobt=None
 Token_Res104 := Row_Pos91;
 declare
@@ -18054,19 +18054,19 @@ begin
           Token_Pos104 := Row_Pos91 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'field_decl') at parser.lkt:264:15>
+--  END <Token(<WithText Equal>, ) (root of 'field_decl') at parser.lkt:251:71>
 if Token_Pos104 /= No_Token_Index then
    Row_Pos91 := Token_Pos104;
 else
    Row_Pos91 := No_Token_Index;
    goto Exit_Row91_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:264:19>
+--  BEGIN <Defer (for 'expr') at parser.lkt:251:75>
 --  pos=Defer_Pos92, res=Defer_Res92, nobt=None
 Defer_Res92 :=
    Expr_Or_Parse0 (Parser, Row_Pos91);
 Defer_Pos92 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:264:19>
+--  END <Defer (for 'expr') at parser.lkt:251:75>
 if Defer_Pos92 /= No_Token_Index then
    Row_Pos91 := Defer_Pos92;
 else
@@ -18076,14 +18076,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row91_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'field_decl') at parser.lkt:264:10>
---  END <_Extract (root of 'field_decl') at parser.lkt:264:10>
+--  END <_Row (root of 'field_decl') at parser.lkt:251:66>
+--  END <_Extract (root of 'field_decl') at parser.lkt:251:66>
 if Row_Pos91 = No_Token_Index then
    Defer_Res92 := No_Bare_Lkt_Node;
    Row_Pos91 := Row_Pos89;
       Parser.Last_Diag := Diag_Mark43;
 end if;
---  END <Opt (root of 'field_decl') at parser.lkt:264:9>
+--  END <Opt (root of 'field_decl') at parser.lkt:251:65>
 if Row_Pos91 /= No_Token_Index then
    Row_Pos89 := Row_Pos91;
 else
@@ -18093,7 +18093,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row89_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'field_decl') at parser.lkt:259:19>
+--  END <_Row (root of 'field_decl') at parser.lkt:250:19>
 if Row_Pos89 /= No_Token_Index then
    Transform_Res60 := Allocate_Field_Decl (Parser.Mem_Pool);
    Initialize
@@ -18131,7 +18131,7 @@ if Row_Pos89 /= No_Token_Index then
             Transform_Res60.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType FieldDecl>) (root of 'field_decl') at parser.lkt:259:19>
+--  END <Transform(<ASTNodeType FieldDecl>) (root of 'field_decl') at parser.lkt:250:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -18204,12 +18204,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType FunDecl>) (root of 'fun_decl') at parser.lkt:239:17>
+--  BEGIN <Transform(<ASTNodeType FunDecl>) (root of 'fun_decl') at parser.lkt:230:17>
 --  pos=Row_Pos92, res=Transform_Res61, nobt=Nobt17
---  BEGIN <_Row (root of 'fun_decl') at parser.lkt:239:17>
+--  BEGIN <_Row (root of 'fun_decl') at parser.lkt:230:17>
 --  pos=Row_Pos92, res=None, nobt=Nobt17
 Row_Pos92 := Pos;
---  BEGIN <Token(<WithText FunKw>, ) (root of 'fun_decl') at parser.lkt:240:9>
+--  BEGIN <Token(<WithText FunKw>, ) (root of 'fun_decl') at parser.lkt:231:9>
 --  pos=Token_Pos105, res=Token_Res105, nobt=None
 Token_Res105 := Row_Pos92;
 declare
@@ -18232,7 +18232,7 @@ begin
           Token_Pos105 := Row_Pos92 + 1;
    end if;
 end;
---  END <Token(<WithText FunKw>, ) (root of 'fun_decl') at parser.lkt:240:9>
+--  END <Token(<WithText FunKw>, ) (root of 'fun_decl') at parser.lkt:231:9>
 Row_Progress15 := 1;
 if Token_Pos105 /= No_Token_Index then
    Row_Pos92 := Token_Pos105;
@@ -18240,10 +18240,10 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Cut (root of 'fun_decl') at parser.lkt:241:9>
+--  BEGIN <Cut (root of 'fun_decl') at parser.lkt:232:9>
 --  pos=Row_Pos92, res=None, nobt=Nobt17
 Nobt17 := True;
---  END <Cut (root of 'fun_decl') at parser.lkt:241:9>
+--  END <Cut (root of 'fun_decl') at parser.lkt:232:9>
 Row_Progress15 := 2;
 if Row_Pos92 /= No_Token_Index then
    Row_Pos92 := Row_Pos92;
@@ -18251,12 +18251,12 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:242:9>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:233:9>
 --  pos=Defer_Pos93, res=Defer_Res93, nobt=None
 Defer_Res93 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos92);
 Defer_Pos93 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:242:9>
+--  END <Defer (for 'def_id') at parser.lkt:233:9>
 Row_Progress15 := 3;
 if Defer_Pos93 /= No_Token_Index then
    Row_Pos92 := Defer_Pos93;
@@ -18264,7 +18264,7 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'fun_decl') at parser.lkt:243:9>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'fun_decl') at parser.lkt:234:9>
 --  pos=Token_Pos106, res=Token_Res106, nobt=None
 Token_Res106 := Row_Pos92;
 declare
@@ -18287,7 +18287,7 @@ begin
           Token_Pos106 := Row_Pos92 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'fun_decl') at parser.lkt:243:9>
+--  END <Token(<WithText LPar>, ) (root of 'fun_decl') at parser.lkt:234:9>
 Row_Progress15 := 4;
 if Token_Pos106 /= No_Token_Index then
    Row_Pos92 := Token_Pos106;
@@ -18295,12 +18295,12 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Defer (for 'fun_param_list') at parser.lkt:244:9>
+--  BEGIN <Defer (for 'fun_param_list') at parser.lkt:235:9>
 --  pos=Defer_Pos94, res=Defer_Res94, nobt=None
 Defer_Res94 :=
    Fun_Param_List_List_Parse0 (Parser, Row_Pos92);
 Defer_Pos94 := Parser.Current_Pos;
---  END <Defer (for 'fun_param_list') at parser.lkt:244:9>
+--  END <Defer (for 'fun_param_list') at parser.lkt:235:9>
 Row_Progress15 := 5;
 if Defer_Pos94 /= No_Token_Index then
    Row_Pos92 := Defer_Pos94;
@@ -18308,7 +18308,7 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'fun_decl') at parser.lkt:245:9>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'fun_decl') at parser.lkt:236:9>
 --  pos=Token_Pos107, res=Token_Res107, nobt=None
 Token_Res107 := Row_Pos92;
 declare
@@ -18331,7 +18331,7 @@ begin
           Token_Pos107 := Row_Pos92 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'fun_decl') at parser.lkt:245:9>
+--  END <Token(<WithText RPar>, ) (root of 'fun_decl') at parser.lkt:236:9>
 Row_Progress15 := 6;
 if Token_Pos107 /= No_Token_Index then
    Row_Pos92 := Token_Pos107;
@@ -18339,7 +18339,7 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'fun_decl') at parser.lkt:246:9>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'fun_decl') at parser.lkt:237:9>
 --  pos=Token_Pos108, res=Token_Res108, nobt=None
 Token_Res108 := Row_Pos92;
 declare
@@ -18362,7 +18362,7 @@ begin
           Token_Pos108 := Row_Pos92 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'fun_decl') at parser.lkt:246:9>
+--  END <Token(<WithText Colon>, ) (root of 'fun_decl') at parser.lkt:237:9>
 Row_Progress15 := 7;
 if Token_Pos108 /= No_Token_Index then
    Row_Pos92 := Token_Pos108;
@@ -18370,12 +18370,12 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:247:9>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:238:9>
 --  pos=Defer_Pos95, res=Defer_Res95, nobt=None
 Defer_Res95 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos92);
 Defer_Pos95 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:247:9>
+--  END <Defer (for 'type_ref') at parser.lkt:238:9>
 Row_Progress15 := 8;
 if Defer_Pos95 /= No_Token_Index then
    Row_Pos92 := Defer_Pos95;
@@ -18383,15 +18383,15 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Opt (root of 'fun_decl') at parser.lkt:248:9>
+--  BEGIN <Opt (root of 'fun_decl') at parser.lkt:239:9>
 --  pos=Row_Pos93, res=Defer_Res96, nobt=None
 Diag_Mark44 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'fun_decl') at parser.lkt:248:10>
+--  BEGIN <_Extract (root of 'fun_decl') at parser.lkt:239:10>
 --  pos=Row_Pos93, res=Defer_Res96, nobt=None
---  BEGIN <_Row (root of 'fun_decl') at parser.lkt:248:10>
+--  BEGIN <_Row (root of 'fun_decl') at parser.lkt:239:10>
 --  pos=Row_Pos93, res=None, nobt=None
 Row_Pos93 := Row_Pos92;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'fun_decl') at parser.lkt:248:15>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'fun_decl') at parser.lkt:239:15>
 --  pos=Token_Pos109, res=Token_Res109, nobt=None
 Token_Res109 := Row_Pos93;
 declare
@@ -18414,19 +18414,19 @@ begin
           Token_Pos109 := Row_Pos93 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'fun_decl') at parser.lkt:248:15>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'fun_decl') at parser.lkt:239:15>
 if Token_Pos109 /= No_Token_Index then
    Row_Pos93 := Token_Pos109;
 else
    Row_Pos93 := No_Token_Index;
    goto Exit_Row93_0;
 end if;
---  BEGIN <Defer (for 'type_member_ref') at parser.lkt:248:28>
+--  BEGIN <Defer (for 'type_member_ref') at parser.lkt:239:28>
 --  pos=Defer_Pos96, res=Defer_Res96, nobt=None
 Defer_Res96 :=
    Type_Member_Ref_Transform_Parse0 (Parser, Row_Pos93);
 Defer_Pos96 := Parser.Current_Pos;
---  END <Defer (for 'type_member_ref') at parser.lkt:248:28>
+--  END <Defer (for 'type_member_ref') at parser.lkt:239:28>
 if Defer_Pos96 /= No_Token_Index then
    Row_Pos93 := Defer_Pos96;
 else
@@ -18436,14 +18436,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row93_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'fun_decl') at parser.lkt:248:10>
---  END <_Extract (root of 'fun_decl') at parser.lkt:248:10>
+--  END <_Row (root of 'fun_decl') at parser.lkt:239:10>
+--  END <_Extract (root of 'fun_decl') at parser.lkt:239:10>
 if Row_Pos93 = No_Token_Index then
    Defer_Res96 := No_Bare_Lkt_Node;
    Row_Pos93 := Row_Pos92;
       Parser.Last_Diag := Diag_Mark44;
 end if;
---  END <Opt (root of 'fun_decl') at parser.lkt:248:9>
+--  END <Opt (root of 'fun_decl') at parser.lkt:239:9>
 Row_Progress15 := 9;
 if Row_Pos93 /= No_Token_Index then
    Row_Pos92 := Row_Pos93;
@@ -18451,15 +18451,15 @@ else
    Row_Pos92 := No_Token_Index;
    goto Exit_Row92_0;
 end if;
---  BEGIN <Opt (root of 'fun_decl') at parser.lkt:249:9>
+--  BEGIN <Opt (root of 'fun_decl') at parser.lkt:240:9>
 --  pos=Row_Pos94, res=Defer_Res97, nobt=None
 Diag_Mark45 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'fun_decl') at parser.lkt:249:10>
+--  BEGIN <_Extract (root of 'fun_decl') at parser.lkt:240:10>
 --  pos=Row_Pos94, res=Defer_Res97, nobt=None
---  BEGIN <_Row (root of 'fun_decl') at parser.lkt:249:10>
+--  BEGIN <_Row (root of 'fun_decl') at parser.lkt:240:10>
 --  pos=Row_Pos94, res=None, nobt=None
 Row_Pos94 := Row_Pos92;
---  BEGIN <Token(<WithText Equal>, ) (root of 'fun_decl') at parser.lkt:249:15>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'fun_decl') at parser.lkt:240:15>
 --  pos=Token_Pos110, res=Token_Res110, nobt=None
 Token_Res110 := Row_Pos94;
 declare
@@ -18482,19 +18482,19 @@ begin
           Token_Pos110 := Row_Pos94 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'fun_decl') at parser.lkt:249:15>
+--  END <Token(<WithText Equal>, ) (root of 'fun_decl') at parser.lkt:240:15>
 if Token_Pos110 /= No_Token_Index then
    Row_Pos94 := Token_Pos110;
 else
    Row_Pos94 := No_Token_Index;
    goto Exit_Row94_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:249:19>
+--  BEGIN <Defer (for 'expr') at parser.lkt:240:19>
 --  pos=Defer_Pos97, res=Defer_Res97, nobt=None
 Defer_Res97 :=
    Expr_Or_Parse0 (Parser, Row_Pos94);
 Defer_Pos97 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:249:19>
+--  END <Defer (for 'expr') at parser.lkt:240:19>
 if Defer_Pos97 /= No_Token_Index then
    Row_Pos94 := Defer_Pos97;
 else
@@ -18504,14 +18504,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row94_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'fun_decl') at parser.lkt:249:10>
---  END <_Extract (root of 'fun_decl') at parser.lkt:249:10>
+--  END <_Row (root of 'fun_decl') at parser.lkt:240:10>
+--  END <_Extract (root of 'fun_decl') at parser.lkt:240:10>
 if Row_Pos94 = No_Token_Index then
    Defer_Res97 := No_Bare_Lkt_Node;
    Row_Pos94 := Row_Pos92;
       Parser.Last_Diag := Diag_Mark45;
 end if;
---  END <Opt (root of 'fun_decl') at parser.lkt:249:9>
+--  END <Opt (root of 'fun_decl') at parser.lkt:240:9>
 Row_Progress15 := 10;
 if Row_Pos94 /= No_Token_Index then
    Row_Pos92 := Row_Pos94;
@@ -18522,7 +18522,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row92_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'fun_decl') at parser.lkt:239:17>
+--  END <_Row (root of 'fun_decl') at parser.lkt:230:17>
 if Row_Pos92 = No_Token_Index and then Nobt17 then
    Row_Pos92 := Parser.Last_Fail.Pos;
    Transform_Has_Failed15 := True;
@@ -18576,7 +18576,7 @@ if Row_Pos92 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType FunDecl>) (root of 'fun_decl') at parser.lkt:239:17>
+--  END <Transform(<ASTNodeType FunDecl>) (root of 'fun_decl') at parser.lkt:230:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -18639,24 +18639,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType FunParamDecl>) (root of 'fun_param_decl') at parser.lkt:254:23>
+--  BEGIN <Transform(<ASTNodeType FunParamDecl>) (root of 'fun_param_decl') at parser.lkt:245:23>
 --  pos=Row_Pos95, res=Transform_Res62, nobt=None
---  BEGIN <_Row (root of 'fun_param_decl') at parser.lkt:254:23>
+--  BEGIN <_Row (root of 'fun_param_decl') at parser.lkt:245:23>
 --  pos=Row_Pos95, res=None, nobt=None
 Row_Pos95 := Pos;
---  BEGIN <List (root of 'fun_param_decl') at parser.lkt:255:9>
+--  BEGIN <List (root of 'fun_param_decl') at parser.lkt:246:9>
 --  pos=List_Pos11, res=List_Res11, nobt=None
     List_Pos11 := Row_Pos95;
 Lst_Cpos11 := Row_Pos95;
 Tmp_List11 := Get_Parse_List (Parser);
 Diag_Mark46 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl_annotation') at parser.lkt:255:15>
+--  BEGIN <Defer (for 'decl_annotation') at parser.lkt:246:15>
 --  pos=Defer_Pos98, res=Defer_Res98, nobt=None
 Defer_Res98 :=
    Decl_Annotation_Transform_Parse0 (Parser, Lst_Cpos11);
 Defer_Pos98 := Parser.Current_Pos;
---  END <Defer (for 'decl_annotation') at parser.lkt:255:15>
+--  END <Defer (for 'decl_annotation') at parser.lkt:246:15>
    exit when Defer_Pos98 = No_Token_Index;
    List_Pos11 := Defer_Pos98;
    Lst_Cpos11 := List_Pos11;
@@ -18701,26 +18701,26 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List11);
---  END <List (root of 'fun_param_decl') at parser.lkt:255:9>
+--  END <List (root of 'fun_param_decl') at parser.lkt:246:9>
 if List_Pos11 /= No_Token_Index then
    Row_Pos95 := List_Pos11;
 else
    Row_Pos95 := No_Token_Index;
    goto Exit_Row95_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:255:32>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:246:32>
 --  pos=Defer_Pos99, res=Defer_Res99, nobt=None
 Defer_Res99 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos95);
 Defer_Pos99 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:255:32>
+--  END <Defer (for 'def_id') at parser.lkt:246:32>
 if Defer_Pos99 /= No_Token_Index then
    Row_Pos95 := Defer_Pos99;
 else
    Row_Pos95 := No_Token_Index;
    goto Exit_Row95_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'fun_param_decl') at parser.lkt:255:39>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'fun_param_decl') at parser.lkt:246:39>
 --  pos=Token_Pos111, res=Token_Res111, nobt=None
 Token_Res111 := Row_Pos95;
 declare
@@ -18743,34 +18743,34 @@ begin
           Token_Pos111 := Row_Pos95 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'fun_param_decl') at parser.lkt:255:39>
+--  END <Token(<WithText Colon>, ) (root of 'fun_param_decl') at parser.lkt:246:39>
 if Token_Pos111 /= No_Token_Index then
    Row_Pos95 := Token_Pos111;
 else
    Row_Pos95 := No_Token_Index;
    goto Exit_Row95_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:255:43>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:246:43>
 --  pos=Defer_Pos100, res=Defer_Res100, nobt=None
 Defer_Res100 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos95);
 Defer_Pos100 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:255:43>
+--  END <Defer (for 'type_ref') at parser.lkt:246:43>
 if Defer_Pos100 /= No_Token_Index then
    Row_Pos95 := Defer_Pos100;
 else
    Row_Pos95 := No_Token_Index;
    goto Exit_Row95_0;
 end if;
---  BEGIN <Opt (root of 'fun_param_decl') at parser.lkt:255:52>
+--  BEGIN <Opt (root of 'fun_param_decl') at parser.lkt:246:52>
 --  pos=Row_Pos96, res=Defer_Res101, nobt=None
 Diag_Mark47 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'fun_param_decl') at parser.lkt:255:53>
+--  BEGIN <_Extract (root of 'fun_param_decl') at parser.lkt:246:53>
 --  pos=Row_Pos96, res=Defer_Res101, nobt=None
---  BEGIN <_Row (root of 'fun_param_decl') at parser.lkt:255:53>
+--  BEGIN <_Row (root of 'fun_param_decl') at parser.lkt:246:53>
 --  pos=Row_Pos96, res=None, nobt=None
 Row_Pos96 := Row_Pos95;
---  BEGIN <Token(<WithText Equal>, ) (root of 'fun_param_decl') at parser.lkt:255:58>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'fun_param_decl') at parser.lkt:246:58>
 --  pos=Token_Pos112, res=Token_Res112, nobt=None
 Token_Res112 := Row_Pos96;
 declare
@@ -18793,19 +18793,19 @@ begin
           Token_Pos112 := Row_Pos96 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'fun_param_decl') at parser.lkt:255:58>
+--  END <Token(<WithText Equal>, ) (root of 'fun_param_decl') at parser.lkt:246:58>
 if Token_Pos112 /= No_Token_Index then
    Row_Pos96 := Token_Pos112;
 else
    Row_Pos96 := No_Token_Index;
    goto Exit_Row96_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:255:62>
+--  BEGIN <Defer (for 'expr') at parser.lkt:246:62>
 --  pos=Defer_Pos101, res=Defer_Res101, nobt=None
 Defer_Res101 :=
    Expr_Or_Parse0 (Parser, Row_Pos96);
 Defer_Pos101 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:255:62>
+--  END <Defer (for 'expr') at parser.lkt:246:62>
 if Defer_Pos101 /= No_Token_Index then
    Row_Pos96 := Defer_Pos101;
 else
@@ -18815,14 +18815,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row96_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'fun_param_decl') at parser.lkt:255:53>
---  END <_Extract (root of 'fun_param_decl') at parser.lkt:255:53>
+--  END <_Row (root of 'fun_param_decl') at parser.lkt:246:53>
+--  END <_Extract (root of 'fun_param_decl') at parser.lkt:246:53>
 if Row_Pos96 = No_Token_Index then
    Defer_Res101 := No_Bare_Lkt_Node;
    Row_Pos96 := Row_Pos95;
       Parser.Last_Diag := Diag_Mark47;
 end if;
---  END <Opt (root of 'fun_param_decl') at parser.lkt:255:52>
+--  END <Opt (root of 'fun_param_decl') at parser.lkt:246:52>
 if Row_Pos96 /= No_Token_Index then
    Row_Pos95 := Row_Pos96;
 else
@@ -18832,7 +18832,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row95_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'fun_param_decl') at parser.lkt:254:23>
+--  END <_Row (root of 'fun_param_decl') at parser.lkt:245:23>
 if Row_Pos95 /= No_Token_Index then
    Transform_Res62 := Allocate_Fun_Param_Decl (Parser.Mem_Pool);
    Initialize
@@ -18870,7 +18870,7 @@ if Row_Pos95 /= No_Token_Index then
             Transform_Res62.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType FunParamDecl>) (root of 'fun_param_decl') at parser.lkt:254:23>
+--  END <Transform(<ASTNodeType FunParamDecl>) (root of 'fun_param_decl') at parser.lkt:245:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -18921,25 +18921,25 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'fun_param_list') at parser.lkt:257:23>
+--  BEGIN <List (root of 'fun_param_list') at parser.lkt:248:23>
 --  pos=List_Pos12, res=List_Res12, nobt=None
     List_Pos12 := Pos;
 Lst_Cpos12 := Pos;
 Tmp_List12 := Get_Parse_List (Parser);
 Diag_Mark48 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'fun_param_decl') at parser.lkt:257:29>
+--  BEGIN <Defer (for 'fun_param_decl') at parser.lkt:248:29>
 --  pos=Defer_Pos102, res=Defer_Res102, nobt=None
 Defer_Res102 :=
    Fun_Param_Decl_Transform_Parse0 (Parser, Lst_Cpos12);
 Defer_Pos102 := Parser.Current_Pos;
---  END <Defer (for 'fun_param_decl') at parser.lkt:257:29>
+--  END <Defer (for 'fun_param_decl') at parser.lkt:248:29>
    exit when Defer_Pos102 = No_Token_Index;
    List_Pos12 := Defer_Pos102;
    Lst_Cpos12 := List_Pos12;
    Diag_Mark48 := Parser.Last_Diag;
    Tmp_List12.Nodes.Append (Defer_Res102);
---  BEGIN <Token(<WithText Comma>, ) (root of 'fun_param_list') at parser.lkt:257:45>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'fun_param_list') at parser.lkt:248:45>
 --  pos=Token_Pos113, res=Token_Res113, nobt=None
 Token_Res113 := Lst_Cpos12;
 declare
@@ -18962,7 +18962,7 @@ begin
           Token_Pos113 := Lst_Cpos12 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'fun_param_list') at parser.lkt:257:45>
+--  END <Token(<WithText Comma>, ) (root of 'fun_param_list') at parser.lkt:248:45>
       exit when Token_Pos113 = No_Token_Index;
       Lst_Cpos12 := Token_Pos113;
 end loop;
@@ -19004,7 +19004,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List12);
---  END <List (root of 'fun_param_list') at parser.lkt:257:23>
+--  END <List (root of 'fun_param_list') at parser.lkt:248:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -19068,12 +19068,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GenericDecl>) (root of 'generic_decl') at parser.lkt:214:21>
+--  BEGIN <Transform(<ASTNodeType GenericDecl>) (root of 'generic_decl') at parser.lkt:208:21>
 --  pos=Row_Pos97, res=Transform_Res63, nobt=Nobt18
---  BEGIN <_Row (root of 'generic_decl') at parser.lkt:214:21>
+--  BEGIN <_Row (root of 'generic_decl') at parser.lkt:208:21>
 --  pos=Row_Pos97, res=None, nobt=Nobt18
 Row_Pos97 := Pos;
---  BEGIN <Token(<WithText GenericKw>, ) (root of 'generic_decl') at parser.lkt:215:9>
+--  BEGIN <Token(<WithText GenericKw>, ) (root of 'generic_decl') at parser.lkt:209:9>
 --  pos=Token_Pos114, res=Token_Res114, nobt=None
 Token_Res114 := Row_Pos97;
 declare
@@ -19096,7 +19096,7 @@ begin
           Token_Pos114 := Row_Pos97 + 1;
    end if;
 end;
---  END <Token(<WithText GenericKw>, ) (root of 'generic_decl') at parser.lkt:215:9>
+--  END <Token(<WithText GenericKw>, ) (root of 'generic_decl') at parser.lkt:209:9>
 Row_Progress16 := 1;
 if Token_Pos114 /= No_Token_Index then
    Row_Pos97 := Token_Pos114;
@@ -19104,10 +19104,10 @@ else
    Row_Pos97 := No_Token_Index;
    goto Exit_Row97_0;
 end if;
---  BEGIN <Cut (root of 'generic_decl') at parser.lkt:216:9>
+--  BEGIN <Cut (root of 'generic_decl') at parser.lkt:210:9>
 --  pos=Row_Pos97, res=None, nobt=Nobt18
 Nobt18 := True;
---  END <Cut (root of 'generic_decl') at parser.lkt:216:9>
+--  END <Cut (root of 'generic_decl') at parser.lkt:210:9>
 Row_Progress16 := 2;
 if Row_Pos97 /= No_Token_Index then
    Row_Pos97 := Row_Pos97;
@@ -19115,7 +19115,7 @@ else
    Row_Pos97 := No_Token_Index;
    goto Exit_Row97_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'generic_decl') at parser.lkt:217:9>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'generic_decl') at parser.lkt:211:9>
 --  pos=Token_Pos115, res=Token_Res115, nobt=None
 Token_Res115 := Row_Pos97;
 declare
@@ -19138,7 +19138,7 @@ begin
           Token_Pos115 := Row_Pos97 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'generic_decl') at parser.lkt:217:9>
+--  END <Token(<WithText LBrack>, ) (root of 'generic_decl') at parser.lkt:211:9>
 Row_Progress16 := 3;
 if Token_Pos115 /= No_Token_Index then
    Row_Pos97 := Token_Pos115;
@@ -19146,25 +19146,25 @@ else
    Row_Pos97 := No_Token_Index;
    goto Exit_Row97_0;
 end if;
---  BEGIN <List (root of 'generic_decl') at parser.lkt:218:9>
+--  BEGIN <List (root of 'generic_decl') at parser.lkt:212:9>
 --  pos=List_Pos13, res=List_Res13, nobt=None
     List_Pos13 := No_Token_Index;
 Lst_Cpos13 := Row_Pos97;
 Tmp_List13 := Get_Parse_List (Parser);
 Diag_Mark49 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'generic_param_type') at parser.lkt:218:31>
+--  BEGIN <Defer (for 'generic_param_type') at parser.lkt:212:31>
 --  pos=Defer_Pos103, res=Defer_Res103, nobt=None
 Defer_Res103 :=
    Generic_Param_Type_Transform_Parse2 (Parser, Lst_Cpos13);
 Defer_Pos103 := Parser.Current_Pos;
---  END <Defer (for 'generic_param_type') at parser.lkt:218:31>
+--  END <Defer (for 'generic_param_type') at parser.lkt:212:31>
    exit when Defer_Pos103 = No_Token_Index;
    List_Pos13 := Defer_Pos103;
    Lst_Cpos13 := List_Pos13;
    Diag_Mark49 := Parser.Last_Diag;
    Tmp_List13.Nodes.Append (Defer_Res103);
---  BEGIN <Token(<WithText Comma>, ) (root of 'generic_decl') at parser.lkt:218:51>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'generic_decl') at parser.lkt:212:51>
 --  pos=Token_Pos116, res=Token_Res116, nobt=None
 Token_Res116 := Lst_Cpos13;
 declare
@@ -19187,7 +19187,7 @@ begin
           Token_Pos116 := Lst_Cpos13 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'generic_decl') at parser.lkt:218:51>
+--  END <Token(<WithText Comma>, ) (root of 'generic_decl') at parser.lkt:212:51>
       exit when Token_Pos116 = No_Token_Index;
       Lst_Cpos13 := Token_Pos116;
 end loop;
@@ -19229,7 +19229,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List13);
---  END <List (root of 'generic_decl') at parser.lkt:218:9>
+--  END <List (root of 'generic_decl') at parser.lkt:212:9>
 Row_Progress16 := 4;
 if List_Pos13 /= No_Token_Index then
    Row_Pos97 := List_Pos13;
@@ -19237,7 +19237,7 @@ else
    Row_Pos97 := No_Token_Index;
    goto Exit_Row97_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'generic_decl') at parser.lkt:219:9>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'generic_decl') at parser.lkt:213:9>
 --  pos=Token_Pos117, res=Token_Res117, nobt=None
 Token_Res117 := Row_Pos97;
 declare
@@ -19260,7 +19260,7 @@ begin
           Token_Pos117 := Row_Pos97 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'generic_decl') at parser.lkt:219:9>
+--  END <Token(<WithText RBrack>, ) (root of 'generic_decl') at parser.lkt:213:9>
 Row_Progress16 := 5;
 if Token_Pos117 /= No_Token_Index then
    Row_Pos97 := Token_Pos117;
@@ -19268,12 +19268,12 @@ else
    Row_Pos97 := No_Token_Index;
    goto Exit_Row97_0;
 end if;
---  BEGIN <Defer (for 'bare_decl') at parser.lkt:220:9>
+--  BEGIN <Defer (for 'bare_decl') at parser.lkt:214:9>
 --  pos=Defer_Pos104, res=Defer_Res104, nobt=None
 Defer_Res104 :=
    Bare_Decl_Or_Parse0 (Parser, Row_Pos97);
 Defer_Pos104 := Parser.Current_Pos;
---  END <Defer (for 'bare_decl') at parser.lkt:220:9>
+--  END <Defer (for 'bare_decl') at parser.lkt:214:9>
 Row_Progress16 := 6;
 if Defer_Pos104 /= No_Token_Index then
    Row_Pos97 := Defer_Pos104;
@@ -19284,7 +19284,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row97_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_decl') at parser.lkt:214:21>
+--  END <_Row (root of 'generic_decl') at parser.lkt:208:21>
 if Row_Pos97 = No_Token_Index and then Nobt18 then
    Row_Pos97 := Parser.Last_Fail.Pos;
    Transform_Has_Failed16 := True;
@@ -19320,7 +19320,7 @@ if Row_Pos97 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GenericDecl>) (root of 'generic_decl') at parser.lkt:214:21>
+--  END <Transform(<ASTNodeType GenericDecl>) (root of 'generic_decl') at parser.lkt:208:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -19416,36 +19416,36 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType FullDecl>) (root of 'generic_param_type') at parser.lkt:222:27>
+--  BEGIN <Transform(<ASTNodeType FullDecl>) (root of 'generic_param_type') at parser.lkt:216:27>
 --  pos=Row_Pos98, res=Transform_Res66, nobt=None
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:222:27>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:216:27>
 --  pos=Row_Pos98, res=None, nobt=None
 Row_Pos98 := Pos;
---  BEGIN <Defer (for 'doc') at parser.lkt:223:9>
+--  BEGIN <Defer (for 'doc') at parser.lkt:217:9>
 --  pos=Defer_Pos105, res=Defer_Res105, nobt=None
 Defer_Res105 :=
    Doc_Opt_Parse0 (Parser, Row_Pos98);
 Defer_Pos105 := Parser.Current_Pos;
---  END <Defer (for 'doc') at parser.lkt:223:9>
+--  END <Defer (for 'doc') at parser.lkt:217:9>
 if Defer_Pos105 /= No_Token_Index then
    Row_Pos98 := Defer_Pos105;
 else
    Row_Pos98 := No_Token_Index;
    goto Exit_Row98_0;
 end if;
---  BEGIN <List (root of 'generic_param_type') at parser.lkt:224:9>
+--  BEGIN <List (root of 'generic_param_type') at parser.lkt:218:9>
 --  pos=List_Pos14, res=List_Res14, nobt=None
     List_Pos14 := Row_Pos98;
 Lst_Cpos14 := Row_Pos98;
 Tmp_List14 := Get_Parse_List (Parser);
 Diag_Mark50 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl_annotation') at parser.lkt:224:15>
+--  BEGIN <Defer (for 'decl_annotation') at parser.lkt:218:15>
 --  pos=Defer_Pos106, res=Defer_Res106, nobt=None
 Defer_Res106 :=
    Decl_Annotation_Transform_Parse0 (Parser, Lst_Cpos14);
 Defer_Pos106 := Parser.Current_Pos;
---  END <Defer (for 'decl_annotation') at parser.lkt:224:15>
+--  END <Defer (for 'decl_annotation') at parser.lkt:218:15>
    exit when Defer_Pos106 = No_Token_Index;
    List_Pos14 := Defer_Pos106;
    Lst_Cpos14 := List_Pos14;
@@ -19490,14 +19490,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List14);
---  END <List (root of 'generic_param_type') at parser.lkt:224:9>
+--  END <List (root of 'generic_param_type') at parser.lkt:218:9>
 if List_Pos14 /= No_Token_Index then
    Row_Pos98 := List_Pos14;
 else
    Row_Pos98 := No_Token_Index;
    goto Exit_Row98_0;
 end if;
---  BEGIN <Or (root of 'generic_param_type') at parser.lkt:225:9>
+--  BEGIN <Or (root of 'generic_param_type') at parser.lkt:219:9>
 --  pos=Or_Pos17, res=Or_Res17, nobt=None
 Or_Pos17 := No_Token_Index;
 Or_Res17 := No_Bare_Lkt_Node;
@@ -19507,17 +19507,17 @@ Branch_Diag_Mark17 := Parser.Last_Diag;
 Branch_Last_Fail17 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark54;
     Parser.Last_Fail := Last_Fail17;
---  BEGIN <Transform(<ASTNodeType GenericParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:226:15>
+--  BEGIN <Transform(<ASTNodeType GenericParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:220:15>
 --  pos=Row_Pos99, res=Transform_Res64, nobt=Nobt20
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:226:15>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:220:15>
 --  pos=Row_Pos99, res=None, nobt=Nobt20
 Row_Pos99 := Row_Pos98;
---  BEGIN <Defer (for 'def_id') at parser.lkt:227:17>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:220:36>
 --  pos=Defer_Pos107, res=Defer_Res107, nobt=None
 Defer_Res107 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos99);
 Defer_Pos107 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:227:17>
+--  END <Defer (for 'def_id') at parser.lkt:220:36>
 Row_Progress17 := 1;
 if Defer_Pos107 /= No_Token_Index then
    Row_Pos99 := Defer_Pos107;
@@ -19525,15 +19525,15 @@ else
    Row_Pos99 := No_Token_Index;
    goto Exit_Row99_0;
 end if;
---  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:228:17>
+--  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:220:43>
 --  pos=Row_Pos100, res=Defer_Res108, nobt=Nobt19
 Diag_Mark51 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:228:18>
+--  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:220:44>
 --  pos=Row_Pos100, res=Defer_Res108, nobt=Nobt19
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:228:18>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:220:44>
 --  pos=Row_Pos100, res=None, nobt=Nobt19
 Row_Pos100 := Row_Pos99;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:228:23>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:220:49>
 --  pos=Token_Pos118, res=Token_Res118, nobt=None
 Token_Res118 := Row_Pos100;
 declare
@@ -19556,29 +19556,29 @@ begin
           Token_Pos118 := Row_Pos100 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:228:23>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:220:49>
 if Token_Pos118 /= No_Token_Index then
    Row_Pos100 := Token_Pos118;
 else
    Row_Pos100 := No_Token_Index;
    goto Exit_Row100_0;
 end if;
---  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:228:36>
+--  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:220:62>
 --  pos=Row_Pos100, res=None, nobt=Nobt19
 Nobt19 := True;
---  END <Cut (root of 'generic_param_type') at parser.lkt:228:36>
+--  END <Cut (root of 'generic_param_type') at parser.lkt:220:62>
 if Row_Pos100 /= No_Token_Index then
    Row_Pos100 := Row_Pos100;
 else
    Row_Pos100 := No_Token_Index;
    goto Exit_Row100_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:228:38>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:220:64>
 --  pos=Defer_Pos108, res=Defer_Res108, nobt=None
 Defer_Res108 :=
    Type_List_List_Parse0 (Parser, Row_Pos100);
 Defer_Pos108 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:228:38>
+--  END <Defer (for 'type_list') at parser.lkt:220:64>
 if Defer_Pos108 /= No_Token_Index then
    Row_Pos100 := Defer_Pos108;
 else
@@ -19588,8 +19588,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row100_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:228:18>
---  END <_Extract (root of 'generic_param_type') at parser.lkt:228:18>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:220:44>
+--  END <_Extract (root of 'generic_param_type') at parser.lkt:220:44>
 if Row_Pos100 = No_Token_Index then
    if Nobt19 then
       Row_Pos100 := Parser.Last_Fail.Pos;
@@ -19615,7 +19615,7 @@ if Row_Pos100 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark51;
        end if;
 end if;
---  END <Opt (root of 'generic_param_type') at parser.lkt:228:17>
+--  END <Opt (root of 'generic_param_type') at parser.lkt:220:43>
    Nobt20 := Nobt19;
 Row_Progress17 := 2;
 if Row_Pos100 /= No_Token_Index then
@@ -19627,7 +19627,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row99_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:226:15>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:220:15>
 if Row_Pos99 = No_Token_Index and then Nobt20 then
    Row_Pos99 := Parser.Last_Fail.Pos;
    Transform_Has_Failed17 := True;
@@ -19663,7 +19663,7 @@ if Row_Pos99 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GenericParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:226:15>
+--  END <Transform(<ASTNodeType GenericParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:220:15>
     if Row_Pos99 /= No_Token_Index then
         Or_Pos17 := Row_Pos99;
         Or_Res17 := Transform_Res64;
@@ -19675,12 +19675,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark54;
     Parser.Last_Fail := Last_Fail17;
---  BEGIN <Transform(<ASTNodeType GenericClassParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:230:15>
+--  BEGIN <Transform(<ASTNodeType GenericClassParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:221:15>
 --  pos=Row_Pos101, res=Transform_Res65, nobt=Nobt22
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:230:15>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:221:15>
 --  pos=Row_Pos101, res=None, nobt=Nobt22
 Row_Pos101 := Row_Pos98;
---  BEGIN <Token(<WithText ClassKw>, ) (root of 'generic_param_type') at parser.lkt:231:17>
+--  BEGIN <Token(<WithText ClassKw>, ) (root of 'generic_param_type') at parser.lkt:222:17>
 --  pos=Token_Pos119, res=Token_Res119, nobt=None
 Token_Res119 := Row_Pos101;
 declare
@@ -19703,7 +19703,7 @@ begin
           Token_Pos119 := Row_Pos101 + 1;
    end if;
 end;
---  END <Token(<WithText ClassKw>, ) (root of 'generic_param_type') at parser.lkt:231:17>
+--  END <Token(<WithText ClassKw>, ) (root of 'generic_param_type') at parser.lkt:222:17>
 Row_Progress18 := 1;
 if Token_Pos119 /= No_Token_Index then
    Row_Pos101 := Token_Pos119;
@@ -19711,12 +19711,12 @@ else
    Row_Pos101 := No_Token_Index;
    goto Exit_Row101_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:232:17>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:223:17>
 --  pos=Defer_Pos109, res=Defer_Res109, nobt=None
 Defer_Res109 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos101);
 Defer_Pos109 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:232:17>
+--  END <Defer (for 'def_id') at parser.lkt:223:17>
 Row_Progress18 := 2;
 if Defer_Pos109 /= No_Token_Index then
    Row_Pos101 := Defer_Pos109;
@@ -19724,15 +19724,15 @@ else
    Row_Pos101 := No_Token_Index;
    goto Exit_Row101_0;
 end if;
---  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:233:17>
+--  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:224:17>
 --  pos=Row_Pos102, res=Defer_Res110, nobt=Nobt21
 Diag_Mark52 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:233:18>
+--  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:224:18>
 --  pos=Row_Pos102, res=Defer_Res110, nobt=Nobt21
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:233:18>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:224:18>
 --  pos=Row_Pos102, res=None, nobt=Nobt21
 Row_Pos102 := Row_Pos101;
---  BEGIN <Token(<WithText Colon>, ) (root of 'generic_param_type') at parser.lkt:233:23>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'generic_param_type') at parser.lkt:224:23>
 --  pos=Token_Pos120, res=Token_Res120, nobt=None
 Token_Res120 := Row_Pos102;
 declare
@@ -19755,29 +19755,29 @@ begin
           Token_Pos120 := Row_Pos102 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'generic_param_type') at parser.lkt:233:23>
+--  END <Token(<WithText Colon>, ) (root of 'generic_param_type') at parser.lkt:224:23>
 if Token_Pos120 /= No_Token_Index then
    Row_Pos102 := Token_Pos120;
 else
    Row_Pos102 := No_Token_Index;
    goto Exit_Row102_0;
 end if;
---  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:233:27>
+--  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:224:27>
 --  pos=Row_Pos102, res=None, nobt=Nobt21
 Nobt21 := True;
---  END <Cut (root of 'generic_param_type') at parser.lkt:233:27>
+--  END <Cut (root of 'generic_param_type') at parser.lkt:224:27>
 if Row_Pos102 /= No_Token_Index then
    Row_Pos102 := Row_Pos102;
 else
    Row_Pos102 := No_Token_Index;
    goto Exit_Row102_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:233:29>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:224:29>
 --  pos=Defer_Pos110, res=Defer_Res110, nobt=None
 Defer_Res110 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos102);
 Defer_Pos110 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:233:29>
+--  END <Defer (for 'type_ref') at parser.lkt:224:29>
 if Defer_Pos110 /= No_Token_Index then
    Row_Pos102 := Defer_Pos110;
 else
@@ -19787,8 +19787,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row102_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:233:18>
---  END <_Extract (root of 'generic_param_type') at parser.lkt:233:18>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:224:18>
+--  END <_Extract (root of 'generic_param_type') at parser.lkt:224:18>
 if Row_Pos102 = No_Token_Index then
    if Nobt21 then
       Row_Pos102 := Parser.Last_Fail.Pos;
@@ -19803,7 +19803,7 @@ if Row_Pos102 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark52;
        end if;
 end if;
---  END <Opt (root of 'generic_param_type') at parser.lkt:233:17>
+--  END <Opt (root of 'generic_param_type') at parser.lkt:224:17>
    Nobt22 := Nobt21;
 Row_Progress18 := 3;
 if Row_Pos102 /= No_Token_Index then
@@ -19812,15 +19812,15 @@ else
    Row_Pos101 := No_Token_Index;
    goto Exit_Row101_0;
 end if;
---  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:234:17>
+--  BEGIN <Opt (root of 'generic_param_type') at parser.lkt:225:17>
 --  pos=Row_Pos103, res=Defer_Res111, nobt=Nobt23
 Diag_Mark53 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:234:18>
+--  BEGIN <_Extract (root of 'generic_param_type') at parser.lkt:225:18>
 --  pos=Row_Pos103, res=Defer_Res111, nobt=Nobt23
---  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:234:18>
+--  BEGIN <_Row (root of 'generic_param_type') at parser.lkt:225:18>
 --  pos=Row_Pos103, res=None, nobt=Nobt23
 Row_Pos103 := Row_Pos101;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:234:23>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:225:23>
 --  pos=Token_Pos121, res=Token_Res121, nobt=None
 Token_Res121 := Row_Pos103;
 declare
@@ -19843,29 +19843,29 @@ begin
           Token_Pos121 := Row_Pos103 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:234:23>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'generic_param_type') at parser.lkt:225:23>
 if Token_Pos121 /= No_Token_Index then
    Row_Pos103 := Token_Pos121;
 else
    Row_Pos103 := No_Token_Index;
    goto Exit_Row103_0;
 end if;
---  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:234:36>
+--  BEGIN <Cut (root of 'generic_param_type') at parser.lkt:225:36>
 --  pos=Row_Pos103, res=None, nobt=Nobt23
 Nobt23 := True;
---  END <Cut (root of 'generic_param_type') at parser.lkt:234:36>
+--  END <Cut (root of 'generic_param_type') at parser.lkt:225:36>
 if Row_Pos103 /= No_Token_Index then
    Row_Pos103 := Row_Pos103;
 else
    Row_Pos103 := No_Token_Index;
    goto Exit_Row103_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:234:38>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:225:38>
 --  pos=Defer_Pos111, res=Defer_Res111, nobt=None
 Defer_Res111 :=
    Type_List_List_Parse0 (Parser, Row_Pos103);
 Defer_Pos111 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:234:38>
+--  END <Defer (for 'type_list') at parser.lkt:225:38>
 if Defer_Pos111 /= No_Token_Index then
    Row_Pos103 := Defer_Pos111;
 else
@@ -19875,8 +19875,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row103_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:234:18>
---  END <_Extract (root of 'generic_param_type') at parser.lkt:234:18>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:225:18>
+--  END <_Extract (root of 'generic_param_type') at parser.lkt:225:18>
 if Row_Pos103 = No_Token_Index then
    if Nobt23 then
       Row_Pos103 := Parser.Last_Fail.Pos;
@@ -19902,7 +19902,7 @@ if Row_Pos103 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark53;
        end if;
 end if;
---  END <Opt (root of 'generic_param_type') at parser.lkt:234:17>
+--  END <Opt (root of 'generic_param_type') at parser.lkt:225:17>
    Nobt22 := Nobt23;
 Row_Progress18 := 4;
 if Row_Pos103 /= No_Token_Index then
@@ -19914,7 +19914,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row101_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:230:15>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:221:15>
 if Row_Pos101 = No_Token_Index and then Nobt22 then
    Row_Pos101 := Parser.Last_Fail.Pos;
    Transform_Has_Failed18 := True;
@@ -19956,7 +19956,7 @@ if Row_Pos101 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GenericClassParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:230:15>
+--  END <Transform(<ASTNodeType GenericClassParamTypeDecl>) (root of 'generic_param_type') at parser.lkt:221:15>
     if Row_Pos101 /= No_Token_Index then
         Or_Pos17 := Row_Pos101;
         Or_Res17 := Transform_Res65;
@@ -19969,7 +19969,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark17;
 Parser.Last_Fail := Branch_Last_Fail17;
 <<Exit_Or19>>
---  END <Or (root of 'generic_param_type') at parser.lkt:225:9>
+--  END <Or (root of 'generic_param_type') at parser.lkt:219:9>
 if Or_Pos17 /= No_Token_Index then
    Row_Pos98 := Or_Pos17;
 else
@@ -19979,7 +19979,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row98_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'generic_param_type') at parser.lkt:222:27>
+--  END <_Row (root of 'generic_param_type') at parser.lkt:216:27>
 if Row_Pos98 /= No_Token_Index then
    Transform_Res66 := Allocate_Full_Decl (Parser.Mem_Pool);
    Initialize
@@ -20011,7 +20011,7 @@ if Row_Pos98 /= No_Token_Index then
             Transform_Res66.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType FullDecl>) (root of 'generic_param_type') at parser.lkt:222:27>
+--  END <Transform(<ASTNodeType FullDecl>) (root of 'generic_param_type') at parser.lkt:216:27>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -20057,12 +20057,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarCut>) (root of 'grammar_cut') at parser.lkt:103:20>
+--  BEGIN <Transform(<ASTNodeType GrammarCut>) (root of 'grammar_cut') at parser.lkt:99:20>
 --  pos=Row_Pos104, res=Transform_Res67, nobt=None
---  BEGIN <_Row (root of 'grammar_cut') at parser.lkt:103:20>
+--  BEGIN <_Row (root of 'grammar_cut') at parser.lkt:99:20>
 --  pos=Row_Pos104, res=None, nobt=None
 Row_Pos104 := Pos;
---  BEGIN <Token(<WithText Div>, ) (root of 'grammar_cut') at parser.lkt:103:31>
+--  BEGIN <Token(<WithText Div>, ) (root of 'grammar_cut') at parser.lkt:99:31>
 --  pos=Token_Pos122, res=Token_Res122, nobt=None
 Token_Res122 := Row_Pos104;
 declare
@@ -20085,7 +20085,7 @@ begin
           Token_Pos122 := Row_Pos104 + 1;
    end if;
 end;
---  END <Token(<WithText Div>, ) (root of 'grammar_cut') at parser.lkt:103:31>
+--  END <Token(<WithText Div>, ) (root of 'grammar_cut') at parser.lkt:99:31>
 if Token_Pos122 /= No_Token_Index then
    Row_Pos104 := Token_Pos122;
 else
@@ -20095,7 +20095,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row104_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_cut') at parser.lkt:103:20>
+--  END <_Row (root of 'grammar_cut') at parser.lkt:99:20>
 if Row_Pos104 /= No_Token_Index then
    Transform_Res67 := Allocate_Grammar_Cut (Parser.Mem_Pool);
    Initialize
@@ -20109,7 +20109,7 @@ if Row_Pos104 /= No_Token_Index then
       Initialize_Fields_For_Grammar_Cut
         (Self => Transform_Res67);
 end if;
---  END <Transform(<ASTNodeType GrammarCut>) (root of 'grammar_cut') at parser.lkt:103:20>
+--  END <Transform(<ASTNodeType GrammarCut>) (root of 'grammar_cut') at parser.lkt:99:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -20166,12 +20166,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarDecl>) (root of 'grammar_decl') at parser.lkt:40:21>
+--  BEGIN <Transform(<ASTNodeType GrammarDecl>) (root of 'grammar_decl') at parser.lkt:38:21>
 --  pos=Row_Pos105, res=Transform_Res68, nobt=Nobt24
---  BEGIN <_Row (root of 'grammar_decl') at parser.lkt:40:21>
+--  BEGIN <_Row (root of 'grammar_decl') at parser.lkt:38:21>
 --  pos=Row_Pos105, res=None, nobt=Nobt24
 Row_Pos105 := Pos;
---  BEGIN <Token(<WithText GrammarKw>, ) (root of 'grammar_decl') at parser.lkt:40:33>
+--  BEGIN <Token(<WithText GrammarKw>, ) (root of 'grammar_decl') at parser.lkt:38:33>
 --  pos=Token_Pos123, res=Token_Res123, nobt=None
 Token_Res123 := Row_Pos105;
 declare
@@ -20194,7 +20194,7 @@ begin
           Token_Pos123 := Row_Pos105 + 1;
    end if;
 end;
---  END <Token(<WithText GrammarKw>, ) (root of 'grammar_decl') at parser.lkt:40:33>
+--  END <Token(<WithText GrammarKw>, ) (root of 'grammar_decl') at parser.lkt:38:33>
 Row_Progress19 := 1;
 if Token_Pos123 /= No_Token_Index then
    Row_Pos105 := Token_Pos123;
@@ -20202,10 +20202,10 @@ else
    Row_Pos105 := No_Token_Index;
    goto Exit_Row105_0;
 end if;
---  BEGIN <Cut (root of 'grammar_decl') at parser.lkt:40:43>
+--  BEGIN <Cut (root of 'grammar_decl') at parser.lkt:38:43>
 --  pos=Row_Pos105, res=None, nobt=Nobt24
 Nobt24 := True;
---  END <Cut (root of 'grammar_decl') at parser.lkt:40:43>
+--  END <Cut (root of 'grammar_decl') at parser.lkt:38:43>
 Row_Progress19 := 2;
 if Row_Pos105 /= No_Token_Index then
    Row_Pos105 := Row_Pos105;
@@ -20213,12 +20213,12 @@ else
    Row_Pos105 := No_Token_Index;
    goto Exit_Row105_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:40:45>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:38:45>
 --  pos=Defer_Pos112, res=Defer_Res112, nobt=None
 Defer_Res112 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos105);
 Defer_Pos112 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:40:45>
+--  END <Defer (for 'def_id') at parser.lkt:38:45>
 Row_Progress19 := 3;
 if Defer_Pos112 /= No_Token_Index then
    Row_Pos105 := Defer_Pos112;
@@ -20226,7 +20226,7 @@ else
    Row_Pos105 := No_Token_Index;
    goto Exit_Row105_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'grammar_decl') at parser.lkt:40:52>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'grammar_decl') at parser.lkt:38:52>
 --  pos=Token_Pos124, res=Token_Res124, nobt=None
 Token_Res124 := Row_Pos105;
 declare
@@ -20249,7 +20249,7 @@ begin
           Token_Pos124 := Row_Pos105 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'grammar_decl') at parser.lkt:40:52>
+--  END <Token(<WithText LBrace>, ) (root of 'grammar_decl') at parser.lkt:38:52>
 Row_Progress19 := 4;
 if Token_Pos124 /= No_Token_Index then
    Row_Pos105 := Token_Pos124;
@@ -20257,12 +20257,12 @@ else
    Row_Pos105 := No_Token_Index;
    goto Exit_Row105_0;
 end if;
---  BEGIN <Defer (for 'decls') at parser.lkt:40:56>
+--  BEGIN <Defer (for 'decls') at parser.lkt:38:56>
 --  pos=Defer_Pos113, res=Defer_Res113, nobt=None
 Defer_Res113 :=
    Decls_Dont_Skip_Parse0 (Parser, Row_Pos105);
 Defer_Pos113 := Parser.Current_Pos;
---  END <Defer (for 'decls') at parser.lkt:40:56>
+--  END <Defer (for 'decls') at parser.lkt:38:56>
 Row_Progress19 := 5;
 if Defer_Pos113 /= No_Token_Index then
    Row_Pos105 := Defer_Pos113;
@@ -20270,7 +20270,7 @@ else
    Row_Pos105 := No_Token_Index;
    goto Exit_Row105_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'grammar_decl') at parser.lkt:40:62>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'grammar_decl') at parser.lkt:38:62>
 --  pos=Token_Pos125, res=Token_Res125, nobt=None
 Token_Res125 := Row_Pos105;
 declare
@@ -20293,7 +20293,7 @@ begin
           Token_Pos125 := Row_Pos105 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'grammar_decl') at parser.lkt:40:62>
+--  END <Token(<WithText RBrace>, ) (root of 'grammar_decl') at parser.lkt:38:62>
 Row_Progress19 := 6;
 if Token_Pos125 /= No_Token_Index then
    Row_Pos105 := Token_Pos125;
@@ -20304,7 +20304,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row105_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_decl') at parser.lkt:40:21>
+--  END <_Row (root of 'grammar_decl') at parser.lkt:38:21>
 if Row_Pos105 = No_Token_Index and then Nobt24 then
    Row_Pos105 := Parser.Last_Fail.Pos;
    Transform_Has_Failed19 := True;
@@ -20340,7 +20340,7 @@ if Row_Pos105 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GrammarDecl>) (root of 'grammar_decl') at parser.lkt:40:21>
+--  END <Transform(<ASTNodeType GrammarDecl>) (root of 'grammar_decl') at parser.lkt:38:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -20392,12 +20392,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarDiscard>) (root of 'grammar_discard_expr') at parser.lkt:115:29>
+--  BEGIN <Transform(<ASTNodeType GrammarDiscard>) (root of 'grammar_discard_expr') at parser.lkt:113:29>
 --  pos=Row_Pos106, res=Transform_Res69, nobt=None
---  BEGIN <_Row (root of 'grammar_discard_expr') at parser.lkt:115:29>
+--  BEGIN <_Row (root of 'grammar_discard_expr') at parser.lkt:113:29>
 --  pos=Row_Pos106, res=None, nobt=None
 Row_Pos106 := Pos;
---  BEGIN <Token(<WithText DiscardKw>, ) (root of 'grammar_discard_expr') at parser.lkt:115:44>
+--  BEGIN <Token(<WithText DiscardKw>, ) (root of 'grammar_discard_expr') at parser.lkt:113:44>
 --  pos=Token_Pos126, res=Token_Res126, nobt=None
 Token_Res126 := Row_Pos106;
 declare
@@ -20420,14 +20420,14 @@ begin
           Token_Pos126 := Row_Pos106 + 1;
    end if;
 end;
---  END <Token(<WithText DiscardKw>, ) (root of 'grammar_discard_expr') at parser.lkt:115:44>
+--  END <Token(<WithText DiscardKw>, ) (root of 'grammar_discard_expr') at parser.lkt:113:44>
 if Token_Pos126 /= No_Token_Index then
    Row_Pos106 := Token_Pos126;
 else
    Row_Pos106 := No_Token_Index;
    goto Exit_Row106_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_discard_expr') at parser.lkt:115:54>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_discard_expr') at parser.lkt:113:54>
 --  pos=Token_Pos127, res=Token_Res127, nobt=None
 Token_Res127 := Row_Pos106;
 declare
@@ -20450,26 +20450,26 @@ begin
           Token_Pos127 := Row_Pos106 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_discard_expr') at parser.lkt:115:54>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_discard_expr') at parser.lkt:113:54>
 if Token_Pos127 /= No_Token_Index then
    Row_Pos106 := Token_Pos127;
 else
    Row_Pos106 := No_Token_Index;
    goto Exit_Row106_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:115:58>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:113:58>
 --  pos=Defer_Pos114, res=Defer_Res114, nobt=None
 Defer_Res114 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos106);
 Defer_Pos114 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:115:58>
+--  END <Defer (for 'grammar_expr') at parser.lkt:113:58>
 if Defer_Pos114 /= No_Token_Index then
    Row_Pos106 := Defer_Pos114;
 else
    Row_Pos106 := No_Token_Index;
    goto Exit_Row106_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_discard_expr') at parser.lkt:115:71>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_discard_expr') at parser.lkt:113:71>
 --  pos=Token_Pos128, res=Token_Res128, nobt=None
 Token_Res128 := Row_Pos106;
 declare
@@ -20492,7 +20492,7 @@ begin
           Token_Pos128 := Row_Pos106 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_discard_expr') at parser.lkt:115:71>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_discard_expr') at parser.lkt:113:71>
 if Token_Pos128 /= No_Token_Index then
    Row_Pos106 := Token_Pos128;
 else
@@ -20502,7 +20502,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row106_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_discard_expr') at parser.lkt:115:29>
+--  END <_Row (root of 'grammar_discard_expr') at parser.lkt:113:29>
 if Row_Pos106 /= No_Token_Index then
    Transform_Res69 := Allocate_Grammar_Discard (Parser.Mem_Pool);
    Initialize
@@ -20522,7 +20522,7 @@ if Row_Pos106 /= No_Token_Index then
             Transform_Res69.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarDiscard>) (root of 'grammar_discard_expr') at parser.lkt:115:29>
+--  END <Transform(<ASTNodeType GrammarDiscard>) (root of 'grammar_discard_expr') at parser.lkt:113:29>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -20610,7 +20610,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'grammar_expr') at parser.lkt:80:21>
+--  BEGIN <Or (root of 'grammar_expr') at parser.lkt:78:21>
 --  pos=Or_Pos18, res=Or_Res18, nobt=None
 Or_Pos18 := No_Token_Index;
 Or_Res18 := No_Bare_Lkt_Node;
@@ -20620,24 +20620,24 @@ Branch_Diag_Mark18 := Parser.Last_Diag;
 Branch_Last_Fail18 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark55;
     Parser.Last_Fail := Last_Fail18;
---  BEGIN <Transform(<ASTNodeType GrammarDontSkip>) (root of 'grammar_expr') at parser.lkt:81:11>
+--  BEGIN <Transform(<ASTNodeType GrammarDontSkip>) (root of 'grammar_expr') at parser.lkt:79:11>
 --  pos=Row_Pos107, res=Transform_Res70, nobt=None
---  BEGIN <_Row (root of 'grammar_expr') at parser.lkt:81:11>
+--  BEGIN <_Row (root of 'grammar_expr') at parser.lkt:79:11>
 --  pos=Row_Pos107, res=None, nobt=None
 Row_Pos107 := Pos;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:82:13>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:80:13>
 --  pos=Defer_Pos115, res=Defer_Res115, nobt=None
 Defer_Res115 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos107);
 Defer_Pos115 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:82:13>
+--  END <Defer (for 'grammar_expr') at parser.lkt:80:13>
 if Defer_Pos115 /= No_Token_Index then
    Row_Pos107 := Defer_Pos115;
 else
    Row_Pos107 := No_Token_Index;
    goto Exit_Row107_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'grammar_expr') at parser.lkt:82:26>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'grammar_expr') at parser.lkt:80:26>
 --  pos=Token_Pos129, res=Token_Res129, nobt=None
 Token_Res129 := Row_Pos107;
 declare
@@ -20660,14 +20660,14 @@ begin
           Token_Pos129 := Row_Pos107 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'grammar_expr') at parser.lkt:82:26>
+--  END <Token(<WithText Dot>, ) (root of 'grammar_expr') at parser.lkt:80:26>
 if Token_Pos129 /= No_Token_Index then
    Row_Pos107 := Token_Pos129;
 else
    Row_Pos107 := No_Token_Index;
    goto Exit_Row107_0;
 end if;
---  BEGIN <Token(<WithSymbol Identifier>, dont_skip) (root of 'grammar_expr') at parser.lkt:82:30>
+--  BEGIN <Token(<WithSymbol Identifier>, dont_skip) (root of 'grammar_expr') at parser.lkt:80:30>
 --  pos=Token_Pos130, res=Token_Res130, nobt=None
 Token_Res130 := Row_Pos107;
 declare
@@ -20693,14 +20693,14 @@ begin
           Token_Pos130 := Row_Pos107 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, dont_skip) (root of 'grammar_expr') at parser.lkt:82:30>
+--  END <Token(<WithSymbol Identifier>, dont_skip) (root of 'grammar_expr') at parser.lkt:80:30>
 if Token_Pos130 /= No_Token_Index then
    Row_Pos107 := Token_Pos130;
 else
    Row_Pos107 := No_Token_Index;
    goto Exit_Row107_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:82:55>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:80:55>
 --  pos=Token_Pos131, res=Token_Res131, nobt=None
 Token_Res131 := Row_Pos107;
 declare
@@ -20723,26 +20723,26 @@ begin
           Token_Pos131 := Row_Pos107 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:82:55>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:80:55>
 if Token_Pos131 /= No_Token_Index then
    Row_Pos107 := Token_Pos131;
 else
    Row_Pos107 := No_Token_Index;
    goto Exit_Row107_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:82:59>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:80:59>
 --  pos=Defer_Pos116, res=Defer_Res116, nobt=None
 Defer_Res116 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos107);
 Defer_Pos116 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:82:59>
+--  END <Defer (for 'grammar_expr') at parser.lkt:80:59>
 if Defer_Pos116 /= No_Token_Index then
    Row_Pos107 := Defer_Pos116;
 else
    Row_Pos107 := No_Token_Index;
    goto Exit_Row107_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:82:72>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:80:72>
 --  pos=Token_Pos132, res=Token_Res132, nobt=None
 Token_Res132 := Row_Pos107;
 declare
@@ -20765,7 +20765,7 @@ begin
           Token_Pos132 := Row_Pos107 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:82:72>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:80:72>
 if Token_Pos132 /= No_Token_Index then
    Row_Pos107 := Token_Pos132;
 else
@@ -20775,7 +20775,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row107_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_expr') at parser.lkt:81:11>
+--  END <_Row (root of 'grammar_expr') at parser.lkt:79:11>
 if Row_Pos107 /= No_Token_Index then
    Transform_Res70 := Allocate_Grammar_Dont_Skip (Parser.Mem_Pool);
    Initialize
@@ -20801,7 +20801,7 @@ if Row_Pos107 /= No_Token_Index then
             Transform_Res70.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarDontSkip>) (root of 'grammar_expr') at parser.lkt:81:11>
+--  END <Transform(<ASTNodeType GrammarDontSkip>) (root of 'grammar_expr') at parser.lkt:79:11>
     if Row_Pos107 /= No_Token_Index then
         Or_Pos18 := Row_Pos107;
         Or_Res18 := Transform_Res70;
@@ -20813,24 +20813,24 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark55;
     Parser.Last_Fail := Last_Fail18;
---  BEGIN <Transform(<ASTNodeType GrammarPredicate>) (root of 'grammar_expr') at parser.lkt:84:11>
+--  BEGIN <Transform(<ASTNodeType GrammarPredicate>) (root of 'grammar_expr') at parser.lkt:82:11>
 --  pos=Row_Pos108, res=Transform_Res71, nobt=None
---  BEGIN <_Row (root of 'grammar_expr') at parser.lkt:84:11>
+--  BEGIN <_Row (root of 'grammar_expr') at parser.lkt:82:11>
 --  pos=Row_Pos108, res=None, nobt=None
 Row_Pos108 := Pos;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:85:13>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:82:28>
 --  pos=Defer_Pos117, res=Defer_Res117, nobt=None
 Defer_Res117 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos108);
 Defer_Pos117 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:85:13>
+--  END <Defer (for 'grammar_expr') at parser.lkt:82:28>
 if Defer_Pos117 /= No_Token_Index then
    Row_Pos108 := Defer_Pos117;
 else
    Row_Pos108 := No_Token_Index;
    goto Exit_Row108_0;
 end if;
---  BEGIN <Token(<WithText Comb>, ) (root of 'grammar_expr') at parser.lkt:85:26>
+--  BEGIN <Token(<WithText Comb>, ) (root of 'grammar_expr') at parser.lkt:82:41>
 --  pos=Token_Pos133, res=Token_Res133, nobt=None
 Token_Res133 := Row_Pos108;
 declare
@@ -20853,14 +20853,14 @@ begin
           Token_Pos133 := Row_Pos108 + 1;
    end if;
 end;
---  END <Token(<WithText Comb>, ) (root of 'grammar_expr') at parser.lkt:85:26>
+--  END <Token(<WithText Comb>, ) (root of 'grammar_expr') at parser.lkt:82:41>
 if Token_Pos133 /= No_Token_Index then
    Row_Pos108 := Token_Pos133;
 else
    Row_Pos108 := No_Token_Index;
    goto Exit_Row108_0;
 end if;
---  BEGIN <Token(<WithText WhenKw>, ) (root of 'grammar_expr') at parser.lkt:85:31>
+--  BEGIN <Token(<WithText WhenKw>, ) (root of 'grammar_expr') at parser.lkt:82:46>
 --  pos=Token_Pos134, res=Token_Res134, nobt=None
 Token_Res134 := Row_Pos108;
 declare
@@ -20883,14 +20883,14 @@ begin
           Token_Pos134 := Row_Pos108 + 1;
    end if;
 end;
---  END <Token(<WithText WhenKw>, ) (root of 'grammar_expr') at parser.lkt:85:31>
+--  END <Token(<WithText WhenKw>, ) (root of 'grammar_expr') at parser.lkt:82:46>
 if Token_Pos134 /= No_Token_Index then
    Row_Pos108 := Token_Pos134;
 else
    Row_Pos108 := No_Token_Index;
    goto Exit_Row108_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:85:38>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:82:53>
 --  pos=Token_Pos135, res=Token_Res135, nobt=None
 Token_Res135 := Row_Pos108;
 declare
@@ -20913,26 +20913,26 @@ begin
           Token_Pos135 := Row_Pos108 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:85:38>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_expr') at parser.lkt:82:53>
 if Token_Pos135 /= No_Token_Index then
    Row_Pos108 := Token_Pos135;
 else
    Row_Pos108 := No_Token_Index;
    goto Exit_Row108_0;
 end if;
---  BEGIN <Defer (for 'basic_name') at parser.lkt:85:42>
+--  BEGIN <Defer (for 'basic_name') at parser.lkt:82:57>
 --  pos=Defer_Pos118, res=Defer_Res118, nobt=None
 Defer_Res118 :=
    Basic_Name_Or_Parse0 (Parser, Row_Pos108);
 Defer_Pos118 := Parser.Current_Pos;
---  END <Defer (for 'basic_name') at parser.lkt:85:42>
+--  END <Defer (for 'basic_name') at parser.lkt:82:57>
 if Defer_Pos118 /= No_Token_Index then
    Row_Pos108 := Defer_Pos118;
 else
    Row_Pos108 := No_Token_Index;
    goto Exit_Row108_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:85:53>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:82:68>
 --  pos=Token_Pos136, res=Token_Res136, nobt=None
 Token_Res136 := Row_Pos108;
 declare
@@ -20955,7 +20955,7 @@ begin
           Token_Pos136 := Row_Pos108 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:85:53>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_expr') at parser.lkt:82:68>
 if Token_Pos136 /= No_Token_Index then
    Row_Pos108 := Token_Pos136;
 else
@@ -20965,7 +20965,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row108_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_expr') at parser.lkt:84:11>
+--  END <_Row (root of 'grammar_expr') at parser.lkt:82:11>
 if Row_Pos108 /= No_Token_Index then
    Transform_Res71 := Allocate_Grammar_Predicate (Parser.Mem_Pool);
    Initialize
@@ -20991,7 +20991,7 @@ if Row_Pos108 /= No_Token_Index then
             Transform_Res71.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarPredicate>) (root of 'grammar_expr') at parser.lkt:84:11>
+--  END <Transform(<ASTNodeType GrammarPredicate>) (root of 'grammar_expr') at parser.lkt:82:11>
     if Row_Pos108 /= No_Token_Index then
         Or_Pos18 := Row_Pos108;
         Or_Res18 := Transform_Res71;
@@ -21003,12 +21003,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark55;
     Parser.Last_Fail := Last_Fail18;
---  BEGIN <Defer (for 'grammar_primary') at parser.lkt:87:11>
+--  BEGIN <Defer (for 'grammar_primary') at parser.lkt:83:11>
 --  pos=Defer_Pos119, res=Defer_Res119, nobt=None
 Defer_Res119 :=
    Grammar_Primary_Or_Parse0 (Parser, Pos);
 Defer_Pos119 := Parser.Current_Pos;
---  END <Defer (for 'grammar_primary') at parser.lkt:87:11>
+--  END <Defer (for 'grammar_primary') at parser.lkt:83:11>
     if Defer_Pos119 /= No_Token_Index then
         Or_Pos18 := Defer_Pos119;
         Or_Res18 := Defer_Res119;
@@ -21021,7 +21021,7 @@ Defer_Pos119 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark18;
 Parser.Last_Fail := Branch_Last_Fail18;
 <<Exit_Or20>>
---  END <Or (root of 'grammar_expr') at parser.lkt:80:21>
+--  END <Or (root of 'grammar_expr') at parser.lkt:78:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -21094,24 +21094,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarImplicitPick>) (root of 'grammar_implicit_pick') at parser.lkt:92:30>
+--  BEGIN <Transform(<ASTNodeType GrammarImplicitPick>) (root of 'grammar_implicit_pick') at parser.lkt:88:30>
 --  pos=Row_Pos109, res=Transform_Res72, nobt=None
---  BEGIN <_Row (root of 'grammar_implicit_pick') at parser.lkt:92:30>
+--  BEGIN <_Row (root of 'grammar_implicit_pick') at parser.lkt:88:30>
 --  pos=Row_Pos109, res=None, nobt=None
 Row_Pos109 := Pos;
---  BEGIN <List (root of 'grammar_implicit_pick') at parser.lkt:92:50>
+--  BEGIN <List (root of 'grammar_implicit_pick') at parser.lkt:88:50>
 --  pos=List_Pos15, res=List_Res15, nobt=None
     List_Pos15 := No_Token_Index;
 Lst_Cpos15 := Row_Pos109;
 Tmp_List15 := Get_Parse_List (Parser);
 Diag_Mark56 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:92:56>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:88:56>
 --  pos=Defer_Pos120, res=Defer_Res120, nobt=None
 Defer_Res120 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos15);
 Defer_Pos120 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:92:56>
+--  END <Defer (for 'grammar_expr') at parser.lkt:88:56>
    exit when Defer_Pos120 = No_Token_Index;
    List_Pos15 := Defer_Pos120;
    Lst_Cpos15 := List_Pos15;
@@ -21156,7 +21156,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List15);
---  END <List (root of 'grammar_implicit_pick') at parser.lkt:92:50>
+--  END <List (root of 'grammar_implicit_pick') at parser.lkt:88:50>
 if List_Pos15 /= No_Token_Index then
    Row_Pos109 := List_Pos15;
 else
@@ -21166,7 +21166,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row109_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_implicit_pick') at parser.lkt:92:30>
+--  END <_Row (root of 'grammar_implicit_pick') at parser.lkt:88:30>
 if Row_Pos109 /= No_Token_Index then
    Transform_Res72 := Allocate_Grammar_Implicit_Pick (Parser.Mem_Pool);
    Initialize
@@ -21186,7 +21186,7 @@ if Row_Pos109 /= No_Token_Index then
             Transform_Res72.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarImplicitPick>) (root of 'grammar_implicit_pick') at parser.lkt:92:30>
+--  END <Transform(<ASTNodeType GrammarImplicitPick>) (root of 'grammar_implicit_pick') at parser.lkt:88:30>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -21276,12 +21276,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarList>) (root of 'grammar_list_expr') at parser.lkt:133:26>
+--  BEGIN <Transform(<ASTNodeType GrammarList>) (root of 'grammar_list_expr') at parser.lkt:127:26>
 --  pos=Row_Pos110, res=Transform_Res76, nobt=None
---  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:133:26>
+--  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:127:26>
 --  pos=Row_Pos110, res=None, nobt=None
 Row_Pos110 := Pos;
---  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:136:9>
+--  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:130:9>
 --  pos=Or_Pos19, res=Or_Res19, nobt=None
 Or_Pos19 := No_Token_Index;
 Or_Res19 := No_Bare_Lkt_Node;
@@ -21291,12 +21291,12 @@ Branch_Diag_Mark19 := Parser.Last_Diag;
 Branch_Last_Fail19 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark57;
     Parser.Last_Fail := Last_Fail19;
---  BEGIN <Transform(<ASTNodeType DefaultListTypeRef>) (root of 'grammar_list_expr') at parser.lkt:136:12>
+--  BEGIN <Transform(<ASTNodeType DefaultListTypeRef>) (root of 'grammar_list_expr') at parser.lkt:130:12>
 --  pos=Row_Pos111, res=Transform_Res73, nobt=None
---  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:136:12>
+--  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:130:12>
 --  pos=Row_Pos111, res=None, nobt=None
 Row_Pos111 := Row_Pos110;
---  BEGIN <Token(<WithSymbol Identifier>, list) (root of 'grammar_list_expr') at parser.lkt:136:31>
+--  BEGIN <Token(<WithSymbol Identifier>, list) (root of 'grammar_list_expr') at parser.lkt:130:31>
 --  pos=Token_Pos137, res=Token_Res137, nobt=None
 Token_Res137 := Row_Pos111;
 declare
@@ -21322,7 +21322,7 @@ begin
           Token_Pos137 := Row_Pos111 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, list) (root of 'grammar_list_expr') at parser.lkt:136:31>
+--  END <Token(<WithSymbol Identifier>, list) (root of 'grammar_list_expr') at parser.lkt:130:31>
 if Token_Pos137 /= No_Token_Index then
    Row_Pos111 := Token_Pos137;
 else
@@ -21332,7 +21332,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row111_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_expr') at parser.lkt:136:12>
+--  END <_Row (root of 'grammar_list_expr') at parser.lkt:130:12>
 if Row_Pos111 /= No_Token_Index then
    Transform_Res73 := Allocate_Default_List_Type_Ref (Parser.Mem_Pool);
    Initialize
@@ -21346,7 +21346,7 @@ if Row_Pos111 /= No_Token_Index then
       Initialize_Fields_For_Default_List_Type_Ref
         (Self => Transform_Res73);
 end if;
---  END <Transform(<ASTNodeType DefaultListTypeRef>) (root of 'grammar_list_expr') at parser.lkt:136:12>
+--  END <Transform(<ASTNodeType DefaultListTypeRef>) (root of 'grammar_list_expr') at parser.lkt:130:12>
     if Row_Pos111 /= No_Token_Index then
         Or_Pos19 := Row_Pos111;
         Or_Res19 := Transform_Res73;
@@ -21358,12 +21358,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark57;
     Parser.Last_Fail := Last_Fail19;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:136:54>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:130:54>
 --  pos=Defer_Pos121, res=Defer_Res121, nobt=None
 Defer_Res121 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos110);
 Defer_Pos121 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:136:54>
+--  END <Defer (for 'type_ref') at parser.lkt:130:54>
     if Defer_Pos121 /= No_Token_Index then
         Or_Pos19 := Defer_Pos121;
         Or_Res19 := Defer_Res121;
@@ -21376,14 +21376,14 @@ Defer_Pos121 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark19;
 Parser.Last_Fail := Branch_Last_Fail19;
 <<Exit_Or21>>
---  END <Or (root of 'grammar_list_expr') at parser.lkt:136:9>
+--  END <Or (root of 'grammar_list_expr') at parser.lkt:130:9>
 if Or_Pos19 /= No_Token_Index then
    Row_Pos110 := Or_Pos19;
 else
    Row_Pos110 := No_Token_Index;
    goto Exit_Row110_0;
 end if;
---  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:138:9>
+--  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:132:9>
 --  pos=Or_Pos20, res=Or_Res20, nobt=None
 Or_Pos20 := No_Token_Index;
 Or_Res20 := No_Bare_Lkt_Node;
@@ -21393,12 +21393,12 @@ Branch_Diag_Mark20 := Parser.Last_Diag;
 Branch_Last_Fail20 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark58;
     Parser.Last_Fail := Last_Fail20;
---  BEGIN <Transform(<ASTNodeType ListKind.One>) (root of 'grammar_list_expr') at parser.lkt:138:12>
+--  BEGIN <Transform(<ASTNodeType ListKind.One>) (root of 'grammar_list_expr') at parser.lkt:132:12>
 --  pos=Row_Pos112, res=Transform_Res74, nobt=None
---  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:138:12>
+--  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:132:12>
 --  pos=Row_Pos112, res=None, nobt=None
 Row_Pos112 := Row_Pos110;
---  BEGIN <Token(<WithText Plus>, ) (root of 'grammar_list_expr') at parser.lkt:138:25>
+--  BEGIN <Token(<WithText Plus>, ) (root of 'grammar_list_expr') at parser.lkt:132:25>
 --  pos=Token_Pos138, res=Token_Res138, nobt=None
 Token_Res138 := Row_Pos112;
 declare
@@ -21421,7 +21421,7 @@ begin
           Token_Pos138 := Row_Pos112 + 1;
    end if;
 end;
---  END <Token(<WithText Plus>, ) (root of 'grammar_list_expr') at parser.lkt:138:25>
+--  END <Token(<WithText Plus>, ) (root of 'grammar_list_expr') at parser.lkt:132:25>
 if Token_Pos138 /= No_Token_Index then
    Row_Pos112 := Token_Pos138;
 else
@@ -21431,7 +21431,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row112_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_expr') at parser.lkt:138:12>
+--  END <_Row (root of 'grammar_list_expr') at parser.lkt:132:12>
 if Row_Pos112 /= No_Token_Index then
    Transform_Res74 := Allocate_List_Kind_One (Parser.Mem_Pool);
    Initialize
@@ -21443,7 +21443,7 @@ if Row_Pos112 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos112 - 1));
 end if;
---  END <Transform(<ASTNodeType ListKind.One>) (root of 'grammar_list_expr') at parser.lkt:138:12>
+--  END <Transform(<ASTNodeType ListKind.One>) (root of 'grammar_list_expr') at parser.lkt:132:12>
     if Row_Pos112 /= No_Token_Index then
         Or_Pos20 := Row_Pos112;
         Or_Res20 := Transform_Res74;
@@ -21455,12 +21455,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark58;
     Parser.Last_Fail := Last_Fail20;
---  BEGIN <Transform(<ASTNodeType ListKind.Zero>) (root of 'grammar_list_expr') at parser.lkt:138:32>
+--  BEGIN <Transform(<ASTNodeType ListKind.Zero>) (root of 'grammar_list_expr') at parser.lkt:132:32>
 --  pos=Row_Pos113, res=Transform_Res75, nobt=None
---  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:138:32>
+--  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:132:32>
 --  pos=Row_Pos113, res=None, nobt=None
 Row_Pos113 := Row_Pos110;
---  BEGIN <Token(<WithText Times>, ) (root of 'grammar_list_expr') at parser.lkt:138:46>
+--  BEGIN <Token(<WithText Times>, ) (root of 'grammar_list_expr') at parser.lkt:132:46>
 --  pos=Token_Pos139, res=Token_Res139, nobt=None
 Token_Res139 := Row_Pos113;
 declare
@@ -21483,7 +21483,7 @@ begin
           Token_Pos139 := Row_Pos113 + 1;
    end if;
 end;
---  END <Token(<WithText Times>, ) (root of 'grammar_list_expr') at parser.lkt:138:46>
+--  END <Token(<WithText Times>, ) (root of 'grammar_list_expr') at parser.lkt:132:46>
 if Token_Pos139 /= No_Token_Index then
    Row_Pos113 := Token_Pos139;
 else
@@ -21493,7 +21493,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row113_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_expr') at parser.lkt:138:32>
+--  END <_Row (root of 'grammar_list_expr') at parser.lkt:132:32>
 if Row_Pos113 /= No_Token_Index then
    Transform_Res75 := Allocate_List_Kind_Zero (Parser.Mem_Pool);
    Initialize
@@ -21505,7 +21505,7 @@ if Row_Pos113 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos113 - 1));
 end if;
---  END <Transform(<ASTNodeType ListKind.Zero>) (root of 'grammar_list_expr') at parser.lkt:138:32>
+--  END <Transform(<ASTNodeType ListKind.Zero>) (root of 'grammar_list_expr') at parser.lkt:132:32>
     if Row_Pos113 /= No_Token_Index then
         Or_Pos20 := Row_Pos113;
         Or_Res20 := Transform_Res75;
@@ -21518,14 +21518,14 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark20;
 Parser.Last_Fail := Branch_Last_Fail20;
 <<Exit_Or22>>
---  END <Or (root of 'grammar_list_expr') at parser.lkt:138:9>
+--  END <Or (root of 'grammar_list_expr') at parser.lkt:132:9>
 if Or_Pos20 /= No_Token_Index then
    Row_Pos110 := Or_Pos20;
 else
    Row_Pos110 := No_Token_Index;
    goto Exit_Row110_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_list_expr') at parser.lkt:139:9>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_list_expr') at parser.lkt:133:9>
 --  pos=Token_Pos140, res=Token_Res140, nobt=None
 Token_Res140 := Row_Pos110;
 declare
@@ -21548,20 +21548,20 @@ begin
           Token_Pos140 := Row_Pos110 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_list_expr') at parser.lkt:139:9>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_list_expr') at parser.lkt:133:9>
 if Token_Pos140 /= No_Token_Index then
    Row_Pos110 := Token_Pos140;
 else
    Row_Pos110 := No_Token_Index;
    goto Exit_Row110_0;
 end if;
---  BEGIN <DontSkip (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  BEGIN <DontSkip (root of 'grammar_list_expr') at parser.lkt:136:9>
 --  pos=Or_Pos21, res=Or_Res21, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_List_Expr0_Extract_Parse0'Access);
---  BEGIN <DontSkip (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  BEGIN <DontSkip (root of 'grammar_list_expr') at parser.lkt:136:9>
 --  pos=Or_Pos21, res=Or_Res21, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_List_Expr1_Extract_Parse0'Access);
---  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  BEGIN <Or (root of 'grammar_list_expr') at parser.lkt:136:9>
 --  pos=Or_Pos21, res=Or_Res21, nobt=None
 Or_Pos21 := No_Token_Index;
 Or_Res21 := No_Bare_Lkt_Node;
@@ -21571,12 +21571,12 @@ Branch_Diag_Mark21 := Parser.Last_Diag;
 Branch_Last_Fail21 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark59;
     Parser.Last_Fail := Last_Fail21;
---  BEGIN <Defer (for 'grammar_implicit_pick') at parser.lkt:142:12>
+--  BEGIN <Defer (for 'grammar_implicit_pick') at parser.lkt:136:12>
 --  pos=Defer_Pos122, res=Defer_Res122, nobt=None
 Defer_Res122 :=
    Grammar_Implicit_Pick_Transform_Parse0 (Parser, Row_Pos110);
 Defer_Pos122 := Parser.Current_Pos;
---  END <Defer (for 'grammar_implicit_pick') at parser.lkt:142:12>
+--  END <Defer (for 'grammar_implicit_pick') at parser.lkt:136:12>
     if Defer_Pos122 /= No_Token_Index then
         Or_Pos21 := Defer_Pos122;
         Or_Res21 := Defer_Res122;
@@ -21588,12 +21588,12 @@ Defer_Pos122 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark59;
     Parser.Last_Fail := Last_Fail21;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:142:36>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:136:36>
 --  pos=Defer_Pos123, res=Defer_Res123, nobt=None
 Defer_Res123 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos110);
 Defer_Pos123 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:142:36>
+--  END <Defer (for 'grammar_expr') at parser.lkt:136:36>
     if Defer_Pos123 /= No_Token_Index then
         Or_Pos21 := Defer_Pos123;
         Or_Res21 := Defer_Res123;
@@ -21606,26 +21606,26 @@ Defer_Pos123 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark21;
 Parser.Last_Fail := Branch_Last_Fail21;
 <<Exit_Or23>>
---  END <Or (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  END <Or (root of 'grammar_list_expr') at parser.lkt:136:9>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  END <DontSkip (root of 'grammar_list_expr') at parser.lkt:136:9>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_list_expr') at parser.lkt:142:9>
+--  END <DontSkip (root of 'grammar_list_expr') at parser.lkt:136:9>
 if Or_Pos21 /= No_Token_Index then
    Row_Pos110 := Or_Pos21;
 else
    Row_Pos110 := No_Token_Index;
    goto Exit_Row110_0;
 end if;
---  BEGIN <Opt (root of 'grammar_list_expr') at parser.lkt:145:9>
+--  BEGIN <Opt (root of 'grammar_list_expr') at parser.lkt:139:9>
 --  pos=Row_Pos114, res=Defer_Res124, nobt=None
 Diag_Mark60 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'grammar_list_expr') at parser.lkt:145:10>
+--  BEGIN <_Extract (root of 'grammar_list_expr') at parser.lkt:139:10>
 --  pos=Row_Pos114, res=Defer_Res124, nobt=None
---  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:145:10>
+--  BEGIN <_Row (root of 'grammar_list_expr') at parser.lkt:139:10>
 --  pos=Row_Pos114, res=None, nobt=None
 Row_Pos114 := Row_Pos110;
---  BEGIN <Token(<WithText Comma>, ) (root of 'grammar_list_expr') at parser.lkt:145:15>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'grammar_list_expr') at parser.lkt:139:15>
 --  pos=Token_Pos141, res=Token_Res141, nobt=None
 Token_Res141 := Row_Pos114;
 declare
@@ -21648,19 +21648,19 @@ begin
           Token_Pos141 := Row_Pos114 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'grammar_list_expr') at parser.lkt:145:15>
+--  END <Token(<WithText Comma>, ) (root of 'grammar_list_expr') at parser.lkt:139:15>
 if Token_Pos141 /= No_Token_Index then
    Row_Pos114 := Token_Pos141;
 else
    Row_Pos114 := No_Token_Index;
    goto Exit_Row114_0;
 end if;
---  BEGIN <Defer (for 'grammar_list_sep') at parser.lkt:145:19>
+--  BEGIN <Defer (for 'grammar_list_sep') at parser.lkt:139:19>
 --  pos=Defer_Pos124, res=Defer_Res124, nobt=None
 Defer_Res124 :=
    Grammar_List_Sep_Transform_Parse0 (Parser, Row_Pos114);
 Defer_Pos124 := Parser.Current_Pos;
---  END <Defer (for 'grammar_list_sep') at parser.lkt:145:19>
+--  END <Defer (for 'grammar_list_sep') at parser.lkt:139:19>
 if Defer_Pos124 /= No_Token_Index then
    Row_Pos114 := Defer_Pos124;
 else
@@ -21670,21 +21670,21 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row114_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_expr') at parser.lkt:145:10>
---  END <_Extract (root of 'grammar_list_expr') at parser.lkt:145:10>
+--  END <_Row (root of 'grammar_list_expr') at parser.lkt:139:10>
+--  END <_Extract (root of 'grammar_list_expr') at parser.lkt:139:10>
 if Row_Pos114 = No_Token_Index then
    Defer_Res124 := No_Bare_Lkt_Node;
    Row_Pos114 := Row_Pos110;
       Parser.Last_Diag := Diag_Mark60;
 end if;
---  END <Opt (root of 'grammar_list_expr') at parser.lkt:145:9>
+--  END <Opt (root of 'grammar_list_expr') at parser.lkt:139:9>
 if Row_Pos114 /= No_Token_Index then
    Row_Pos110 := Row_Pos114;
 else
    Row_Pos110 := No_Token_Index;
    goto Exit_Row110_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_list_expr') at parser.lkt:146:9>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_list_expr') at parser.lkt:140:9>
 --  pos=Token_Pos142, res=Token_Res142, nobt=None
 Token_Res142 := Row_Pos110;
 declare
@@ -21707,7 +21707,7 @@ begin
           Token_Pos142 := Row_Pos110 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_list_expr') at parser.lkt:146:9>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_list_expr') at parser.lkt:140:9>
 if Token_Pos142 /= No_Token_Index then
    Row_Pos110 := Token_Pos142;
 else
@@ -21717,7 +21717,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row110_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_expr') at parser.lkt:133:26>
+--  END <_Row (root of 'grammar_list_expr') at parser.lkt:127:26>
 if Row_Pos110 /= No_Token_Index then
    Transform_Res76 := Allocate_Grammar_List (Parser.Mem_Pool);
    Initialize
@@ -21755,7 +21755,7 @@ if Row_Pos110 /= No_Token_Index then
             Transform_Res76.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarList>) (root of 'grammar_list_expr') at parser.lkt:133:26>
+--  END <Transform(<ASTNodeType GrammarList>) (root of 'grammar_list_expr') at parser.lkt:127:26>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -21807,32 +21807,32 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarListSep>) (root of 'grammar_list_sep') at parser.lkt:148:25>
+--  BEGIN <Transform(<ASTNodeType GrammarListSep>) (root of 'grammar_list_sep') at parser.lkt:142:25>
 --  pos=Row_Pos115, res=Transform_Res77, nobt=None
---  BEGIN <_Row (root of 'grammar_list_sep') at parser.lkt:148:25>
+--  BEGIN <_Row (root of 'grammar_list_sep') at parser.lkt:142:25>
 --  pos=Row_Pos115, res=None, nobt=None
 Row_Pos115 := Pos;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:148:40>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:142:40>
 --  pos=Defer_Pos125, res=Defer_Res125, nobt=None
 Defer_Res125 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos115);
 Defer_Pos125 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:148:40>
+--  END <Defer (for 'grammar_expr') at parser.lkt:142:40>
 if Defer_Pos125 /= No_Token_Index then
    Row_Pos115 := Defer_Pos125;
 else
    Row_Pos115 := No_Token_Index;
    goto Exit_Row115_0;
 end if;
---  BEGIN <Opt (root of 'grammar_list_sep') at parser.lkt:148:53>
+--  BEGIN <Opt (root of 'grammar_list_sep') at parser.lkt:142:53>
 --  pos=Row_Pos116, res=Defer_Res126, nobt=None
 Diag_Mark61 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'grammar_list_sep') at parser.lkt:148:54>
+--  BEGIN <_Extract (root of 'grammar_list_sep') at parser.lkt:142:54>
 --  pos=Row_Pos116, res=Defer_Res126, nobt=None
---  BEGIN <_Row (root of 'grammar_list_sep') at parser.lkt:148:54>
+--  BEGIN <_Row (root of 'grammar_list_sep') at parser.lkt:142:54>
 --  pos=Row_Pos116, res=None, nobt=None
 Row_Pos116 := Row_Pos115;
---  BEGIN <Token(<WithText Comma>, ) (root of 'grammar_list_sep') at parser.lkt:148:59>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'grammar_list_sep') at parser.lkt:142:59>
 --  pos=Token_Pos143, res=Token_Res143, nobt=None
 Token_Res143 := Row_Pos116;
 declare
@@ -21855,19 +21855,19 @@ begin
           Token_Pos143 := Row_Pos116 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'grammar_list_sep') at parser.lkt:148:59>
+--  END <Token(<WithText Comma>, ) (root of 'grammar_list_sep') at parser.lkt:142:59>
 if Token_Pos143 /= No_Token_Index then
    Row_Pos116 := Token_Pos143;
 else
    Row_Pos116 := No_Token_Index;
    goto Exit_Row116_0;
 end if;
---  BEGIN <Defer (for 'id') at parser.lkt:148:63>
+--  BEGIN <Defer (for 'id') at parser.lkt:142:63>
 --  pos=Defer_Pos126, res=Defer_Res126, nobt=None
 Defer_Res126 :=
    Id_Transform_Parse0 (Parser, Row_Pos116);
 Defer_Pos126 := Parser.Current_Pos;
---  END <Defer (for 'id') at parser.lkt:148:63>
+--  END <Defer (for 'id') at parser.lkt:142:63>
 if Defer_Pos126 /= No_Token_Index then
    Row_Pos116 := Defer_Pos126;
 else
@@ -21877,14 +21877,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row116_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_sep') at parser.lkt:148:54>
---  END <_Extract (root of 'grammar_list_sep') at parser.lkt:148:54>
+--  END <_Row (root of 'grammar_list_sep') at parser.lkt:142:54>
+--  END <_Extract (root of 'grammar_list_sep') at parser.lkt:142:54>
 if Row_Pos116 = No_Token_Index then
    Defer_Res126 := No_Bare_Lkt_Node;
    Row_Pos116 := Row_Pos115;
       Parser.Last_Diag := Diag_Mark61;
 end if;
---  END <Opt (root of 'grammar_list_sep') at parser.lkt:148:53>
+--  END <Opt (root of 'grammar_list_sep') at parser.lkt:142:53>
 if Row_Pos116 /= No_Token_Index then
    Row_Pos115 := Row_Pos116;
 else
@@ -21894,7 +21894,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row115_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_list_sep') at parser.lkt:148:25>
+--  END <_Row (root of 'grammar_list_sep') at parser.lkt:142:25>
 if Row_Pos115 /= No_Token_Index then
    Transform_Res77 := Allocate_Grammar_List_Sep (Parser.Mem_Pool);
    Initialize
@@ -21920,7 +21920,7 @@ if Row_Pos115 /= No_Token_Index then
             Transform_Res77.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarListSep>) (root of 'grammar_list_sep') at parser.lkt:148:25>
+--  END <Transform(<ASTNodeType GrammarListSep>) (root of 'grammar_list_sep') at parser.lkt:142:25>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -21974,12 +21974,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarNull>) (root of 'grammar_null') at parser.lkt:150:21>
+--  BEGIN <Transform(<ASTNodeType GrammarNull>) (root of 'grammar_null') at parser.lkt:144:21>
 --  pos=Row_Pos117, res=Transform_Res78, nobt=None
---  BEGIN <_Row (root of 'grammar_null') at parser.lkt:150:21>
+--  BEGIN <_Row (root of 'grammar_null') at parser.lkt:144:21>
 --  pos=Row_Pos117, res=None, nobt=None
 Row_Pos117 := Pos;
---  BEGIN <Token(<WithText NullKw>, ) (root of 'grammar_null') at parser.lkt:150:33>
+--  BEGIN <Token(<WithText NullKw>, ) (root of 'grammar_null') at parser.lkt:144:33>
 --  pos=Token_Pos144, res=Token_Res144, nobt=None
 Token_Res144 := Row_Pos117;
 declare
@@ -22002,22 +22002,22 @@ begin
           Token_Pos144 := Row_Pos117 + 1;
    end if;
 end;
---  END <Token(<WithText NullKw>, ) (root of 'grammar_null') at parser.lkt:150:33>
+--  END <Token(<WithText NullKw>, ) (root of 'grammar_null') at parser.lkt:144:33>
 if Token_Pos144 /= No_Token_Index then
    Row_Pos117 := Token_Pos144;
 else
    Row_Pos117 := No_Token_Index;
    goto Exit_Row117_0;
 end if;
---  BEGIN <Opt (root of 'grammar_null') at parser.lkt:150:40>
+--  BEGIN <Opt (root of 'grammar_null') at parser.lkt:144:40>
 --  pos=Row_Pos118, res=Defer_Res127, nobt=None
 Diag_Mark62 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'grammar_null') at parser.lkt:150:41>
+--  BEGIN <_Extract (root of 'grammar_null') at parser.lkt:144:41>
 --  pos=Row_Pos118, res=Defer_Res127, nobt=None
---  BEGIN <_Row (root of 'grammar_null') at parser.lkt:150:41>
+--  BEGIN <_Row (root of 'grammar_null') at parser.lkt:144:41>
 --  pos=Row_Pos118, res=None, nobt=None
 Row_Pos118 := Row_Pos117;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_null') at parser.lkt:150:46>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_null') at parser.lkt:144:46>
 --  pos=Token_Pos145, res=Token_Res145, nobt=None
 Token_Res145 := Row_Pos118;
 declare
@@ -22040,26 +22040,26 @@ begin
           Token_Pos145 := Row_Pos118 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_null') at parser.lkt:150:46>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_null') at parser.lkt:144:46>
 if Token_Pos145 /= No_Token_Index then
    Row_Pos118 := Token_Pos145;
 else
    Row_Pos118 := No_Token_Index;
    goto Exit_Row118_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:150:50>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:144:50>
 --  pos=Defer_Pos127, res=Defer_Res127, nobt=None
 Defer_Res127 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos118);
 Defer_Pos127 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:150:50>
+--  END <Defer (for 'type_ref') at parser.lkt:144:50>
 if Defer_Pos127 /= No_Token_Index then
    Row_Pos118 := Defer_Pos127;
 else
    Row_Pos118 := No_Token_Index;
    goto Exit_Row118_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_null') at parser.lkt:150:59>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_null') at parser.lkt:144:59>
 --  pos=Token_Pos146, res=Token_Res146, nobt=None
 Token_Res146 := Row_Pos118;
 declare
@@ -22082,7 +22082,7 @@ begin
           Token_Pos146 := Row_Pos118 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_null') at parser.lkt:150:59>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_null') at parser.lkt:144:59>
 if Token_Pos146 /= No_Token_Index then
    Row_Pos118 := Token_Pos146;
 else
@@ -22092,14 +22092,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row118_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_null') at parser.lkt:150:41>
---  END <_Extract (root of 'grammar_null') at parser.lkt:150:41>
+--  END <_Row (root of 'grammar_null') at parser.lkt:144:41>
+--  END <_Extract (root of 'grammar_null') at parser.lkt:144:41>
 if Row_Pos118 = No_Token_Index then
    Defer_Res127 := No_Bare_Lkt_Node;
    Row_Pos118 := Row_Pos117;
       Parser.Last_Diag := Diag_Mark62;
 end if;
---  END <Opt (root of 'grammar_null') at parser.lkt:150:40>
+--  END <Opt (root of 'grammar_null') at parser.lkt:144:40>
 if Row_Pos118 /= No_Token_Index then
    Row_Pos117 := Row_Pos118;
 else
@@ -22109,7 +22109,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row117_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_null') at parser.lkt:150:21>
+--  END <_Row (root of 'grammar_null') at parser.lkt:144:21>
 if Row_Pos117 /= No_Token_Index then
    Transform_Res78 := Allocate_Grammar_Null (Parser.Mem_Pool);
    Initialize
@@ -22129,7 +22129,7 @@ if Row_Pos117 /= No_Token_Index then
             Transform_Res78.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarNull>) (root of 'grammar_null') at parser.lkt:150:21>
+--  END <Transform(<ASTNodeType GrammarNull>) (root of 'grammar_null') at parser.lkt:144:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -22204,7 +22204,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'grammar_opt') at parser.lkt:93:20>
+--  BEGIN <Or (root of 'grammar_opt') at parser.lkt:89:20>
 --  pos=Or_Pos22, res=Or_Res22, nobt=None
 Or_Pos22 := No_Token_Index;
 Or_Res22 := No_Bare_Lkt_Node;
@@ -22214,12 +22214,12 @@ Branch_Diag_Mark22 := Parser.Last_Diag;
 Branch_Last_Fail22 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark64;
     Parser.Last_Fail := Last_Fail22;
---  BEGIN <Transform(<ASTNodeType GrammarOptGroup>) (root of 'grammar_opt') at parser.lkt:94:11>
+--  BEGIN <Transform(<ASTNodeType GrammarOptGroup>) (root of 'grammar_opt') at parser.lkt:90:11>
 --  pos=Row_Pos119, res=Transform_Res79, nobt=Nobt25
---  BEGIN <_Row (root of 'grammar_opt') at parser.lkt:94:11>
+--  BEGIN <_Row (root of 'grammar_opt') at parser.lkt:90:11>
 --  pos=Row_Pos119, res=None, nobt=Nobt25
 Row_Pos119 := Pos;
---  BEGIN <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:94:27>
+--  BEGIN <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:90:27>
 --  pos=Token_Pos147, res=Token_Res147, nobt=None
 Token_Res147 := Row_Pos119;
 declare
@@ -22242,7 +22242,7 @@ begin
           Token_Pos147 := Row_Pos119 + 1;
    end if;
 end;
---  END <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:94:27>
+--  END <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:90:27>
 Row_Progress20 := 1;
 if Token_Pos147 /= No_Token_Index then
    Row_Pos119 := Token_Pos147;
@@ -22250,7 +22250,7 @@ else
    Row_Pos119 := No_Token_Index;
    goto Exit_Row119_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_opt') at parser.lkt:94:31>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_opt') at parser.lkt:90:31>
 --  pos=Token_Pos148, res=Token_Res148, nobt=None
 Token_Res148 := Row_Pos119;
 declare
@@ -22273,7 +22273,7 @@ begin
           Token_Pos148 := Row_Pos119 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_opt') at parser.lkt:94:31>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_opt') at parser.lkt:90:31>
 Row_Progress20 := 2;
 if Token_Pos148 /= No_Token_Index then
    Row_Pos119 := Token_Pos148;
@@ -22281,10 +22281,10 @@ else
    Row_Pos119 := No_Token_Index;
    goto Exit_Row119_0;
 end if;
---  BEGIN <Cut (root of 'grammar_opt') at parser.lkt:94:35>
+--  BEGIN <Cut (root of 'grammar_opt') at parser.lkt:90:35>
 --  pos=Row_Pos119, res=None, nobt=Nobt25
 Nobt25 := True;
---  END <Cut (root of 'grammar_opt') at parser.lkt:94:35>
+--  END <Cut (root of 'grammar_opt') at parser.lkt:90:35>
 Row_Progress20 := 3;
 if Row_Pos119 /= No_Token_Index then
    Row_Pos119 := Row_Pos119;
@@ -22292,22 +22292,22 @@ else
    Row_Pos119 := No_Token_Index;
    goto Exit_Row119_0;
 end if;
---  BEGIN <DontSkip (root of 'grammar_opt') at parser.lkt:94:37>
+--  BEGIN <DontSkip (root of 'grammar_opt') at parser.lkt:90:37>
 --  pos=List_Pos16, res=List_Res16, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_Opt0_Extract_Parse0'Access);
---  BEGIN <List (root of 'grammar_opt') at parser.lkt:94:37>
+--  BEGIN <List (root of 'grammar_opt') at parser.lkt:90:37>
 --  pos=List_Pos16, res=List_Res16, nobt=None
     List_Pos16 := Row_Pos119;
 Lst_Cpos16 := Row_Pos119;
 Tmp_List16 := Get_Parse_List (Parser);
 Diag_Mark63 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:94:43>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:90:43>
 --  pos=Defer_Pos128, res=Defer_Res128, nobt=None
 Defer_Res128 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos16);
 Defer_Pos128 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:94:43>
+--  END <Defer (for 'grammar_expr') at parser.lkt:90:43>
    exit when Defer_Pos128 = No_Token_Index;
    List_Pos16 := Defer_Pos128;
    Lst_Cpos16 := List_Pos16;
@@ -22352,9 +22352,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List16);
---  END <List (root of 'grammar_opt') at parser.lkt:94:37>
+--  END <List (root of 'grammar_opt') at parser.lkt:90:37>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_opt') at parser.lkt:94:37>
+--  END <DontSkip (root of 'grammar_opt') at parser.lkt:90:37>
 Row_Progress20 := 4;
 if List_Pos16 /= No_Token_Index then
    Row_Pos119 := List_Pos16;
@@ -22362,7 +22362,7 @@ else
    Row_Pos119 := No_Token_Index;
    goto Exit_Row119_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_opt') at parser.lkt:94:72>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_opt') at parser.lkt:90:72>
 --  pos=Token_Pos149, res=Token_Res149, nobt=None
 Token_Res149 := Row_Pos119;
 declare
@@ -22385,7 +22385,7 @@ begin
           Token_Pos149 := Row_Pos119 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_opt') at parser.lkt:94:72>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_opt') at parser.lkt:90:72>
 Row_Progress20 := 5;
 if Token_Pos149 /= No_Token_Index then
    Row_Pos119 := Token_Pos149;
@@ -22396,7 +22396,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row119_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_opt') at parser.lkt:94:11>
+--  END <_Row (root of 'grammar_opt') at parser.lkt:90:11>
 if Row_Pos119 = No_Token_Index and then Nobt25 then
    Row_Pos119 := Parser.Last_Fail.Pos;
    Transform_Has_Failed20 := True;
@@ -22426,7 +22426,7 @@ if Row_Pos119 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GrammarOptGroup>) (root of 'grammar_opt') at parser.lkt:94:11>
+--  END <Transform(<ASTNodeType GrammarOptGroup>) (root of 'grammar_opt') at parser.lkt:90:11>
     if Row_Pos119 /= No_Token_Index then
         Or_Pos22 := Row_Pos119;
         Or_Res22 := Transform_Res79;
@@ -22438,12 +22438,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark64;
     Parser.Last_Fail := Last_Fail22;
---  BEGIN <Transform(<ASTNodeType GrammarOpt>) (root of 'grammar_opt') at parser.lkt:95:11>
+--  BEGIN <Transform(<ASTNodeType GrammarOpt>) (root of 'grammar_opt') at parser.lkt:91:11>
 --  pos=Row_Pos120, res=Transform_Res80, nobt=Nobt26
---  BEGIN <_Row (root of 'grammar_opt') at parser.lkt:95:11>
+--  BEGIN <_Row (root of 'grammar_opt') at parser.lkt:91:11>
 --  pos=Row_Pos120, res=None, nobt=Nobt26
 Row_Pos120 := Pos;
---  BEGIN <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:95:22>
+--  BEGIN <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:91:22>
 --  pos=Token_Pos150, res=Token_Res150, nobt=None
 Token_Res150 := Row_Pos120;
 declare
@@ -22466,7 +22466,7 @@ begin
           Token_Pos150 := Row_Pos120 + 1;
    end if;
 end;
---  END <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:95:22>
+--  END <Token(<WithText IntMark>, ) (root of 'grammar_opt') at parser.lkt:91:22>
 Row_Progress21 := 1;
 if Token_Pos150 /= No_Token_Index then
    Row_Pos120 := Token_Pos150;
@@ -22474,10 +22474,10 @@ else
    Row_Pos120 := No_Token_Index;
    goto Exit_Row120_0;
 end if;
---  BEGIN <Cut (root of 'grammar_opt') at parser.lkt:95:26>
+--  BEGIN <Cut (root of 'grammar_opt') at parser.lkt:91:26>
 --  pos=Row_Pos120, res=None, nobt=Nobt26
 Nobt26 := True;
---  END <Cut (root of 'grammar_opt') at parser.lkt:95:26>
+--  END <Cut (root of 'grammar_opt') at parser.lkt:91:26>
 Row_Progress21 := 2;
 if Row_Pos120 /= No_Token_Index then
    Row_Pos120 := Row_Pos120;
@@ -22485,12 +22485,12 @@ else
    Row_Pos120 := No_Token_Index;
    goto Exit_Row120_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:95:28>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:91:28>
 --  pos=Defer_Pos129, res=Defer_Res129, nobt=None
 Defer_Res129 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos120);
 Defer_Pos129 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:95:28>
+--  END <Defer (for 'grammar_expr') at parser.lkt:91:28>
 Row_Progress21 := 3;
 if Defer_Pos129 /= No_Token_Index then
    Row_Pos120 := Defer_Pos129;
@@ -22501,7 +22501,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row120_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_opt') at parser.lkt:95:11>
+--  END <_Row (root of 'grammar_opt') at parser.lkt:91:11>
 if Row_Pos120 = No_Token_Index and then Nobt26 then
    Row_Pos120 := Parser.Last_Fail.Pos;
    Transform_Has_Failed21 := True;
@@ -22531,7 +22531,7 @@ if Row_Pos120 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GrammarOpt>) (root of 'grammar_opt') at parser.lkt:95:11>
+--  END <Transform(<ASTNodeType GrammarOpt>) (root of 'grammar_opt') at parser.lkt:91:11>
     if Row_Pos120 /= No_Token_Index then
         Or_Pos22 := Row_Pos120;
         Or_Res22 := Transform_Res80;
@@ -22544,7 +22544,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark22;
 Parser.Last_Fail := Branch_Last_Fail22;
 <<Exit_Or24>>
---  END <Or (root of 'grammar_opt') at parser.lkt:93:20>
+--  END <Or (root of 'grammar_opt') at parser.lkt:89:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -22619,7 +22619,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'grammar_opt_error') at parser.lkt:97:26>
+--  BEGIN <Or (root of 'grammar_opt_error') at parser.lkt:93:26>
 --  pos=Or_Pos23, res=Or_Res23, nobt=None
 Or_Pos23 := No_Token_Index;
 Or_Res23 := No_Bare_Lkt_Node;
@@ -22629,12 +22629,12 @@ Branch_Diag_Mark23 := Parser.Last_Diag;
 Branch_Last_Fail23 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark66;
     Parser.Last_Fail := Last_Fail23;
---  BEGIN <Transform(<ASTNodeType GrammarOptErrorGroup>) (root of 'grammar_opt_error') at parser.lkt:98:11>
+--  BEGIN <Transform(<ASTNodeType GrammarOptErrorGroup>) (root of 'grammar_opt_error') at parser.lkt:94:11>
 --  pos=Row_Pos121, res=Transform_Res81, nobt=Nobt27
---  BEGIN <_Row (root of 'grammar_opt_error') at parser.lkt:98:11>
+--  BEGIN <_Row (root of 'grammar_opt_error') at parser.lkt:94:11>
 --  pos=Row_Pos121, res=None, nobt=Nobt27
 Row_Pos121 := Pos;
---  BEGIN <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:99:13>
+--  BEGIN <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:95:13>
 --  pos=Token_Pos151, res=Token_Res151, nobt=None
 Token_Res151 := Row_Pos121;
 declare
@@ -22657,7 +22657,7 @@ begin
           Token_Pos151 := Row_Pos121 + 1;
    end if;
 end;
---  END <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:99:13>
+--  END <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:95:13>
 Row_Progress22 := 1;
 if Token_Pos151 /= No_Token_Index then
    Row_Pos121 := Token_Pos151;
@@ -22665,7 +22665,7 @@ else
    Row_Pos121 := No_Token_Index;
    goto Exit_Row121_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_opt_error') at parser.lkt:99:17>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_opt_error') at parser.lkt:95:17>
 --  pos=Token_Pos152, res=Token_Res152, nobt=None
 Token_Res152 := Row_Pos121;
 declare
@@ -22688,7 +22688,7 @@ begin
           Token_Pos152 := Row_Pos121 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_opt_error') at parser.lkt:99:17>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_opt_error') at parser.lkt:95:17>
 Row_Progress22 := 2;
 if Token_Pos152 /= No_Token_Index then
    Row_Pos121 := Token_Pos152;
@@ -22696,10 +22696,10 @@ else
    Row_Pos121 := No_Token_Index;
    goto Exit_Row121_0;
 end if;
---  BEGIN <Cut (root of 'grammar_opt_error') at parser.lkt:99:21>
+--  BEGIN <Cut (root of 'grammar_opt_error') at parser.lkt:95:21>
 --  pos=Row_Pos121, res=None, nobt=Nobt27
 Nobt27 := True;
---  END <Cut (root of 'grammar_opt_error') at parser.lkt:99:21>
+--  END <Cut (root of 'grammar_opt_error') at parser.lkt:95:21>
 Row_Progress22 := 3;
 if Row_Pos121 /= No_Token_Index then
    Row_Pos121 := Row_Pos121;
@@ -22707,22 +22707,22 @@ else
    Row_Pos121 := No_Token_Index;
    goto Exit_Row121_0;
 end if;
---  BEGIN <DontSkip (root of 'grammar_opt_error') at parser.lkt:99:23>
+--  BEGIN <DontSkip (root of 'grammar_opt_error') at parser.lkt:95:23>
 --  pos=List_Pos17, res=List_Res17, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_Opt_Error0_Extract_Parse0'Access);
---  BEGIN <List (root of 'grammar_opt_error') at parser.lkt:99:23>
+--  BEGIN <List (root of 'grammar_opt_error') at parser.lkt:95:23>
 --  pos=List_Pos17, res=List_Res17, nobt=None
     List_Pos17 := Row_Pos121;
 Lst_Cpos17 := Row_Pos121;
 Tmp_List17 := Get_Parse_List (Parser);
 Diag_Mark65 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:99:29>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:95:29>
 --  pos=Defer_Pos130, res=Defer_Res130, nobt=None
 Defer_Res130 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos17);
 Defer_Pos130 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:99:29>
+--  END <Defer (for 'grammar_expr') at parser.lkt:95:29>
    exit when Defer_Pos130 = No_Token_Index;
    List_Pos17 := Defer_Pos130;
    Lst_Cpos17 := List_Pos17;
@@ -22767,9 +22767,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List17);
---  END <List (root of 'grammar_opt_error') at parser.lkt:99:23>
+--  END <List (root of 'grammar_opt_error') at parser.lkt:95:23>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_opt_error') at parser.lkt:99:23>
+--  END <DontSkip (root of 'grammar_opt_error') at parser.lkt:95:23>
 Row_Progress22 := 4;
 if List_Pos17 /= No_Token_Index then
    Row_Pos121 := List_Pos17;
@@ -22777,7 +22777,7 @@ else
    Row_Pos121 := No_Token_Index;
    goto Exit_Row121_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_opt_error') at parser.lkt:99:58>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_opt_error') at parser.lkt:95:58>
 --  pos=Token_Pos153, res=Token_Res153, nobt=None
 Token_Res153 := Row_Pos121;
 declare
@@ -22800,7 +22800,7 @@ begin
           Token_Pos153 := Row_Pos121 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_opt_error') at parser.lkt:99:58>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_opt_error') at parser.lkt:95:58>
 Row_Progress22 := 5;
 if Token_Pos153 /= No_Token_Index then
    Row_Pos121 := Token_Pos153;
@@ -22811,7 +22811,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row121_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_opt_error') at parser.lkt:98:11>
+--  END <_Row (root of 'grammar_opt_error') at parser.lkt:94:11>
 if Row_Pos121 = No_Token_Index and then Nobt27 then
    Row_Pos121 := Parser.Last_Fail.Pos;
    Transform_Has_Failed22 := True;
@@ -22841,7 +22841,7 @@ if Row_Pos121 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GrammarOptErrorGroup>) (root of 'grammar_opt_error') at parser.lkt:98:11>
+--  END <Transform(<ASTNodeType GrammarOptErrorGroup>) (root of 'grammar_opt_error') at parser.lkt:94:11>
     if Row_Pos121 /= No_Token_Index then
         Or_Pos23 := Row_Pos121;
         Or_Res23 := Transform_Res81;
@@ -22853,12 +22853,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark66;
     Parser.Last_Fail := Last_Fail23;
---  BEGIN <Transform(<ASTNodeType GrammarOptError>) (root of 'grammar_opt_error') at parser.lkt:101:11>
+--  BEGIN <Transform(<ASTNodeType GrammarOptError>) (root of 'grammar_opt_error') at parser.lkt:97:11>
 --  pos=Row_Pos122, res=Transform_Res82, nobt=Nobt28
---  BEGIN <_Row (root of 'grammar_opt_error') at parser.lkt:101:11>
+--  BEGIN <_Row (root of 'grammar_opt_error') at parser.lkt:97:11>
 --  pos=Row_Pos122, res=None, nobt=Nobt28
 Row_Pos122 := Pos;
---  BEGIN <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:101:27>
+--  BEGIN <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:97:27>
 --  pos=Token_Pos154, res=Token_Res154, nobt=None
 Token_Res154 := Row_Pos122;
 declare
@@ -22881,7 +22881,7 @@ begin
           Token_Pos154 := Row_Pos122 + 1;
    end if;
 end;
---  END <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:101:27>
+--  END <Token(<WithText ExclMark>, ) (root of 'grammar_opt_error') at parser.lkt:97:27>
 Row_Progress23 := 1;
 if Token_Pos154 /= No_Token_Index then
    Row_Pos122 := Token_Pos154;
@@ -22889,10 +22889,10 @@ else
    Row_Pos122 := No_Token_Index;
    goto Exit_Row122_0;
 end if;
---  BEGIN <Cut (root of 'grammar_opt_error') at parser.lkt:101:31>
+--  BEGIN <Cut (root of 'grammar_opt_error') at parser.lkt:97:31>
 --  pos=Row_Pos122, res=None, nobt=Nobt28
 Nobt28 := True;
---  END <Cut (root of 'grammar_opt_error') at parser.lkt:101:31>
+--  END <Cut (root of 'grammar_opt_error') at parser.lkt:97:31>
 Row_Progress23 := 2;
 if Row_Pos122 /= No_Token_Index then
    Row_Pos122 := Row_Pos122;
@@ -22900,12 +22900,12 @@ else
    Row_Pos122 := No_Token_Index;
    goto Exit_Row122_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:101:33>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:97:33>
 --  pos=Defer_Pos131, res=Defer_Res131, nobt=None
 Defer_Res131 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos122);
 Defer_Pos131 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:101:33>
+--  END <Defer (for 'grammar_expr') at parser.lkt:97:33>
 Row_Progress23 := 3;
 if Defer_Pos131 /= No_Token_Index then
    Row_Pos122 := Defer_Pos131;
@@ -22916,7 +22916,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row122_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_opt_error') at parser.lkt:101:11>
+--  END <_Row (root of 'grammar_opt_error') at parser.lkt:97:11>
 if Row_Pos122 = No_Token_Index and then Nobt28 then
    Row_Pos122 := Parser.Last_Fail.Pos;
    Transform_Has_Failed23 := True;
@@ -22946,7 +22946,7 @@ if Row_Pos122 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType GrammarOptError>) (root of 'grammar_opt_error') at parser.lkt:101:11>
+--  END <Transform(<ASTNodeType GrammarOptError>) (root of 'grammar_opt_error') at parser.lkt:97:11>
     if Row_Pos122 /= No_Token_Index then
         Or_Pos23 := Row_Pos122;
         Or_Res23 := Transform_Res82;
@@ -22959,7 +22959,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark23;
 Parser.Last_Fail := Branch_Last_Fail23;
 <<Exit_Or25>>
---  END <Or (root of 'grammar_opt_error') at parser.lkt:97:26>
+--  END <Or (root of 'grammar_opt_error') at parser.lkt:93:26>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -23024,12 +23024,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarOrExpr>) (root of 'grammar_or_expr') at parser.lkt:107:24>
+--  BEGIN <Transform(<ASTNodeType GrammarOrExpr>) (root of 'grammar_or_expr') at parser.lkt:103:24>
 --  pos=Row_Pos123, res=Transform_Res83, nobt=None
---  BEGIN <_Row (root of 'grammar_or_expr') at parser.lkt:107:24>
+--  BEGIN <_Row (root of 'grammar_or_expr') at parser.lkt:103:24>
 --  pos=Row_Pos123, res=None, nobt=None
 Row_Pos123 := Pos;
---  BEGIN <Token(<WithText OrKw>, ) (root of 'grammar_or_expr') at parser.lkt:108:9>
+--  BEGIN <Token(<WithText OrKw>, ) (root of 'grammar_or_expr') at parser.lkt:104:9>
 --  pos=Token_Pos155, res=Token_Res155, nobt=None
 Token_Res155 := Row_Pos123;
 declare
@@ -23052,14 +23052,14 @@ begin
           Token_Pos155 := Row_Pos123 + 1;
    end if;
 end;
---  END <Token(<WithText OrKw>, ) (root of 'grammar_or_expr') at parser.lkt:108:9>
+--  END <Token(<WithText OrKw>, ) (root of 'grammar_or_expr') at parser.lkt:104:9>
 if Token_Pos155 /= No_Token_Index then
    Row_Pos123 := Token_Pos155;
 else
    Row_Pos123 := No_Token_Index;
    goto Exit_Row123_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_or_expr') at parser.lkt:109:9>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_or_expr') at parser.lkt:105:9>
 --  pos=Token_Pos156, res=Token_Res156, nobt=None
 Token_Res156 := Row_Pos123;
 declare
@@ -23082,22 +23082,22 @@ begin
           Token_Pos156 := Row_Pos123 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_or_expr') at parser.lkt:109:9>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_or_expr') at parser.lkt:105:9>
 if Token_Pos156 /= No_Token_Index then
    Row_Pos123 := Token_Pos156;
 else
    Row_Pos123 := No_Token_Index;
    goto Exit_Row123_0;
 end if;
---  BEGIN <DontSkip (root of 'grammar_or_expr') at parser.lkt:110:9>
+--  BEGIN <DontSkip (root of 'grammar_or_expr') at parser.lkt:106:9>
 --  pos=List_Pos19, res=List_Res19, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_Or_Expr0_Extract_Parse0'Access);
---  BEGIN <List (root of 'grammar_or_expr') at parser.lkt:110:9>
+--  BEGIN <List (root of 'grammar_or_expr') at parser.lkt:106:9>
 --  pos=List_Pos19, res=List_Res19, nobt=None
     List_Pos19 := No_Token_Index;
 Lst_Cpos18 := Row_Pos123;
 Tmp_List18 := Get_Parse_List (Parser);
---  BEGIN <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:111:49>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:108:13>
 --  pos=Token_Pos157, res=Token_Res157, nobt=None
 Token_Res157 := Lst_Cpos18;
 declare
@@ -23120,7 +23120,7 @@ begin
           Token_Pos157 := Lst_Cpos18 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:111:49>
+--  END <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:108:13>
    if Token_Pos157 /= No_Token_Index then
        Lst_Cpos18 := Token_Pos157;
        Has_Leading0 := True;
@@ -23129,22 +23129,22 @@ end;
    end if;
 Diag_Mark68 := Parser.Last_Diag;
 loop
---  BEGIN <DontSkip (root of 'grammar_or_expr') at parser.lkt:111:13>
+--  BEGIN <DontSkip (root of 'grammar_or_expr') at parser.lkt:107:13>
 --  pos=List_Pos18, res=List_Res18, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_Or_Expr1_Extract_Parse0'Access);
---  BEGIN <List (root of 'grammar_or_expr') at parser.lkt:111:13>
+--  BEGIN <List (root of 'grammar_or_expr') at parser.lkt:107:13>
 --  pos=List_Pos18, res=List_Res18, nobt=None
     List_Pos18 := No_Token_Index;
 Lst_Cpos19 := Lst_Cpos18;
 Tmp_List19 := Get_Parse_List (Parser);
 Diag_Mark67 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:111:19>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:107:19>
 --  pos=Defer_Pos132, res=Defer_Res132, nobt=None
 Defer_Res132 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos19);
 Defer_Pos132 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:111:19>
+--  END <Defer (for 'grammar_expr') at parser.lkt:107:19>
    exit when Defer_Pos132 = No_Token_Index;
    List_Pos18 := Defer_Pos132;
    Lst_Cpos19 := List_Pos18;
@@ -23189,15 +23189,15 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List19);
---  END <List (root of 'grammar_or_expr') at parser.lkt:111:13>
+--  END <List (root of 'grammar_or_expr') at parser.lkt:107:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_or_expr') at parser.lkt:111:13>
+--  END <DontSkip (root of 'grammar_or_expr') at parser.lkt:107:13>
    exit when List_Pos18 = No_Token_Index;
    List_Pos19 := List_Pos18;
    Lst_Cpos18 := List_Pos19;
    Diag_Mark68 := Parser.Last_Diag;
    Tmp_List18.Nodes.Append (List_Res18);
---  BEGIN <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:111:49>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:108:13>
 --  pos=Token_Pos157, res=Token_Res157, nobt=None
 Token_Res157 := Lst_Cpos18;
 declare
@@ -23220,7 +23220,7 @@ begin
           Token_Pos157 := Lst_Cpos18 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:111:49>
+--  END <Token(<WithText Pipe>, ) (root of 'grammar_or_expr') at parser.lkt:108:13>
       exit when Token_Pos157 = No_Token_Index;
       Lst_Cpos18 := Token_Pos157;
 end loop;
@@ -23265,16 +23265,16 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List18);
---  END <List (root of 'grammar_or_expr') at parser.lkt:110:9>
+--  END <List (root of 'grammar_or_expr') at parser.lkt:106:9>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_or_expr') at parser.lkt:110:9>
+--  END <DontSkip (root of 'grammar_or_expr') at parser.lkt:106:9>
 if List_Pos19 /= No_Token_Index then
    Row_Pos123 := List_Pos19;
 else
    Row_Pos123 := No_Token_Index;
    goto Exit_Row123_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_or_expr') at parser.lkt:113:9>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_or_expr') at parser.lkt:111:9>
 --  pos=Token_Pos158, res=Token_Res158, nobt=None
 Token_Res158 := Row_Pos123;
 declare
@@ -23297,7 +23297,7 @@ begin
           Token_Pos158 := Row_Pos123 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_or_expr') at parser.lkt:113:9>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_or_expr') at parser.lkt:111:9>
 if Token_Pos158 /= No_Token_Index then
    Row_Pos123 := Token_Pos158;
 else
@@ -23307,7 +23307,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row123_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_or_expr') at parser.lkt:107:24>
+--  END <_Row (root of 'grammar_or_expr') at parser.lkt:103:24>
 if Row_Pos123 /= No_Token_Index then
    Transform_Res83 := Allocate_Grammar_Or_Expr (Parser.Mem_Pool);
    Initialize
@@ -23327,7 +23327,7 @@ if Row_Pos123 /= No_Token_Index then
             Transform_Res83.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarOrExpr>) (root of 'grammar_or_expr') at parser.lkt:107:24>
+--  END <Transform(<ASTNodeType GrammarOrExpr>) (root of 'grammar_or_expr') at parser.lkt:103:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -23384,12 +23384,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarPick>) (root of 'grammar_pick') at parser.lkt:89:21>
+--  BEGIN <Transform(<ASTNodeType GrammarPick>) (root of 'grammar_pick') at parser.lkt:85:21>
 --  pos=Row_Pos124, res=Transform_Res84, nobt=None
---  BEGIN <_Row (root of 'grammar_pick') at parser.lkt:89:21>
+--  BEGIN <_Row (root of 'grammar_pick') at parser.lkt:85:21>
 --  pos=Row_Pos124, res=None, nobt=None
 Row_Pos124 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, pick) (root of 'grammar_pick') at parser.lkt:90:9>
+--  BEGIN <Token(<WithSymbol Identifier>, pick) (root of 'grammar_pick') at parser.lkt:86:9>
 --  pos=Token_Pos159, res=Token_Res159, nobt=None
 Token_Res159 := Row_Pos124;
 declare
@@ -23415,14 +23415,14 @@ begin
           Token_Pos159 := Row_Pos124 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, pick) (root of 'grammar_pick') at parser.lkt:90:9>
+--  END <Token(<WithSymbol Identifier>, pick) (root of 'grammar_pick') at parser.lkt:86:9>
 if Token_Pos159 /= No_Token_Index then
    Row_Pos124 := Token_Pos159;
 else
    Row_Pos124 := No_Token_Index;
    goto Exit_Row124_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_pick') at parser.lkt:90:29>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_pick') at parser.lkt:86:29>
 --  pos=Token_Pos160, res=Token_Res160, nobt=None
 Token_Res160 := Row_Pos124;
 declare
@@ -23445,29 +23445,29 @@ begin
           Token_Pos160 := Row_Pos124 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_pick') at parser.lkt:90:29>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_pick') at parser.lkt:86:29>
 if Token_Pos160 /= No_Token_Index then
    Row_Pos124 := Token_Pos160;
 else
    Row_Pos124 := No_Token_Index;
    goto Exit_Row124_0;
 end if;
---  BEGIN <DontSkip (root of 'grammar_pick') at parser.lkt:90:33>
+--  BEGIN <DontSkip (root of 'grammar_pick') at parser.lkt:86:33>
 --  pos=List_Pos20, res=List_Res20, nobt=None
         PP.Dont_Skip.Append (Dontskip_Grammar_Pick0_Extract_Parse0'Access);
---  BEGIN <List (root of 'grammar_pick') at parser.lkt:90:33>
+--  BEGIN <List (root of 'grammar_pick') at parser.lkt:86:33>
 --  pos=List_Pos20, res=List_Res20, nobt=None
     List_Pos20 := No_Token_Index;
 Lst_Cpos20 := Row_Pos124;
 Tmp_List20 := Get_Parse_List (Parser);
 Diag_Mark69 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:90:39>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:86:39>
 --  pos=Defer_Pos133, res=Defer_Res133, nobt=None
 Defer_Res133 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos20);
 Defer_Pos133 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:90:39>
+--  END <Defer (for 'grammar_expr') at parser.lkt:86:39>
    exit when Defer_Pos133 = No_Token_Index;
    List_Pos20 := Defer_Pos133;
    Lst_Cpos20 := List_Pos20;
@@ -23512,16 +23512,16 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List20);
---  END <List (root of 'grammar_pick') at parser.lkt:90:33>
+--  END <List (root of 'grammar_pick') at parser.lkt:86:33>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'grammar_pick') at parser.lkt:90:33>
+--  END <DontSkip (root of 'grammar_pick') at parser.lkt:86:33>
 if List_Pos20 /= No_Token_Index then
    Row_Pos124 := List_Pos20;
 else
    Row_Pos124 := No_Token_Index;
    goto Exit_Row124_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_pick') at parser.lkt:90:68>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_pick') at parser.lkt:86:68>
 --  pos=Token_Pos161, res=Token_Res161, nobt=None
 Token_Res161 := Row_Pos124;
 declare
@@ -23544,7 +23544,7 @@ begin
           Token_Pos161 := Row_Pos124 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_pick') at parser.lkt:90:68>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_pick') at parser.lkt:86:68>
 if Token_Pos161 /= No_Token_Index then
    Row_Pos124 := Token_Pos161;
 else
@@ -23554,7 +23554,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row124_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_pick') at parser.lkt:89:21>
+--  END <_Row (root of 'grammar_pick') at parser.lkt:85:21>
 if Row_Pos124 /= No_Token_Index then
    Transform_Res84 := Allocate_Grammar_Pick (Parser.Mem_Pool);
    Initialize
@@ -23574,7 +23574,7 @@ if Row_Pos124 /= No_Token_Index then
             Transform_Res84.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarPick>) (root of 'grammar_pick') at parser.lkt:89:21>
+--  END <Transform(<ASTNodeType GrammarPick>) (root of 'grammar_pick') at parser.lkt:85:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -23658,7 +23658,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'grammar_primary') at parser.lkt:61:24>
+--  BEGIN <Or (root of 'grammar_primary') at parser.lkt:59:24>
 --  pos=Or_Pos24, res=Or_Res24, nobt=None
 Or_Pos24 := No_Token_Index;
 Or_Res24 := No_Bare_Lkt_Node;
@@ -23668,12 +23668,12 @@ Branch_Diag_Mark24 := Parser.Last_Diag;
 Branch_Last_Fail24 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_pick') at parser.lkt:62:11>
+--  BEGIN <Defer (for 'grammar_pick') at parser.lkt:60:11>
 --  pos=Defer_Pos134, res=Defer_Res134, nobt=None
 Defer_Res134 :=
    Grammar_Pick_Transform_Parse0 (Parser, Pos);
 Defer_Pos134 := Parser.Current_Pos;
---  END <Defer (for 'grammar_pick') at parser.lkt:62:11>
+--  END <Defer (for 'grammar_pick') at parser.lkt:60:11>
     if Defer_Pos134 /= No_Token_Index then
         Or_Pos24 := Defer_Pos134;
         Or_Res24 := Defer_Res134;
@@ -23685,12 +23685,12 @@ Defer_Pos134 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_list_expr') at parser.lkt:63:11>
+--  BEGIN <Defer (for 'grammar_list_expr') at parser.lkt:61:11>
 --  pos=Defer_Pos135, res=Defer_Res135, nobt=None
 Defer_Res135 :=
    Grammar_List_Expr_Transform_Parse3 (Parser, Pos);
 Defer_Pos135 := Parser.Current_Pos;
---  END <Defer (for 'grammar_list_expr') at parser.lkt:63:11>
+--  END <Defer (for 'grammar_list_expr') at parser.lkt:61:11>
     if Defer_Pos135 /= No_Token_Index then
         Or_Pos24 := Defer_Pos135;
         Or_Res24 := Defer_Res135;
@@ -23702,12 +23702,12 @@ Defer_Pos135 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'token_literal') at parser.lkt:64:11>
+--  BEGIN <Defer (for 'token_literal') at parser.lkt:62:11>
 --  pos=Defer_Pos136, res=Defer_Res136, nobt=None
 Defer_Res136 :=
    Token_Literal_Transform_Parse0 (Parser, Pos);
 Defer_Pos136 := Parser.Current_Pos;
---  END <Defer (for 'token_literal') at parser.lkt:64:11>
+--  END <Defer (for 'token_literal') at parser.lkt:62:11>
     if Defer_Pos136 /= No_Token_Index then
         Or_Pos24 := Defer_Pos136;
         Or_Res24 := Defer_Res136;
@@ -23719,12 +23719,12 @@ Defer_Pos136 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'token_no_case_literal') at parser.lkt:65:11>
+--  BEGIN <Defer (for 'token_no_case_literal') at parser.lkt:63:11>
 --  pos=Defer_Pos137, res=Defer_Res137, nobt=None
 Defer_Res137 :=
    Token_No_Case_Literal_Transform_Parse0 (Parser, Pos);
 Defer_Pos137 := Parser.Current_Pos;
---  END <Defer (for 'token_no_case_literal') at parser.lkt:65:11>
+--  END <Defer (for 'token_no_case_literal') at parser.lkt:63:11>
     if Defer_Pos137 /= No_Token_Index then
         Or_Pos24 := Defer_Pos137;
         Or_Res24 := Defer_Res137;
@@ -23736,12 +23736,12 @@ Defer_Pos137 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'token_pattern') at parser.lkt:66:11>
+--  BEGIN <Defer (for 'token_pattern') at parser.lkt:64:11>
 --  pos=Defer_Pos138, res=Defer_Res138, nobt=None
 Defer_Res138 :=
    Token_Pattern_Or_Parse0 (Parser, Pos);
 Defer_Pos138 := Parser.Current_Pos;
---  END <Defer (for 'token_pattern') at parser.lkt:66:11>
+--  END <Defer (for 'token_pattern') at parser.lkt:64:11>
     if Defer_Pos138 /= No_Token_Index then
         Or_Pos24 := Defer_Pos138;
         Or_Res24 := Defer_Res138;
@@ -23753,12 +23753,12 @@ Defer_Pos138 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_cut') at parser.lkt:67:11>
+--  BEGIN <Defer (for 'grammar_cut') at parser.lkt:65:11>
 --  pos=Defer_Pos139, res=Defer_Res139, nobt=None
 Defer_Res139 :=
    Grammar_Cut_Transform_Parse0 (Parser, Pos);
 Defer_Pos139 := Parser.Current_Pos;
---  END <Defer (for 'grammar_cut') at parser.lkt:67:11>
+--  END <Defer (for 'grammar_cut') at parser.lkt:65:11>
     if Defer_Pos139 /= No_Token_Index then
         Or_Pos24 := Defer_Pos139;
         Or_Res24 := Defer_Res139;
@@ -23770,12 +23770,12 @@ Defer_Pos139 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_skip') at parser.lkt:68:11>
+--  BEGIN <Defer (for 'grammar_skip') at parser.lkt:66:11>
 --  pos=Defer_Pos140, res=Defer_Res140, nobt=None
 Defer_Res140 :=
    Grammar_Skip_Transform_Parse0 (Parser, Pos);
 Defer_Pos140 := Parser.Current_Pos;
---  END <Defer (for 'grammar_skip') at parser.lkt:68:11>
+--  END <Defer (for 'grammar_skip') at parser.lkt:66:11>
     if Defer_Pos140 /= No_Token_Index then
         Or_Pos24 := Defer_Pos140;
         Or_Res24 := Defer_Res140;
@@ -23787,12 +23787,12 @@ Defer_Pos140 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_null') at parser.lkt:69:11>
+--  BEGIN <Defer (for 'grammar_null') at parser.lkt:67:11>
 --  pos=Defer_Pos141, res=Defer_Res141, nobt=None
 Defer_Res141 :=
    Grammar_Null_Transform_Parse0 (Parser, Pos);
 Defer_Pos141 := Parser.Current_Pos;
---  END <Defer (for 'grammar_null') at parser.lkt:69:11>
+--  END <Defer (for 'grammar_null') at parser.lkt:67:11>
     if Defer_Pos141 /= No_Token_Index then
         Or_Pos24 := Defer_Pos141;
         Or_Res24 := Defer_Res141;
@@ -23804,12 +23804,12 @@ Defer_Pos141 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_token') at parser.lkt:70:11>
+--  BEGIN <Defer (for 'grammar_token') at parser.lkt:68:11>
 --  pos=Defer_Pos142, res=Defer_Res142, nobt=None
 Defer_Res142 :=
    Grammar_Token_Transform_Parse0 (Parser, Pos);
 Defer_Pos142 := Parser.Current_Pos;
---  END <Defer (for 'grammar_token') at parser.lkt:70:11>
+--  END <Defer (for 'grammar_token') at parser.lkt:68:11>
     if Defer_Pos142 /= No_Token_Index then
         Or_Pos24 := Defer_Pos142;
         Or_Res24 := Defer_Res142;
@@ -23821,12 +23821,12 @@ Defer_Pos142 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_stopcut') at parser.lkt:71:11>
+--  BEGIN <Defer (for 'grammar_stopcut') at parser.lkt:69:11>
 --  pos=Defer_Pos143, res=Defer_Res143, nobt=None
 Defer_Res143 :=
    Grammar_Stopcut_Transform_Parse0 (Parser, Pos);
 Defer_Pos143 := Parser.Current_Pos;
---  END <Defer (for 'grammar_stopcut') at parser.lkt:71:11>
+--  END <Defer (for 'grammar_stopcut') at parser.lkt:69:11>
     if Defer_Pos143 /= No_Token_Index then
         Or_Pos24 := Defer_Pos143;
         Or_Res24 := Defer_Res143;
@@ -23838,12 +23838,12 @@ Defer_Pos143 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'parse_node_expr') at parser.lkt:72:11>
+--  BEGIN <Defer (for 'parse_node_expr') at parser.lkt:70:11>
 --  pos=Defer_Pos144, res=Defer_Res144, nobt=None
 Defer_Res144 :=
    Parse_Node_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos144 := Parser.Current_Pos;
---  END <Defer (for 'parse_node_expr') at parser.lkt:72:11>
+--  END <Defer (for 'parse_node_expr') at parser.lkt:70:11>
     if Defer_Pos144 /= No_Token_Index then
         Or_Pos24 := Defer_Pos144;
         Or_Res24 := Defer_Res144;
@@ -23855,12 +23855,12 @@ Defer_Pos144 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_opt') at parser.lkt:73:11>
+--  BEGIN <Defer (for 'grammar_opt') at parser.lkt:71:11>
 --  pos=Defer_Pos145, res=Defer_Res145, nobt=None
 Defer_Res145 :=
    Grammar_Opt_Or_Parse0 (Parser, Pos);
 Defer_Pos145 := Parser.Current_Pos;
---  END <Defer (for 'grammar_opt') at parser.lkt:73:11>
+--  END <Defer (for 'grammar_opt') at parser.lkt:71:11>
     if Defer_Pos145 /= No_Token_Index then
         Or_Pos24 := Defer_Pos145;
         Or_Res24 := Defer_Res145;
@@ -23872,12 +23872,12 @@ Defer_Pos145 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_opt_error') at parser.lkt:74:11>
+--  BEGIN <Defer (for 'grammar_opt_error') at parser.lkt:72:11>
 --  pos=Defer_Pos146, res=Defer_Res146, nobt=None
 Defer_Res146 :=
    Grammar_Opt_Error_Or_Parse0 (Parser, Pos);
 Defer_Pos146 := Parser.Current_Pos;
---  END <Defer (for 'grammar_opt_error') at parser.lkt:74:11>
+--  END <Defer (for 'grammar_opt_error') at parser.lkt:72:11>
     if Defer_Pos146 /= No_Token_Index then
         Or_Pos24 := Defer_Pos146;
         Or_Res24 := Defer_Res146;
@@ -23889,12 +23889,12 @@ Defer_Pos146 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_or_expr') at parser.lkt:75:11>
+--  BEGIN <Defer (for 'grammar_or_expr') at parser.lkt:73:11>
 --  pos=Defer_Pos147, res=Defer_Res147, nobt=None
 Defer_Res147 :=
    Grammar_Or_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos147 := Parser.Current_Pos;
---  END <Defer (for 'grammar_or_expr') at parser.lkt:75:11>
+--  END <Defer (for 'grammar_or_expr') at parser.lkt:73:11>
     if Defer_Pos147 /= No_Token_Index then
         Or_Pos24 := Defer_Pos147;
         Or_Res24 := Defer_Res147;
@@ -23906,12 +23906,12 @@ Defer_Pos147 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_rule_ref') at parser.lkt:76:11>
+--  BEGIN <Defer (for 'grammar_rule_ref') at parser.lkt:74:11>
 --  pos=Defer_Pos148, res=Defer_Res148, nobt=None
 Defer_Res148 :=
    Grammar_Rule_Ref_Transform_Parse0 (Parser, Pos);
 Defer_Pos148 := Parser.Current_Pos;
---  END <Defer (for 'grammar_rule_ref') at parser.lkt:76:11>
+--  END <Defer (for 'grammar_rule_ref') at parser.lkt:74:11>
     if Defer_Pos148 /= No_Token_Index then
         Or_Pos24 := Defer_Pos148;
         Or_Res24 := Defer_Res148;
@@ -23923,12 +23923,12 @@ Defer_Pos148 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Defer (for 'grammar_discard_expr') at parser.lkt:77:11>
+--  BEGIN <Defer (for 'grammar_discard_expr') at parser.lkt:75:11>
 --  pos=Defer_Pos149, res=Defer_Res149, nobt=None
 Defer_Res149 :=
    Grammar_Discard_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos149 := Parser.Current_Pos;
---  END <Defer (for 'grammar_discard_expr') at parser.lkt:77:11>
+--  END <Defer (for 'grammar_discard_expr') at parser.lkt:75:11>
     if Defer_Pos149 /= No_Token_Index then
         Or_Pos24 := Defer_Pos149;
         Or_Res24 := Defer_Res149;
@@ -23940,7 +23940,7 @@ Defer_Pos149 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark70;
     Parser.Last_Fail := Last_Fail24;
---  BEGIN <Skip (root of 'grammar_primary') at parser.lkt:78:11>
+--  BEGIN <Skip (root of 'grammar_primary') at parser.lkt:76:11>
 --  pos=Skip_Pos2, res=Transform_Res85, nobt=None
 if Get_Token (Parser.TDH.all, Pos).Kind
    = From_Token_Kind (Lkt_Termination)
@@ -23956,15 +23956,15 @@ for Fn of PP.Dont_Skip loop
    end if;
 end loop;
 Skip_Pos2 := Pos + 1;
---  BEGIN <Transform(<ASTNodeType ErrorGrammarExpr>) (root of 'grammar_primary') at parser.lkt:78:11>
+--  BEGIN <Transform(<ASTNodeType ErrorGrammarExpr>) (root of 'grammar_primary') at parser.lkt:76:11>
 --  pos=Row_Pos125, res=Transform_Res85, nobt=None
---  BEGIN <_Row (root of 'grammar_primary') at parser.lkt:78:11>
+--  BEGIN <_Row (root of 'grammar_primary') at parser.lkt:76:11>
 --  pos=Row_Pos125, res=None, nobt=None
 Row_Pos125 := Pos;
 pragma Warnings (Off, "referenced");
 <<Exit_Row125_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_primary') at parser.lkt:78:11>
+--  END <_Row (root of 'grammar_primary') at parser.lkt:76:11>
 if Row_Pos125 /= No_Token_Index then
    Transform_Res85 := Allocate_Error_Grammar_Expr (Parser.Mem_Pool);
    Initialize
@@ -23978,7 +23978,7 @@ if Row_Pos125 /= No_Token_Index then
       Initialize_Fields_For_Error_Grammar_Expr
         (Self => Transform_Res85);
 end if;
---  END <Transform(<ASTNodeType ErrorGrammarExpr>) (root of 'grammar_primary') at parser.lkt:78:11>
+--  END <Transform(<ASTNodeType ErrorGrammarExpr>) (root of 'grammar_primary') at parser.lkt:76:11>
 Transform_Res85.Token_End_Index := Pos;
 declare
    Tok      : constant Token_Reference :=
@@ -23991,7 +23991,7 @@ begin
    Append (Parser, Pos, "Skipped token " & Image (Tok_Text));
 end;
 <<Exit_Or27>>
---  END <Skip (root of 'grammar_primary') at parser.lkt:78:11>
+--  END <Skip (root of 'grammar_primary') at parser.lkt:76:11>
     if Skip_Pos2 /= No_Token_Index then
         Or_Pos24 := Skip_Pos2;
         Or_Res24 := Transform_Res85;
@@ -24004,7 +24004,7 @@ end;
 Parser.Last_Diag := Branch_Diag_Mark24;
 Parser.Last_Fail := Branch_Last_Fail24;
 <<Exit_Or26>>
---  END <Or (root of 'grammar_primary') at parser.lkt:61:24>
+--  END <Or (root of 'grammar_primary') at parser.lkt:59:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -24054,24 +24054,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarRuleDecl>) (root of 'grammar_rule') at parser.lkt:41:21>
+--  BEGIN <Transform(<ASTNodeType GrammarRuleDecl>) (root of 'grammar_rule') at parser.lkt:39:21>
 --  pos=Row_Pos126, res=Transform_Res86, nobt=None
---  BEGIN <_Row (root of 'grammar_rule') at parser.lkt:41:21>
+--  BEGIN <_Row (root of 'grammar_rule') at parser.lkt:39:21>
 --  pos=Row_Pos126, res=None, nobt=None
 Row_Pos126 := Pos;
---  BEGIN <Defer (for 'def_id') at parser.lkt:41:37>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:39:37>
 --  pos=Defer_Pos150, res=Defer_Res150, nobt=None
 Defer_Res150 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos126);
 Defer_Pos150 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:41:37>
+--  END <Defer (for 'def_id') at parser.lkt:39:37>
 if Defer_Pos150 /= No_Token_Index then
    Row_Pos126 := Defer_Pos150;
 else
    Row_Pos126 := No_Token_Index;
    goto Exit_Row126_0;
 end if;
---  BEGIN <Token(<WithText LeftArrow>, ) (root of 'grammar_rule') at parser.lkt:41:44>
+--  BEGIN <Token(<WithText LeftArrow>, ) (root of 'grammar_rule') at parser.lkt:39:44>
 --  pos=Token_Pos162, res=Token_Res162, nobt=None
 Token_Res162 := Row_Pos126;
 declare
@@ -24094,19 +24094,19 @@ begin
           Token_Pos162 := Row_Pos126 + 1;
    end if;
 end;
---  END <Token(<WithText LeftArrow>, ) (root of 'grammar_rule') at parser.lkt:41:44>
+--  END <Token(<WithText LeftArrow>, ) (root of 'grammar_rule') at parser.lkt:39:44>
 if Token_Pos162 /= No_Token_Index then
    Row_Pos126 := Token_Pos162;
 else
    Row_Pos126 := No_Token_Index;
    goto Exit_Row126_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:41:49>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:39:49>
 --  pos=Defer_Pos151, res=Defer_Res151, nobt=None
 Defer_Res151 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos126);
 Defer_Pos151 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:41:49>
+--  END <Defer (for 'grammar_expr') at parser.lkt:39:49>
 if Defer_Pos151 /= No_Token_Index then
    Row_Pos126 := Defer_Pos151;
 else
@@ -24116,7 +24116,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row126_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_rule') at parser.lkt:41:21>
+--  END <_Row (root of 'grammar_rule') at parser.lkt:39:21>
 if Row_Pos126 /= No_Token_Index then
    Transform_Res86 := Allocate_Grammar_Rule_Decl (Parser.Mem_Pool);
    Initialize
@@ -24142,7 +24142,7 @@ if Row_Pos126 /= No_Token_Index then
             Transform_Res86.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarRuleDecl>) (root of 'grammar_rule') at parser.lkt:41:21>
+--  END <Transform(<ASTNodeType GrammarRuleDecl>) (root of 'grammar_rule') at parser.lkt:39:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -24188,17 +24188,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarRuleRef>) (root of 'grammar_rule_ref') at parser.lkt:132:25>
+--  BEGIN <Transform(<ASTNodeType GrammarRuleRef>) (root of 'grammar_rule_ref') at parser.lkt:126:25>
 --  pos=Row_Pos127, res=Transform_Res87, nobt=None
---  BEGIN <_Row (root of 'grammar_rule_ref') at parser.lkt:132:25>
+--  BEGIN <_Row (root of 'grammar_rule_ref') at parser.lkt:126:25>
 --  pos=Row_Pos127, res=None, nobt=None
 Row_Pos127 := Pos;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:132:40>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:126:40>
 --  pos=Defer_Pos152, res=Defer_Res152, nobt=None
 Defer_Res152 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos127);
 Defer_Pos152 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:132:40>
+--  END <Defer (for 'ref_id') at parser.lkt:126:40>
 if Defer_Pos152 /= No_Token_Index then
    Row_Pos127 := Defer_Pos152;
 else
@@ -24208,7 +24208,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row127_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_rule_ref') at parser.lkt:132:25>
+--  END <_Row (root of 'grammar_rule_ref') at parser.lkt:126:25>
 if Row_Pos127 /= No_Token_Index then
    Transform_Res87 := Allocate_Grammar_Rule_Ref (Parser.Mem_Pool);
    Initialize
@@ -24228,7 +24228,7 @@ if Row_Pos127 /= No_Token_Index then
             Transform_Res87.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarRuleRef>) (root of 'grammar_rule_ref') at parser.lkt:132:25>
+--  END <Transform(<ASTNodeType GrammarRuleRef>) (root of 'grammar_rule_ref') at parser.lkt:126:25>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -24280,12 +24280,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarSkip>) (root of 'grammar_skip') at parser.lkt:149:21>
+--  BEGIN <Transform(<ASTNodeType GrammarSkip>) (root of 'grammar_skip') at parser.lkt:143:21>
 --  pos=Row_Pos128, res=Transform_Res88, nobt=None
---  BEGIN <_Row (root of 'grammar_skip') at parser.lkt:149:21>
+--  BEGIN <_Row (root of 'grammar_skip') at parser.lkt:143:21>
 --  pos=Row_Pos128, res=None, nobt=None
 Row_Pos128 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, skip) (root of 'grammar_skip') at parser.lkt:149:33>
+--  BEGIN <Token(<WithSymbol Identifier>, skip) (root of 'grammar_skip') at parser.lkt:143:33>
 --  pos=Token_Pos163, res=Token_Res163, nobt=None
 Token_Res163 := Row_Pos128;
 declare
@@ -24311,14 +24311,14 @@ begin
           Token_Pos163 := Row_Pos128 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, skip) (root of 'grammar_skip') at parser.lkt:149:33>
+--  END <Token(<WithSymbol Identifier>, skip) (root of 'grammar_skip') at parser.lkt:143:33>
 if Token_Pos163 /= No_Token_Index then
    Row_Pos128 := Token_Pos163;
 else
    Row_Pos128 := No_Token_Index;
    goto Exit_Row128_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_skip') at parser.lkt:149:53>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_skip') at parser.lkt:143:53>
 --  pos=Token_Pos164, res=Token_Res164, nobt=None
 Token_Res164 := Row_Pos128;
 declare
@@ -24341,26 +24341,26 @@ begin
           Token_Pos164 := Row_Pos128 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_skip') at parser.lkt:149:53>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_skip') at parser.lkt:143:53>
 if Token_Pos164 /= No_Token_Index then
    Row_Pos128 := Token_Pos164;
 else
    Row_Pos128 := No_Token_Index;
    goto Exit_Row128_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:149:57>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:143:57>
 --  pos=Defer_Pos153, res=Defer_Res153, nobt=None
 Defer_Res153 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos128);
 Defer_Pos153 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:149:57>
+--  END <Defer (for 'type_ref') at parser.lkt:143:57>
 if Defer_Pos153 /= No_Token_Index then
    Row_Pos128 := Defer_Pos153;
 else
    Row_Pos128 := No_Token_Index;
    goto Exit_Row128_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_skip') at parser.lkt:149:66>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_skip') at parser.lkt:143:66>
 --  pos=Token_Pos165, res=Token_Res165, nobt=None
 Token_Res165 := Row_Pos128;
 declare
@@ -24383,7 +24383,7 @@ begin
           Token_Pos165 := Row_Pos128 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_skip') at parser.lkt:149:66>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_skip') at parser.lkt:143:66>
 if Token_Pos165 /= No_Token_Index then
    Row_Pos128 := Token_Pos165;
 else
@@ -24393,7 +24393,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row128_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_skip') at parser.lkt:149:21>
+--  END <_Row (root of 'grammar_skip') at parser.lkt:143:21>
 if Row_Pos128 /= No_Token_Index then
    Transform_Res88 := Allocate_Grammar_Skip (Parser.Mem_Pool);
    Initialize
@@ -24413,7 +24413,7 @@ if Row_Pos128 /= No_Token_Index then
             Transform_Res88.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarSkip>) (root of 'grammar_skip') at parser.lkt:149:21>
+--  END <Transform(<ASTNodeType GrammarSkip>) (root of 'grammar_skip') at parser.lkt:143:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -24465,12 +24465,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType GrammarStopCut>) (root of 'grammar_stopcut') at parser.lkt:104:24>
+--  BEGIN <Transform(<ASTNodeType GrammarStopCut>) (root of 'grammar_stopcut') at parser.lkt:100:24>
 --  pos=Row_Pos129, res=Transform_Res89, nobt=None
---  BEGIN <_Row (root of 'grammar_stopcut') at parser.lkt:104:24>
+--  BEGIN <_Row (root of 'grammar_stopcut') at parser.lkt:100:24>
 --  pos=Row_Pos129, res=None, nobt=None
 Row_Pos129 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, stop_cut) (root of 'grammar_stopcut') at parser.lkt:105:9>
+--  BEGIN <Token(<WithSymbol Identifier>, stop_cut) (root of 'grammar_stopcut') at parser.lkt:101:9>
 --  pos=Token_Pos166, res=Token_Res166, nobt=None
 Token_Res166 := Row_Pos129;
 declare
@@ -24496,14 +24496,14 @@ begin
           Token_Pos166 := Row_Pos129 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, stop_cut) (root of 'grammar_stopcut') at parser.lkt:105:9>
+--  END <Token(<WithSymbol Identifier>, stop_cut) (root of 'grammar_stopcut') at parser.lkt:101:9>
 if Token_Pos166 /= No_Token_Index then
    Row_Pos129 := Token_Pos166;
 else
    Row_Pos129 := No_Token_Index;
    goto Exit_Row129_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_stopcut') at parser.lkt:105:33>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_stopcut') at parser.lkt:101:33>
 --  pos=Token_Pos167, res=Token_Res167, nobt=None
 Token_Res167 := Row_Pos129;
 declare
@@ -24526,26 +24526,26 @@ begin
           Token_Pos167 := Row_Pos129 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_stopcut') at parser.lkt:105:33>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_stopcut') at parser.lkt:101:33>
 if Token_Pos167 /= No_Token_Index then
    Row_Pos129 := Token_Pos167;
 else
    Row_Pos129 := No_Token_Index;
    goto Exit_Row129_0;
 end if;
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:105:37>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:101:37>
 --  pos=Defer_Pos154, res=Defer_Res154, nobt=None
 Defer_Res154 :=
    Grammar_Expr_Or_Parse0 (Parser, Row_Pos129);
 Defer_Pos154 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:105:37>
+--  END <Defer (for 'grammar_expr') at parser.lkt:101:37>
 if Defer_Pos154 /= No_Token_Index then
    Row_Pos129 := Defer_Pos154;
 else
    Row_Pos129 := No_Token_Index;
    goto Exit_Row129_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_stopcut') at parser.lkt:105:50>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_stopcut') at parser.lkt:101:50>
 --  pos=Token_Pos168, res=Token_Res168, nobt=None
 Token_Res168 := Row_Pos129;
 declare
@@ -24568,7 +24568,7 @@ begin
           Token_Pos168 := Row_Pos129 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_stopcut') at parser.lkt:105:50>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_stopcut') at parser.lkt:101:50>
 if Token_Pos168 /= No_Token_Index then
    Row_Pos129 := Token_Pos168;
 else
@@ -24578,7 +24578,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row129_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_stopcut') at parser.lkt:104:24>
+--  END <_Row (root of 'grammar_stopcut') at parser.lkt:100:24>
 if Row_Pos129 /= No_Token_Index then
    Transform_Res89 := Allocate_Grammar_Stop_Cut (Parser.Mem_Pool);
    Initialize
@@ -24598,7 +24598,7 @@ if Row_Pos129 /= No_Token_Index then
             Transform_Res89.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GrammarStopCut>) (root of 'grammar_stopcut') at parser.lkt:104:24>
+--  END <Transform(<ASTNodeType GrammarStopCut>) (root of 'grammar_stopcut') at parser.lkt:100:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -24654,12 +24654,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType TokenRef>) (root of 'grammar_token') at parser.lkt:151:22>
+--  BEGIN <Transform(<ASTNodeType TokenRef>) (root of 'grammar_token') at parser.lkt:145:22>
 --  pos=Row_Pos130, res=Transform_Res90, nobt=None
---  BEGIN <_Row (root of 'grammar_token') at parser.lkt:151:22>
+--  BEGIN <_Row (root of 'grammar_token') at parser.lkt:145:22>
 --  pos=Row_Pos130, res=None, nobt=None
 Row_Pos130 := Pos;
---  BEGIN <Token(<WithText At>, ) (root of 'grammar_token') at parser.lkt:151:31>
+--  BEGIN <Token(<WithText At>, ) (root of 'grammar_token') at parser.lkt:145:31>
 --  pos=Token_Pos169, res=Token_Res169, nobt=None
 Token_Res169 := Row_Pos130;
 declare
@@ -24682,34 +24682,34 @@ begin
           Token_Pos169 := Row_Pos130 + 1;
    end if;
 end;
---  END <Token(<WithText At>, ) (root of 'grammar_token') at parser.lkt:151:31>
+--  END <Token(<WithText At>, ) (root of 'grammar_token') at parser.lkt:145:31>
 if Token_Pos169 /= No_Token_Index then
    Row_Pos130 := Token_Pos169;
 else
    Row_Pos130 := No_Token_Index;
    goto Exit_Row130_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:151:35>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:145:35>
 --  pos=Defer_Pos155, res=Defer_Res155, nobt=None
 Defer_Res155 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos130);
 Defer_Pos155 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:151:35>
+--  END <Defer (for 'ref_id') at parser.lkt:145:35>
 if Defer_Pos155 /= No_Token_Index then
    Row_Pos130 := Defer_Pos155;
 else
    Row_Pos130 := No_Token_Index;
    goto Exit_Row130_0;
 end if;
---  BEGIN <Opt (root of 'grammar_token') at parser.lkt:151:42>
+--  BEGIN <Opt (root of 'grammar_token') at parser.lkt:145:42>
 --  pos=Row_Pos131, res=Defer_Res156, nobt=None
 Diag_Mark71 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'grammar_token') at parser.lkt:151:43>
+--  BEGIN <_Extract (root of 'grammar_token') at parser.lkt:145:43>
 --  pos=Row_Pos131, res=Defer_Res156, nobt=None
---  BEGIN <_Row (root of 'grammar_token') at parser.lkt:151:43>
+--  BEGIN <_Row (root of 'grammar_token') at parser.lkt:145:43>
 --  pos=Row_Pos131, res=None, nobt=None
 Row_Pos131 := Row_Pos130;
---  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_token') at parser.lkt:151:48>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'grammar_token') at parser.lkt:145:48>
 --  pos=Token_Pos170, res=Token_Res170, nobt=None
 Token_Res170 := Row_Pos131;
 declare
@@ -24732,26 +24732,26 @@ begin
           Token_Pos170 := Row_Pos131 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'grammar_token') at parser.lkt:151:48>
+--  END <Token(<WithText LPar>, ) (root of 'grammar_token') at parser.lkt:145:48>
 if Token_Pos170 /= No_Token_Index then
    Row_Pos131 := Token_Pos170;
 else
    Row_Pos131 := No_Token_Index;
    goto Exit_Row131_0;
 end if;
---  BEGIN <Defer (for 'token_literal') at parser.lkt:151:52>
+--  BEGIN <Defer (for 'token_literal') at parser.lkt:145:52>
 --  pos=Defer_Pos156, res=Defer_Res156, nobt=None
 Defer_Res156 :=
    Token_Literal_Transform_Parse0 (Parser, Row_Pos131);
 Defer_Pos156 := Parser.Current_Pos;
---  END <Defer (for 'token_literal') at parser.lkt:151:52>
+--  END <Defer (for 'token_literal') at parser.lkt:145:52>
 if Defer_Pos156 /= No_Token_Index then
    Row_Pos131 := Defer_Pos156;
 else
    Row_Pos131 := No_Token_Index;
    goto Exit_Row131_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_token') at parser.lkt:151:66>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'grammar_token') at parser.lkt:145:66>
 --  pos=Token_Pos171, res=Token_Res171, nobt=None
 Token_Res171 := Row_Pos131;
 declare
@@ -24774,7 +24774,7 @@ begin
           Token_Pos171 := Row_Pos131 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'grammar_token') at parser.lkt:151:66>
+--  END <Token(<WithText RPar>, ) (root of 'grammar_token') at parser.lkt:145:66>
 if Token_Pos171 /= No_Token_Index then
    Row_Pos131 := Token_Pos171;
 else
@@ -24784,14 +24784,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row131_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_token') at parser.lkt:151:43>
---  END <_Extract (root of 'grammar_token') at parser.lkt:151:43>
+--  END <_Row (root of 'grammar_token') at parser.lkt:145:43>
+--  END <_Extract (root of 'grammar_token') at parser.lkt:145:43>
 if Row_Pos131 = No_Token_Index then
    Defer_Res156 := No_Bare_Lkt_Node;
    Row_Pos131 := Row_Pos130;
       Parser.Last_Diag := Diag_Mark71;
 end if;
---  END <Opt (root of 'grammar_token') at parser.lkt:151:42>
+--  END <Opt (root of 'grammar_token') at parser.lkt:145:42>
 if Row_Pos131 /= No_Token_Index then
    Row_Pos130 := Row_Pos131;
 else
@@ -24801,7 +24801,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row130_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'grammar_token') at parser.lkt:151:22>
+--  END <_Row (root of 'grammar_token') at parser.lkt:145:22>
 if Row_Pos130 /= No_Token_Index then
    Transform_Res90 := Allocate_Token_Ref (Parser.Mem_Pool);
    Initialize
@@ -24827,7 +24827,7 @@ if Row_Pos130 /= No_Token_Index then
             Transform_Res90.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType TokenRef>) (root of 'grammar_token') at parser.lkt:151:22>
+--  END <Transform(<ASTNodeType TokenRef>) (root of 'grammar_token') at parser.lkt:145:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -25002,12 +25002,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType IfExpr>) (root of 'if_expr') at parser.lkt:466:16>
+--  BEGIN <Transform(<ASTNodeType IfExpr>) (root of 'if_expr') at parser.lkt:459:16>
 --  pos=Row_Pos133, res=Transform_Res93, nobt=Nobt29
---  BEGIN <_Row (root of 'if_expr') at parser.lkt:466:16>
+--  BEGIN <_Row (root of 'if_expr') at parser.lkt:459:16>
 --  pos=Row_Pos133, res=None, nobt=Nobt29
 Row_Pos133 := Pos;
---  BEGIN <Token(<WithText IfKw>, ) (root of 'if_expr') at parser.lkt:467:9>
+--  BEGIN <Token(<WithText IfKw>, ) (root of 'if_expr') at parser.lkt:460:9>
 --  pos=Token_Pos173, res=Token_Res173, nobt=None
 Token_Res173 := Row_Pos133;
 declare
@@ -25030,7 +25030,7 @@ begin
           Token_Pos173 := Row_Pos133 + 1;
    end if;
 end;
---  END <Token(<WithText IfKw>, ) (root of 'if_expr') at parser.lkt:467:9>
+--  END <Token(<WithText IfKw>, ) (root of 'if_expr') at parser.lkt:460:9>
 Row_Progress25 := 1;
 if Token_Pos173 /= No_Token_Index then
    Row_Pos133 := Token_Pos173;
@@ -25038,10 +25038,10 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Cut (root of 'if_expr') at parser.lkt:468:9>
+--  BEGIN <Cut (root of 'if_expr') at parser.lkt:461:9>
 --  pos=Row_Pos133, res=None, nobt=Nobt29
 Nobt29 := True;
---  END <Cut (root of 'if_expr') at parser.lkt:468:9>
+--  END <Cut (root of 'if_expr') at parser.lkt:461:9>
 Row_Progress25 := 2;
 if Row_Pos133 /= No_Token_Index then
    Row_Pos133 := Row_Pos133;
@@ -25049,12 +25049,12 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:469:9>
+--  BEGIN <Defer (for 'expr') at parser.lkt:462:9>
 --  pos=Defer_Pos157, res=Defer_Res157, nobt=None
 Defer_Res157 :=
    Expr_Or_Parse0 (Parser, Row_Pos133);
 Defer_Pos157 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:469:9>
+--  END <Defer (for 'expr') at parser.lkt:462:9>
 Row_Progress25 := 3;
 if Defer_Pos157 /= No_Token_Index then
    Row_Pos133 := Defer_Pos157;
@@ -25062,7 +25062,7 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:470:9>
+--  BEGIN <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:463:9>
 --  pos=Token_Pos174, res=Token_Res174, nobt=None
 Token_Res174 := Row_Pos133;
 declare
@@ -25085,7 +25085,7 @@ begin
           Token_Pos174 := Row_Pos133 + 1;
    end if;
 end;
---  END <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:470:9>
+--  END <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:463:9>
 Row_Progress25 := 4;
 if Token_Pos174 /= No_Token_Index then
    Row_Pos133 := Token_Pos174;
@@ -25093,12 +25093,12 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:471:9>
+--  BEGIN <Defer (for 'expr') at parser.lkt:464:9>
 --  pos=Defer_Pos158, res=Defer_Res158, nobt=None
 Defer_Res158 :=
    Expr_Or_Parse0 (Parser, Row_Pos133);
 Defer_Pos158 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:471:9>
+--  END <Defer (for 'expr') at parser.lkt:464:9>
 Row_Progress25 := 5;
 if Defer_Pos158 /= No_Token_Index then
    Row_Pos133 := Defer_Pos158;
@@ -25106,19 +25106,19 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <List (root of 'if_expr') at parser.lkt:472:9>
+--  BEGIN <List (root of 'if_expr') at parser.lkt:465:9>
 --  pos=List_Pos21, res=List_Res21, nobt=Nobt30
     List_Pos21 := Row_Pos133;
 Lst_Cpos21 := Row_Pos133;
 Tmp_List21 := Get_Parse_List (Parser);
 Diag_Mark72 := Parser.Last_Diag;
 loop
---  BEGIN <Transform(<ASTNodeType ElsifBranch>) (root of 'if_expr') at parser.lkt:472:15>
+--  BEGIN <Transform(<ASTNodeType ElsifBranch>) (root of 'if_expr') at parser.lkt:465:15>
 --  pos=Row_Pos134, res=Transform_Res92, nobt=Nobt30
---  BEGIN <_Row (root of 'if_expr') at parser.lkt:472:15>
+--  BEGIN <_Row (root of 'if_expr') at parser.lkt:465:15>
 --  pos=Row_Pos134, res=None, nobt=Nobt30
 Row_Pos134 := Lst_Cpos21;
---  BEGIN <Token(<WithText ElifKw>, ) (root of 'if_expr') at parser.lkt:472:27>
+--  BEGIN <Token(<WithText ElifKw>, ) (root of 'if_expr') at parser.lkt:465:27>
 --  pos=Token_Pos175, res=Token_Res175, nobt=None
 Token_Res175 := Row_Pos134;
 declare
@@ -25141,7 +25141,7 @@ begin
           Token_Pos175 := Row_Pos134 + 1;
    end if;
 end;
---  END <Token(<WithText ElifKw>, ) (root of 'if_expr') at parser.lkt:472:27>
+--  END <Token(<WithText ElifKw>, ) (root of 'if_expr') at parser.lkt:465:27>
 Row_Progress24 := 1;
 if Token_Pos175 /= No_Token_Index then
    Row_Pos134 := Token_Pos175;
@@ -25149,10 +25149,10 @@ else
    Row_Pos134 := No_Token_Index;
    goto Exit_Row134_0;
 end if;
---  BEGIN <Cut (root of 'if_expr') at parser.lkt:472:34>
+--  BEGIN <Cut (root of 'if_expr') at parser.lkt:465:34>
 --  pos=Row_Pos134, res=None, nobt=Nobt30
 Nobt30 := True;
---  END <Cut (root of 'if_expr') at parser.lkt:472:34>
+--  END <Cut (root of 'if_expr') at parser.lkt:465:34>
 Row_Progress24 := 2;
 if Row_Pos134 /= No_Token_Index then
    Row_Pos134 := Row_Pos134;
@@ -25160,12 +25160,12 @@ else
    Row_Pos134 := No_Token_Index;
    goto Exit_Row134_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:472:36>
+--  BEGIN <Defer (for 'expr') at parser.lkt:465:36>
 --  pos=Defer_Pos159, res=Defer_Res159, nobt=None
 Defer_Res159 :=
    Expr_Or_Parse0 (Parser, Row_Pos134);
 Defer_Pos159 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:472:36>
+--  END <Defer (for 'expr') at parser.lkt:465:36>
 Row_Progress24 := 3;
 if Defer_Pos159 /= No_Token_Index then
    Row_Pos134 := Defer_Pos159;
@@ -25173,7 +25173,7 @@ else
    Row_Pos134 := No_Token_Index;
    goto Exit_Row134_0;
 end if;
---  BEGIN <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:472:41>
+--  BEGIN <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:465:41>
 --  pos=Token_Pos176, res=Token_Res176, nobt=None
 Token_Res176 := Row_Pos134;
 declare
@@ -25196,7 +25196,7 @@ begin
           Token_Pos176 := Row_Pos134 + 1;
    end if;
 end;
---  END <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:472:41>
+--  END <Token(<WithText ThenKw>, ) (root of 'if_expr') at parser.lkt:465:41>
 Row_Progress24 := 4;
 if Token_Pos176 /= No_Token_Index then
    Row_Pos134 := Token_Pos176;
@@ -25204,12 +25204,12 @@ else
    Row_Pos134 := No_Token_Index;
    goto Exit_Row134_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:472:48>
+--  BEGIN <Defer (for 'expr') at parser.lkt:465:48>
 --  pos=Defer_Pos160, res=Defer_Res160, nobt=None
 Defer_Res160 :=
    Expr_Or_Parse0 (Parser, Row_Pos134);
 Defer_Pos160 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:472:48>
+--  END <Defer (for 'expr') at parser.lkt:465:48>
 Row_Progress24 := 5;
 if Defer_Pos160 /= No_Token_Index then
    Row_Pos134 := Defer_Pos160;
@@ -25220,7 +25220,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row134_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'if_expr') at parser.lkt:472:15>
+--  END <_Row (root of 'if_expr') at parser.lkt:465:15>
 if Row_Pos134 = No_Token_Index and then Nobt30 then
    Row_Pos134 := Parser.Last_Fail.Pos;
    Transform_Has_Failed24 := True;
@@ -25256,7 +25256,7 @@ if Row_Pos134 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ElsifBranch>) (root of 'if_expr') at parser.lkt:472:15>
+--  END <Transform(<ASTNodeType ElsifBranch>) (root of 'if_expr') at parser.lkt:465:15>
    exit when Row_Pos134 = No_Token_Index;
    List_Pos21 := Row_Pos134;
    Lst_Cpos21 := List_Pos21;
@@ -25302,7 +25302,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List21);
---  END <List (root of 'if_expr') at parser.lkt:472:9>
+--  END <List (root of 'if_expr') at parser.lkt:465:9>
 Row_Progress25 := 6;
 if List_Pos21 /= No_Token_Index then
    Row_Pos133 := List_Pos21;
@@ -25310,7 +25310,7 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Token(<WithText ElseKw>, ) (root of 'if_expr') at parser.lkt:473:9>
+--  BEGIN <Token(<WithText ElseKw>, ) (root of 'if_expr') at parser.lkt:466:9>
 --  pos=Token_Pos177, res=Token_Res177, nobt=None
 Token_Res177 := Row_Pos133;
 declare
@@ -25333,7 +25333,7 @@ begin
           Token_Pos177 := Row_Pos133 + 1;
    end if;
 end;
---  END <Token(<WithText ElseKw>, ) (root of 'if_expr') at parser.lkt:473:9>
+--  END <Token(<WithText ElseKw>, ) (root of 'if_expr') at parser.lkt:466:9>
 Row_Progress25 := 7;
 if Token_Pos177 /= No_Token_Index then
    Row_Pos133 := Token_Pos177;
@@ -25341,12 +25341,12 @@ else
    Row_Pos133 := No_Token_Index;
    goto Exit_Row133_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:474:9>
+--  BEGIN <Defer (for 'expr') at parser.lkt:467:9>
 --  pos=Defer_Pos161, res=Defer_Res161, nobt=None
 Defer_Res161 :=
    Expr_Or_Parse0 (Parser, Row_Pos133);
 Defer_Pos161 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:474:9>
+--  END <Defer (for 'expr') at parser.lkt:467:9>
 Row_Progress25 := 8;
 if Defer_Pos161 /= No_Token_Index then
    Row_Pos133 := Defer_Pos161;
@@ -25357,7 +25357,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row133_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'if_expr') at parser.lkt:466:16>
+--  END <_Row (root of 'if_expr') at parser.lkt:459:16>
 if Row_Pos133 = No_Token_Index and then Nobt29 then
    Row_Pos133 := Parser.Last_Fail.Pos;
    Transform_Has_Failed25 := True;
@@ -25405,7 +25405,7 @@ if Row_Pos133 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType IfExpr>) (root of 'if_expr') at parser.lkt:466:16>
+--  END <Transform(<ASTNodeType IfExpr>) (root of 'if_expr') at parser.lkt:459:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -25485,7 +25485,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'import_clause') at parser.lkt:26:22>
+--  BEGIN <Or (root of 'import_clause') at parser.lkt:24:22>
 --  pos=Or_Pos25, res=Or_Res25, nobt=None
 Or_Pos25 := No_Token_Index;
 Or_Res25 := No_Bare_Lkt_Node;
@@ -25495,12 +25495,12 @@ Branch_Diag_Mark25 := Parser.Last_Diag;
 Branch_Last_Fail25 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark73;
     Parser.Last_Fail := Last_Fail25;
---  BEGIN <Transform(<ASTNodeType Import>) (root of 'import_clause') at parser.lkt:27:11>
+--  BEGIN <Transform(<ASTNodeType Import>) (root of 'import_clause') at parser.lkt:25:11>
 --  pos=Row_Pos135, res=Transform_Res94, nobt=Nobt31
---  BEGIN <_Row (root of 'import_clause') at parser.lkt:27:11>
+--  BEGIN <_Row (root of 'import_clause') at parser.lkt:25:11>
 --  pos=Row_Pos135, res=None, nobt=Nobt31
 Row_Pos135 := Pos;
---  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:27:18>
+--  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:25:18>
 --  pos=Token_Pos178, res=Token_Res178, nobt=None
 Token_Res178 := Row_Pos135;
 declare
@@ -25523,7 +25523,7 @@ begin
           Token_Pos178 := Row_Pos135 + 1;
    end if;
 end;
---  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:27:18>
+--  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:25:18>
 Row_Progress26 := 1;
 if Token_Pos178 /= No_Token_Index then
    Row_Pos135 := Token_Pos178;
@@ -25531,10 +25531,10 @@ else
    Row_Pos135 := No_Token_Index;
    goto Exit_Row135_0;
 end if;
---  BEGIN <Cut (root of 'import_clause') at parser.lkt:27:27>
+--  BEGIN <Cut (root of 'import_clause') at parser.lkt:25:27>
 --  pos=Row_Pos135, res=None, nobt=Nobt31
 Nobt31 := True;
---  END <Cut (root of 'import_clause') at parser.lkt:27:27>
+--  END <Cut (root of 'import_clause') at parser.lkt:25:27>
 Row_Progress26 := 2;
 if Row_Pos135 /= No_Token_Index then
    Row_Pos135 := Row_Pos135;
@@ -25542,12 +25542,12 @@ else
    Row_Pos135 := No_Token_Index;
    goto Exit_Row135_0;
 end if;
---  BEGIN <Defer (for 'imported_names') at parser.lkt:27:29>
+--  BEGIN <Defer (for 'imported_names') at parser.lkt:25:29>
 --  pos=Defer_Pos162, res=Defer_Res162, nobt=None
 Defer_Res162 :=
    Imported_Names_List_Parse0 (Parser, Row_Pos135);
 Defer_Pos162 := Parser.Current_Pos;
---  END <Defer (for 'imported_names') at parser.lkt:27:29>
+--  END <Defer (for 'imported_names') at parser.lkt:25:29>
 Row_Progress26 := 3;
 if Defer_Pos162 /= No_Token_Index then
    Row_Pos135 := Defer_Pos162;
@@ -25558,7 +25558,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row135_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'import_clause') at parser.lkt:27:11>
+--  END <_Row (root of 'import_clause') at parser.lkt:25:11>
 if Row_Pos135 = No_Token_Index and then Nobt31 then
    Row_Pos135 := Parser.Last_Fail.Pos;
    Transform_Has_Failed26 := True;
@@ -25588,7 +25588,7 @@ if Row_Pos135 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType Import>) (root of 'import_clause') at parser.lkt:27:11>
+--  END <Transform(<ASTNodeType Import>) (root of 'import_clause') at parser.lkt:25:11>
     if Row_Pos135 /= No_Token_Index then
         Or_Pos25 := Row_Pos135;
         Or_Res25 := Transform_Res94;
@@ -25600,12 +25600,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark73;
     Parser.Last_Fail := Last_Fail25;
---  BEGIN <Transform(<ASTNodeType ImportFrom>) (root of 'import_clause') at parser.lkt:28:11>
+--  BEGIN <Transform(<ASTNodeType ImportFrom>) (root of 'import_clause') at parser.lkt:26:11>
 --  pos=Row_Pos136, res=Transform_Res95, nobt=None
---  BEGIN <_Row (root of 'import_clause') at parser.lkt:28:11>
+--  BEGIN <_Row (root of 'import_clause') at parser.lkt:26:11>
 --  pos=Row_Pos136, res=None, nobt=None
 Row_Pos136 := Pos;
---  BEGIN <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:28:22>
+--  BEGIN <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:26:22>
 --  pos=Token_Pos179, res=Token_Res179, nobt=None
 Token_Res179 := Row_Pos136;
 declare
@@ -25628,26 +25628,26 @@ begin
           Token_Pos179 := Row_Pos136 + 1;
    end if;
 end;
---  END <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:28:22>
+--  END <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:26:22>
 if Token_Pos179 /= No_Token_Index then
    Row_Pos136 := Token_Pos179;
 else
    Row_Pos136 := No_Token_Index;
    goto Exit_Row136_0;
 end if;
---  BEGIN <Defer (for 'module_id') at parser.lkt:28:29>
+--  BEGIN <Defer (for 'module_id') at parser.lkt:26:29>
 --  pos=Defer_Pos163, res=Defer_Res163, nobt=None
 Defer_Res163 :=
    Module_Id_Predicate_Parse0 (Parser, Row_Pos136);
 Defer_Pos163 := Parser.Current_Pos;
---  END <Defer (for 'module_id') at parser.lkt:28:29>
+--  END <Defer (for 'module_id') at parser.lkt:26:29>
 if Defer_Pos163 /= No_Token_Index then
    Row_Pos136 := Defer_Pos163;
 else
    Row_Pos136 := No_Token_Index;
    goto Exit_Row136_0;
 end if;
---  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:28:39>
+--  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:26:39>
 --  pos=Token_Pos180, res=Token_Res180, nobt=None
 Token_Res180 := Row_Pos136;
 declare
@@ -25670,19 +25670,19 @@ begin
           Token_Pos180 := Row_Pos136 + 1;
    end if;
 end;
---  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:28:39>
+--  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:26:39>
 if Token_Pos180 /= No_Token_Index then
    Row_Pos136 := Token_Pos180;
 else
    Row_Pos136 := No_Token_Index;
    goto Exit_Row136_0;
 end if;
---  BEGIN <Defer (for 'imported_names') at parser.lkt:28:48>
+--  BEGIN <Defer (for 'imported_names') at parser.lkt:26:48>
 --  pos=Defer_Pos164, res=Defer_Res164, nobt=None
 Defer_Res164 :=
    Imported_Names_List_Parse0 (Parser, Row_Pos136);
 Defer_Pos164 := Parser.Current_Pos;
---  END <Defer (for 'imported_names') at parser.lkt:28:48>
+--  END <Defer (for 'imported_names') at parser.lkt:26:48>
 if Defer_Pos164 /= No_Token_Index then
    Row_Pos136 := Defer_Pos164;
 else
@@ -25692,7 +25692,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row136_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'import_clause') at parser.lkt:28:11>
+--  END <_Row (root of 'import_clause') at parser.lkt:26:11>
 if Row_Pos136 /= No_Token_Index then
    Transform_Res95 := Allocate_Import_From (Parser.Mem_Pool);
    Initialize
@@ -25718,7 +25718,7 @@ if Row_Pos136 /= No_Token_Index then
             Transform_Res95.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ImportFrom>) (root of 'import_clause') at parser.lkt:28:11>
+--  END <Transform(<ASTNodeType ImportFrom>) (root of 'import_clause') at parser.lkt:26:11>
     if Row_Pos136 /= No_Token_Index then
         Or_Pos25 := Row_Pos136;
         Or_Res25 := Transform_Res95;
@@ -25730,12 +25730,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark73;
     Parser.Last_Fail := Last_Fail25;
---  BEGIN <Transform(<ASTNodeType ImportAllFrom>) (root of 'import_clause') at parser.lkt:29:11>
+--  BEGIN <Transform(<ASTNodeType ImportAllFrom>) (root of 'import_clause') at parser.lkt:27:11>
 --  pos=Row_Pos137, res=Transform_Res96, nobt=Nobt32
---  BEGIN <_Row (root of 'import_clause') at parser.lkt:29:11>
+--  BEGIN <_Row (root of 'import_clause') at parser.lkt:27:11>
 --  pos=Row_Pos137, res=None, nobt=Nobt32
 Row_Pos137 := Pos;
---  BEGIN <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:29:25>
+--  BEGIN <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:27:25>
 --  pos=Token_Pos181, res=Token_Res181, nobt=None
 Token_Res181 := Row_Pos137;
 declare
@@ -25758,7 +25758,7 @@ begin
           Token_Pos181 := Row_Pos137 + 1;
    end if;
 end;
---  END <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:29:25>
+--  END <Token(<WithText FromKw>, ) (root of 'import_clause') at parser.lkt:27:25>
 Row_Progress27 := 1;
 if Token_Pos181 /= No_Token_Index then
    Row_Pos137 := Token_Pos181;
@@ -25766,10 +25766,10 @@ else
    Row_Pos137 := No_Token_Index;
    goto Exit_Row137_0;
 end if;
---  BEGIN <Cut (root of 'import_clause') at parser.lkt:29:32>
+--  BEGIN <Cut (root of 'import_clause') at parser.lkt:27:32>
 --  pos=Row_Pos137, res=None, nobt=Nobt32
 Nobt32 := True;
---  END <Cut (root of 'import_clause') at parser.lkt:29:32>
+--  END <Cut (root of 'import_clause') at parser.lkt:27:32>
 Row_Progress27 := 2;
 if Row_Pos137 /= No_Token_Index then
    Row_Pos137 := Row_Pos137;
@@ -25777,12 +25777,12 @@ else
    Row_Pos137 := No_Token_Index;
    goto Exit_Row137_0;
 end if;
---  BEGIN <Defer (for 'module_id') at parser.lkt:29:34>
+--  BEGIN <Defer (for 'module_id') at parser.lkt:27:34>
 --  pos=Defer_Pos165, res=Defer_Res165, nobt=None
 Defer_Res165 :=
    Module_Id_Predicate_Parse0 (Parser, Row_Pos137);
 Defer_Pos165 := Parser.Current_Pos;
---  END <Defer (for 'module_id') at parser.lkt:29:34>
+--  END <Defer (for 'module_id') at parser.lkt:27:34>
 Row_Progress27 := 3;
 if Defer_Pos165 /= No_Token_Index then
    Row_Pos137 := Defer_Pos165;
@@ -25790,7 +25790,7 @@ else
    Row_Pos137 := No_Token_Index;
    goto Exit_Row137_0;
 end if;
---  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:29:44>
+--  BEGIN <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:27:44>
 --  pos=Token_Pos182, res=Token_Res182, nobt=None
 Token_Res182 := Row_Pos137;
 declare
@@ -25813,7 +25813,7 @@ begin
           Token_Pos182 := Row_Pos137 + 1;
    end if;
 end;
---  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:29:44>
+--  END <Token(<WithText ImportKw>, ) (root of 'import_clause') at parser.lkt:27:44>
 Row_Progress27 := 4;
 if Token_Pos182 /= No_Token_Index then
    Row_Pos137 := Token_Pos182;
@@ -25821,7 +25821,7 @@ else
    Row_Pos137 := No_Token_Index;
    goto Exit_Row137_0;
 end if;
---  BEGIN <Token(<WithText Times>, ) (root of 'import_clause') at parser.lkt:29:53>
+--  BEGIN <Token(<WithText Times>, ) (root of 'import_clause') at parser.lkt:27:53>
 --  pos=Token_Pos183, res=Token_Res183, nobt=None
 Token_Res183 := Row_Pos137;
 declare
@@ -25844,7 +25844,7 @@ begin
           Token_Pos183 := Row_Pos137 + 1;
    end if;
 end;
---  END <Token(<WithText Times>, ) (root of 'import_clause') at parser.lkt:29:53>
+--  END <Token(<WithText Times>, ) (root of 'import_clause') at parser.lkt:27:53>
 Row_Progress27 := 5;
 if Token_Pos183 /= No_Token_Index then
    Row_Pos137 := Token_Pos183;
@@ -25855,7 +25855,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row137_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'import_clause') at parser.lkt:29:11>
+--  END <_Row (root of 'import_clause') at parser.lkt:27:11>
 if Row_Pos137 = No_Token_Index and then Nobt32 then
    Row_Pos137 := Parser.Last_Fail.Pos;
    Transform_Has_Failed27 := True;
@@ -25885,7 +25885,7 @@ if Row_Pos137 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ImportAllFrom>) (root of 'import_clause') at parser.lkt:29:11>
+--  END <Transform(<ASTNodeType ImportAllFrom>) (root of 'import_clause') at parser.lkt:27:11>
     if Row_Pos137 /= No_Token_Index then
         Or_Pos25 := Row_Pos137;
         Or_Res25 := Transform_Res96;
@@ -25898,7 +25898,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark25;
 Parser.Last_Fail := Branch_Last_Fail25;
 <<Exit_Or28>>
---  END <Or (root of 'import_clause') at parser.lkt:26:22>
+--  END <Or (root of 'import_clause') at parser.lkt:24:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -26035,10 +26035,10 @@ else
    Row_Pos138 := No_Token_Index;
    goto Exit_Row138_0;
 end if;
---  BEGIN <Cut (root of 'imported_names') at parser.lkt:21:13>
+--  BEGIN <Cut (root of 'imported_names') at parser.lkt:20:37>
 --  pos=Row_Pos138, res=None, nobt=Nobt33
 Nobt33 := True;
---  END <Cut (root of 'imported_names') at parser.lkt:21:13>
+--  END <Cut (root of 'imported_names') at parser.lkt:20:37>
 Row_Progress28 := 2;
 if Row_Pos138 /= No_Token_Index then
    Row_Pos138 := Row_Pos138;
@@ -26046,15 +26046,15 @@ else
    Row_Pos138 := No_Token_Index;
    goto Exit_Row138_0;
 end if;
---  BEGIN <Opt (root of 'imported_names') at parser.lkt:22:13>
+--  BEGIN <Opt (root of 'imported_names') at parser.lkt:20:39>
 --  pos=Row_Pos140, res=Defer_Res166, nobt=Nobt34
 Diag_Mark74 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'imported_names') at parser.lkt:22:14>
+--  BEGIN <_Extract (root of 'imported_names') at parser.lkt:20:40>
 --  pos=Row_Pos140, res=Defer_Res166, nobt=Nobt34
---  BEGIN <_Row (root of 'imported_names') at parser.lkt:22:14>
+--  BEGIN <_Row (root of 'imported_names') at parser.lkt:20:40>
 --  pos=Row_Pos140, res=None, nobt=Nobt34
 Row_Pos140 := Row_Pos138;
---  BEGIN <Token(<WithSymbol Identifier>, as) (root of 'imported_names') at parser.lkt:22:19>
+--  BEGIN <Token(<WithSymbol Identifier>, as) (root of 'imported_names') at parser.lkt:20:45>
 --  pos=Token_Pos185, res=Token_Res185, nobt=None
 Token_Res185 := Row_Pos140;
 declare
@@ -26080,29 +26080,29 @@ begin
           Token_Pos185 := Row_Pos140 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, as) (root of 'imported_names') at parser.lkt:22:19>
+--  END <Token(<WithSymbol Identifier>, as) (root of 'imported_names') at parser.lkt:20:45>
 if Token_Pos185 /= No_Token_Index then
    Row_Pos140 := Token_Pos185;
 else
    Row_Pos140 := No_Token_Index;
    goto Exit_Row140_0;
 end if;
---  BEGIN <Cut (root of 'imported_names') at parser.lkt:22:37>
+--  BEGIN <Cut (root of 'imported_names') at parser.lkt:20:63>
 --  pos=Row_Pos140, res=None, nobt=Nobt34
 Nobt34 := True;
---  END <Cut (root of 'imported_names') at parser.lkt:22:37>
+--  END <Cut (root of 'imported_names') at parser.lkt:20:63>
 if Row_Pos140 /= No_Token_Index then
    Row_Pos140 := Row_Pos140;
 else
    Row_Pos140 := No_Token_Index;
    goto Exit_Row140_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:22:39>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:20:65>
 --  pos=Defer_Pos166, res=Defer_Res166, nobt=None
 Defer_Res166 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos140);
 Defer_Pos166 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:22:39>
+--  END <Defer (for 'def_id') at parser.lkt:20:65>
 if Defer_Pos166 /= No_Token_Index then
    Row_Pos140 := Defer_Pos166;
 else
@@ -26112,8 +26112,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row140_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'imported_names') at parser.lkt:22:14>
---  END <_Extract (root of 'imported_names') at parser.lkt:22:14>
+--  END <_Row (root of 'imported_names') at parser.lkt:20:40>
+--  END <_Extract (root of 'imported_names') at parser.lkt:20:40>
 if Row_Pos140 = No_Token_Index then
    if Nobt34 then
       Row_Pos140 := Parser.Last_Fail.Pos;
@@ -26128,7 +26128,7 @@ if Row_Pos140 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark74;
        end if;
 end if;
---  END <Opt (root of 'imported_names') at parser.lkt:22:13>
+--  END <Opt (root of 'imported_names') at parser.lkt:20:39>
    Nobt33 := Nobt34;
 Row_Progress28 := 3;
 if Row_Pos140 /= No_Token_Index then
@@ -26182,7 +26182,7 @@ end if;
    Lst_Cpos22 := List_Pos22;
    Diag_Mark75 := Parser.Last_Diag;
    Tmp_List22.Nodes.Append (Transform_Res98);
---  BEGIN <Token(<WithText Comma>, ) (root of 'imported_names') at parser.lkt:24:9>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'imported_names') at parser.lkt:22:9>
 --  pos=Token_Pos186, res=Token_Res186, nobt=None
 Token_Res186 := Lst_Cpos22;
 declare
@@ -26205,7 +26205,7 @@ begin
           Token_Pos186 := Lst_Cpos22 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'imported_names') at parser.lkt:24:9>
+--  END <Token(<WithText Comma>, ) (root of 'imported_names') at parser.lkt:22:9>
       exit when Token_Pos186 = No_Token_Index;
       Lst_Cpos22 := Token_Pos186;
       Nobt33 := False;
@@ -26298,19 +26298,19 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'imports') at parser.lkt:31:16>
+--  BEGIN <List (root of 'imports') at parser.lkt:29:16>
 --  pos=List_Pos23, res=List_Res23, nobt=None
     List_Pos23 := Pos;
 Lst_Cpos23 := Pos;
 Tmp_List23 := Get_Parse_List (Parser);
 Diag_Mark76 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'import_clause') at parser.lkt:31:22>
+--  BEGIN <Defer (for 'import_clause') at parser.lkt:29:22>
 --  pos=Defer_Pos167, res=Defer_Res167, nobt=None
 Defer_Res167 :=
    Import_Clause_Or_Parse0 (Parser, Lst_Cpos23);
 Defer_Pos167 := Parser.Current_Pos;
---  END <Defer (for 'import_clause') at parser.lkt:31:22>
+--  END <Defer (for 'import_clause') at parser.lkt:29:22>
    exit when Defer_Pos167 = No_Token_Index;
    List_Pos23 := Defer_Pos167;
    Lst_Cpos23 := List_Pos23;
@@ -26355,7 +26355,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List23);
---  END <List (root of 'imports') at parser.lkt:31:16>
+--  END <List (root of 'imports') at parser.lkt:29:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -26401,12 +26401,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType IntegerPattern>) (root of 'integer_pattern') at parser.lkt:371:24>
+--  BEGIN <Transform(<ASTNodeType IntegerPattern>) (root of 'integer_pattern') at parser.lkt:360:24>
 --  pos=Row_Pos141, res=Transform_Res99, nobt=None
---  BEGIN <_Row (root of 'integer_pattern') at parser.lkt:371:24>
+--  BEGIN <_Row (root of 'integer_pattern') at parser.lkt:360:24>
 --  pos=Row_Pos141, res=None, nobt=None
 Row_Pos141 := Pos;
---  BEGIN <Token(<WithText Number>, ) (root of 'integer_pattern') at parser.lkt:371:39>
+--  BEGIN <Token(<WithText Number>, ) (root of 'integer_pattern') at parser.lkt:360:39>
 --  pos=Token_Pos187, res=Token_Res187, nobt=None
 Token_Res187 := Row_Pos141;
 declare
@@ -26429,7 +26429,7 @@ begin
           Token_Pos187 := Row_Pos141 + 1;
    end if;
 end;
---  END <Token(<WithText Number>, ) (root of 'integer_pattern') at parser.lkt:371:39>
+--  END <Token(<WithText Number>, ) (root of 'integer_pattern') at parser.lkt:360:39>
 if Token_Pos187 /= No_Token_Index then
    Row_Pos141 := Token_Pos187;
 else
@@ -26439,7 +26439,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row141_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'integer_pattern') at parser.lkt:371:24>
+--  END <_Row (root of 'integer_pattern') at parser.lkt:360:24>
 if Row_Pos141 /= No_Token_Index then
    Transform_Res99 := Allocate_Integer_Pattern (Parser.Mem_Pool);
    Initialize
@@ -26451,7 +26451,7 @@ if Row_Pos141 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos141 - 1));
 end if;
---  END <Transform(<ASTNodeType IntegerPattern>) (root of 'integer_pattern') at parser.lkt:371:24>
+--  END <Transform(<ASTNodeType IntegerPattern>) (root of 'integer_pattern') at parser.lkt:360:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -26574,7 +26574,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'isa_or_primary') at parser.lkt:432:23>
+--  BEGIN <Or (root of 'isa_or_primary') at parser.lkt:419:23>
 --  pos=Or_Pos26, res=Or_Res26, nobt=None
 Or_Pos26 := No_Token_Index;
 Or_Res26 := No_Bare_Lkt_Node;
@@ -26584,17 +26584,17 @@ Branch_Diag_Mark26 := Parser.Last_Diag;
 Branch_Last_Fail26 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Transform(<ASTNodeType Isa>) (root of 'isa_or_primary') at parser.lkt:433:11>
+--  BEGIN <Transform(<ASTNodeType Isa>) (root of 'isa_or_primary') at parser.lkt:420:11>
 --  pos=Row_Pos142, res=Transform_Res100, nobt=Nobt35
---  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:433:11>
+--  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:420:11>
 --  pos=Row_Pos142, res=None, nobt=Nobt35
 Row_Pos142 := Pos;
---  BEGIN <Defer (for 'primary') at parser.lkt:433:15>
+--  BEGIN <Defer (for 'primary') at parser.lkt:420:15>
 --  pos=Defer_Pos168, res=Defer_Res168, nobt=None
 Defer_Res168 :=
    Primary_Or_Parse0 (Parser, Row_Pos142);
 Defer_Pos168 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:433:15>
+--  END <Defer (for 'primary') at parser.lkt:420:15>
 Row_Progress29 := 1;
 if Defer_Pos168 /= No_Token_Index then
    Row_Pos142 := Defer_Pos168;
@@ -26602,7 +26602,7 @@ else
    Row_Pos142 := No_Token_Index;
    goto Exit_Row142_0;
 end if;
---  BEGIN <Token(<WithText IsKw>, ) (root of 'isa_or_primary') at parser.lkt:433:23>
+--  BEGIN <Token(<WithText IsKw>, ) (root of 'isa_or_primary') at parser.lkt:420:23>
 --  pos=Token_Pos188, res=Token_Res188, nobt=None
 Token_Res188 := Row_Pos142;
 declare
@@ -26625,7 +26625,7 @@ begin
           Token_Pos188 := Row_Pos142 + 1;
    end if;
 end;
---  END <Token(<WithText IsKw>, ) (root of 'isa_or_primary') at parser.lkt:433:23>
+--  END <Token(<WithText IsKw>, ) (root of 'isa_or_primary') at parser.lkt:420:23>
 Row_Progress29 := 2;
 if Token_Pos188 /= No_Token_Index then
    Row_Pos142 := Token_Pos188;
@@ -26633,10 +26633,10 @@ else
    Row_Pos142 := No_Token_Index;
    goto Exit_Row142_0;
 end if;
---  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:433:28>
+--  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:420:28>
 --  pos=Row_Pos142, res=None, nobt=Nobt35
 Nobt35 := True;
---  END <Cut (root of 'isa_or_primary') at parser.lkt:433:28>
+--  END <Cut (root of 'isa_or_primary') at parser.lkt:420:28>
 Row_Progress29 := 3;
 if Row_Pos142 /= No_Token_Index then
    Row_Pos142 := Row_Pos142;
@@ -26644,12 +26644,12 @@ else
    Row_Pos142 := No_Token_Index;
    goto Exit_Row142_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:433:30>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:420:30>
 --  pos=Defer_Pos169, res=Defer_Res169, nobt=None
 Defer_Res169 :=
    Pattern_Or_Parse0 (Parser, Row_Pos142);
 Defer_Pos169 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:433:30>
+--  END <Defer (for 'pattern') at parser.lkt:420:30>
 Row_Progress29 := 4;
 if Defer_Pos169 /= No_Token_Index then
    Row_Pos142 := Defer_Pos169;
@@ -26660,7 +26660,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row142_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'isa_or_primary') at parser.lkt:433:11>
+--  END <_Row (root of 'isa_or_primary') at parser.lkt:420:11>
 if Row_Pos142 = No_Token_Index and then Nobt35 then
    Row_Pos142 := Parser.Last_Fail.Pos;
    Transform_Has_Failed29 := True;
@@ -26696,7 +26696,7 @@ if Row_Pos142 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType Isa>) (root of 'isa_or_primary') at parser.lkt:433:11>
+--  END <Transform(<ASTNodeType Isa>) (root of 'isa_or_primary') at parser.lkt:420:11>
     if Row_Pos142 /= No_Token_Index then
         Or_Pos26 := Row_Pos142;
         Or_Res26 := Transform_Res100;
@@ -26708,17 +26708,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Transform(<ASTNodeType AnyOf>) (root of 'isa_or_primary') at parser.lkt:434:11>
+--  BEGIN <Transform(<ASTNodeType AnyOf>) (root of 'isa_or_primary') at parser.lkt:421:11>
 --  pos=Row_Pos143, res=Transform_Res101, nobt=Nobt36
---  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:434:11>
+--  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:421:11>
 --  pos=Row_Pos143, res=None, nobt=Nobt36
 Row_Pos143 := Pos;
---  BEGIN <Defer (for 'primary') at parser.lkt:434:17>
+--  BEGIN <Defer (for 'primary') at parser.lkt:421:17>
 --  pos=Defer_Pos170, res=Defer_Res170, nobt=None
 Defer_Res170 :=
    Primary_Or_Parse0 (Parser, Row_Pos143);
 Defer_Pos170 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:434:17>
+--  END <Defer (for 'primary') at parser.lkt:421:17>
 Row_Progress30 := 1;
 if Defer_Pos170 /= No_Token_Index then
    Row_Pos143 := Defer_Pos170;
@@ -26726,7 +26726,7 @@ else
    Row_Pos143 := No_Token_Index;
    goto Exit_Row143_0;
 end if;
---  BEGIN <Token(<WithText InKw>, ) (root of 'isa_or_primary') at parser.lkt:434:25>
+--  BEGIN <Token(<WithText InKw>, ) (root of 'isa_or_primary') at parser.lkt:421:25>
 --  pos=Token_Pos189, res=Token_Res189, nobt=None
 Token_Res189 := Row_Pos143;
 declare
@@ -26749,7 +26749,7 @@ begin
           Token_Pos189 := Row_Pos143 + 1;
    end if;
 end;
---  END <Token(<WithText InKw>, ) (root of 'isa_or_primary') at parser.lkt:434:25>
+--  END <Token(<WithText InKw>, ) (root of 'isa_or_primary') at parser.lkt:421:25>
 Row_Progress30 := 2;
 if Token_Pos189 /= No_Token_Index then
    Row_Pos143 := Token_Pos189;
@@ -26757,10 +26757,10 @@ else
    Row_Pos143 := No_Token_Index;
    goto Exit_Row143_0;
 end if;
---  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:434:30>
+--  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:421:30>
 --  pos=Row_Pos143, res=None, nobt=Nobt36
 Nobt36 := True;
---  END <Cut (root of 'isa_or_primary') at parser.lkt:434:30>
+--  END <Cut (root of 'isa_or_primary') at parser.lkt:421:30>
 Row_Progress30 := 3;
 if Row_Pos143 /= No_Token_Index then
    Row_Pos143 := Row_Pos143;
@@ -26768,25 +26768,25 @@ else
    Row_Pos143 := No_Token_Index;
    goto Exit_Row143_0;
 end if;
---  BEGIN <List (root of 'isa_or_primary') at parser.lkt:434:32>
+--  BEGIN <List (root of 'isa_or_primary') at parser.lkt:421:32>
 --  pos=List_Pos24, res=List_Res24, nobt=None
     List_Pos24 := No_Token_Index;
 Lst_Cpos24 := Row_Pos143;
 Tmp_List24 := Get_Parse_List (Parser);
 Diag_Mark77 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'primary') at parser.lkt:434:43>
+--  BEGIN <Defer (for 'primary') at parser.lkt:421:43>
 --  pos=Defer_Pos171, res=Defer_Res171, nobt=None
 Defer_Res171 :=
    Primary_Or_Parse0 (Parser, Lst_Cpos24);
 Defer_Pos171 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:434:43>
+--  END <Defer (for 'primary') at parser.lkt:421:43>
    exit when Defer_Pos171 = No_Token_Index;
    List_Pos24 := Defer_Pos171;
    Lst_Cpos24 := List_Pos24;
    Diag_Mark77 := Parser.Last_Diag;
    Tmp_List24.Nodes.Append (Defer_Res171);
---  BEGIN <Token(<WithText Pipe>, ) (root of 'isa_or_primary') at parser.lkt:434:52>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'isa_or_primary') at parser.lkt:421:52>
 --  pos=Token_Pos190, res=Token_Res190, nobt=None
 Token_Res190 := Lst_Cpos24;
 declare
@@ -26809,7 +26809,7 @@ begin
           Token_Pos190 := Lst_Cpos24 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'isa_or_primary') at parser.lkt:434:52>
+--  END <Token(<WithText Pipe>, ) (root of 'isa_or_primary') at parser.lkt:421:52>
       exit when Token_Pos190 = No_Token_Index;
       Lst_Cpos24 := Token_Pos190;
 end loop;
@@ -26851,7 +26851,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List24);
---  END <List (root of 'isa_or_primary') at parser.lkt:434:32>
+--  END <List (root of 'isa_or_primary') at parser.lkt:421:32>
 Row_Progress30 := 4;
 if List_Pos24 /= No_Token_Index then
    Row_Pos143 := List_Pos24;
@@ -26862,7 +26862,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row143_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'isa_or_primary') at parser.lkt:434:11>
+--  END <_Row (root of 'isa_or_primary') at parser.lkt:421:11>
 if Row_Pos143 = No_Token_Index and then Nobt36 then
    Row_Pos143 := Parser.Last_Fail.Pos;
    Transform_Has_Failed30 := True;
@@ -26898,7 +26898,7 @@ if Row_Pos143 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType AnyOf>) (root of 'isa_or_primary') at parser.lkt:434:11>
+--  END <Transform(<ASTNodeType AnyOf>) (root of 'isa_or_primary') at parser.lkt:421:11>
     if Row_Pos143 /= No_Token_Index then
         Or_Pos26 := Row_Pos143;
         Or_Res26 := Transform_Res101;
@@ -26910,17 +26910,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Transform(<ASTNodeType LogicUnify>) (root of 'isa_or_primary') at parser.lkt:435:11>
+--  BEGIN <Transform(<ASTNodeType LogicUnify>) (root of 'isa_or_primary') at parser.lkt:422:11>
 --  pos=Row_Pos144, res=Transform_Res102, nobt=Nobt37
---  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:435:11>
+--  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:422:11>
 --  pos=Row_Pos144, res=None, nobt=Nobt37
 Row_Pos144 := Pos;
---  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:435:22>
+--  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:422:22>
 --  pos=Defer_Pos172, res=Defer_Res172, nobt=None
 Defer_Res172 :=
    Isa_Or_Primary_Or_Parse0 (Parser, Row_Pos144);
 Defer_Pos172 := Parser.Current_Pos;
---  END <Defer (for 'isa_or_primary') at parser.lkt:435:22>
+--  END <Defer (for 'isa_or_primary') at parser.lkt:422:22>
 Row_Progress31 := 1;
 if Defer_Pos172 /= No_Token_Index then
    Row_Pos144 := Defer_Pos172;
@@ -26928,7 +26928,7 @@ else
    Row_Pos144 := No_Token_Index;
    goto Exit_Row144_0;
 end if;
---  BEGIN <Token(<WithText TwoSidedArrow>, ) (root of 'isa_or_primary') at parser.lkt:435:37>
+--  BEGIN <Token(<WithText TwoSidedArrow>, ) (root of 'isa_or_primary') at parser.lkt:422:37>
 --  pos=Token_Pos191, res=Token_Res191, nobt=None
 Token_Res191 := Row_Pos144;
 declare
@@ -26951,7 +26951,7 @@ begin
           Token_Pos191 := Row_Pos144 + 1;
    end if;
 end;
---  END <Token(<WithText TwoSidedArrow>, ) (root of 'isa_or_primary') at parser.lkt:435:37>
+--  END <Token(<WithText TwoSidedArrow>, ) (root of 'isa_or_primary') at parser.lkt:422:37>
 Row_Progress31 := 2;
 if Token_Pos191 /= No_Token_Index then
    Row_Pos144 := Token_Pos191;
@@ -26959,10 +26959,10 @@ else
    Row_Pos144 := No_Token_Index;
    goto Exit_Row144_0;
 end if;
---  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:435:43>
+--  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:422:43>
 --  pos=Row_Pos144, res=None, nobt=Nobt37
 Nobt37 := True;
---  END <Cut (root of 'isa_or_primary') at parser.lkt:435:43>
+--  END <Cut (root of 'isa_or_primary') at parser.lkt:422:43>
 Row_Progress31 := 3;
 if Row_Pos144 /= No_Token_Index then
    Row_Pos144 := Row_Pos144;
@@ -26970,12 +26970,12 @@ else
    Row_Pos144 := No_Token_Index;
    goto Exit_Row144_0;
 end if;
---  BEGIN <Defer (for 'primary') at parser.lkt:435:45>
+--  BEGIN <Defer (for 'primary') at parser.lkt:422:45>
 --  pos=Defer_Pos173, res=Defer_Res173, nobt=None
 Defer_Res173 :=
    Primary_Or_Parse0 (Parser, Row_Pos144);
 Defer_Pos173 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:435:45>
+--  END <Defer (for 'primary') at parser.lkt:422:45>
 Row_Progress31 := 4;
 if Defer_Pos173 /= No_Token_Index then
    Row_Pos144 := Defer_Pos173;
@@ -26986,7 +26986,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row144_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'isa_or_primary') at parser.lkt:435:11>
+--  END <_Row (root of 'isa_or_primary') at parser.lkt:422:11>
 if Row_Pos144 = No_Token_Index and then Nobt37 then
    Row_Pos144 := Parser.Last_Fail.Pos;
    Transform_Has_Failed31 := True;
@@ -27022,7 +27022,7 @@ if Row_Pos144 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LogicUnify>) (root of 'isa_or_primary') at parser.lkt:435:11>
+--  END <Transform(<ASTNodeType LogicUnify>) (root of 'isa_or_primary') at parser.lkt:422:11>
     if Row_Pos144 /= No_Token_Index then
         Or_Pos26 := Row_Pos144;
         Or_Res26 := Transform_Res102;
@@ -27034,24 +27034,24 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Transform(<ASTNodeType LogicPropagate>) (root of 'isa_or_primary') at parser.lkt:436:11>
+--  BEGIN <Transform(<ASTNodeType LogicPropagate>) (root of 'isa_or_primary') at parser.lkt:423:11>
 --  pos=Row_Pos145, res=Transform_Res103, nobt=None
---  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:436:11>
+--  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:423:11>
 --  pos=Row_Pos145, res=None, nobt=None
 Row_Pos145 := Pos;
---  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:436:26>
+--  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:423:26>
 --  pos=Defer_Pos174, res=Defer_Res174, nobt=None
 Defer_Res174 :=
    Isa_Or_Primary_Or_Parse0 (Parser, Row_Pos145);
 Defer_Pos174 := Parser.Current_Pos;
---  END <Defer (for 'isa_or_primary') at parser.lkt:436:26>
+--  END <Defer (for 'isa_or_primary') at parser.lkt:423:26>
 if Defer_Pos174 /= No_Token_Index then
    Row_Pos145 := Defer_Pos174;
 else
    Row_Pos145 := No_Token_Index;
    goto Exit_Row145_0;
 end if;
---  BEGIN <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:436:41>
+--  BEGIN <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:423:41>
 --  pos=Token_Pos192, res=Token_Res192, nobt=None
 Token_Res192 := Row_Pos145;
 declare
@@ -27074,19 +27074,19 @@ begin
           Token_Pos192 := Row_Pos145 + 1;
    end if;
 end;
---  END <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:436:41>
+--  END <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:423:41>
 if Token_Pos192 /= No_Token_Index then
    Row_Pos145 := Token_Pos192;
 else
    Row_Pos145 := No_Token_Index;
    goto Exit_Row145_0;
 end if;
---  BEGIN <Defer (for 'logic_propagate_call') at parser.lkt:436:46>
+--  BEGIN <Defer (for 'logic_propagate_call') at parser.lkt:423:46>
 --  pos=Defer_Pos175, res=Defer_Res175, nobt=None
 Defer_Res175 :=
    Logic_Propagate_Call_Transform_Parse0 (Parser, Row_Pos145);
 Defer_Pos175 := Parser.Current_Pos;
---  END <Defer (for 'logic_propagate_call') at parser.lkt:436:46>
+--  END <Defer (for 'logic_propagate_call') at parser.lkt:423:46>
 if Defer_Pos175 /= No_Token_Index then
    Row_Pos145 := Defer_Pos175;
 else
@@ -27096,7 +27096,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row145_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'isa_or_primary') at parser.lkt:436:11>
+--  END <_Row (root of 'isa_or_primary') at parser.lkt:423:11>
 if Row_Pos145 /= No_Token_Index then
    Transform_Res103 := Allocate_Logic_Propagate (Parser.Mem_Pool);
    Initialize
@@ -27122,7 +27122,7 @@ if Row_Pos145 /= No_Token_Index then
             Transform_Res103.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType LogicPropagate>) (root of 'isa_or_primary') at parser.lkt:436:11>
+--  END <Transform(<ASTNodeType LogicPropagate>) (root of 'isa_or_primary') at parser.lkt:423:11>
     if Row_Pos145 /= No_Token_Index then
         Or_Pos26 := Row_Pos145;
         Or_Res26 := Transform_Res103;
@@ -27134,17 +27134,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Transform(<ASTNodeType LogicAssign>) (root of 'isa_or_primary') at parser.lkt:437:11>
+--  BEGIN <Transform(<ASTNodeType LogicAssign>) (root of 'isa_or_primary') at parser.lkt:424:11>
 --  pos=Row_Pos146, res=Transform_Res104, nobt=Nobt38
---  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:437:11>
+--  BEGIN <_Row (root of 'isa_or_primary') at parser.lkt:424:11>
 --  pos=Row_Pos146, res=None, nobt=Nobt38
 Row_Pos146 := Pos;
---  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:437:23>
+--  BEGIN <Defer (for 'isa_or_primary') at parser.lkt:424:23>
 --  pos=Defer_Pos176, res=Defer_Res176, nobt=None
 Defer_Res176 :=
    Isa_Or_Primary_Or_Parse0 (Parser, Row_Pos146);
 Defer_Pos176 := Parser.Current_Pos;
---  END <Defer (for 'isa_or_primary') at parser.lkt:437:23>
+--  END <Defer (for 'isa_or_primary') at parser.lkt:424:23>
 Row_Progress32 := 1;
 if Defer_Pos176 /= No_Token_Index then
    Row_Pos146 := Defer_Pos176;
@@ -27152,7 +27152,7 @@ else
    Row_Pos146 := No_Token_Index;
    goto Exit_Row146_0;
 end if;
---  BEGIN <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:437:38>
+--  BEGIN <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:424:38>
 --  pos=Token_Pos193, res=Token_Res193, nobt=None
 Token_Res193 := Row_Pos146;
 declare
@@ -27175,7 +27175,7 @@ begin
           Token_Pos193 := Row_Pos146 + 1;
    end if;
 end;
---  END <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:437:38>
+--  END <Token(<WithText LeftArrow>, ) (root of 'isa_or_primary') at parser.lkt:424:38>
 Row_Progress32 := 2;
 if Token_Pos193 /= No_Token_Index then
    Row_Pos146 := Token_Pos193;
@@ -27183,10 +27183,10 @@ else
    Row_Pos146 := No_Token_Index;
    goto Exit_Row146_0;
 end if;
---  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:437:43>
+--  BEGIN <Cut (root of 'isa_or_primary') at parser.lkt:424:43>
 --  pos=Row_Pos146, res=None, nobt=Nobt38
 Nobt38 := True;
---  END <Cut (root of 'isa_or_primary') at parser.lkt:437:43>
+--  END <Cut (root of 'isa_or_primary') at parser.lkt:424:43>
 Row_Progress32 := 3;
 if Row_Pos146 /= No_Token_Index then
    Row_Pos146 := Row_Pos146;
@@ -27194,12 +27194,12 @@ else
    Row_Pos146 := No_Token_Index;
    goto Exit_Row146_0;
 end if;
---  BEGIN <Defer (for 'primary') at parser.lkt:437:45>
+--  BEGIN <Defer (for 'primary') at parser.lkt:424:45>
 --  pos=Defer_Pos177, res=Defer_Res177, nobt=None
 Defer_Res177 :=
    Primary_Or_Parse0 (Parser, Row_Pos146);
 Defer_Pos177 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:437:45>
+--  END <Defer (for 'primary') at parser.lkt:424:45>
 Row_Progress32 := 4;
 if Defer_Pos177 /= No_Token_Index then
    Row_Pos146 := Defer_Pos177;
@@ -27210,7 +27210,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row146_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'isa_or_primary') at parser.lkt:437:11>
+--  END <_Row (root of 'isa_or_primary') at parser.lkt:424:11>
 if Row_Pos146 = No_Token_Index and then Nobt38 then
    Row_Pos146 := Parser.Last_Fail.Pos;
    Transform_Has_Failed32 := True;
@@ -27246,7 +27246,7 @@ if Row_Pos146 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LogicAssign>) (root of 'isa_or_primary') at parser.lkt:437:11>
+--  END <Transform(<ASTNodeType LogicAssign>) (root of 'isa_or_primary') at parser.lkt:424:11>
     if Row_Pos146 /= No_Token_Index then
         Or_Pos26 := Row_Pos146;
         Or_Res26 := Transform_Res104;
@@ -27258,12 +27258,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark78;
     Parser.Last_Fail := Last_Fail26;
---  BEGIN <Defer (for 'primary') at parser.lkt:438:11>
+--  BEGIN <Defer (for 'primary') at parser.lkt:425:11>
 --  pos=Defer_Pos178, res=Defer_Res178, nobt=None
 Defer_Res178 :=
    Primary_Or_Parse0 (Parser, Pos);
 Defer_Pos178 := Parser.Current_Pos;
---  END <Defer (for 'primary') at parser.lkt:438:11>
+--  END <Defer (for 'primary') at parser.lkt:425:11>
     if Defer_Pos178 /= No_Token_Index then
         Or_Pos26 := Defer_Pos178;
         Or_Res26 := Defer_Res178;
@@ -27276,7 +27276,7 @@ Defer_Pos178 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark26;
 Parser.Last_Fail := Branch_Last_Fail26;
 <<Exit_Or29>>
---  END <Or (root of 'isa_or_primary') at parser.lkt:432:23>
+--  END <Or (root of 'isa_or_primary') at parser.lkt:419:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -27361,12 +27361,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LambdaExpr>) (root of 'lambda_expr') at parser.lkt:526:20>
+--  BEGIN <Transform(<ASTNodeType LambdaExpr>) (root of 'lambda_expr') at parser.lkt:521:20>
 --  pos=Row_Pos147, res=Transform_Res105, nobt=Nobt39
---  BEGIN <_Row (root of 'lambda_expr') at parser.lkt:526:20>
+--  BEGIN <_Row (root of 'lambda_expr') at parser.lkt:521:20>
 --  pos=Row_Pos147, res=None, nobt=Nobt39
 Row_Pos147 := Pos;
---  BEGIN <Token(<WithText LPar>, ) (root of 'lambda_expr') at parser.lkt:527:9>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'lambda_expr') at parser.lkt:522:9>
 --  pos=Token_Pos194, res=Token_Res194, nobt=None
 Token_Res194 := Row_Pos147;
 declare
@@ -27389,7 +27389,7 @@ begin
           Token_Pos194 := Row_Pos147 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'lambda_expr') at parser.lkt:527:9>
+--  END <Token(<WithText LPar>, ) (root of 'lambda_expr') at parser.lkt:522:9>
 Row_Progress33 := 1;
 if Token_Pos194 /= No_Token_Index then
    Row_Pos147 := Token_Pos194;
@@ -27397,12 +27397,12 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Defer (for 'lambda_param_list') at parser.lkt:527:13>
+--  BEGIN <Defer (for 'lambda_param_list') at parser.lkt:522:13>
 --  pos=Defer_Pos179, res=Defer_Res179, nobt=None
 Defer_Res179 :=
    Lambda_Param_List_List_Parse0 (Parser, Row_Pos147);
 Defer_Pos179 := Parser.Current_Pos;
---  END <Defer (for 'lambda_param_list') at parser.lkt:527:13>
+--  END <Defer (for 'lambda_param_list') at parser.lkt:522:13>
 Row_Progress33 := 2;
 if Defer_Pos179 /= No_Token_Index then
    Row_Pos147 := Defer_Pos179;
@@ -27410,7 +27410,7 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'lambda_expr') at parser.lkt:527:31>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'lambda_expr') at parser.lkt:522:31>
 --  pos=Token_Pos195, res=Token_Res195, nobt=None
 Token_Res195 := Row_Pos147;
 declare
@@ -27433,7 +27433,7 @@ begin
           Token_Pos195 := Row_Pos147 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'lambda_expr') at parser.lkt:527:31>
+--  END <Token(<WithText RPar>, ) (root of 'lambda_expr') at parser.lkt:522:31>
 Row_Progress33 := 3;
 if Token_Pos195 /= No_Token_Index then
    Row_Pos147 := Token_Pos195;
@@ -27441,15 +27441,15 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Opt (root of 'lambda_expr') at parser.lkt:527:35>
+--  BEGIN <Opt (root of 'lambda_expr') at parser.lkt:522:35>
 --  pos=Row_Pos148, res=Defer_Res180, nobt=None
 Diag_Mark79 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'lambda_expr') at parser.lkt:527:36>
+--  BEGIN <_Extract (root of 'lambda_expr') at parser.lkt:522:36>
 --  pos=Row_Pos148, res=Defer_Res180, nobt=None
---  BEGIN <_Row (root of 'lambda_expr') at parser.lkt:527:36>
+--  BEGIN <_Row (root of 'lambda_expr') at parser.lkt:522:36>
 --  pos=Row_Pos148, res=None, nobt=None
 Row_Pos148 := Row_Pos147;
---  BEGIN <Token(<WithText Colon>, ) (root of 'lambda_expr') at parser.lkt:527:41>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'lambda_expr') at parser.lkt:522:41>
 --  pos=Token_Pos196, res=Token_Res196, nobt=None
 Token_Res196 := Row_Pos148;
 declare
@@ -27472,19 +27472,19 @@ begin
           Token_Pos196 := Row_Pos148 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'lambda_expr') at parser.lkt:527:41>
+--  END <Token(<WithText Colon>, ) (root of 'lambda_expr') at parser.lkt:522:41>
 if Token_Pos196 /= No_Token_Index then
    Row_Pos148 := Token_Pos196;
 else
    Row_Pos148 := No_Token_Index;
    goto Exit_Row148_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:527:45>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:522:45>
 --  pos=Defer_Pos180, res=Defer_Res180, nobt=None
 Defer_Res180 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos148);
 Defer_Pos180 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:527:45>
+--  END <Defer (for 'type_ref') at parser.lkt:522:45>
 if Defer_Pos180 /= No_Token_Index then
    Row_Pos148 := Defer_Pos180;
 else
@@ -27494,14 +27494,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row148_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lambda_expr') at parser.lkt:527:36>
---  END <_Extract (root of 'lambda_expr') at parser.lkt:527:36>
+--  END <_Row (root of 'lambda_expr') at parser.lkt:522:36>
+--  END <_Extract (root of 'lambda_expr') at parser.lkt:522:36>
 if Row_Pos148 = No_Token_Index then
    Defer_Res180 := No_Bare_Lkt_Node;
    Row_Pos148 := Row_Pos147;
       Parser.Last_Diag := Diag_Mark79;
 end if;
---  END <Opt (root of 'lambda_expr') at parser.lkt:527:35>
+--  END <Opt (root of 'lambda_expr') at parser.lkt:522:35>
 Row_Progress33 := 4;
 if Row_Pos148 /= No_Token_Index then
    Row_Pos147 := Row_Pos148;
@@ -27509,7 +27509,7 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'lambda_expr') at parser.lkt:527:55>
+--  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'lambda_expr') at parser.lkt:522:55>
 --  pos=Token_Pos197, res=Token_Res197, nobt=None
 Token_Res197 := Row_Pos147;
 declare
@@ -27532,7 +27532,7 @@ begin
           Token_Pos197 := Row_Pos147 + 1;
    end if;
 end;
---  END <Token(<WithText FatRightArrow>, ) (root of 'lambda_expr') at parser.lkt:527:55>
+--  END <Token(<WithText FatRightArrow>, ) (root of 'lambda_expr') at parser.lkt:522:55>
 Row_Progress33 := 5;
 if Token_Pos197 /= No_Token_Index then
    Row_Pos147 := Token_Pos197;
@@ -27540,10 +27540,10 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Cut (root of 'lambda_expr') at parser.lkt:527:60>
+--  BEGIN <Cut (root of 'lambda_expr') at parser.lkt:522:60>
 --  pos=Row_Pos147, res=None, nobt=Nobt39
 Nobt39 := True;
---  END <Cut (root of 'lambda_expr') at parser.lkt:527:60>
+--  END <Cut (root of 'lambda_expr') at parser.lkt:522:60>
 Row_Progress33 := 6;
 if Row_Pos147 /= No_Token_Index then
    Row_Pos147 := Row_Pos147;
@@ -27551,12 +27551,12 @@ else
    Row_Pos147 := No_Token_Index;
    goto Exit_Row147_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:527:62>
+--  BEGIN <Defer (for 'expr') at parser.lkt:522:62>
 --  pos=Defer_Pos181, res=Defer_Res181, nobt=None
 Defer_Res181 :=
    Expr_Or_Parse0 (Parser, Row_Pos147);
 Defer_Pos181 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:527:62>
+--  END <Defer (for 'expr') at parser.lkt:522:62>
 Row_Progress33 := 7;
 if Defer_Pos181 /= No_Token_Index then
    Row_Pos147 := Defer_Pos181;
@@ -27567,7 +27567,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row147_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lambda_expr') at parser.lkt:526:20>
+--  END <_Row (root of 'lambda_expr') at parser.lkt:521:20>
 if Row_Pos147 = No_Token_Index and then Nobt39 then
    Row_Pos147 := Parser.Last_Fail.Pos;
    Transform_Has_Failed33 := True;
@@ -27609,7 +27609,7 @@ if Row_Pos147 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LambdaExpr>) (root of 'lambda_expr') at parser.lkt:526:20>
+--  END <Transform(<ASTNodeType LambdaExpr>) (root of 'lambda_expr') at parser.lkt:521:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -27667,32 +27667,32 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LambdaParamDecl>) (root of 'lambda_param_decl') at parser.lkt:251:26>
+--  BEGIN <Transform(<ASTNodeType LambdaParamDecl>) (root of 'lambda_param_decl') at parser.lkt:242:26>
 --  pos=Row_Pos149, res=Transform_Res106, nobt=None
---  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:251:26>
+--  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:242:26>
 --  pos=Row_Pos149, res=None, nobt=None
 Row_Pos149 := Pos;
---  BEGIN <Defer (for 'def_id') at parser.lkt:252:9>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:243:9>
 --  pos=Defer_Pos182, res=Defer_Res182, nobt=None
 Defer_Res182 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos149);
 Defer_Pos182 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:252:9>
+--  END <Defer (for 'def_id') at parser.lkt:243:9>
 if Defer_Pos182 /= No_Token_Index then
    Row_Pos149 := Defer_Pos182;
 else
    Row_Pos149 := No_Token_Index;
    goto Exit_Row149_0;
 end if;
---  BEGIN <Opt (root of 'lambda_param_decl') at parser.lkt:252:16>
+--  BEGIN <Opt (root of 'lambda_param_decl') at parser.lkt:243:16>
 --  pos=Row_Pos150, res=Defer_Res183, nobt=None
 Diag_Mark80 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'lambda_param_decl') at parser.lkt:252:17>
+--  BEGIN <_Extract (root of 'lambda_param_decl') at parser.lkt:243:17>
 --  pos=Row_Pos150, res=Defer_Res183, nobt=None
---  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:252:17>
+--  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:243:17>
 --  pos=Row_Pos150, res=None, nobt=None
 Row_Pos150 := Row_Pos149;
---  BEGIN <Token(<WithText Colon>, ) (root of 'lambda_param_decl') at parser.lkt:252:22>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'lambda_param_decl') at parser.lkt:243:22>
 --  pos=Token_Pos198, res=Token_Res198, nobt=None
 Token_Res198 := Row_Pos150;
 declare
@@ -27715,19 +27715,19 @@ begin
           Token_Pos198 := Row_Pos150 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'lambda_param_decl') at parser.lkt:252:22>
+--  END <Token(<WithText Colon>, ) (root of 'lambda_param_decl') at parser.lkt:243:22>
 if Token_Pos198 /= No_Token_Index then
    Row_Pos150 := Token_Pos198;
 else
    Row_Pos150 := No_Token_Index;
    goto Exit_Row150_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:252:26>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:243:26>
 --  pos=Defer_Pos183, res=Defer_Res183, nobt=None
 Defer_Res183 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos150);
 Defer_Pos183 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:252:26>
+--  END <Defer (for 'type_ref') at parser.lkt:243:26>
 if Defer_Pos183 /= No_Token_Index then
    Row_Pos150 := Defer_Pos183;
 else
@@ -27737,29 +27737,29 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row150_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lambda_param_decl') at parser.lkt:252:17>
---  END <_Extract (root of 'lambda_param_decl') at parser.lkt:252:17>
+--  END <_Row (root of 'lambda_param_decl') at parser.lkt:243:17>
+--  END <_Extract (root of 'lambda_param_decl') at parser.lkt:243:17>
 if Row_Pos150 = No_Token_Index then
    Defer_Res183 := No_Bare_Lkt_Node;
    Row_Pos150 := Row_Pos149;
       Parser.Last_Diag := Diag_Mark80;
 end if;
---  END <Opt (root of 'lambda_param_decl') at parser.lkt:252:16>
+--  END <Opt (root of 'lambda_param_decl') at parser.lkt:243:16>
 if Row_Pos150 /= No_Token_Index then
    Row_Pos149 := Row_Pos150;
 else
    Row_Pos149 := No_Token_Index;
    goto Exit_Row149_0;
 end if;
---  BEGIN <Opt (root of 'lambda_param_decl') at parser.lkt:252:36>
+--  BEGIN <Opt (root of 'lambda_param_decl') at parser.lkt:243:36>
 --  pos=Row_Pos151, res=Defer_Res184, nobt=None
 Diag_Mark81 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'lambda_param_decl') at parser.lkt:252:37>
+--  BEGIN <_Extract (root of 'lambda_param_decl') at parser.lkt:243:37>
 --  pos=Row_Pos151, res=Defer_Res184, nobt=None
---  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:252:37>
+--  BEGIN <_Row (root of 'lambda_param_decl') at parser.lkt:243:37>
 --  pos=Row_Pos151, res=None, nobt=None
 Row_Pos151 := Row_Pos149;
---  BEGIN <Token(<WithText Equal>, ) (root of 'lambda_param_decl') at parser.lkt:252:42>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'lambda_param_decl') at parser.lkt:243:42>
 --  pos=Token_Pos199, res=Token_Res199, nobt=None
 Token_Res199 := Row_Pos151;
 declare
@@ -27782,19 +27782,19 @@ begin
           Token_Pos199 := Row_Pos151 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'lambda_param_decl') at parser.lkt:252:42>
+--  END <Token(<WithText Equal>, ) (root of 'lambda_param_decl') at parser.lkt:243:42>
 if Token_Pos199 /= No_Token_Index then
    Row_Pos151 := Token_Pos199;
 else
    Row_Pos151 := No_Token_Index;
    goto Exit_Row151_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:252:46>
+--  BEGIN <Defer (for 'expr') at parser.lkt:243:46>
 --  pos=Defer_Pos184, res=Defer_Res184, nobt=None
 Defer_Res184 :=
    Expr_Or_Parse0 (Parser, Row_Pos151);
 Defer_Pos184 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:252:46>
+--  END <Defer (for 'expr') at parser.lkt:243:46>
 if Defer_Pos184 /= No_Token_Index then
    Row_Pos151 := Defer_Pos184;
 else
@@ -27804,14 +27804,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row151_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lambda_param_decl') at parser.lkt:252:37>
---  END <_Extract (root of 'lambda_param_decl') at parser.lkt:252:37>
+--  END <_Row (root of 'lambda_param_decl') at parser.lkt:243:37>
+--  END <_Extract (root of 'lambda_param_decl') at parser.lkt:243:37>
 if Row_Pos151 = No_Token_Index then
    Defer_Res184 := No_Bare_Lkt_Node;
    Row_Pos151 := Row_Pos149;
       Parser.Last_Diag := Diag_Mark81;
 end if;
---  END <Opt (root of 'lambda_param_decl') at parser.lkt:252:36>
+--  END <Opt (root of 'lambda_param_decl') at parser.lkt:243:36>
 if Row_Pos151 /= No_Token_Index then
    Row_Pos149 := Row_Pos151;
 else
@@ -27821,7 +27821,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row149_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lambda_param_decl') at parser.lkt:251:26>
+--  END <_Row (root of 'lambda_param_decl') at parser.lkt:242:26>
 if Row_Pos149 /= No_Token_Index then
    Transform_Res106 := Allocate_Lambda_Param_Decl (Parser.Mem_Pool);
    Initialize
@@ -27853,7 +27853,7 @@ if Row_Pos149 /= No_Token_Index then
             Transform_Res106.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType LambdaParamDecl>) (root of 'lambda_param_decl') at parser.lkt:251:26>
+--  END <Transform(<ASTNodeType LambdaParamDecl>) (root of 'lambda_param_decl') at parser.lkt:242:26>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -27904,25 +27904,25 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'lambda_param_list') at parser.lkt:258:26>
+--  BEGIN <List (root of 'lambda_param_list') at parser.lkt:249:26>
 --  pos=List_Pos25, res=List_Res25, nobt=None
     List_Pos25 := Pos;
 Lst_Cpos25 := Pos;
 Tmp_List25 := Get_Parse_List (Parser);
 Diag_Mark82 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'lambda_param_decl') at parser.lkt:258:32>
+--  BEGIN <Defer (for 'lambda_param_decl') at parser.lkt:249:32>
 --  pos=Defer_Pos185, res=Defer_Res185, nobt=None
 Defer_Res185 :=
    Lambda_Param_Decl_Transform_Parse0 (Parser, Lst_Cpos25);
 Defer_Pos185 := Parser.Current_Pos;
---  END <Defer (for 'lambda_param_decl') at parser.lkt:258:32>
+--  END <Defer (for 'lambda_param_decl') at parser.lkt:249:32>
    exit when Defer_Pos185 = No_Token_Index;
    List_Pos25 := Defer_Pos185;
    Lst_Cpos25 := List_Pos25;
    Diag_Mark82 := Parser.Last_Diag;
    Tmp_List25.Nodes.Append (Defer_Res185);
---  BEGIN <Token(<WithText Comma>, ) (root of 'lambda_param_list') at parser.lkt:258:51>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'lambda_param_list') at parser.lkt:249:51>
 --  pos=Token_Pos200, res=Token_Res200, nobt=None
 Token_Res200 := Lst_Cpos25;
 declare
@@ -27945,7 +27945,7 @@ begin
           Token_Pos200 := Lst_Cpos25 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'lambda_param_list') at parser.lkt:258:51>
+--  END <Token(<WithText Comma>, ) (root of 'lambda_param_list') at parser.lkt:249:51>
       exit when Token_Pos200 = No_Token_Index;
       Lst_Cpos25 := Token_Pos200;
 end loop;
@@ -27987,7 +27987,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List25);
---  END <List (root of 'lambda_param_list') at parser.lkt:258:26>
+--  END <List (root of 'lambda_param_list') at parser.lkt:249:26>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -28072,7 +28072,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'lexer_case_alt') at parser.lkt:45:23>
+--  BEGIN <Or (root of 'lexer_case_alt') at parser.lkt:43:23>
 --  pos=Or_Pos27, res=Or_Res27, nobt=None
 Or_Pos27 := No_Token_Index;
 Or_Res27 := No_Bare_Lkt_Node;
@@ -28082,12 +28082,12 @@ Branch_Diag_Mark27 := Parser.Last_Diag;
 Branch_Last_Fail27 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark84;
     Parser.Last_Fail := Last_Fail27;
---  BEGIN <Transform(<ASTNodeType LexerCaseRuleCondAlt>) (root of 'lexer_case_alt') at parser.lkt:46:11>
+--  BEGIN <Transform(<ASTNodeType LexerCaseRuleCondAlt>) (root of 'lexer_case_alt') at parser.lkt:44:11>
 --  pos=Row_Pos152, res=Transform_Res107, nobt=Nobt40
---  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:46:11>
+--  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:44:11>
 --  pos=Row_Pos152, res=None, nobt=Nobt40
 Row_Pos152 := Pos;
---  BEGIN <Token(<WithText IfKw>, ) (root of 'lexer_case_alt') at parser.lkt:47:13>
+--  BEGIN <Token(<WithText IfKw>, ) (root of 'lexer_case_alt') at parser.lkt:45:13>
 --  pos=Token_Pos201, res=Token_Res201, nobt=None
 Token_Res201 := Row_Pos152;
 declare
@@ -28110,7 +28110,7 @@ begin
           Token_Pos201 := Row_Pos152 + 1;
    end if;
 end;
---  END <Token(<WithText IfKw>, ) (root of 'lexer_case_alt') at parser.lkt:47:13>
+--  END <Token(<WithText IfKw>, ) (root of 'lexer_case_alt') at parser.lkt:45:13>
 Row_Progress34 := 1;
 if Token_Pos201 /= No_Token_Index then
    Row_Pos152 := Token_Pos201;
@@ -28118,10 +28118,10 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <Cut (root of 'lexer_case_alt') at parser.lkt:48:13>
+--  BEGIN <Cut (root of 'lexer_case_alt') at parser.lkt:46:13>
 --  pos=Row_Pos152, res=None, nobt=Nobt40
 Nobt40 := True;
---  END <Cut (root of 'lexer_case_alt') at parser.lkt:48:13>
+--  END <Cut (root of 'lexer_case_alt') at parser.lkt:46:13>
 Row_Progress34 := 2;
 if Row_Pos152 /= No_Token_Index then
    Row_Pos152 := Row_Pos152;
@@ -28129,7 +28129,7 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <Token(<WithSymbol Identifier>, previous_token) (root of 'lexer_case_alt') at parser.lkt:49:13>
+--  BEGIN <Token(<WithSymbol Identifier>, previous_token) (root of 'lexer_case_alt') at parser.lkt:47:13>
 --  pos=Token_Pos202, res=Token_Res202, nobt=None
 Token_Res202 := Row_Pos152;
 declare
@@ -28155,7 +28155,7 @@ begin
           Token_Pos202 := Row_Pos152 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, previous_token) (root of 'lexer_case_alt') at parser.lkt:49:13>
+--  END <Token(<WithSymbol Identifier>, previous_token) (root of 'lexer_case_alt') at parser.lkt:47:13>
 Row_Progress34 := 3;
 if Token_Pos202 /= No_Token_Index then
    Row_Pos152 := Token_Pos202;
@@ -28163,7 +28163,7 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <Token(<WithText IsKw>, ) (root of 'lexer_case_alt') at parser.lkt:50:13>
+--  BEGIN <Token(<WithText IsKw>, ) (root of 'lexer_case_alt') at parser.lkt:48:13>
 --  pos=Token_Pos203, res=Token_Res203, nobt=None
 Token_Res203 := Row_Pos152;
 declare
@@ -28186,7 +28186,7 @@ begin
           Token_Pos203 := Row_Pos152 + 1;
    end if;
 end;
---  END <Token(<WithText IsKw>, ) (root of 'lexer_case_alt') at parser.lkt:50:13>
+--  END <Token(<WithText IsKw>, ) (root of 'lexer_case_alt') at parser.lkt:48:13>
 Row_Progress34 := 4;
 if Token_Pos203 /= No_Token_Index then
    Row_Pos152 := Token_Pos203;
@@ -28194,25 +28194,25 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <List (root of 'lexer_case_alt') at parser.lkt:51:13>
+--  BEGIN <List (root of 'lexer_case_alt') at parser.lkt:49:13>
 --  pos=List_Pos26, res=List_Res26, nobt=None
     List_Pos26 := No_Token_Index;
 Lst_Cpos26 := Row_Pos152;
 Tmp_List26 := Get_Parse_List (Parser);
 Diag_Mark83 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'ref_id') at parser.lkt:51:19>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:49:19>
 --  pos=Defer_Pos186, res=Defer_Res186, nobt=None
 Defer_Res186 :=
    Ref_Id_Transform_Parse0 (Parser, Lst_Cpos26);
 Defer_Pos186 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:51:19>
+--  END <Defer (for 'ref_id') at parser.lkt:49:19>
    exit when Defer_Pos186 = No_Token_Index;
    List_Pos26 := Defer_Pos186;
    Lst_Cpos26 := List_Pos26;
    Diag_Mark83 := Parser.Last_Diag;
    Tmp_List26.Nodes.Append (Defer_Res186);
---  BEGIN <Token(<WithText Pipe>, ) (root of 'lexer_case_alt') at parser.lkt:51:27>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'lexer_case_alt') at parser.lkt:49:27>
 --  pos=Token_Pos204, res=Token_Res204, nobt=None
 Token_Res204 := Lst_Cpos26;
 declare
@@ -28235,7 +28235,7 @@ begin
           Token_Pos204 := Lst_Cpos26 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'lexer_case_alt') at parser.lkt:51:27>
+--  END <Token(<WithText Pipe>, ) (root of 'lexer_case_alt') at parser.lkt:49:27>
       exit when Token_Pos204 = No_Token_Index;
       Lst_Cpos26 := Token_Pos204;
 end loop;
@@ -28277,7 +28277,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List26);
---  END <List (root of 'lexer_case_alt') at parser.lkt:51:13>
+--  END <List (root of 'lexer_case_alt') at parser.lkt:49:13>
 Row_Progress34 := 5;
 if List_Pos26 /= No_Token_Index then
    Row_Pos152 := List_Pos26;
@@ -28285,7 +28285,7 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <Token(<WithText ThenKw>, ) (root of 'lexer_case_alt') at parser.lkt:52:13>
+--  BEGIN <Token(<WithText ThenKw>, ) (root of 'lexer_case_alt') at parser.lkt:50:13>
 --  pos=Token_Pos205, res=Token_Res205, nobt=None
 Token_Res205 := Row_Pos152;
 declare
@@ -28308,7 +28308,7 @@ begin
           Token_Pos205 := Row_Pos152 + 1;
    end if;
 end;
---  END <Token(<WithText ThenKw>, ) (root of 'lexer_case_alt') at parser.lkt:52:13>
+--  END <Token(<WithText ThenKw>, ) (root of 'lexer_case_alt') at parser.lkt:50:13>
 Row_Progress34 := 6;
 if Token_Pos205 /= No_Token_Index then
    Row_Pos152 := Token_Pos205;
@@ -28316,12 +28316,12 @@ else
    Row_Pos152 := No_Token_Index;
    goto Exit_Row152_0;
 end if;
---  BEGIN <Defer (for 'lexer_case_send') at parser.lkt:53:13>
+--  BEGIN <Defer (for 'lexer_case_send') at parser.lkt:51:13>
 --  pos=Defer_Pos187, res=Defer_Res187, nobt=None
 Defer_Res187 :=
    Lexer_Case_Send_Transform_Parse0 (Parser, Row_Pos152);
 Defer_Pos187 := Parser.Current_Pos;
---  END <Defer (for 'lexer_case_send') at parser.lkt:53:13>
+--  END <Defer (for 'lexer_case_send') at parser.lkt:51:13>
 Row_Progress34 := 7;
 if Defer_Pos187 /= No_Token_Index then
    Row_Pos152 := Defer_Pos187;
@@ -28332,7 +28332,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row152_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_case_alt') at parser.lkt:46:11>
+--  END <_Row (root of 'lexer_case_alt') at parser.lkt:44:11>
 if Row_Pos152 = No_Token_Index and then Nobt40 then
    Row_Pos152 := Parser.Last_Fail.Pos;
    Transform_Has_Failed34 := True;
@@ -28368,7 +28368,7 @@ if Row_Pos152 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LexerCaseRuleCondAlt>) (root of 'lexer_case_alt') at parser.lkt:46:11>
+--  END <Transform(<ASTNodeType LexerCaseRuleCondAlt>) (root of 'lexer_case_alt') at parser.lkt:44:11>
     if Row_Pos152 /= No_Token_Index then
         Or_Pos27 := Row_Pos152;
         Or_Res27 := Transform_Res107;
@@ -28380,12 +28380,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark84;
     Parser.Last_Fail := Last_Fail27;
---  BEGIN <Transform(<ASTNodeType LexerCaseRuleDefaultAlt>) (root of 'lexer_case_alt') at parser.lkt:55:11>
+--  BEGIN <Transform(<ASTNodeType LexerCaseRuleDefaultAlt>) (root of 'lexer_case_alt') at parser.lkt:53:11>
 --  pos=Row_Pos153, res=Transform_Res108, nobt=Nobt41
---  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:55:11>
+--  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:53:11>
 --  pos=Row_Pos153, res=None, nobt=Nobt41
 Row_Pos153 := Pos;
---  BEGIN <Token(<WithText ElseKw>, ) (root of 'lexer_case_alt') at parser.lkt:55:35>
+--  BEGIN <Token(<WithText ElseKw>, ) (root of 'lexer_case_alt') at parser.lkt:53:35>
 --  pos=Token_Pos206, res=Token_Res206, nobt=None
 Token_Res206 := Row_Pos153;
 declare
@@ -28408,7 +28408,7 @@ begin
           Token_Pos206 := Row_Pos153 + 1;
    end if;
 end;
---  END <Token(<WithText ElseKw>, ) (root of 'lexer_case_alt') at parser.lkt:55:35>
+--  END <Token(<WithText ElseKw>, ) (root of 'lexer_case_alt') at parser.lkt:53:35>
 Row_Progress35 := 1;
 if Token_Pos206 /= No_Token_Index then
    Row_Pos153 := Token_Pos206;
@@ -28416,10 +28416,10 @@ else
    Row_Pos153 := No_Token_Index;
    goto Exit_Row153_0;
 end if;
---  BEGIN <Cut (root of 'lexer_case_alt') at parser.lkt:55:42>
+--  BEGIN <Cut (root of 'lexer_case_alt') at parser.lkt:53:42>
 --  pos=Row_Pos153, res=None, nobt=Nobt41
 Nobt41 := True;
---  END <Cut (root of 'lexer_case_alt') at parser.lkt:55:42>
+--  END <Cut (root of 'lexer_case_alt') at parser.lkt:53:42>
 Row_Progress35 := 2;
 if Row_Pos153 /= No_Token_Index then
    Row_Pos153 := Row_Pos153;
@@ -28427,12 +28427,12 @@ else
    Row_Pos153 := No_Token_Index;
    goto Exit_Row153_0;
 end if;
---  BEGIN <Defer (for 'lexer_case_send') at parser.lkt:55:44>
+--  BEGIN <Defer (for 'lexer_case_send') at parser.lkt:53:44>
 --  pos=Defer_Pos188, res=Defer_Res188, nobt=None
 Defer_Res188 :=
    Lexer_Case_Send_Transform_Parse0 (Parser, Row_Pos153);
 Defer_Pos188 := Parser.Current_Pos;
---  END <Defer (for 'lexer_case_send') at parser.lkt:55:44>
+--  END <Defer (for 'lexer_case_send') at parser.lkt:53:44>
 Row_Progress35 := 3;
 if Defer_Pos188 /= No_Token_Index then
    Row_Pos153 := Defer_Pos188;
@@ -28443,7 +28443,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row153_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_case_alt') at parser.lkt:55:11>
+--  END <_Row (root of 'lexer_case_alt') at parser.lkt:53:11>
 if Row_Pos153 = No_Token_Index and then Nobt41 then
    Row_Pos153 := Parser.Last_Fail.Pos;
    Transform_Has_Failed35 := True;
@@ -28473,7 +28473,7 @@ if Row_Pos153 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LexerCaseRuleDefaultAlt>) (root of 'lexer_case_alt') at parser.lkt:55:11>
+--  END <Transform(<ASTNodeType LexerCaseRuleDefaultAlt>) (root of 'lexer_case_alt') at parser.lkt:53:11>
     if Row_Pos153 /= No_Token_Index then
         Or_Pos27 := Row_Pos153;
         Or_Res27 := Transform_Res108;
@@ -28485,7 +28485,7 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark84;
     Parser.Last_Fail := Last_Fail27;
---  BEGIN <Skip (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  BEGIN <Skip (root of 'lexer_case_alt') at parser.lkt:54:11>
 --  pos=Skip_Pos3, res=Transform_Res109, nobt=None
 if Get_Token (Parser.TDH.all, Pos).Kind
    = From_Token_Kind (Lkt_Termination)
@@ -28501,15 +28501,15 @@ for Fn of PP.Dont_Skip loop
    end if;
 end loop;
 Skip_Pos3 := Pos + 1;
---  BEGIN <Transform(<ASTNodeType ErrorLexerCaseRuleAlt>) (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  BEGIN <Transform(<ASTNodeType ErrorLexerCaseRuleAlt>) (root of 'lexer_case_alt') at parser.lkt:54:11>
 --  pos=Row_Pos154, res=Transform_Res109, nobt=None
---  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  BEGIN <_Row (root of 'lexer_case_alt') at parser.lkt:54:11>
 --  pos=Row_Pos154, res=None, nobt=None
 Row_Pos154 := Pos;
 pragma Warnings (Off, "referenced");
 <<Exit_Row154_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  END <_Row (root of 'lexer_case_alt') at parser.lkt:54:11>
 if Row_Pos154 /= No_Token_Index then
    Transform_Res109 := Allocate_Error_Lexer_Case_Rule_Alt (Parser.Mem_Pool);
    Initialize
@@ -28521,7 +28521,7 @@ if Row_Pos154 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos154 - 1));
 end if;
---  END <Transform(<ASTNodeType ErrorLexerCaseRuleAlt>) (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  END <Transform(<ASTNodeType ErrorLexerCaseRuleAlt>) (root of 'lexer_case_alt') at parser.lkt:54:11>
 Transform_Res109.Token_End_Index := Pos;
 declare
    Tok      : constant Token_Reference :=
@@ -28534,7 +28534,7 @@ begin
    Append (Parser, Pos, "Skipped token " & Image (Tok_Text));
 end;
 <<Exit_Or31>>
---  END <Skip (root of 'lexer_case_alt') at parser.lkt:56:11>
+--  END <Skip (root of 'lexer_case_alt') at parser.lkt:54:11>
     if Skip_Pos3 /= No_Token_Index then
         Or_Pos27 := Skip_Pos3;
         Or_Res27 := Transform_Res109;
@@ -28547,7 +28547,7 @@ end;
 Parser.Last_Diag := Branch_Diag_Mark27;
 Parser.Last_Fail := Branch_Last_Fail27;
 <<Exit_Or30>>
---  END <Or (root of 'lexer_case_alt') at parser.lkt:45:23>
+--  END <Or (root of 'lexer_case_alt') at parser.lkt:43:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -28609,12 +28609,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LexerCaseRule>) (root of 'lexer_case_rule') at parser.lkt:42:24>
+--  BEGIN <Transform(<ASTNodeType LexerCaseRule>) (root of 'lexer_case_rule') at parser.lkt:40:24>
 --  pos=Row_Pos155, res=Transform_Res110, nobt=Nobt42
---  BEGIN <_Row (root of 'lexer_case_rule') at parser.lkt:42:24>
+--  BEGIN <_Row (root of 'lexer_case_rule') at parser.lkt:40:24>
 --  pos=Row_Pos155, res=None, nobt=Nobt42
 Row_Pos155 := Pos;
---  BEGIN <Token(<WithText MatchKw>, ) (root of 'lexer_case_rule') at parser.lkt:43:9>
+--  BEGIN <Token(<WithText MatchKw>, ) (root of 'lexer_case_rule') at parser.lkt:41:9>
 --  pos=Token_Pos207, res=Token_Res207, nobt=None
 Token_Res207 := Row_Pos155;
 declare
@@ -28637,7 +28637,7 @@ begin
           Token_Pos207 := Row_Pos155 + 1;
    end if;
 end;
---  END <Token(<WithText MatchKw>, ) (root of 'lexer_case_rule') at parser.lkt:43:9>
+--  END <Token(<WithText MatchKw>, ) (root of 'lexer_case_rule') at parser.lkt:41:9>
 Row_Progress36 := 1;
 if Token_Pos207 /= No_Token_Index then
    Row_Pos155 := Token_Pos207;
@@ -28645,10 +28645,10 @@ else
    Row_Pos155 := No_Token_Index;
    goto Exit_Row155_0;
 end if;
---  BEGIN <Cut (root of 'lexer_case_rule') at parser.lkt:43:17>
+--  BEGIN <Cut (root of 'lexer_case_rule') at parser.lkt:41:17>
 --  pos=Row_Pos155, res=None, nobt=Nobt42
 Nobt42 := True;
---  END <Cut (root of 'lexer_case_rule') at parser.lkt:43:17>
+--  END <Cut (root of 'lexer_case_rule') at parser.lkt:41:17>
 Row_Progress36 := 2;
 if Row_Pos155 /= No_Token_Index then
    Row_Pos155 := Row_Pos155;
@@ -28656,12 +28656,12 @@ else
    Row_Pos155 := No_Token_Index;
    goto Exit_Row155_0;
 end if;
---  BEGIN <Defer (for 'grammar_primary') at parser.lkt:43:19>
+--  BEGIN <Defer (for 'grammar_primary') at parser.lkt:41:19>
 --  pos=Defer_Pos189, res=Defer_Res189, nobt=None
 Defer_Res189 :=
    Grammar_Primary_Or_Parse0 (Parser, Row_Pos155);
 Defer_Pos189 := Parser.Current_Pos;
---  END <Defer (for 'grammar_primary') at parser.lkt:43:19>
+--  END <Defer (for 'grammar_primary') at parser.lkt:41:19>
 Row_Progress36 := 3;
 if Defer_Pos189 /= No_Token_Index then
    Row_Pos155 := Defer_Pos189;
@@ -28669,7 +28669,7 @@ else
    Row_Pos155 := No_Token_Index;
    goto Exit_Row155_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_case_rule') at parser.lkt:43:35>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_case_rule') at parser.lkt:41:35>
 --  pos=Token_Pos208, res=Token_Res208, nobt=None
 Token_Res208 := Row_Pos155;
 declare
@@ -28692,7 +28692,7 @@ begin
           Token_Pos208 := Row_Pos155 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'lexer_case_rule') at parser.lkt:43:35>
+--  END <Token(<WithText LBrace>, ) (root of 'lexer_case_rule') at parser.lkt:41:35>
 Row_Progress36 := 4;
 if Token_Pos208 /= No_Token_Index then
    Row_Pos155 := Token_Pos208;
@@ -28700,22 +28700,22 @@ else
    Row_Pos155 := No_Token_Index;
    goto Exit_Row155_0;
 end if;
---  BEGIN <DontSkip (root of 'lexer_case_rule') at parser.lkt:43:39>
+--  BEGIN <DontSkip (root of 'lexer_case_rule') at parser.lkt:41:39>
 --  pos=List_Pos27, res=List_Res27, nobt=None
         PP.Dont_Skip.Append (Dontskip_Lexer_Case_Rule0_Extract_Parse0'Access);
---  BEGIN <List (root of 'lexer_case_rule') at parser.lkt:43:39>
+--  BEGIN <List (root of 'lexer_case_rule') at parser.lkt:41:39>
 --  pos=List_Pos27, res=List_Res27, nobt=None
     List_Pos27 := Row_Pos155;
 Lst_Cpos27 := Row_Pos155;
 Tmp_List27 := Get_Parse_List (Parser);
 Diag_Mark85 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'lexer_case_alt') at parser.lkt:43:45>
+--  BEGIN <Defer (for 'lexer_case_alt') at parser.lkt:41:45>
 --  pos=Defer_Pos190, res=Defer_Res190, nobt=None
 Defer_Res190 :=
    Lexer_Case_Alt_Or_Parse0 (Parser, Lst_Cpos27);
 Defer_Pos190 := Parser.Current_Pos;
---  END <Defer (for 'lexer_case_alt') at parser.lkt:43:45>
+--  END <Defer (for 'lexer_case_alt') at parser.lkt:41:45>
    exit when Defer_Pos190 = No_Token_Index;
    List_Pos27 := Defer_Pos190;
    Lst_Cpos27 := List_Pos27;
@@ -28760,9 +28760,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List27);
---  END <List (root of 'lexer_case_rule') at parser.lkt:43:39>
+--  END <List (root of 'lexer_case_rule') at parser.lkt:41:39>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'lexer_case_rule') at parser.lkt:43:39>
+--  END <DontSkip (root of 'lexer_case_rule') at parser.lkt:41:39>
 Row_Progress36 := 5;
 if List_Pos27 /= No_Token_Index then
    Row_Pos155 := List_Pos27;
@@ -28770,7 +28770,7 @@ else
    Row_Pos155 := No_Token_Index;
    goto Exit_Row155_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_case_rule') at parser.lkt:43:76>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_case_rule') at parser.lkt:41:76>
 --  pos=Token_Pos209, res=Token_Res209, nobt=None
 Token_Res209 := Row_Pos155;
 declare
@@ -28793,7 +28793,7 @@ begin
           Token_Pos209 := Row_Pos155 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'lexer_case_rule') at parser.lkt:43:76>
+--  END <Token(<WithText RBrace>, ) (root of 'lexer_case_rule') at parser.lkt:41:76>
 Row_Progress36 := 6;
 if Token_Pos209 /= No_Token_Index then
    Row_Pos155 := Token_Pos209;
@@ -28804,7 +28804,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row155_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_case_rule') at parser.lkt:42:24>
+--  END <_Row (root of 'lexer_case_rule') at parser.lkt:40:24>
 if Row_Pos155 = No_Token_Index and then Nobt42 then
    Row_Pos155 := Parser.Last_Fail.Pos;
    Transform_Has_Failed36 := True;
@@ -28840,7 +28840,7 @@ if Row_Pos155 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LexerCaseRule>) (root of 'lexer_case_rule') at parser.lkt:42:24>
+--  END <Transform(<ASTNodeType LexerCaseRule>) (root of 'lexer_case_rule') at parser.lkt:40:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -28896,12 +28896,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LexerCaseRuleSend>) (root of 'lexer_case_send') at parser.lkt:58:24>
+--  BEGIN <Transform(<ASTNodeType LexerCaseRuleSend>) (root of 'lexer_case_send') at parser.lkt:56:24>
 --  pos=Row_Pos156, res=Transform_Res111, nobt=None
---  BEGIN <_Row (root of 'lexer_case_send') at parser.lkt:58:24>
+--  BEGIN <_Row (root of 'lexer_case_send') at parser.lkt:56:24>
 --  pos=Row_Pos156, res=None, nobt=None
 Row_Pos156 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, send) (root of 'lexer_case_send') at parser.lkt:59:9>
+--  BEGIN <Token(<WithSymbol Identifier>, send) (root of 'lexer_case_send') at parser.lkt:57:9>
 --  pos=Token_Pos210, res=Token_Res210, nobt=None
 Token_Res210 := Row_Pos156;
 declare
@@ -28927,14 +28927,14 @@ begin
           Token_Pos210 := Row_Pos156 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, send) (root of 'lexer_case_send') at parser.lkt:59:9>
+--  END <Token(<WithSymbol Identifier>, send) (root of 'lexer_case_send') at parser.lkt:57:9>
 if Token_Pos210 /= No_Token_Index then
    Row_Pos156 := Token_Pos210;
 else
    Row_Pos156 := No_Token_Index;
    goto Exit_Row156_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'lexer_case_send') at parser.lkt:59:29>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'lexer_case_send') at parser.lkt:57:29>
 --  pos=Token_Pos211, res=Token_Res211, nobt=None
 Token_Res211 := Row_Pos156;
 declare
@@ -28957,26 +28957,26 @@ begin
           Token_Pos211 := Row_Pos156 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'lexer_case_send') at parser.lkt:59:29>
+--  END <Token(<WithText LPar>, ) (root of 'lexer_case_send') at parser.lkt:57:29>
 if Token_Pos211 /= No_Token_Index then
    Row_Pos156 := Token_Pos211;
 else
    Row_Pos156 := No_Token_Index;
    goto Exit_Row156_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:59:33>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:57:33>
 --  pos=Defer_Pos191, res=Defer_Res191, nobt=None
 Defer_Res191 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos156);
 Defer_Pos191 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:59:33>
+--  END <Defer (for 'ref_id') at parser.lkt:57:33>
 if Defer_Pos191 /= No_Token_Index then
    Row_Pos156 := Defer_Pos191;
 else
    Row_Pos156 := No_Token_Index;
    goto Exit_Row156_0;
 end if;
---  BEGIN <Token(<WithText Comma>, ) (root of 'lexer_case_send') at parser.lkt:59:40>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'lexer_case_send') at parser.lkt:57:40>
 --  pos=Token_Pos212, res=Token_Res212, nobt=None
 Token_Res212 := Row_Pos156;
 declare
@@ -28999,26 +28999,26 @@ begin
           Token_Pos212 := Row_Pos156 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'lexer_case_send') at parser.lkt:59:40>
+--  END <Token(<WithText Comma>, ) (root of 'lexer_case_send') at parser.lkt:57:40>
 if Token_Pos212 /= No_Token_Index then
    Row_Pos156 := Token_Pos212;
 else
    Row_Pos156 := No_Token_Index;
    goto Exit_Row156_0;
 end if;
---  BEGIN <Defer (for 'num_lit') at parser.lkt:59:44>
+--  BEGIN <Defer (for 'num_lit') at parser.lkt:57:44>
 --  pos=Defer_Pos192, res=Defer_Res192, nobt=None
 Defer_Res192 :=
    Num_Lit_Transform_Parse0 (Parser, Row_Pos156);
 Defer_Pos192 := Parser.Current_Pos;
---  END <Defer (for 'num_lit') at parser.lkt:59:44>
+--  END <Defer (for 'num_lit') at parser.lkt:57:44>
 if Defer_Pos192 /= No_Token_Index then
    Row_Pos156 := Defer_Pos192;
 else
    Row_Pos156 := No_Token_Index;
    goto Exit_Row156_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'lexer_case_send') at parser.lkt:59:52>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'lexer_case_send') at parser.lkt:57:52>
 --  pos=Token_Pos213, res=Token_Res213, nobt=None
 Token_Res213 := Row_Pos156;
 declare
@@ -29041,7 +29041,7 @@ begin
           Token_Pos213 := Row_Pos156 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'lexer_case_send') at parser.lkt:59:52>
+--  END <Token(<WithText RPar>, ) (root of 'lexer_case_send') at parser.lkt:57:52>
 if Token_Pos213 /= No_Token_Index then
    Row_Pos156 := Token_Pos213;
 else
@@ -29051,7 +29051,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row156_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_case_send') at parser.lkt:58:24>
+--  END <_Row (root of 'lexer_case_send') at parser.lkt:56:24>
 if Row_Pos156 /= No_Token_Index then
    Transform_Res111 := Allocate_Lexer_Case_Rule_Send (Parser.Mem_Pool);
    Initialize
@@ -29077,7 +29077,7 @@ if Row_Pos156 /= No_Token_Index then
             Transform_Res111.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType LexerCaseRuleSend>) (root of 'lexer_case_send') at parser.lkt:58:24>
+--  END <Transform(<ASTNodeType LexerCaseRuleSend>) (root of 'lexer_case_send') at parser.lkt:56:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -29147,12 +29147,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LexerDecl>) (root of 'lexer_decl') at parser.lkt:32:19>
+--  BEGIN <Transform(<ASTNodeType LexerDecl>) (root of 'lexer_decl') at parser.lkt:30:19>
 --  pos=Row_Pos157, res=Transform_Res112, nobt=Nobt43
---  BEGIN <_Row (root of 'lexer_decl') at parser.lkt:32:19>
+--  BEGIN <_Row (root of 'lexer_decl') at parser.lkt:30:19>
 --  pos=Row_Pos157, res=None, nobt=Nobt43
 Row_Pos157 := Pos;
---  BEGIN <Token(<WithText LexerKw>, ) (root of 'lexer_decl') at parser.lkt:33:9>
+--  BEGIN <Token(<WithText LexerKw>, ) (root of 'lexer_decl') at parser.lkt:31:9>
 --  pos=Token_Pos214, res=Token_Res214, nobt=None
 Token_Res214 := Row_Pos157;
 declare
@@ -29175,7 +29175,7 @@ begin
           Token_Pos214 := Row_Pos157 + 1;
    end if;
 end;
---  END <Token(<WithText LexerKw>, ) (root of 'lexer_decl') at parser.lkt:33:9>
+--  END <Token(<WithText LexerKw>, ) (root of 'lexer_decl') at parser.lkt:31:9>
 Row_Progress37 := 1;
 if Token_Pos214 /= No_Token_Index then
    Row_Pos157 := Token_Pos214;
@@ -29183,10 +29183,10 @@ else
    Row_Pos157 := No_Token_Index;
    goto Exit_Row157_0;
 end if;
---  BEGIN <Cut (root of 'lexer_decl') at parser.lkt:34:9>
+--  BEGIN <Cut (root of 'lexer_decl') at parser.lkt:32:9>
 --  pos=Row_Pos157, res=None, nobt=Nobt43
 Nobt43 := True;
---  END <Cut (root of 'lexer_decl') at parser.lkt:34:9>
+--  END <Cut (root of 'lexer_decl') at parser.lkt:32:9>
 Row_Progress37 := 2;
 if Row_Pos157 /= No_Token_Index then
    Row_Pos157 := Row_Pos157;
@@ -29194,12 +29194,12 @@ else
    Row_Pos157 := No_Token_Index;
    goto Exit_Row157_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:35:9>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:33:9>
 --  pos=Defer_Pos193, res=Defer_Res193, nobt=None
 Defer_Res193 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos157);
 Defer_Pos193 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:35:9>
+--  END <Defer (for 'def_id') at parser.lkt:33:9>
 Row_Progress37 := 3;
 if Defer_Pos193 /= No_Token_Index then
    Row_Pos157 := Defer_Pos193;
@@ -29207,7 +29207,7 @@ else
    Row_Pos157 := No_Token_Index;
    goto Exit_Row157_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_decl') at parser.lkt:36:9>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_decl') at parser.lkt:34:9>
 --  pos=Token_Pos215, res=Token_Res215, nobt=None
 Token_Res215 := Row_Pos157;
 declare
@@ -29230,7 +29230,7 @@ begin
           Token_Pos215 := Row_Pos157 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'lexer_decl') at parser.lkt:36:9>
+--  END <Token(<WithText LBrace>, ) (root of 'lexer_decl') at parser.lkt:34:9>
 Row_Progress37 := 4;
 if Token_Pos215 /= No_Token_Index then
    Row_Pos157 := Token_Pos215;
@@ -29238,17 +29238,17 @@ else
    Row_Pos157 := No_Token_Index;
    goto Exit_Row157_0;
 end if;
---  BEGIN <DontSkip (root of 'lexer_decl') at parser.lkt:37:9>
+--  BEGIN <DontSkip (root of 'lexer_decl') at parser.lkt:35:9>
 --  pos=List_Pos28, res=List_Res28, nobt=None
         PP.Dont_Skip.Append (Dontskip_Lexer_Decl0_Extract_Parse0'Access);
---  BEGIN <List (root of 'lexer_decl') at parser.lkt:37:9>
+--  BEGIN <List (root of 'lexer_decl') at parser.lkt:35:9>
 --  pos=List_Pos28, res=List_Res28, nobt=None
     List_Pos28 := Row_Pos157;
 Lst_Cpos28 := Row_Pos157;
 Tmp_List28 := Get_Parse_List (Parser);
 Diag_Mark87 := Parser.Last_Diag;
 loop
---  BEGIN <Or (root of 'lexer_decl') at parser.lkt:37:15>
+--  BEGIN <Or (root of 'lexer_decl') at parser.lkt:35:15>
 --  pos=Or_Pos28, res=Or_Res28, nobt=None
 Or_Pos28 := No_Token_Index;
 Or_Res28 := No_Bare_Lkt_Node;
@@ -29258,12 +29258,12 @@ Branch_Diag_Mark28 := Parser.Last_Diag;
 Branch_Last_Fail28 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark86;
     Parser.Last_Fail := Last_Fail28;
---  BEGIN <Defer (for 'lexer_case_rule') at parser.lkt:37:18>
+--  BEGIN <Defer (for 'lexer_case_rule') at parser.lkt:35:18>
 --  pos=Defer_Pos194, res=Defer_Res194, nobt=None
 Defer_Res194 :=
    Lexer_Case_Rule_Transform_Parse0 (Parser, Lst_Cpos28);
 Defer_Pos194 := Parser.Current_Pos;
---  END <Defer (for 'lexer_case_rule') at parser.lkt:37:18>
+--  END <Defer (for 'lexer_case_rule') at parser.lkt:35:18>
     if Defer_Pos194 /= No_Token_Index then
         Or_Pos28 := Defer_Pos194;
         Or_Res28 := Defer_Res194;
@@ -29275,12 +29275,12 @@ Defer_Pos194 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark86;
     Parser.Last_Fail := Last_Fail28;
---  BEGIN <Defer (for 'decl') at parser.lkt:37:36>
+--  BEGIN <Defer (for 'decl') at parser.lkt:35:36>
 --  pos=Defer_Pos195, res=Defer_Res195, nobt=None
 Defer_Res195 :=
    Decl_Transform_Parse0 (Parser, Lst_Cpos28);
 Defer_Pos195 := Parser.Current_Pos;
---  END <Defer (for 'decl') at parser.lkt:37:36>
+--  END <Defer (for 'decl') at parser.lkt:35:36>
     if Defer_Pos195 /= No_Token_Index then
         Or_Pos28 := Defer_Pos195;
         Or_Res28 := Defer_Res195;
@@ -29293,7 +29293,7 @@ Defer_Pos195 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark28;
 Parser.Last_Fail := Branch_Last_Fail28;
 <<Exit_Or32>>
---  END <Or (root of 'lexer_decl') at parser.lkt:37:15>
+--  END <Or (root of 'lexer_decl') at parser.lkt:35:15>
    exit when Or_Pos28 = No_Token_Index;
    List_Pos28 := Or_Pos28;
    Lst_Cpos28 := List_Pos28;
@@ -29338,9 +29338,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List28);
---  END <List (root of 'lexer_decl') at parser.lkt:37:9>
+--  END <List (root of 'lexer_decl') at parser.lkt:35:9>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'lexer_decl') at parser.lkt:37:9>
+--  END <DontSkip (root of 'lexer_decl') at parser.lkt:35:9>
 Row_Progress37 := 5;
 if List_Pos28 /= No_Token_Index then
    Row_Pos157 := List_Pos28;
@@ -29348,7 +29348,7 @@ else
    Row_Pos157 := No_Token_Index;
    goto Exit_Row157_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_decl') at parser.lkt:38:9>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_decl') at parser.lkt:36:9>
 --  pos=Token_Pos216, res=Token_Res216, nobt=None
 Token_Res216 := Row_Pos157;
 declare
@@ -29371,7 +29371,7 @@ begin
           Token_Pos216 := Row_Pos157 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'lexer_decl') at parser.lkt:38:9>
+--  END <Token(<WithText RBrace>, ) (root of 'lexer_decl') at parser.lkt:36:9>
 Row_Progress37 := 6;
 if Token_Pos216 /= No_Token_Index then
    Row_Pos157 := Token_Pos216;
@@ -29382,7 +29382,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row157_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_decl') at parser.lkt:32:19>
+--  END <_Row (root of 'lexer_decl') at parser.lkt:30:19>
 if Row_Pos157 = No_Token_Index and then Nobt43 then
    Row_Pos157 := Parser.Last_Fail.Pos;
    Transform_Has_Failed37 := True;
@@ -29418,7 +29418,7 @@ if Row_Pos157 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LexerDecl>) (root of 'lexer_decl') at parser.lkt:32:19>
+--  END <Transform(<ASTNodeType LexerDecl>) (root of 'lexer_decl') at parser.lkt:30:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -29480,12 +29480,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LexerFamilyDecl>) (root of 'lexer_family_decl') at parser.lkt:266:26>
+--  BEGIN <Transform(<ASTNodeType LexerFamilyDecl>) (root of 'lexer_family_decl') at parser.lkt:253:26>
 --  pos=Row_Pos158, res=Transform_Res113, nobt=Nobt44
---  BEGIN <_Row (root of 'lexer_family_decl') at parser.lkt:266:26>
+--  BEGIN <_Row (root of 'lexer_family_decl') at parser.lkt:253:26>
 --  pos=Row_Pos158, res=None, nobt=Nobt44
 Row_Pos158 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, family) (root of 'lexer_family_decl') at parser.lkt:267:9>
+--  BEGIN <Token(<WithSymbol Identifier>, family) (root of 'lexer_family_decl') at parser.lkt:254:9>
 --  pos=Token_Pos217, res=Token_Res217, nobt=None
 Token_Res217 := Row_Pos158;
 declare
@@ -29511,7 +29511,7 @@ begin
           Token_Pos217 := Row_Pos158 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, family) (root of 'lexer_family_decl') at parser.lkt:267:9>
+--  END <Token(<WithSymbol Identifier>, family) (root of 'lexer_family_decl') at parser.lkt:254:9>
 Row_Progress38 := 1;
 if Token_Pos217 /= No_Token_Index then
    Row_Pos158 := Token_Pos217;
@@ -29519,10 +29519,10 @@ else
    Row_Pos158 := No_Token_Index;
    goto Exit_Row158_0;
 end if;
---  BEGIN <Cut (root of 'lexer_family_decl') at parser.lkt:267:31>
+--  BEGIN <Cut (root of 'lexer_family_decl') at parser.lkt:254:31>
 --  pos=Row_Pos158, res=None, nobt=Nobt44
 Nobt44 := True;
---  END <Cut (root of 'lexer_family_decl') at parser.lkt:267:31>
+--  END <Cut (root of 'lexer_family_decl') at parser.lkt:254:31>
 Row_Progress38 := 2;
 if Row_Pos158 /= No_Token_Index then
    Row_Pos158 := Row_Pos158;
@@ -29530,12 +29530,12 @@ else
    Row_Pos158 := No_Token_Index;
    goto Exit_Row158_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:267:33>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:254:33>
 --  pos=Defer_Pos196, res=Defer_Res196, nobt=None
 Defer_Res196 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos158);
 Defer_Pos196 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:267:33>
+--  END <Defer (for 'def_id') at parser.lkt:254:33>
 Row_Progress38 := 3;
 if Defer_Pos196 /= No_Token_Index then
    Row_Pos158 := Defer_Pos196;
@@ -29543,7 +29543,7 @@ else
    Row_Pos158 := No_Token_Index;
    goto Exit_Row158_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_family_decl') at parser.lkt:267:40>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'lexer_family_decl') at parser.lkt:254:40>
 --  pos=Token_Pos218, res=Token_Res218, nobt=None
 Token_Res218 := Row_Pos158;
 declare
@@ -29566,7 +29566,7 @@ begin
           Token_Pos218 := Row_Pos158 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'lexer_family_decl') at parser.lkt:267:40>
+--  END <Token(<WithText LBrace>, ) (root of 'lexer_family_decl') at parser.lkt:254:40>
 Row_Progress38 := 4;
 if Token_Pos218 /= No_Token_Index then
    Row_Pos158 := Token_Pos218;
@@ -29574,22 +29574,22 @@ else
    Row_Pos158 := No_Token_Index;
    goto Exit_Row158_0;
 end if;
---  BEGIN <DontSkip (root of 'lexer_family_decl') at parser.lkt:267:44>
+--  BEGIN <DontSkip (root of 'lexer_family_decl') at parser.lkt:254:44>
 --  pos=List_Pos29, res=List_Res29, nobt=None
         PP.Dont_Skip.Append (Dontskip_Lexer_Family_Decl0_Extract_Parse0'Access);
---  BEGIN <List (root of 'lexer_family_decl') at parser.lkt:267:44>
+--  BEGIN <List (root of 'lexer_family_decl') at parser.lkt:254:44>
 --  pos=List_Pos29, res=List_Res29, nobt=None
     List_Pos29 := Row_Pos158;
 Lst_Cpos29 := Row_Pos158;
 Tmp_List29 := Get_Parse_List (Parser);
 Diag_Mark88 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'decl') at parser.lkt:267:50>
+--  BEGIN <Defer (for 'decl') at parser.lkt:254:50>
 --  pos=Defer_Pos197, res=Defer_Res197, nobt=None
 Defer_Res197 :=
    Decl_Transform_Parse0 (Parser, Lst_Cpos29);
 Defer_Pos197 := Parser.Current_Pos;
---  END <Defer (for 'decl') at parser.lkt:267:50>
+--  END <Defer (for 'decl') at parser.lkt:254:50>
    exit when Defer_Pos197 = No_Token_Index;
    List_Pos29 := Defer_Pos197;
    Lst_Cpos29 := List_Pos29;
@@ -29634,9 +29634,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List29);
---  END <List (root of 'lexer_family_decl') at parser.lkt:267:44>
+--  END <List (root of 'lexer_family_decl') at parser.lkt:254:44>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'lexer_family_decl') at parser.lkt:267:44>
+--  END <DontSkip (root of 'lexer_family_decl') at parser.lkt:254:44>
 Row_Progress38 := 5;
 if List_Pos29 /= No_Token_Index then
    Row_Pos158 := List_Pos29;
@@ -29644,7 +29644,7 @@ else
    Row_Pos158 := No_Token_Index;
    goto Exit_Row158_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_family_decl') at parser.lkt:267:71>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'lexer_family_decl') at parser.lkt:254:71>
 --  pos=Token_Pos219, res=Token_Res219, nobt=None
 Token_Res219 := Row_Pos158;
 declare
@@ -29667,7 +29667,7 @@ begin
           Token_Pos219 := Row_Pos158 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'lexer_family_decl') at parser.lkt:267:71>
+--  END <Token(<WithText RBrace>, ) (root of 'lexer_family_decl') at parser.lkt:254:71>
 Row_Progress38 := 6;
 if Token_Pos219 /= No_Token_Index then
    Row_Pos158 := Token_Pos219;
@@ -29678,7 +29678,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row158_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'lexer_family_decl') at parser.lkt:266:26>
+--  END <_Row (root of 'lexer_family_decl') at parser.lkt:253:26>
 if Row_Pos158 = No_Token_Index and then Nobt44 then
    Row_Pos158 := Parser.Last_Fail.Pos;
    Transform_Has_Failed38 := True;
@@ -29714,7 +29714,7 @@ if Row_Pos158 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType LexerFamilyDecl>) (root of 'lexer_family_decl') at parser.lkt:266:26>
+--  END <Transform(<ASTNodeType LexerFamilyDecl>) (root of 'lexer_family_decl') at parser.lkt:253:26>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -29779,12 +29779,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType ListPattern>) (root of 'list_pattern') at parser.lkt:372:21>
+--  BEGIN <Transform(<ASTNodeType ListPattern>) (root of 'list_pattern') at parser.lkt:361:21>
 --  pos=Row_Pos159, res=Transform_Res114, nobt=None
---  BEGIN <_Row (root of 'list_pattern') at parser.lkt:372:21>
+--  BEGIN <_Row (root of 'list_pattern') at parser.lkt:361:21>
 --  pos=Row_Pos159, res=None, nobt=None
 Row_Pos159 := Pos;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'list_pattern') at parser.lkt:373:9>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'list_pattern') at parser.lkt:362:9>
 --  pos=Token_Pos220, res=Token_Res220, nobt=None
 Token_Res220 := Row_Pos159;
 declare
@@ -29807,21 +29807,21 @@ begin
           Token_Pos220 := Row_Pos159 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'list_pattern') at parser.lkt:373:9>
+--  END <Token(<WithText LBrack>, ) (root of 'list_pattern') at parser.lkt:362:9>
 if Token_Pos220 /= No_Token_Index then
    Row_Pos159 := Token_Pos220;
 else
    Row_Pos159 := No_Token_Index;
    goto Exit_Row159_0;
 end if;
---  BEGIN <List (root of 'list_pattern') at parser.lkt:373:13>
+--  BEGIN <List (root of 'list_pattern') at parser.lkt:362:13>
 --  pos=List_Pos30, res=List_Res30, nobt=None
     List_Pos30 := Row_Pos159;
 Lst_Cpos30 := Row_Pos159;
 Tmp_List30 := Get_Parse_List (Parser);
 Diag_Mark90 := Parser.Last_Diag;
 loop
---  BEGIN <Or (root of 'list_pattern') at parser.lkt:373:19>
+--  BEGIN <Or (root of 'list_pattern') at parser.lkt:362:19>
 --  pos=Or_Pos29, res=Or_Res29, nobt=None
 Or_Pos29 := No_Token_Index;
 Or_Res29 := No_Bare_Lkt_Node;
@@ -29831,12 +29831,12 @@ Branch_Diag_Mark29 := Parser.Last_Diag;
 Branch_Last_Fail29 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark89;
     Parser.Last_Fail := Last_Fail29;
---  BEGIN <Defer (for 'ellipsis_pattern') at parser.lkt:373:22>
+--  BEGIN <Defer (for 'ellipsis_pattern') at parser.lkt:362:22>
 --  pos=Defer_Pos198, res=Defer_Res198, nobt=None
 Defer_Res198 :=
    Ellipsis_Pattern_Transform_Parse0 (Parser, Lst_Cpos30);
 Defer_Pos198 := Parser.Current_Pos;
---  END <Defer (for 'ellipsis_pattern') at parser.lkt:373:22>
+--  END <Defer (for 'ellipsis_pattern') at parser.lkt:362:22>
     if Defer_Pos198 /= No_Token_Index then
         Or_Pos29 := Defer_Pos198;
         Or_Res29 := Defer_Res198;
@@ -29848,12 +29848,12 @@ Defer_Pos198 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark89;
     Parser.Last_Fail := Last_Fail29;
---  BEGIN <Defer (for 'neg_pattern') at parser.lkt:373:41>
+--  BEGIN <Defer (for 'neg_pattern') at parser.lkt:362:41>
 --  pos=Defer_Pos199, res=Defer_Res199, nobt=None
 Defer_Res199 :=
    Neg_Pattern_Or_Parse0 (Parser, Lst_Cpos30);
 Defer_Pos199 := Parser.Current_Pos;
---  END <Defer (for 'neg_pattern') at parser.lkt:373:41>
+--  END <Defer (for 'neg_pattern') at parser.lkt:362:41>
     if Defer_Pos199 /= No_Token_Index then
         Or_Pos29 := Defer_Pos199;
         Or_Res29 := Defer_Res199;
@@ -29866,13 +29866,13 @@ Defer_Pos199 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark29;
 Parser.Last_Fail := Branch_Last_Fail29;
 <<Exit_Or33>>
---  END <Or (root of 'list_pattern') at parser.lkt:373:19>
+--  END <Or (root of 'list_pattern') at parser.lkt:362:19>
    exit when Or_Pos29 = No_Token_Index;
    List_Pos30 := Or_Pos29;
    Lst_Cpos30 := List_Pos30;
    Diag_Mark90 := Parser.Last_Diag;
    Tmp_List30.Nodes.Append (Or_Res29);
---  BEGIN <Token(<WithText Comma>, ) (root of 'list_pattern') at parser.lkt:373:55>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'list_pattern') at parser.lkt:362:55>
 --  pos=Token_Pos221, res=Token_Res221, nobt=None
 Token_Res221 := Lst_Cpos30;
 declare
@@ -29895,7 +29895,7 @@ begin
           Token_Pos221 := Lst_Cpos30 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'list_pattern') at parser.lkt:373:55>
+--  END <Token(<WithText Comma>, ) (root of 'list_pattern') at parser.lkt:362:55>
       exit when Token_Pos221 = No_Token_Index;
       Lst_Cpos30 := Token_Pos221;
 end loop;
@@ -29937,14 +29937,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List30);
---  END <List (root of 'list_pattern') at parser.lkt:373:13>
+--  END <List (root of 'list_pattern') at parser.lkt:362:13>
 if List_Pos30 /= No_Token_Index then
    Row_Pos159 := List_Pos30;
 else
    Row_Pos159 := No_Token_Index;
    goto Exit_Row159_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'list_pattern') at parser.lkt:373:60>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'list_pattern') at parser.lkt:362:60>
 --  pos=Token_Pos222, res=Token_Res222, nobt=None
 Token_Res222 := Row_Pos159;
 declare
@@ -29967,7 +29967,7 @@ begin
           Token_Pos222 := Row_Pos159 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'list_pattern') at parser.lkt:373:60>
+--  END <Token(<WithText RBrack>, ) (root of 'list_pattern') at parser.lkt:362:60>
 if Token_Pos222 /= No_Token_Index then
    Row_Pos159 := Token_Pos222;
 else
@@ -29977,7 +29977,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row159_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'list_pattern') at parser.lkt:372:21>
+--  END <_Row (root of 'list_pattern') at parser.lkt:361:21>
 if Row_Pos159 /= No_Token_Index then
    Transform_Res114 := Allocate_List_Pattern (Parser.Mem_Pool);
    Initialize
@@ -29997,7 +29997,7 @@ if Row_Pos159 /= No_Token_Index then
             Transform_Res114.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ListPattern>) (root of 'list_pattern') at parser.lkt:372:21>
+--  END <Transform(<ASTNodeType ListPattern>) (root of 'list_pattern') at parser.lkt:361:21>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -30095,7 +30095,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'logic') at parser.lkt:390:14>
+--  BEGIN <Or (root of 'logic') at parser.lkt:377:14>
 --  pos=Or_Pos31, res=Or_Res31, nobt=None
 Or_Pos31 := No_Token_Index;
 Or_Res31 := No_Bare_Lkt_Node;
@@ -30105,24 +30105,24 @@ Branch_Diag_Mark31 := Parser.Last_Diag;
 Branch_Last_Fail31 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark92;
     Parser.Last_Fail := Last_Fail31;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'logic') at parser.lkt:391:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'logic') at parser.lkt:378:11>
 --  pos=Row_Pos160, res=Transform_Res120, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:391:11>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:378:11>
 --  pos=Row_Pos160, res=None, nobt=None
 Row_Pos160 := Pos;
---  BEGIN <Defer (for 'logic') at parser.lkt:392:13>
+--  BEGIN <Defer (for 'logic') at parser.lkt:379:13>
 --  pos=Defer_Pos200, res=Defer_Res200, nobt=None
 Defer_Res200 :=
    Logic_Or_Parse1 (Parser, Row_Pos160);
 Defer_Pos200 := Parser.Current_Pos;
---  END <Defer (for 'logic') at parser.lkt:392:13>
+--  END <Defer (for 'logic') at parser.lkt:379:13>
 if Defer_Pos200 /= No_Token_Index then
    Row_Pos160 := Defer_Pos200;
 else
    Row_Pos160 := No_Token_Index;
    goto Exit_Row160_0;
 end if;
---  BEGIN <Or (root of 'logic') at parser.lkt:393:13>
+--  BEGIN <Or (root of 'logic') at parser.lkt:380:13>
 --  pos=Or_Pos30, res=Or_Res30, nobt=None
 Or_Pos30 := No_Token_Index;
 Or_Res30 := No_Bare_Lkt_Node;
@@ -30132,12 +30132,12 @@ Branch_Diag_Mark30 := Parser.Last_Diag;
 Branch_Last_Fail30 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark91;
     Parser.Last_Fail := Last_Fail30;
---  BEGIN <Transform(<ASTNodeType Op.OrInt>) (root of 'logic') at parser.lkt:394:19>
+--  BEGIN <Transform(<ASTNodeType Op.OrInt>) (root of 'logic') at parser.lkt:381:19>
 --  pos=Row_Pos161, res=Transform_Res115, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:394:19>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:381:19>
 --  pos=Row_Pos161, res=None, nobt=None
 Row_Pos161 := Row_Pos160;
---  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:394:28>
+--  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:381:28>
 --  pos=Token_Pos223, res=Token_Res223, nobt=None
 Token_Res223 := Row_Pos161;
 declare
@@ -30160,14 +30160,14 @@ begin
           Token_Pos223 := Row_Pos161 + 1;
    end if;
 end;
---  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:394:28>
+--  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:381:28>
 if Token_Pos223 /= No_Token_Index then
    Row_Pos161 := Token_Pos223;
 else
    Row_Pos161 := No_Token_Index;
    goto Exit_Row161_0;
 end if;
---  BEGIN <Token(<WithText IntMark>, ) (root of 'logic') at parser.lkt:394:33>
+--  BEGIN <Token(<WithText IntMark>, ) (root of 'logic') at parser.lkt:381:33>
 --  pos=Token_Pos224, res=Token_Res224, nobt=None
 Token_Res224 := Row_Pos161;
 declare
@@ -30190,7 +30190,7 @@ begin
           Token_Pos224 := Row_Pos161 + 1;
    end if;
 end;
---  END <Token(<WithText IntMark>, ) (root of 'logic') at parser.lkt:394:33>
+--  END <Token(<WithText IntMark>, ) (root of 'logic') at parser.lkt:381:33>
 if Token_Pos224 /= No_Token_Index then
    Row_Pos161 := Token_Pos224;
 else
@@ -30200,7 +30200,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row161_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:394:19>
+--  END <_Row (root of 'logic') at parser.lkt:381:19>
 if Row_Pos161 /= No_Token_Index then
    Transform_Res115 := Allocate_Op_Or_Int (Parser.Mem_Pool);
    Initialize
@@ -30212,7 +30212,7 @@ if Row_Pos161 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos161 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.OrInt>) (root of 'logic') at parser.lkt:394:19>
+--  END <Transform(<ASTNodeType Op.OrInt>) (root of 'logic') at parser.lkt:381:19>
     if Row_Pos161 /= No_Token_Index then
         Or_Pos30 := Row_Pos161;
         Or_Res30 := Transform_Res115;
@@ -30224,12 +30224,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark91;
     Parser.Last_Fail := Last_Fail30;
---  BEGIN <Transform(<ASTNodeType Op.Or>) (root of 'logic') at parser.lkt:395:19>
+--  BEGIN <Transform(<ASTNodeType Op.Or>) (root of 'logic') at parser.lkt:382:19>
 --  pos=Row_Pos162, res=Transform_Res116, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:395:19>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:382:19>
 --  pos=Row_Pos162, res=None, nobt=None
 Row_Pos162 := Row_Pos160;
---  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:395:25>
+--  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:382:25>
 --  pos=Token_Pos225, res=Token_Res225, nobt=None
 Token_Res225 := Row_Pos162;
 declare
@@ -30252,7 +30252,7 @@ begin
           Token_Pos225 := Row_Pos162 + 1;
    end if;
 end;
---  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:395:25>
+--  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:382:25>
 if Token_Pos225 /= No_Token_Index then
    Row_Pos162 := Token_Pos225;
 else
@@ -30262,7 +30262,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row162_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:395:19>
+--  END <_Row (root of 'logic') at parser.lkt:382:19>
 if Row_Pos162 /= No_Token_Index then
    Transform_Res116 := Allocate_Op_Or (Parser.Mem_Pool);
    Initialize
@@ -30274,7 +30274,7 @@ if Row_Pos162 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos162 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.Or>) (root of 'logic') at parser.lkt:395:19>
+--  END <Transform(<ASTNodeType Op.Or>) (root of 'logic') at parser.lkt:382:19>
     if Row_Pos162 /= No_Token_Index then
         Or_Pos30 := Row_Pos162;
         Or_Res30 := Transform_Res116;
@@ -30286,12 +30286,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark91;
     Parser.Last_Fail := Last_Fail30;
---  BEGIN <Transform(<ASTNodeType Op.And>) (root of 'logic') at parser.lkt:396:19>
+--  BEGIN <Transform(<ASTNodeType Op.And>) (root of 'logic') at parser.lkt:383:19>
 --  pos=Row_Pos163, res=Transform_Res117, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:396:19>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:383:19>
 --  pos=Row_Pos163, res=None, nobt=None
 Row_Pos163 := Row_Pos160;
---  BEGIN <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:396:26>
+--  BEGIN <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:383:26>
 --  pos=Token_Pos226, res=Token_Res226, nobt=None
 Token_Res226 := Row_Pos163;
 declare
@@ -30314,7 +30314,7 @@ begin
           Token_Pos226 := Row_Pos163 + 1;
    end if;
 end;
---  END <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:396:26>
+--  END <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:383:26>
 if Token_Pos226 /= No_Token_Index then
    Row_Pos163 := Token_Pos226;
 else
@@ -30324,7 +30324,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row163_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:396:19>
+--  END <_Row (root of 'logic') at parser.lkt:383:19>
 if Row_Pos163 /= No_Token_Index then
    Transform_Res117 := Allocate_Op_And (Parser.Mem_Pool);
    Initialize
@@ -30336,7 +30336,7 @@ if Row_Pos163 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos163 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.And>) (root of 'logic') at parser.lkt:396:19>
+--  END <Transform(<ASTNodeType Op.And>) (root of 'logic') at parser.lkt:383:19>
     if Row_Pos163 /= No_Token_Index then
         Or_Pos30 := Row_Pos163;
         Or_Res30 := Transform_Res117;
@@ -30348,12 +30348,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark91;
     Parser.Last_Fail := Last_Fail30;
---  BEGIN <Transform(<ASTNodeType Op.LogicAnd>) (root of 'logic') at parser.lkt:397:19>
+--  BEGIN <Transform(<ASTNodeType Op.LogicAnd>) (root of 'logic') at parser.lkt:384:19>
 --  pos=Row_Pos164, res=Transform_Res118, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:397:19>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:384:19>
 --  pos=Row_Pos164, res=None, nobt=None
 Row_Pos164 := Row_Pos160;
---  BEGIN <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:397:31>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:384:31>
 --  pos=Token_Pos227, res=Token_Res227, nobt=None
 Token_Res227 := Row_Pos164;
 declare
@@ -30376,14 +30376,14 @@ begin
           Token_Pos227 := Row_Pos164 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:397:31>
+--  END <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:384:31>
 if Token_Pos227 /= No_Token_Index then
    Row_Pos164 := Token_Pos227;
 else
    Row_Pos164 := No_Token_Index;
    goto Exit_Row164_0;
 end if;
---  BEGIN <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:397:35>
+--  BEGIN <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:384:35>
 --  pos=Token_Pos228, res=Token_Res228, nobt=None
 Token_Res228 := Row_Pos164;
 declare
@@ -30406,7 +30406,7 @@ begin
           Token_Pos228 := Row_Pos164 + 1;
    end if;
 end;
---  END <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:397:35>
+--  END <Token(<WithText AndKw>, ) (root of 'logic') at parser.lkt:384:35>
 if Token_Pos228 /= No_Token_Index then
    Row_Pos164 := Token_Pos228;
 else
@@ -30416,7 +30416,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row164_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:397:19>
+--  END <_Row (root of 'logic') at parser.lkt:384:19>
 if Row_Pos164 /= No_Token_Index then
    Transform_Res118 := Allocate_Op_Logic_And (Parser.Mem_Pool);
    Initialize
@@ -30428,7 +30428,7 @@ if Row_Pos164 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos164 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.LogicAnd>) (root of 'logic') at parser.lkt:397:19>
+--  END <Transform(<ASTNodeType Op.LogicAnd>) (root of 'logic') at parser.lkt:384:19>
     if Row_Pos164 /= No_Token_Index then
         Or_Pos30 := Row_Pos164;
         Or_Res30 := Transform_Res118;
@@ -30440,12 +30440,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark91;
     Parser.Last_Fail := Last_Fail30;
---  BEGIN <Transform(<ASTNodeType Op.LogicOr>) (root of 'logic') at parser.lkt:398:19>
+--  BEGIN <Transform(<ASTNodeType Op.LogicOr>) (root of 'logic') at parser.lkt:385:19>
 --  pos=Row_Pos165, res=Transform_Res119, nobt=None
---  BEGIN <_Row (root of 'logic') at parser.lkt:398:19>
+--  BEGIN <_Row (root of 'logic') at parser.lkt:385:19>
 --  pos=Row_Pos165, res=None, nobt=None
 Row_Pos165 := Row_Pos160;
---  BEGIN <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:398:30>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:385:30>
 --  pos=Token_Pos229, res=Token_Res229, nobt=None
 Token_Res229 := Row_Pos165;
 declare
@@ -30468,14 +30468,14 @@ begin
           Token_Pos229 := Row_Pos165 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:398:30>
+--  END <Token(<WithText Percent>, ) (root of 'logic') at parser.lkt:385:30>
 if Token_Pos229 /= No_Token_Index then
    Row_Pos165 := Token_Pos229;
 else
    Row_Pos165 := No_Token_Index;
    goto Exit_Row165_0;
 end if;
---  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:398:34>
+--  BEGIN <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:385:34>
 --  pos=Token_Pos230, res=Token_Res230, nobt=None
 Token_Res230 := Row_Pos165;
 declare
@@ -30498,7 +30498,7 @@ begin
           Token_Pos230 := Row_Pos165 + 1;
    end if;
 end;
---  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:398:34>
+--  END <Token(<WithText OrKw>, ) (root of 'logic') at parser.lkt:385:34>
 if Token_Pos230 /= No_Token_Index then
    Row_Pos165 := Token_Pos230;
 else
@@ -30508,7 +30508,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row165_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:398:19>
+--  END <_Row (root of 'logic') at parser.lkt:385:19>
 if Row_Pos165 /= No_Token_Index then
    Transform_Res119 := Allocate_Op_Logic_Or (Parser.Mem_Pool);
    Initialize
@@ -30520,7 +30520,7 @@ if Row_Pos165 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos165 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.LogicOr>) (root of 'logic') at parser.lkt:398:19>
+--  END <Transform(<ASTNodeType Op.LogicOr>) (root of 'logic') at parser.lkt:385:19>
     if Row_Pos165 /= No_Token_Index then
         Or_Pos30 := Row_Pos165;
         Or_Res30 := Transform_Res119;
@@ -30533,19 +30533,19 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark30;
 Parser.Last_Fail := Branch_Last_Fail30;
 <<Exit_Or35>>
---  END <Or (root of 'logic') at parser.lkt:393:13>
+--  END <Or (root of 'logic') at parser.lkt:380:13>
 if Or_Pos30 /= No_Token_Index then
    Row_Pos160 := Or_Pos30;
 else
    Row_Pos160 := No_Token_Index;
    goto Exit_Row160_0;
 end if;
---  BEGIN <Defer (for 'rel') at parser.lkt:400:13>
+--  BEGIN <Defer (for 'rel') at parser.lkt:387:13>
 --  pos=Defer_Pos201, res=Defer_Res201, nobt=None
 Defer_Res201 :=
    Rel_Or_Parse0 (Parser, Row_Pos160);
 Defer_Pos201 := Parser.Current_Pos;
---  END <Defer (for 'rel') at parser.lkt:400:13>
+--  END <Defer (for 'rel') at parser.lkt:387:13>
 if Defer_Pos201 /= No_Token_Index then
    Row_Pos160 := Defer_Pos201;
 else
@@ -30555,7 +30555,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row160_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic') at parser.lkt:391:11>
+--  END <_Row (root of 'logic') at parser.lkt:378:11>
 if Row_Pos160 /= No_Token_Index then
    Transform_Res120 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -30587,7 +30587,7 @@ if Row_Pos160 /= No_Token_Index then
             Transform_Res120.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'logic') at parser.lkt:391:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'logic') at parser.lkt:378:11>
     if Row_Pos160 /= No_Token_Index then
         Or_Pos31 := Row_Pos160;
         Or_Res31 := Transform_Res120;
@@ -30599,12 +30599,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark92;
     Parser.Last_Fail := Last_Fail31;
---  BEGIN <Defer (for 'rel') at parser.lkt:402:11>
+--  BEGIN <Defer (for 'rel') at parser.lkt:389:11>
 --  pos=Defer_Pos202, res=Defer_Res202, nobt=None
 Defer_Res202 :=
    Rel_Or_Parse0 (Parser, Pos);
 Defer_Pos202 := Parser.Current_Pos;
---  END <Defer (for 'rel') at parser.lkt:402:11>
+--  END <Defer (for 'rel') at parser.lkt:389:11>
     if Defer_Pos202 /= No_Token_Index then
         Or_Pos31 := Defer_Pos202;
         Or_Res31 := Defer_Res202;
@@ -30617,7 +30617,7 @@ Defer_Pos202 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark31;
 Parser.Last_Fail := Branch_Last_Fail31;
 <<Exit_Or34>>
---  END <Or (root of 'logic') at parser.lkt:390:14>
+--  END <Or (root of 'logic') at parser.lkt:377:14>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -30693,24 +30693,24 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType LogicPropagateCall>) (root of 'logic_propagate_call') at parser.lkt:440:29>
+--  BEGIN <Transform(<ASTNodeType LogicPropagateCall>) (root of 'logic_propagate_call') at parser.lkt:427:29>
 --  pos=Row_Pos166, res=Transform_Res121, nobt=None
---  BEGIN <_Row (root of 'logic_propagate_call') at parser.lkt:440:29>
+--  BEGIN <_Row (root of 'logic_propagate_call') at parser.lkt:427:29>
 --  pos=Row_Pos166, res=None, nobt=None
 Row_Pos166 := Pos;
---  BEGIN <Defer (for 'callable_ref') at parser.lkt:440:48>
+--  BEGIN <Defer (for 'callable_ref') at parser.lkt:427:48>
 --  pos=Defer_Pos203, res=Defer_Res203, nobt=None
 Defer_Res203 :=
    Callable_Ref_Or_Parse0 (Parser, Row_Pos166);
 Defer_Pos203 := Parser.Current_Pos;
---  END <Defer (for 'callable_ref') at parser.lkt:440:48>
+--  END <Defer (for 'callable_ref') at parser.lkt:427:48>
 if Defer_Pos203 /= No_Token_Index then
    Row_Pos166 := Defer_Pos203;
 else
    Row_Pos166 := No_Token_Index;
    goto Exit_Row166_0;
 end if;
---  BEGIN <Token(<WithText Percent>, ) (root of 'logic_propagate_call') at parser.lkt:440:61>
+--  BEGIN <Token(<WithText Percent>, ) (root of 'logic_propagate_call') at parser.lkt:427:61>
 --  pos=Token_Pos231, res=Token_Res231, nobt=None
 Token_Res231 := Row_Pos166;
 declare
@@ -30733,14 +30733,14 @@ begin
           Token_Pos231 := Row_Pos166 + 1;
    end if;
 end;
---  END <Token(<WithText Percent>, ) (root of 'logic_propagate_call') at parser.lkt:440:61>
+--  END <Token(<WithText Percent>, ) (root of 'logic_propagate_call') at parser.lkt:427:61>
 if Token_Pos231 /= No_Token_Index then
    Row_Pos166 := Token_Pos231;
 else
    Row_Pos166 := No_Token_Index;
    goto Exit_Row166_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'logic_propagate_call') at parser.lkt:440:65>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'logic_propagate_call') at parser.lkt:427:65>
 --  pos=Token_Pos232, res=Token_Res232, nobt=None
 Token_Res232 := Row_Pos166;
 declare
@@ -30763,26 +30763,26 @@ begin
           Token_Pos232 := Row_Pos166 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'logic_propagate_call') at parser.lkt:440:65>
+--  END <Token(<WithText LPar>, ) (root of 'logic_propagate_call') at parser.lkt:427:65>
 if Token_Pos232 /= No_Token_Index then
    Row_Pos166 := Token_Pos232;
 else
    Row_Pos166 := No_Token_Index;
    goto Exit_Row166_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:440:69>
+--  BEGIN <Defer (for 'args') at parser.lkt:427:69>
 --  pos=Defer_Pos204, res=Defer_Res204, nobt=None
 Defer_Res204 :=
    Args_List_Parse0 (Parser, Row_Pos166);
 Defer_Pos204 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:440:69>
+--  END <Defer (for 'args') at parser.lkt:427:69>
 if Defer_Pos204 /= No_Token_Index then
    Row_Pos166 := Defer_Pos204;
 else
    Row_Pos166 := No_Token_Index;
    goto Exit_Row166_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'logic_propagate_call') at parser.lkt:440:74>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'logic_propagate_call') at parser.lkt:427:74>
 --  pos=Token_Pos233, res=Token_Res233, nobt=None
 Token_Res233 := Row_Pos166;
 declare
@@ -30805,7 +30805,7 @@ begin
           Token_Pos233 := Row_Pos166 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'logic_propagate_call') at parser.lkt:440:74>
+--  END <Token(<WithText RPar>, ) (root of 'logic_propagate_call') at parser.lkt:427:74>
 if Token_Pos233 /= No_Token_Index then
    Row_Pos166 := Token_Pos233;
 else
@@ -30815,7 +30815,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row166_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'logic_propagate_call') at parser.lkt:440:29>
+--  END <_Row (root of 'logic_propagate_call') at parser.lkt:427:29>
 if Row_Pos166 /= No_Token_Index then
    Transform_Res121 := Allocate_Logic_Propagate_Call (Parser.Mem_Pool);
    Initialize
@@ -30841,7 +30841,7 @@ if Row_Pos166 /= No_Token_Index then
             Transform_Res121.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType LogicPropagateCall>) (root of 'logic_propagate_call') at parser.lkt:440:29>
+--  END <Transform(<ASTNodeType LogicPropagateCall>) (root of 'logic_propagate_call') at parser.lkt:427:29>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -31130,12 +31130,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType MatchExpr>) (root of 'match_expr') at parser.lkt:442:19>
+--  BEGIN <Transform(<ASTNodeType MatchExpr>) (root of 'match_expr') at parser.lkt:429:19>
 --  pos=Row_Pos168, res=Transform_Res126, nobt=Nobt46
---  BEGIN <_Row (root of 'match_expr') at parser.lkt:442:19>
+--  BEGIN <_Row (root of 'match_expr') at parser.lkt:429:19>
 --  pos=Row_Pos168, res=None, nobt=Nobt46
 Row_Pos168 := Pos;
---  BEGIN <Token(<WithText MatchKw>, ) (root of 'match_expr') at parser.lkt:443:9>
+--  BEGIN <Token(<WithText MatchKw>, ) (root of 'match_expr') at parser.lkt:430:9>
 --  pos=Token_Pos235, res=Token_Res235, nobt=None
 Token_Res235 := Row_Pos168;
 declare
@@ -31158,7 +31158,7 @@ begin
           Token_Pos235 := Row_Pos168 + 1;
    end if;
 end;
---  END <Token(<WithText MatchKw>, ) (root of 'match_expr') at parser.lkt:443:9>
+--  END <Token(<WithText MatchKw>, ) (root of 'match_expr') at parser.lkt:430:9>
 Row_Progress43 := 1;
 if Token_Pos235 /= No_Token_Index then
    Row_Pos168 := Token_Pos235;
@@ -31166,10 +31166,10 @@ else
    Row_Pos168 := No_Token_Index;
    goto Exit_Row168_0;
 end if;
---  BEGIN <Cut (root of 'match_expr') at parser.lkt:444:9>
+--  BEGIN <Cut (root of 'match_expr') at parser.lkt:431:9>
 --  pos=Row_Pos168, res=None, nobt=Nobt46
 Nobt46 := True;
---  END <Cut (root of 'match_expr') at parser.lkt:444:9>
+--  END <Cut (root of 'match_expr') at parser.lkt:431:9>
 Row_Progress43 := 2;
 if Row_Pos168 /= No_Token_Index then
    Row_Pos168 := Row_Pos168;
@@ -31177,12 +31177,12 @@ else
    Row_Pos168 := No_Token_Index;
    goto Exit_Row168_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:445:9>
+--  BEGIN <Defer (for 'expr') at parser.lkt:432:9>
 --  pos=Defer_Pos208, res=Defer_Res208, nobt=None
 Defer_Res208 :=
    Expr_Or_Parse0 (Parser, Row_Pos168);
 Defer_Pos208 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:445:9>
+--  END <Defer (for 'expr') at parser.lkt:432:9>
 Row_Progress43 := 3;
 if Defer_Pos208 /= No_Token_Index then
    Row_Pos168 := Defer_Pos208;
@@ -31190,7 +31190,7 @@ else
    Row_Pos168 := No_Token_Index;
    goto Exit_Row168_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'match_expr') at parser.lkt:446:9>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'match_expr') at parser.lkt:433:9>
 --  pos=Token_Pos236, res=Token_Res236, nobt=None
 Token_Res236 := Row_Pos168;
 declare
@@ -31213,7 +31213,7 @@ begin
           Token_Pos236 := Row_Pos168 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'match_expr') at parser.lkt:446:9>
+--  END <Token(<WithText LBrace>, ) (root of 'match_expr') at parser.lkt:433:9>
 Row_Progress43 := 4;
 if Token_Pos236 /= No_Token_Index then
    Row_Pos168 := Token_Pos236;
@@ -31221,14 +31221,14 @@ else
    Row_Pos168 := No_Token_Index;
    goto Exit_Row168_0;
 end if;
---  BEGIN <List (root of 'match_expr') at parser.lkt:447:9>
+--  BEGIN <List (root of 'match_expr') at parser.lkt:434:9>
 --  pos=List_Pos31, res=List_Res31, nobt=None
     List_Pos31 := No_Token_Index;
 Lst_Cpos31 := Row_Pos168;
 Tmp_List31 := Get_Parse_List (Parser);
 Diag_Mark95 := Parser.Last_Diag;
 loop
---  BEGIN <Or (root of 'match_expr') at parser.lkt:447:15>
+--  BEGIN <Or (root of 'match_expr') at parser.lkt:435:13>
 --  pos=Or_Pos32, res=Or_Res32, nobt=None
 Or_Pos32 := No_Token_Index;
 Or_Res32 := No_Bare_Lkt_Node;
@@ -31238,12 +31238,12 @@ Branch_Diag_Mark32 := Parser.Last_Diag;
 Branch_Last_Fail32 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark94;
     Parser.Last_Fail := Last_Fail32;
---  BEGIN <Transform(<ASTNodeType PatternMatchBranch>) (root of 'match_expr') at parser.lkt:448:15>
+--  BEGIN <Transform(<ASTNodeType PatternMatchBranch>) (root of 'match_expr') at parser.lkt:436:19>
 --  pos=Row_Pos169, res=Transform_Res123, nobt=Nobt47
---  BEGIN <_Row (root of 'match_expr') at parser.lkt:448:15>
+--  BEGIN <_Row (root of 'match_expr') at parser.lkt:436:19>
 --  pos=Row_Pos169, res=None, nobt=Nobt47
 Row_Pos169 := Lst_Cpos31;
---  BEGIN <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:448:34>
+--  BEGIN <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:436:38>
 --  pos=Token_Pos237, res=Token_Res237, nobt=None
 Token_Res237 := Row_Pos169;
 declare
@@ -31266,7 +31266,7 @@ begin
           Token_Pos237 := Row_Pos169 + 1;
    end if;
 end;
---  END <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:448:34>
+--  END <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:436:38>
 Row_Progress40 := 1;
 if Token_Pos237 /= No_Token_Index then
    Row_Pos169 := Token_Pos237;
@@ -31274,12 +31274,12 @@ else
    Row_Pos169 := No_Token_Index;
    goto Exit_Row169_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:448:41>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:436:45>
 --  pos=Defer_Pos209, res=Defer_Res209, nobt=None
 Defer_Res209 :=
    Pattern_Or_Parse0 (Parser, Row_Pos169);
 Defer_Pos209 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:448:41>
+--  END <Defer (for 'pattern') at parser.lkt:436:45>
 Row_Progress40 := 2;
 if Defer_Pos209 /= No_Token_Index then
    Row_Pos169 := Defer_Pos209;
@@ -31287,7 +31287,7 @@ else
    Row_Pos169 := No_Token_Index;
    goto Exit_Row169_0;
 end if;
---  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:448:49>
+--  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:436:53>
 --  pos=Token_Pos238, res=Token_Res238, nobt=None
 Token_Res238 := Row_Pos169;
 declare
@@ -31310,7 +31310,7 @@ begin
           Token_Pos238 := Row_Pos169 + 1;
    end if;
 end;
---  END <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:448:49>
+--  END <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:436:53>
 Row_Progress40 := 3;
 if Token_Pos238 /= No_Token_Index then
    Row_Pos169 := Token_Pos238;
@@ -31318,10 +31318,10 @@ else
    Row_Pos169 := No_Token_Index;
    goto Exit_Row169_0;
 end if;
---  BEGIN <Cut (root of 'match_expr') at parser.lkt:448:54>
+--  BEGIN <Cut (root of 'match_expr') at parser.lkt:436:58>
 --  pos=Row_Pos169, res=None, nobt=Nobt47
 Nobt47 := True;
---  END <Cut (root of 'match_expr') at parser.lkt:448:54>
+--  END <Cut (root of 'match_expr') at parser.lkt:436:58>
 Row_Progress40 := 4;
 if Row_Pos169 /= No_Token_Index then
    Row_Pos169 := Row_Pos169;
@@ -31329,12 +31329,12 @@ else
    Row_Pos169 := No_Token_Index;
    goto Exit_Row169_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:448:56>
+--  BEGIN <Defer (for 'expr') at parser.lkt:436:60>
 --  pos=Defer_Pos210, res=Defer_Res210, nobt=None
 Defer_Res210 :=
    Expr_Or_Parse0 (Parser, Row_Pos169);
 Defer_Pos210 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:448:56>
+--  END <Defer (for 'expr') at parser.lkt:436:60>
 Row_Progress40 := 5;
 if Defer_Pos210 /= No_Token_Index then
    Row_Pos169 := Defer_Pos210;
@@ -31345,7 +31345,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row169_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'match_expr') at parser.lkt:448:15>
+--  END <_Row (root of 'match_expr') at parser.lkt:436:19>
 if Row_Pos169 = No_Token_Index and then Nobt47 then
    Row_Pos169 := Parser.Last_Fail.Pos;
    Transform_Has_Failed40 := True;
@@ -31381,7 +31381,7 @@ if Row_Pos169 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType PatternMatchBranch>) (root of 'match_expr') at parser.lkt:448:15>
+--  END <Transform(<ASTNodeType PatternMatchBranch>) (root of 'match_expr') at parser.lkt:436:19>
     if Row_Pos169 /= No_Token_Index then
         Or_Pos32 := Row_Pos169;
         Or_Res32 := Transform_Res123;
@@ -31393,12 +31393,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark94;
     Parser.Last_Fail := Last_Fail32;
---  BEGIN <Transform(<ASTNodeType MatchBranch>) (root of 'match_expr') at parser.lkt:449:15>
+--  BEGIN <Transform(<ASTNodeType MatchBranch>) (root of 'match_expr') at parser.lkt:437:19>
 --  pos=Row_Pos170, res=Transform_Res125, nobt=Nobt49
---  BEGIN <_Row (root of 'match_expr') at parser.lkt:449:15>
+--  BEGIN <_Row (root of 'match_expr') at parser.lkt:437:19>
 --  pos=Row_Pos170, res=None, nobt=Nobt49
 Row_Pos170 := Lst_Cpos31;
---  BEGIN <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:450:17>
+--  BEGIN <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:438:21>
 --  pos=Token_Pos239, res=Token_Res239, nobt=None
 Token_Res239 := Row_Pos170;
 declare
@@ -31421,7 +31421,7 @@ begin
           Token_Pos239 := Row_Pos170 + 1;
    end if;
 end;
---  END <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:450:17>
+--  END <Token(<WithText CaseKw>, ) (root of 'match_expr') at parser.lkt:438:21>
 Row_Progress42 := 1;
 if Token_Pos239 /= No_Token_Index then
    Row_Pos170 := Token_Pos239;
@@ -31429,17 +31429,17 @@ else
    Row_Pos170 := No_Token_Index;
    goto Exit_Row170_0;
 end if;
---  BEGIN <Transform(<ASTNodeType MatchValDecl>) (root of 'match_expr') at parser.lkt:450:24>
+--  BEGIN <Transform(<ASTNodeType MatchValDecl>) (root of 'match_expr') at parser.lkt:439:21>
 --  pos=Row_Pos171, res=Transform_Res124, nobt=Nobt49
---  BEGIN <_Row (root of 'match_expr') at parser.lkt:450:24>
+--  BEGIN <_Row (root of 'match_expr') at parser.lkt:439:21>
 --  pos=Row_Pos171, res=None, nobt=Nobt49
 Row_Pos171 := Row_Pos170;
---  BEGIN <Defer (for 'def_id') at parser.lkt:450:37>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:439:34>
 --  pos=Defer_Pos211, res=Defer_Res211, nobt=None
 Defer_Res211 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos171);
 Defer_Pos211 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:450:37>
+--  END <Defer (for 'def_id') at parser.lkt:439:34>
 Row_Progress41 := 1;
 if Defer_Pos211 /= No_Token_Index then
    Row_Pos171 := Defer_Pos211;
@@ -31447,15 +31447,15 @@ else
    Row_Pos171 := No_Token_Index;
    goto Exit_Row171_0;
 end if;
---  BEGIN <Opt (root of 'match_expr') at parser.lkt:450:44>
+--  BEGIN <Opt (root of 'match_expr') at parser.lkt:439:41>
 --  pos=Row_Pos172, res=Defer_Res212, nobt=Nobt48
 Diag_Mark93 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'match_expr') at parser.lkt:450:45>
+--  BEGIN <_Extract (root of 'match_expr') at parser.lkt:439:42>
 --  pos=Row_Pos172, res=Defer_Res212, nobt=Nobt48
---  BEGIN <_Row (root of 'match_expr') at parser.lkt:450:45>
+--  BEGIN <_Row (root of 'match_expr') at parser.lkt:439:42>
 --  pos=Row_Pos172, res=None, nobt=Nobt48
 Row_Pos172 := Row_Pos171;
---  BEGIN <Token(<WithText Colon>, ) (root of 'match_expr') at parser.lkt:450:50>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'match_expr') at parser.lkt:439:47>
 --  pos=Token_Pos240, res=Token_Res240, nobt=None
 Token_Res240 := Row_Pos172;
 declare
@@ -31478,29 +31478,29 @@ begin
           Token_Pos240 := Row_Pos172 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'match_expr') at parser.lkt:450:50>
+--  END <Token(<WithText Colon>, ) (root of 'match_expr') at parser.lkt:439:47>
 if Token_Pos240 /= No_Token_Index then
    Row_Pos172 := Token_Pos240;
 else
    Row_Pos172 := No_Token_Index;
    goto Exit_Row172_0;
 end if;
---  BEGIN <Cut (root of 'match_expr') at parser.lkt:450:54>
+--  BEGIN <Cut (root of 'match_expr') at parser.lkt:439:51>
 --  pos=Row_Pos172, res=None, nobt=Nobt48
 Nobt48 := True;
---  END <Cut (root of 'match_expr') at parser.lkt:450:54>
+--  END <Cut (root of 'match_expr') at parser.lkt:439:51>
 if Row_Pos172 /= No_Token_Index then
    Row_Pos172 := Row_Pos172;
 else
    Row_Pos172 := No_Token_Index;
    goto Exit_Row172_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:450:56>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:439:53>
 --  pos=Defer_Pos212, res=Defer_Res212, nobt=None
 Defer_Res212 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos172);
 Defer_Pos212 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:450:56>
+--  END <Defer (for 'type_ref') at parser.lkt:439:53>
 if Defer_Pos212 /= No_Token_Index then
    Row_Pos172 := Defer_Pos212;
 else
@@ -31510,8 +31510,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row172_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'match_expr') at parser.lkt:450:45>
---  END <_Extract (root of 'match_expr') at parser.lkt:450:45>
+--  END <_Row (root of 'match_expr') at parser.lkt:439:42>
+--  END <_Extract (root of 'match_expr') at parser.lkt:439:42>
 if Row_Pos172 = No_Token_Index then
    if Nobt48 then
       Row_Pos172 := Parser.Last_Fail.Pos;
@@ -31526,7 +31526,7 @@ if Row_Pos172 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark93;
        end if;
 end if;
---  END <Opt (root of 'match_expr') at parser.lkt:450:44>
+--  END <Opt (root of 'match_expr') at parser.lkt:439:41>
    Nobt49 := Nobt48;
 Row_Progress41 := 2;
 if Row_Pos172 /= No_Token_Index then
@@ -31538,7 +31538,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row171_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'match_expr') at parser.lkt:450:24>
+--  END <_Row (root of 'match_expr') at parser.lkt:439:21>
 if Row_Pos171 = No_Token_Index and then Nobt49 then
    Row_Pos171 := Parser.Last_Fail.Pos;
    Transform_Has_Failed41 := True;
@@ -31574,7 +31574,7 @@ if Row_Pos171 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType MatchValDecl>) (root of 'match_expr') at parser.lkt:450:24>
+--  END <Transform(<ASTNodeType MatchValDecl>) (root of 'match_expr') at parser.lkt:439:21>
 Row_Progress42 := 2;
 if Row_Pos171 /= No_Token_Index then
    Row_Pos170 := Row_Pos171;
@@ -31582,7 +31582,7 @@ else
    Row_Pos170 := No_Token_Index;
    goto Exit_Row170_0;
 end if;
---  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:450:67>
+--  BEGIN <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:440:21>
 --  pos=Token_Pos241, res=Token_Res241, nobt=None
 Token_Res241 := Row_Pos170;
 declare
@@ -31605,7 +31605,7 @@ begin
           Token_Pos241 := Row_Pos170 + 1;
    end if;
 end;
---  END <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:450:67>
+--  END <Token(<WithText FatRightArrow>, ) (root of 'match_expr') at parser.lkt:440:21>
 Row_Progress42 := 3;
 if Token_Pos241 /= No_Token_Index then
    Row_Pos170 := Token_Pos241;
@@ -31613,10 +31613,10 @@ else
    Row_Pos170 := No_Token_Index;
    goto Exit_Row170_0;
 end if;
---  BEGIN <Cut (root of 'match_expr') at parser.lkt:450:72>
+--  BEGIN <Cut (root of 'match_expr') at parser.lkt:441:21>
 --  pos=Row_Pos170, res=None, nobt=Nobt49
 Nobt49 := True;
---  END <Cut (root of 'match_expr') at parser.lkt:450:72>
+--  END <Cut (root of 'match_expr') at parser.lkt:441:21>
 Row_Progress42 := 4;
 if Row_Pos170 /= No_Token_Index then
    Row_Pos170 := Row_Pos170;
@@ -31624,12 +31624,12 @@ else
    Row_Pos170 := No_Token_Index;
    goto Exit_Row170_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:450:74>
+--  BEGIN <Defer (for 'expr') at parser.lkt:442:21>
 --  pos=Defer_Pos213, res=Defer_Res213, nobt=None
 Defer_Res213 :=
    Expr_Or_Parse0 (Parser, Row_Pos170);
 Defer_Pos213 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:450:74>
+--  END <Defer (for 'expr') at parser.lkt:442:21>
 Row_Progress42 := 5;
 if Defer_Pos213 /= No_Token_Index then
    Row_Pos170 := Defer_Pos213;
@@ -31640,7 +31640,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row170_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'match_expr') at parser.lkt:449:15>
+--  END <_Row (root of 'match_expr') at parser.lkt:437:19>
 if Row_Pos170 = No_Token_Index and then Nobt49 then
    Row_Pos170 := Parser.Last_Fail.Pos;
    Transform_Has_Failed42 := True;
@@ -31676,7 +31676,7 @@ if Row_Pos170 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType MatchBranch>) (root of 'match_expr') at parser.lkt:449:15>
+--  END <Transform(<ASTNodeType MatchBranch>) (root of 'match_expr') at parser.lkt:437:19>
     if Row_Pos170 /= No_Token_Index then
         Or_Pos32 := Row_Pos170;
         Or_Res32 := Transform_Res125;
@@ -31689,7 +31689,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark32;
 Parser.Last_Fail := Branch_Last_Fail32;
 <<Exit_Or36>>
---  END <Or (root of 'match_expr') at parser.lkt:447:15>
+--  END <Or (root of 'match_expr') at parser.lkt:435:13>
    exit when Or_Pos32 = No_Token_Index;
    List_Pos31 := Or_Pos32;
    Lst_Cpos31 := List_Pos31;
@@ -31737,7 +31737,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List31);
---  END <List (root of 'match_expr') at parser.lkt:447:9>
+--  END <List (root of 'match_expr') at parser.lkt:434:9>
 Row_Progress43 := 5;
 if List_Pos31 /= No_Token_Index then
    Row_Pos168 := List_Pos31;
@@ -31745,7 +31745,7 @@ else
    Row_Pos168 := No_Token_Index;
    goto Exit_Row168_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'match_expr') at parser.lkt:453:9>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'match_expr') at parser.lkt:446:9>
 --  pos=Token_Pos242, res=Token_Res242, nobt=None
 Token_Res242 := Row_Pos168;
 declare
@@ -31768,7 +31768,7 @@ begin
           Token_Pos242 := Row_Pos168 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'match_expr') at parser.lkt:453:9>
+--  END <Token(<WithText RBrace>, ) (root of 'match_expr') at parser.lkt:446:9>
 Row_Progress43 := 6;
 if Token_Pos242 /= No_Token_Index then
    Row_Pos168 := Token_Pos242;
@@ -31779,7 +31779,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row168_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'match_expr') at parser.lkt:442:19>
+--  END <_Row (root of 'match_expr') at parser.lkt:429:19>
 if Row_Pos168 = No_Token_Index and then Nobt46 then
    Row_Pos168 := Parser.Last_Fail.Pos;
    Transform_Has_Failed43 := True;
@@ -31815,7 +31815,7 @@ if Row_Pos168 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType MatchExpr>) (root of 'match_expr') at parser.lkt:442:19>
+--  END <Transform(<ASTNodeType MatchExpr>) (root of 'match_expr') at parser.lkt:429:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -32187,7 +32187,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'neg_pattern') at parser.lkt:321:20>
+--  BEGIN <Or (root of 'neg_pattern') at parser.lkt:310:20>
 --  pos=Or_Pos33, res=Or_Res33, nobt=None
 Or_Pos33 := No_Token_Index;
 Or_Res33 := No_Bare_Lkt_Node;
@@ -32197,12 +32197,12 @@ Branch_Diag_Mark33 := Parser.Last_Diag;
 Branch_Last_Fail33 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark98;
     Parser.Last_Fail := Last_Fail33;
---  BEGIN <Transform(<ASTNodeType NotPattern>) (root of 'neg_pattern') at parser.lkt:322:11>
+--  BEGIN <Transform(<ASTNodeType NotPattern>) (root of 'neg_pattern') at parser.lkt:310:23>
 --  pos=Row_Pos176, res=Transform_Res130, nobt=None
---  BEGIN <_Row (root of 'neg_pattern') at parser.lkt:322:11>
+--  BEGIN <_Row (root of 'neg_pattern') at parser.lkt:310:23>
 --  pos=Row_Pos176, res=None, nobt=None
 Row_Pos176 := Pos;
---  BEGIN <Token(<WithText NotKw>, ) (root of 'neg_pattern') at parser.lkt:322:22>
+--  BEGIN <Token(<WithText NotKw>, ) (root of 'neg_pattern') at parser.lkt:310:34>
 --  pos=Token_Pos245, res=Token_Res245, nobt=None
 Token_Res245 := Row_Pos176;
 declare
@@ -32225,19 +32225,19 @@ begin
           Token_Pos245 := Row_Pos176 + 1;
    end if;
 end;
---  END <Token(<WithText NotKw>, ) (root of 'neg_pattern') at parser.lkt:322:22>
+--  END <Token(<WithText NotKw>, ) (root of 'neg_pattern') at parser.lkt:310:34>
 if Token_Pos245 /= No_Token_Index then
    Row_Pos176 := Token_Pos245;
 else
    Row_Pos176 := No_Token_Index;
    goto Exit_Row176_0;
 end if;
---  BEGIN <Defer (for 'neg_pattern') at parser.lkt:322:28>
+--  BEGIN <Defer (for 'neg_pattern') at parser.lkt:310:40>
 --  pos=Defer_Pos214, res=Defer_Res214, nobt=None
 Defer_Res214 :=
    Neg_Pattern_Or_Parse0 (Parser, Row_Pos176);
 Defer_Pos214 := Parser.Current_Pos;
---  END <Defer (for 'neg_pattern') at parser.lkt:322:28>
+--  END <Defer (for 'neg_pattern') at parser.lkt:310:40>
 if Defer_Pos214 /= No_Token_Index then
    Row_Pos176 := Defer_Pos214;
 else
@@ -32247,7 +32247,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row176_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'neg_pattern') at parser.lkt:322:11>
+--  END <_Row (root of 'neg_pattern') at parser.lkt:310:23>
 if Row_Pos176 /= No_Token_Index then
    Transform_Res130 := Allocate_Not_Pattern (Parser.Mem_Pool);
    Initialize
@@ -32267,7 +32267,7 @@ if Row_Pos176 /= No_Token_Index then
             Transform_Res130.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType NotPattern>) (root of 'neg_pattern') at parser.lkt:322:11>
+--  END <Transform(<ASTNodeType NotPattern>) (root of 'neg_pattern') at parser.lkt:310:23>
     if Row_Pos176 /= No_Token_Index then
         Or_Pos33 := Row_Pos176;
         Or_Res33 := Transform_Res130;
@@ -32279,12 +32279,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark98;
     Parser.Last_Fail := Last_Fail33;
---  BEGIN <Defer (for 'complex_pattern') at parser.lkt:323:11>
+--  BEGIN <Defer (for 'complex_pattern') at parser.lkt:310:55>
 --  pos=Defer_Pos215, res=Defer_Res215, nobt=None
 Defer_Res215 :=
    Complex_Pattern_Or_Parse0 (Parser, Pos);
 Defer_Pos215 := Parser.Current_Pos;
---  END <Defer (for 'complex_pattern') at parser.lkt:323:11>
+--  END <Defer (for 'complex_pattern') at parser.lkt:310:55>
     if Defer_Pos215 /= No_Token_Index then
         Or_Pos33 := Defer_Pos215;
         Or_Res33 := Defer_Res215;
@@ -32297,7 +32297,7 @@ Defer_Pos215 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark33;
 Parser.Last_Fail := Branch_Last_Fail33;
 <<Exit_Or37>>
---  END <Or (root of 'neg_pattern') at parser.lkt:321:20>
+--  END <Or (root of 'neg_pattern') at parser.lkt:310:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -32343,10 +32343,10 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Opt (root of 'null_cond_qual') at parser.lkt:484:23>
+--  BEGIN <Opt (root of 'null_cond_qual') at parser.lkt:478:23>
 --  pos=Token_Pos246, res=Opt_Res1, nobt=None
 Diag_Mark99 := Parser.Last_Diag;
---  BEGIN <Token(<WithText IntMark>, ) (root of 'null_cond_qual') at parser.lkt:484:41>
+--  BEGIN <Token(<WithText IntMark>, ) (root of 'null_cond_qual') at parser.lkt:478:41>
 --  pos=Token_Pos246, res=Token_Res246, nobt=None
 Token_Res246 := Pos;
 declare
@@ -32369,7 +32369,7 @@ begin
           Token_Pos246 := Pos + 1;
    end if;
 end;
---  END <Token(<WithText IntMark>, ) (root of 'null_cond_qual') at parser.lkt:484:41>
+--  END <Token(<WithText IntMark>, ) (root of 'null_cond_qual') at parser.lkt:478:41>
 if Token_Pos246 = No_Token_Index then
          Opt_Res1 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
          Initialize
@@ -32389,7 +32389,7 @@ else
          Token_Start_Index => Pos,
          Token_End_Index   => Token_Pos246 - 1);
 end if;
---  END <Opt (root of 'null_cond_qual') at parser.lkt:484:23>
+--  END <Opt (root of 'null_cond_qual') at parser.lkt:478:23>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -32447,12 +32447,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType NullLit>) (root of 'null_lit') at parser.lkt:529:17>
+--  BEGIN <Transform(<ASTNodeType NullLit>) (root of 'null_lit') at parser.lkt:524:17>
 --  pos=Row_Pos177, res=Transform_Res131, nobt=Nobt50
---  BEGIN <_Row (root of 'null_lit') at parser.lkt:529:17>
+--  BEGIN <_Row (root of 'null_lit') at parser.lkt:524:17>
 --  pos=Row_Pos177, res=None, nobt=Nobt50
 Row_Pos177 := Pos;
---  BEGIN <Token(<WithText NullKw>, ) (root of 'null_lit') at parser.lkt:529:25>
+--  BEGIN <Token(<WithText NullKw>, ) (root of 'null_lit') at parser.lkt:524:25>
 --  pos=Token_Pos247, res=Token_Res247, nobt=None
 Token_Res247 := Row_Pos177;
 declare
@@ -32475,7 +32475,7 @@ begin
           Token_Pos247 := Row_Pos177 + 1;
    end if;
 end;
---  END <Token(<WithText NullKw>, ) (root of 'null_lit') at parser.lkt:529:25>
+--  END <Token(<WithText NullKw>, ) (root of 'null_lit') at parser.lkt:524:25>
 Row_Progress44 := 1;
 if Token_Pos247 /= No_Token_Index then
    Row_Pos177 := Token_Pos247;
@@ -32483,10 +32483,10 @@ else
    Row_Pos177 := No_Token_Index;
    goto Exit_Row177_0;
 end if;
---  BEGIN <Cut (root of 'null_lit') at parser.lkt:529:32>
+--  BEGIN <Cut (root of 'null_lit') at parser.lkt:524:32>
 --  pos=Row_Pos177, res=None, nobt=Nobt50
 Nobt50 := True;
---  END <Cut (root of 'null_lit') at parser.lkt:529:32>
+--  END <Cut (root of 'null_lit') at parser.lkt:524:32>
 Row_Progress44 := 2;
 if Row_Pos177 /= No_Token_Index then
    Row_Pos177 := Row_Pos177;
@@ -32494,15 +32494,15 @@ else
    Row_Pos177 := No_Token_Index;
    goto Exit_Row177_0;
 end if;
---  BEGIN <Opt (root of 'null_lit') at parser.lkt:529:34>
+--  BEGIN <Opt (root of 'null_lit') at parser.lkt:524:34>
 --  pos=Row_Pos178, res=Defer_Res216, nobt=Nobt51
 Diag_Mark100 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'null_lit') at parser.lkt:529:35>
+--  BEGIN <_Extract (root of 'null_lit') at parser.lkt:524:35>
 --  pos=Row_Pos178, res=Defer_Res216, nobt=Nobt51
---  BEGIN <_Row (root of 'null_lit') at parser.lkt:529:35>
+--  BEGIN <_Row (root of 'null_lit') at parser.lkt:524:35>
 --  pos=Row_Pos178, res=None, nobt=Nobt51
 Row_Pos178 := Row_Pos177;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'null_lit') at parser.lkt:529:40>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'null_lit') at parser.lkt:524:40>
 --  pos=Token_Pos248, res=Token_Res248, nobt=None
 Token_Res248 := Row_Pos178;
 declare
@@ -32525,36 +32525,36 @@ begin
           Token_Pos248 := Row_Pos178 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'null_lit') at parser.lkt:529:40>
+--  END <Token(<WithText LBrack>, ) (root of 'null_lit') at parser.lkt:524:40>
 if Token_Pos248 /= No_Token_Index then
    Row_Pos178 := Token_Pos248;
 else
    Row_Pos178 := No_Token_Index;
    goto Exit_Row178_0;
 end if;
---  BEGIN <Cut (root of 'null_lit') at parser.lkt:529:44>
+--  BEGIN <Cut (root of 'null_lit') at parser.lkt:524:44>
 --  pos=Row_Pos178, res=None, nobt=Nobt51
 Nobt51 := True;
---  END <Cut (root of 'null_lit') at parser.lkt:529:44>
+--  END <Cut (root of 'null_lit') at parser.lkt:524:44>
 if Row_Pos178 /= No_Token_Index then
    Row_Pos178 := Row_Pos178;
 else
    Row_Pos178 := No_Token_Index;
    goto Exit_Row178_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:529:46>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:524:46>
 --  pos=Defer_Pos216, res=Defer_Res216, nobt=None
 Defer_Res216 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos178);
 Defer_Pos216 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:529:46>
+--  END <Defer (for 'type_ref') at parser.lkt:524:46>
 if Defer_Pos216 /= No_Token_Index then
    Row_Pos178 := Defer_Pos216;
 else
    Row_Pos178 := No_Token_Index;
    goto Exit_Row178_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'null_lit') at parser.lkt:529:55>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'null_lit') at parser.lkt:524:55>
 --  pos=Token_Pos249, res=Token_Res249, nobt=None
 Token_Res249 := Row_Pos178;
 declare
@@ -32577,7 +32577,7 @@ begin
           Token_Pos249 := Row_Pos178 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'null_lit') at parser.lkt:529:55>
+--  END <Token(<WithText RBrack>, ) (root of 'null_lit') at parser.lkt:524:55>
 if Token_Pos249 /= No_Token_Index then
    Row_Pos178 := Token_Pos249;
 else
@@ -32587,8 +32587,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row178_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'null_lit') at parser.lkt:529:35>
---  END <_Extract (root of 'null_lit') at parser.lkt:529:35>
+--  END <_Row (root of 'null_lit') at parser.lkt:524:35>
+--  END <_Extract (root of 'null_lit') at parser.lkt:524:35>
 if Row_Pos178 = No_Token_Index then
    if Nobt51 then
       Row_Pos178 := Parser.Last_Fail.Pos;
@@ -32603,7 +32603,7 @@ if Row_Pos178 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark100;
        end if;
 end if;
---  END <Opt (root of 'null_lit') at parser.lkt:529:34>
+--  END <Opt (root of 'null_lit') at parser.lkt:524:34>
    Nobt50 := Nobt51;
 Row_Progress44 := 3;
 if Row_Pos178 /= No_Token_Index then
@@ -32615,7 +32615,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row177_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'null_lit') at parser.lkt:529:17>
+--  END <_Row (root of 'null_lit') at parser.lkt:524:17>
 if Row_Pos177 = No_Token_Index and then Nobt50 then
    Row_Pos177 := Parser.Last_Fail.Pos;
    Transform_Has_Failed44 := True;
@@ -32645,7 +32645,7 @@ if Row_Pos177 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType NullLit>) (root of 'null_lit') at parser.lkt:529:17>
+--  END <Transform(<ASTNodeType NullLit>) (root of 'null_lit') at parser.lkt:524:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -32691,12 +32691,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType NumLit>) (root of 'num_lit') at parser.lkt:455:16>
+--  BEGIN <Transform(<ASTNodeType NumLit>) (root of 'num_lit') at parser.lkt:448:16>
 --  pos=Row_Pos179, res=Transform_Res132, nobt=None
---  BEGIN <_Row (root of 'num_lit') at parser.lkt:455:16>
+--  BEGIN <_Row (root of 'num_lit') at parser.lkt:448:16>
 --  pos=Row_Pos179, res=None, nobt=None
 Row_Pos179 := Pos;
---  BEGIN <Token(<WithText Number>, ) (root of 'num_lit') at parser.lkt:455:23>
+--  BEGIN <Token(<WithText Number>, ) (root of 'num_lit') at parser.lkt:448:23>
 --  pos=Token_Pos250, res=Token_Res250, nobt=None
 Token_Res250 := Row_Pos179;
 declare
@@ -32719,7 +32719,7 @@ begin
           Token_Pos250 := Row_Pos179 + 1;
    end if;
 end;
---  END <Token(<WithText Number>, ) (root of 'num_lit') at parser.lkt:455:23>
+--  END <Token(<WithText Number>, ) (root of 'num_lit') at parser.lkt:448:23>
 if Token_Pos250 /= No_Token_Index then
    Row_Pos179 := Token_Pos250;
 else
@@ -32729,7 +32729,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row179_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'num_lit') at parser.lkt:455:16>
+--  END <_Row (root of 'num_lit') at parser.lkt:448:16>
 if Row_Pos179 /= No_Token_Index then
    Transform_Res132 := Allocate_Num_Lit (Parser.Mem_Pool);
    Initialize
@@ -32743,7 +32743,7 @@ if Row_Pos179 /= No_Token_Index then
       Initialize_Fields_For_Num_Lit
         (Self => Transform_Res132);
 end if;
---  END <Transform(<ASTNodeType NumLit>) (root of 'num_lit') at parser.lkt:455:16>
+--  END <Transform(<ASTNodeType NumLit>) (root of 'num_lit') at parser.lkt:448:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -32803,17 +32803,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType ParseNodeExpr>) (root of 'parse_node_expr') at parser.lkt:125:24>
+--  BEGIN <Transform(<ASTNodeType ParseNodeExpr>) (root of 'parse_node_expr') at parser.lkt:123:24>
 --  pos=Row_Pos180, res=Transform_Res133, nobt=Nobt52
---  BEGIN <_Row (root of 'parse_node_expr') at parser.lkt:125:24>
+--  BEGIN <_Row (root of 'parse_node_expr') at parser.lkt:123:24>
 --  pos=Row_Pos180, res=None, nobt=Nobt52
 Row_Pos180 := Pos;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:126:9>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:124:9>
 --  pos=Defer_Pos217, res=Defer_Res217, nobt=None
 Defer_Res217 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos180);
 Defer_Pos217 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:126:9>
+--  END <Defer (for 'type_ref') at parser.lkt:124:9>
 Row_Progress45 := 1;
 if Defer_Pos217 /= No_Token_Index then
    Row_Pos180 := Defer_Pos217;
@@ -32821,7 +32821,7 @@ else
    Row_Pos180 := No_Token_Index;
    goto Exit_Row180_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'parse_node_expr') at parser.lkt:127:9>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'parse_node_expr') at parser.lkt:124:18>
 --  pos=Token_Pos251, res=Token_Res251, nobt=None
 Token_Res251 := Row_Pos180;
 declare
@@ -32844,7 +32844,7 @@ begin
           Token_Pos251 := Row_Pos180 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'parse_node_expr') at parser.lkt:127:9>
+--  END <Token(<WithText LPar>, ) (root of 'parse_node_expr') at parser.lkt:124:18>
 Row_Progress45 := 2;
 if Token_Pos251 /= No_Token_Index then
    Row_Pos180 := Token_Pos251;
@@ -32852,10 +32852,10 @@ else
    Row_Pos180 := No_Token_Index;
    goto Exit_Row180_0;
 end if;
---  BEGIN <Cut (root of 'parse_node_expr') at parser.lkt:128:9>
+--  BEGIN <Cut (root of 'parse_node_expr') at parser.lkt:124:22>
 --  pos=Row_Pos180, res=None, nobt=Nobt52
 Nobt52 := True;
---  END <Cut (root of 'parse_node_expr') at parser.lkt:128:9>
+--  END <Cut (root of 'parse_node_expr') at parser.lkt:124:22>
 Row_Progress45 := 3;
 if Row_Pos180 /= No_Token_Index then
    Row_Pos180 := Row_Pos180;
@@ -32863,22 +32863,22 @@ else
    Row_Pos180 := No_Token_Index;
    goto Exit_Row180_0;
 end if;
---  BEGIN <DontSkip (root of 'parse_node_expr') at parser.lkt:129:9>
+--  BEGIN <DontSkip (root of 'parse_node_expr') at parser.lkt:124:24>
 --  pos=List_Pos33, res=List_Res33, nobt=None
         PP.Dont_Skip.Append (Dontskip_Parse_Node_Expr0_Extract_Parse0'Access);
---  BEGIN <List (root of 'parse_node_expr') at parser.lkt:129:9>
+--  BEGIN <List (root of 'parse_node_expr') at parser.lkt:124:24>
 --  pos=List_Pos33, res=List_Res33, nobt=None
     List_Pos33 := Row_Pos180;
 Lst_Cpos33 := Row_Pos180;
 Tmp_List33 := Get_Parse_List (Parser);
 Diag_Mark101 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'grammar_expr') at parser.lkt:129:15>
+--  BEGIN <Defer (for 'grammar_expr') at parser.lkt:124:30>
 --  pos=Defer_Pos218, res=Defer_Res218, nobt=None
 Defer_Res218 :=
    Grammar_Expr_Or_Parse0 (Parser, Lst_Cpos33);
 Defer_Pos218 := Parser.Current_Pos;
---  END <Defer (for 'grammar_expr') at parser.lkt:129:15>
+--  END <Defer (for 'grammar_expr') at parser.lkt:124:30>
    exit when Defer_Pos218 = No_Token_Index;
    List_Pos33 := Defer_Pos218;
    Lst_Cpos33 := List_Pos33;
@@ -32923,9 +32923,9 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List33);
---  END <List (root of 'parse_node_expr') at parser.lkt:129:9>
+--  END <List (root of 'parse_node_expr') at parser.lkt:124:24>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'parse_node_expr') at parser.lkt:129:9>
+--  END <DontSkip (root of 'parse_node_expr') at parser.lkt:124:24>
 Row_Progress45 := 4;
 if List_Pos33 /= No_Token_Index then
    Row_Pos180 := List_Pos33;
@@ -32933,7 +32933,7 @@ else
    Row_Pos180 := No_Token_Index;
    goto Exit_Row180_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'parse_node_expr') at parser.lkt:130:9>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'parse_node_expr') at parser.lkt:124:59>
 --  pos=Token_Pos252, res=Token_Res252, nobt=None
 Token_Res252 := Row_Pos180;
 declare
@@ -32956,7 +32956,7 @@ begin
           Token_Pos252 := Row_Pos180 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'parse_node_expr') at parser.lkt:130:9>
+--  END <Token(<WithText RPar>, ) (root of 'parse_node_expr') at parser.lkt:124:59>
 Row_Progress45 := 5;
 if Token_Pos252 /= No_Token_Index then
    Row_Pos180 := Token_Pos252;
@@ -32967,7 +32967,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row180_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'parse_node_expr') at parser.lkt:125:24>
+--  END <_Row (root of 'parse_node_expr') at parser.lkt:123:24>
 if Row_Pos180 = No_Token_Index and then Nobt52 then
    Row_Pos180 := Parser.Last_Fail.Pos;
    Transform_Has_Failed45 := True;
@@ -33003,7 +33003,7 @@ if Row_Pos180 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ParseNodeExpr>) (root of 'parse_node_expr') at parser.lkt:125:24>
+--  END <Transform(<ASTNodeType ParseNodeExpr>) (root of 'parse_node_expr') at parser.lkt:123:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -33065,7 +33065,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'pattern') at parser.lkt:317:16>
+--  BEGIN <Or (root of 'pattern') at parser.lkt:306:16>
 --  pos=Or_Pos34, res=Or_Res34, nobt=None
 Or_Pos34 := No_Token_Index;
 Or_Res34 := No_Bare_Lkt_Node;
@@ -33075,22 +33075,22 @@ Branch_Diag_Mark34 := Parser.Last_Diag;
 Branch_Last_Fail34 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark102;
     Parser.Last_Fail := Last_Fail34;
---  BEGIN <Transform(<ASTNodeType OrPattern>) (root of 'pattern') at parser.lkt:318:11>
+--  BEGIN <Transform(<ASTNodeType OrPattern>) (root of 'pattern') at parser.lkt:307:11>
 --  pos=Row_Pos181, res=Transform_Res136, nobt=None
---  BEGIN <_Row (root of 'pattern') at parser.lkt:318:11>
+--  BEGIN <_Row (root of 'pattern') at parser.lkt:307:11>
 --  pos=Row_Pos181, res=None, nobt=None
 Row_Pos181 := Pos;
---  BEGIN <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:318:21>
+--  BEGIN <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:307:21>
 --  pos=Row_Pos182, res=Transform_Res134, nobt=None
---  BEGIN <_Row (root of 'pattern') at parser.lkt:318:21>
+--  BEGIN <_Row (root of 'pattern') at parser.lkt:307:21>
 --  pos=Row_Pos182, res=None, nobt=None
 Row_Pos182 := Row_Pos181;
---  BEGIN <Defer (for 'neg_pattern') at parser.lkt:318:35>
+--  BEGIN <Defer (for 'neg_pattern') at parser.lkt:307:35>
 --  pos=Defer_Pos219, res=Defer_Res219, nobt=None
 Defer_Res219 :=
    Neg_Pattern_Or_Parse0 (Parser, Row_Pos182);
 Defer_Pos219 := Parser.Current_Pos;
---  END <Defer (for 'neg_pattern') at parser.lkt:318:35>
+--  END <Defer (for 'neg_pattern') at parser.lkt:307:35>
 if Defer_Pos219 /= No_Token_Index then
    Row_Pos182 := Defer_Pos219;
 else
@@ -33100,7 +33100,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row182_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern') at parser.lkt:318:21>
+--  END <_Row (root of 'pattern') at parser.lkt:307:21>
 if Row_Pos182 /= No_Token_Index then
    Transform_Res134 := Allocate_Scoped_Pattern (Parser.Mem_Pool);
    Initialize
@@ -33120,14 +33120,14 @@ if Row_Pos182 /= No_Token_Index then
             Transform_Res134.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:318:21>
+--  END <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:307:21>
 if Row_Pos182 /= No_Token_Index then
    Row_Pos181 := Row_Pos182;
 else
    Row_Pos181 := No_Token_Index;
    goto Exit_Row181_0;
 end if;
---  BEGIN <Token(<WithText Pipe>, ) (root of 'pattern') at parser.lkt:318:48>
+--  BEGIN <Token(<WithText Pipe>, ) (root of 'pattern') at parser.lkt:307:48>
 --  pos=Token_Pos253, res=Token_Res253, nobt=None
 Token_Res253 := Row_Pos181;
 declare
@@ -33150,24 +33150,24 @@ begin
           Token_Pos253 := Row_Pos181 + 1;
    end if;
 end;
---  END <Token(<WithText Pipe>, ) (root of 'pattern') at parser.lkt:318:48>
+--  END <Token(<WithText Pipe>, ) (root of 'pattern') at parser.lkt:307:48>
 if Token_Pos253 /= No_Token_Index then
    Row_Pos181 := Token_Pos253;
 else
    Row_Pos181 := No_Token_Index;
    goto Exit_Row181_0;
 end if;
---  BEGIN <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:318:52>
+--  BEGIN <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:307:52>
 --  pos=Row_Pos183, res=Transform_Res135, nobt=None
---  BEGIN <_Row (root of 'pattern') at parser.lkt:318:52>
+--  BEGIN <_Row (root of 'pattern') at parser.lkt:307:52>
 --  pos=Row_Pos183, res=None, nobt=None
 Row_Pos183 := Row_Pos181;
---  BEGIN <Defer (for 'pattern') at parser.lkt:318:66>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:307:66>
 --  pos=Defer_Pos220, res=Defer_Res220, nobt=None
 Defer_Res220 :=
    Pattern_Or_Parse0 (Parser, Row_Pos183);
 Defer_Pos220 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:318:66>
+--  END <Defer (for 'pattern') at parser.lkt:307:66>
 if Defer_Pos220 /= No_Token_Index then
    Row_Pos183 := Defer_Pos220;
 else
@@ -33177,7 +33177,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row183_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern') at parser.lkt:318:52>
+--  END <_Row (root of 'pattern') at parser.lkt:307:52>
 if Row_Pos183 /= No_Token_Index then
    Transform_Res135 := Allocate_Scoped_Pattern (Parser.Mem_Pool);
    Initialize
@@ -33197,7 +33197,7 @@ if Row_Pos183 /= No_Token_Index then
             Transform_Res135.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:318:52>
+--  END <Transform(<ASTNodeType ScopedPattern>) (root of 'pattern') at parser.lkt:307:52>
 if Row_Pos183 /= No_Token_Index then
    Row_Pos181 := Row_Pos183;
 else
@@ -33207,7 +33207,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row181_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern') at parser.lkt:318:11>
+--  END <_Row (root of 'pattern') at parser.lkt:307:11>
 if Row_Pos181 /= No_Token_Index then
    Transform_Res136 := Allocate_Or_Pattern (Parser.Mem_Pool);
    Initialize
@@ -33233,7 +33233,7 @@ if Row_Pos181 /= No_Token_Index then
             Transform_Res136.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType OrPattern>) (root of 'pattern') at parser.lkt:318:11>
+--  END <Transform(<ASTNodeType OrPattern>) (root of 'pattern') at parser.lkt:307:11>
     if Row_Pos181 /= No_Token_Index then
         Or_Pos34 := Row_Pos181;
         Or_Res34 := Transform_Res136;
@@ -33245,12 +33245,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark102;
     Parser.Last_Fail := Last_Fail34;
---  BEGIN <Defer (for 'neg_pattern') at parser.lkt:319:11>
+--  BEGIN <Defer (for 'neg_pattern') at parser.lkt:308:11>
 --  pos=Defer_Pos221, res=Defer_Res221, nobt=None
 Defer_Res221 :=
    Neg_Pattern_Or_Parse0 (Parser, Pos);
 Defer_Pos221 := Parser.Current_Pos;
---  END <Defer (for 'neg_pattern') at parser.lkt:319:11>
+--  END <Defer (for 'neg_pattern') at parser.lkt:308:11>
     if Defer_Pos221 /= No_Token_Index then
         Or_Pos34 := Defer_Pos221;
         Or_Res34 := Defer_Res221;
@@ -33263,7 +33263,7 @@ Defer_Pos221 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark34;
 Parser.Last_Fail := Branch_Last_Fail34;
 <<Exit_Or38>>
---  END <Or (root of 'pattern') at parser.lkt:317:16>
+--  END <Or (root of 'pattern') at parser.lkt:306:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -33347,7 +33347,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'pattern_arg') at parser.lkt:375:20>
+--  BEGIN <Or (root of 'pattern_arg') at parser.lkt:364:20>
 --  pos=Or_Pos35, res=Or_Res35, nobt=None
 Or_Pos35 := No_Token_Index;
 Or_Res35 := No_Bare_Lkt_Node;
@@ -33357,17 +33357,17 @@ Branch_Diag_Mark35 := Parser.Last_Diag;
 Branch_Last_Fail35 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark103;
     Parser.Last_Fail := Last_Fail35;
---  BEGIN <Transform(<ASTNodeType FieldPatternDetail>) (root of 'pattern_arg') at parser.lkt:376:11>
+--  BEGIN <Transform(<ASTNodeType FieldPatternDetail>) (root of 'pattern_arg') at parser.lkt:365:11>
 --  pos=Row_Pos184, res=Transform_Res137, nobt=Nobt53
---  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:376:11>
+--  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:365:11>
 --  pos=Row_Pos184, res=None, nobt=Nobt53
 Row_Pos184 := Pos;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:376:30>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:365:30>
 --  pos=Defer_Pos222, res=Defer_Res222, nobt=None
 Defer_Res222 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos184);
 Defer_Pos222 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:376:30>
+--  END <Defer (for 'ref_id') at parser.lkt:365:30>
 Row_Progress46 := 1;
 if Defer_Pos222 /= No_Token_Index then
    Row_Pos184 := Defer_Pos222;
@@ -33375,7 +33375,7 @@ else
    Row_Pos184 := No_Token_Index;
    goto Exit_Row184_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:376:37>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:365:37>
 --  pos=Token_Pos254, res=Token_Res254, nobt=None
 Token_Res254 := Row_Pos184;
 declare
@@ -33398,7 +33398,7 @@ begin
           Token_Pos254 := Row_Pos184 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:376:37>
+--  END <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:365:37>
 Row_Progress46 := 2;
 if Token_Pos254 /= No_Token_Index then
    Row_Pos184 := Token_Pos254;
@@ -33406,10 +33406,10 @@ else
    Row_Pos184 := No_Token_Index;
    goto Exit_Row184_0;
 end if;
---  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:376:41>
+--  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:365:41>
 --  pos=Row_Pos184, res=None, nobt=Nobt53
 Nobt53 := True;
---  END <Cut (root of 'pattern_arg') at parser.lkt:376:41>
+--  END <Cut (root of 'pattern_arg') at parser.lkt:365:41>
 Row_Progress46 := 3;
 if Row_Pos184 /= No_Token_Index then
    Row_Pos184 := Row_Pos184;
@@ -33417,12 +33417,12 @@ else
    Row_Pos184 := No_Token_Index;
    goto Exit_Row184_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:376:43>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:365:43>
 --  pos=Defer_Pos223, res=Defer_Res223, nobt=None
 Defer_Res223 :=
    Pattern_Or_Parse0 (Parser, Row_Pos184);
 Defer_Pos223 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:376:43>
+--  END <Defer (for 'pattern') at parser.lkt:365:43>
 Row_Progress46 := 4;
 if Defer_Pos223 /= No_Token_Index then
    Row_Pos184 := Defer_Pos223;
@@ -33433,7 +33433,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row184_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern_arg') at parser.lkt:376:11>
+--  END <_Row (root of 'pattern_arg') at parser.lkt:365:11>
 if Row_Pos184 = No_Token_Index and then Nobt53 then
    Row_Pos184 := Parser.Last_Fail.Pos;
    Transform_Has_Failed46 := True;
@@ -33469,7 +33469,7 @@ if Row_Pos184 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType FieldPatternDetail>) (root of 'pattern_arg') at parser.lkt:376:11>
+--  END <Transform(<ASTNodeType FieldPatternDetail>) (root of 'pattern_arg') at parser.lkt:365:11>
     if Row_Pos184 /= No_Token_Index then
         Or_Pos35 := Row_Pos184;
         Or_Res35 := Transform_Res137;
@@ -33481,22 +33481,22 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark103;
     Parser.Last_Fail := Last_Fail35;
---  BEGIN <Transform(<ASTNodeType PropertyPatternDetail>) (root of 'pattern_arg') at parser.lkt:377:11>
+--  BEGIN <Transform(<ASTNodeType PropertyPatternDetail>) (root of 'pattern_arg') at parser.lkt:366:11>
 --  pos=Row_Pos185, res=Transform_Res139, nobt=Nobt54
---  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:377:11>
+--  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:366:11>
 --  pos=Row_Pos185, res=None, nobt=Nobt54
 Row_Pos185 := Pos;
---  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'pattern_arg') at parser.lkt:378:13>
+--  BEGIN <Transform(<ASTNodeType CallExpr>) (root of 'pattern_arg') at parser.lkt:366:33>
 --  pos=Row_Pos186, res=Transform_Res138, nobt=Nobt54
---  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:378:13>
+--  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:366:33>
 --  pos=Row_Pos186, res=None, nobt=Nobt54
 Row_Pos186 := Row_Pos185;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:378:22>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:366:42>
 --  pos=Defer_Pos224, res=Defer_Res224, nobt=None
 Defer_Res224 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos186);
 Defer_Pos224 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:378:22>
+--  END <Defer (for 'ref_id') at parser.lkt:366:42>
 Row_Progress47 := 1;
 if Defer_Pos224 /= No_Token_Index then
    Row_Pos186 := Defer_Pos224;
@@ -33504,7 +33504,7 @@ else
    Row_Pos186 := No_Token_Index;
    goto Exit_Row186_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'pattern_arg') at parser.lkt:378:29>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'pattern_arg') at parser.lkt:366:49>
 --  pos=Token_Pos255, res=Token_Res255, nobt=None
 Token_Res255 := Row_Pos186;
 declare
@@ -33527,7 +33527,7 @@ begin
           Token_Pos255 := Row_Pos186 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'pattern_arg') at parser.lkt:378:29>
+--  END <Token(<WithText LPar>, ) (root of 'pattern_arg') at parser.lkt:366:49>
 Row_Progress47 := 2;
 if Token_Pos255 /= No_Token_Index then
    Row_Pos186 := Token_Pos255;
@@ -33535,10 +33535,10 @@ else
    Row_Pos186 := No_Token_Index;
    goto Exit_Row186_0;
 end if;
---  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:378:33>
+--  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:366:53>
 --  pos=Row_Pos186, res=None, nobt=Nobt54
 Nobt54 := True;
---  END <Cut (root of 'pattern_arg') at parser.lkt:378:33>
+--  END <Cut (root of 'pattern_arg') at parser.lkt:366:53>
 Row_Progress47 := 3;
 if Row_Pos186 /= No_Token_Index then
    Row_Pos186 := Row_Pos186;
@@ -33546,12 +33546,12 @@ else
    Row_Pos186 := No_Token_Index;
    goto Exit_Row186_0;
 end if;
---  BEGIN <Defer (for 'args') at parser.lkt:378:35>
+--  BEGIN <Defer (for 'args') at parser.lkt:366:55>
 --  pos=Defer_Pos225, res=Defer_Res225, nobt=None
 Defer_Res225 :=
    Args_List_Parse0 (Parser, Row_Pos186);
 Defer_Pos225 := Parser.Current_Pos;
---  END <Defer (for 'args') at parser.lkt:378:35>
+--  END <Defer (for 'args') at parser.lkt:366:55>
 Row_Progress47 := 4;
 if Defer_Pos225 /= No_Token_Index then
    Row_Pos186 := Defer_Pos225;
@@ -33559,7 +33559,7 @@ else
    Row_Pos186 := No_Token_Index;
    goto Exit_Row186_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'pattern_arg') at parser.lkt:378:40>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'pattern_arg') at parser.lkt:366:60>
 --  pos=Token_Pos256, res=Token_Res256, nobt=None
 Token_Res256 := Row_Pos186;
 declare
@@ -33582,7 +33582,7 @@ begin
           Token_Pos256 := Row_Pos186 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'pattern_arg') at parser.lkt:378:40>
+--  END <Token(<WithText RPar>, ) (root of 'pattern_arg') at parser.lkt:366:60>
 Row_Progress47 := 5;
 if Token_Pos256 /= No_Token_Index then
    Row_Pos186 := Token_Pos256;
@@ -33593,7 +33593,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row186_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern_arg') at parser.lkt:378:13>
+--  END <_Row (root of 'pattern_arg') at parser.lkt:366:33>
 if Row_Pos186 = No_Token_Index and then Nobt54 then
    Row_Pos186 := Parser.Last_Fail.Pos;
    Transform_Has_Failed47 := True;
@@ -33629,7 +33629,7 @@ if Row_Pos186 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType CallExpr>) (root of 'pattern_arg') at parser.lkt:378:13>
+--  END <Transform(<ASTNodeType CallExpr>) (root of 'pattern_arg') at parser.lkt:366:33>
 Row_Progress48 := 1;
 if Row_Pos186 /= No_Token_Index then
    Row_Pos185 := Row_Pos186;
@@ -33637,7 +33637,7 @@ else
    Row_Pos185 := No_Token_Index;
    goto Exit_Row185_0;
 end if;
---  BEGIN <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:378:45>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:366:65>
 --  pos=Token_Pos257, res=Token_Res257, nobt=None
 Token_Res257 := Row_Pos185;
 declare
@@ -33660,7 +33660,7 @@ begin
           Token_Pos257 := Row_Pos185 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:378:45>
+--  END <Token(<WithText Colon>, ) (root of 'pattern_arg') at parser.lkt:366:65>
 Row_Progress48 := 2;
 if Token_Pos257 /= No_Token_Index then
    Row_Pos185 := Token_Pos257;
@@ -33668,10 +33668,10 @@ else
    Row_Pos185 := No_Token_Index;
    goto Exit_Row185_0;
 end if;
---  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:378:49>
+--  BEGIN <Cut (root of 'pattern_arg') at parser.lkt:366:69>
 --  pos=Row_Pos185, res=None, nobt=Nobt54
 Nobt54 := True;
---  END <Cut (root of 'pattern_arg') at parser.lkt:378:49>
+--  END <Cut (root of 'pattern_arg') at parser.lkt:366:69>
 Row_Progress48 := 3;
 if Row_Pos185 /= No_Token_Index then
    Row_Pos185 := Row_Pos185;
@@ -33679,12 +33679,12 @@ else
    Row_Pos185 := No_Token_Index;
    goto Exit_Row185_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:378:51>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:366:71>
 --  pos=Defer_Pos226, res=Defer_Res226, nobt=None
 Defer_Res226 :=
    Pattern_Or_Parse0 (Parser, Row_Pos185);
 Defer_Pos226 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:378:51>
+--  END <Defer (for 'pattern') at parser.lkt:366:71>
 Row_Progress48 := 4;
 if Defer_Pos226 /= No_Token_Index then
    Row_Pos185 := Defer_Pos226;
@@ -33695,7 +33695,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row185_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern_arg') at parser.lkt:377:11>
+--  END <_Row (root of 'pattern_arg') at parser.lkt:366:11>
 if Row_Pos185 = No_Token_Index and then Nobt54 then
    Row_Pos185 := Parser.Last_Fail.Pos;
    Transform_Has_Failed48 := True;
@@ -33731,7 +33731,7 @@ if Row_Pos185 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType PropertyPatternDetail>) (root of 'pattern_arg') at parser.lkt:377:11>
+--  END <Transform(<ASTNodeType PropertyPatternDetail>) (root of 'pattern_arg') at parser.lkt:366:11>
     if Row_Pos185 /= No_Token_Index then
         Or_Pos35 := Row_Pos185;
         Or_Res35 := Transform_Res139;
@@ -33743,17 +33743,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark103;
     Parser.Last_Fail := Last_Fail35;
---  BEGIN <Transform(<ASTNodeType DestructuringPatternDetail>) (root of 'pattern_arg') at parser.lkt:380:11>
+--  BEGIN <Transform(<ASTNodeType DestructuringPatternDetail>) (root of 'pattern_arg') at parser.lkt:367:11>
 --  pos=Row_Pos187, res=Transform_Res140, nobt=None
---  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:380:11>
+--  BEGIN <_Row (root of 'pattern_arg') at parser.lkt:367:11>
 --  pos=Row_Pos187, res=None, nobt=None
 Row_Pos187 := Pos;
---  BEGIN <Defer (for 'pattern_binding') at parser.lkt:380:38>
+--  BEGIN <Defer (for 'pattern_binding') at parser.lkt:367:38>
 --  pos=Defer_Pos227, res=Defer_Res227, nobt=None
 Defer_Res227 :=
    Pattern_Binding_Transform_Parse0 (Parser, Row_Pos187);
 Defer_Pos227 := Parser.Current_Pos;
---  END <Defer (for 'pattern_binding') at parser.lkt:380:38>
+--  END <Defer (for 'pattern_binding') at parser.lkt:367:38>
 if Defer_Pos227 /= No_Token_Index then
    Row_Pos187 := Defer_Pos227;
 else
@@ -33763,7 +33763,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row187_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern_arg') at parser.lkt:380:11>
+--  END <_Row (root of 'pattern_arg') at parser.lkt:367:11>
 if Row_Pos187 /= No_Token_Index then
    Transform_Res140 := Allocate_Destructuring_Pattern_Detail (Parser.Mem_Pool);
    Initialize
@@ -33783,7 +33783,7 @@ if Row_Pos187 /= No_Token_Index then
             Transform_Res140.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType DestructuringPatternDetail>) (root of 'pattern_arg') at parser.lkt:380:11>
+--  END <Transform(<ASTNodeType DestructuringPatternDetail>) (root of 'pattern_arg') at parser.lkt:367:11>
     if Row_Pos187 /= No_Token_Index then
         Or_Pos35 := Row_Pos187;
         Or_Res35 := Transform_Res140;
@@ -33796,7 +33796,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark35;
 Parser.Last_Fail := Branch_Last_Fail35;
 <<Exit_Or39>>
---  END <Or (root of 'pattern_arg') at parser.lkt:375:20>
+--  END <Or (root of 'pattern_arg') at parser.lkt:364:20>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -33842,17 +33842,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType BindingValDecl>) (root of 'pattern_binding') at parser.lkt:325:24>
+--  BEGIN <Transform(<ASTNodeType BindingValDecl>) (root of 'pattern_binding') at parser.lkt:311:24>
 --  pos=Row_Pos188, res=Transform_Res141, nobt=None
---  BEGIN <_Row (root of 'pattern_binding') at parser.lkt:325:24>
+--  BEGIN <_Row (root of 'pattern_binding') at parser.lkt:311:24>
 --  pos=Row_Pos188, res=None, nobt=None
 Row_Pos188 := Pos;
---  BEGIN <Defer (for 'def_id') at parser.lkt:325:39>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:311:39>
 --  pos=Defer_Pos228, res=Defer_Res228, nobt=None
 Defer_Res228 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos188);
 Defer_Pos228 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:325:39>
+--  END <Defer (for 'def_id') at parser.lkt:311:39>
 if Defer_Pos228 /= No_Token_Index then
    Row_Pos188 := Defer_Pos228;
 else
@@ -33862,7 +33862,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row188_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'pattern_binding') at parser.lkt:325:24>
+--  END <_Row (root of 'pattern_binding') at parser.lkt:311:24>
 if Row_Pos188 /= No_Token_Index then
    Transform_Res141 := Allocate_Binding_Val_Decl (Parser.Mem_Pool);
    Initialize
@@ -33882,7 +33882,7 @@ if Row_Pos188 /= No_Token_Index then
             Transform_Res141.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BindingValDecl>) (root of 'pattern_binding') at parser.lkt:325:24>
+--  END <Transform(<ASTNodeType BindingValDecl>) (root of 'pattern_binding') at parser.lkt:311:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -33940,7 +33940,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'primary') at parser.lkt:441:16>
+--  BEGIN <Or (root of 'primary') at parser.lkt:428:16>
 --  pos=Or_Pos36, res=Or_Res36, nobt=None
 Or_Pos36 := No_Token_Index;
 Or_Res36 := No_Bare_Lkt_Node;
@@ -33950,12 +33950,12 @@ Branch_Diag_Mark36 := Parser.Last_Diag;
 Branch_Last_Fail36 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark104;
     Parser.Last_Fail := Last_Fail36;
---  BEGIN <Defer (for 'lambda_expr') at parser.lkt:441:21>
+--  BEGIN <Defer (for 'lambda_expr') at parser.lkt:428:19>
 --  pos=Defer_Pos229, res=Defer_Res229, nobt=None
 Defer_Res229 :=
    Lambda_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos229 := Parser.Current_Pos;
---  END <Defer (for 'lambda_expr') at parser.lkt:441:21>
+--  END <Defer (for 'lambda_expr') at parser.lkt:428:19>
     if Defer_Pos229 /= No_Token_Index then
         Or_Pos36 := Defer_Pos229;
         Or_Res36 := Defer_Res229;
@@ -33967,12 +33967,12 @@ Defer_Pos229 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark104;
     Parser.Last_Fail := Last_Fail36;
---  BEGIN <Defer (for 'if_expr') at parser.lkt:441:35>
+--  BEGIN <Defer (for 'if_expr') at parser.lkt:428:33>
 --  pos=Defer_Pos230, res=Defer_Res230, nobt=None
 Defer_Res230 :=
    If_Expr_Transform_Parse1 (Parser, Pos);
 Defer_Pos230 := Parser.Current_Pos;
---  END <Defer (for 'if_expr') at parser.lkt:441:35>
+--  END <Defer (for 'if_expr') at parser.lkt:428:33>
     if Defer_Pos230 /= No_Token_Index then
         Or_Pos36 := Defer_Pos230;
         Or_Res36 := Defer_Res230;
@@ -33984,12 +33984,12 @@ Defer_Pos230 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark104;
     Parser.Last_Fail := Last_Fail36;
---  BEGIN <Defer (for 'raise_expr') at parser.lkt:441:45>
+--  BEGIN <Defer (for 'raise_expr') at parser.lkt:428:43>
 --  pos=Defer_Pos231, res=Defer_Res231, nobt=None
 Defer_Res231 :=
    Raise_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos231 := Parser.Current_Pos;
---  END <Defer (for 'raise_expr') at parser.lkt:441:45>
+--  END <Defer (for 'raise_expr') at parser.lkt:428:43>
     if Defer_Pos231 /= No_Token_Index then
         Or_Pos36 := Defer_Pos231;
         Or_Res36 := Defer_Res231;
@@ -34001,12 +34001,12 @@ Defer_Pos231 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark104;
     Parser.Last_Fail := Last_Fail36;
---  BEGIN <Defer (for 'try_expr') at parser.lkt:441:58>
+--  BEGIN <Defer (for 'try_expr') at parser.lkt:428:56>
 --  pos=Defer_Pos232, res=Defer_Res232, nobt=None
 Defer_Res232 :=
    Try_Expr_Transform_Parse0 (Parser, Pos);
 Defer_Pos232 := Parser.Current_Pos;
---  END <Defer (for 'try_expr') at parser.lkt:441:58>
+--  END <Defer (for 'try_expr') at parser.lkt:428:56>
     if Defer_Pos232 /= No_Token_Index then
         Or_Pos36 := Defer_Pos232;
         Or_Res36 := Defer_Res232;
@@ -34018,12 +34018,12 @@ Defer_Pos232 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark104;
     Parser.Last_Fail := Last_Fail36;
---  BEGIN <Defer (for 'basic_expr') at parser.lkt:441:69>
+--  BEGIN <Defer (for 'basic_expr') at parser.lkt:428:67>
 --  pos=Defer_Pos233, res=Defer_Res233, nobt=None
 Defer_Res233 :=
    Basic_Expr_Or_Parse0 (Parser, Pos);
 Defer_Pos233 := Parser.Current_Pos;
---  END <Defer (for 'basic_expr') at parser.lkt:441:69>
+--  END <Defer (for 'basic_expr') at parser.lkt:428:67>
     if Defer_Pos233 /= No_Token_Index then
         Or_Pos36 := Defer_Pos233;
         Or_Res36 := Defer_Res233;
@@ -34036,7 +34036,7 @@ Defer_Pos233 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark36;
 Parser.Last_Fail := Branch_Last_Fail36;
 <<Exit_Or40>>
---  END <Or (root of 'primary') at parser.lkt:441:16>
+--  END <Or (root of 'primary') at parser.lkt:428:16>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -34100,12 +34100,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType Query>) (root of 'query_comprehension') at parser.lkt:534:28>
+--  BEGIN <Transform(<ASTNodeType Query>) (root of 'query_comprehension') at parser.lkt:529:28>
 --  pos=Row_Pos189, res=Transform_Res142, nobt=None
---  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:534:28>
+--  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:529:28>
 --  pos=Row_Pos189, res=None, nobt=None
 Row_Pos189 := Pos;
---  BEGIN <Token(<WithText FromKw>, ) (root of 'query_comprehension') at parser.lkt:535:9>
+--  BEGIN <Token(<WithText FromKw>, ) (root of 'query_comprehension') at parser.lkt:530:9>
 --  pos=Token_Pos258, res=Token_Res258, nobt=None
 Token_Res258 := Row_Pos189;
 declare
@@ -34128,26 +34128,26 @@ begin
           Token_Pos258 := Row_Pos189 + 1;
    end if;
 end;
---  END <Token(<WithText FromKw>, ) (root of 'query_comprehension') at parser.lkt:535:9>
+--  END <Token(<WithText FromKw>, ) (root of 'query_comprehension') at parser.lkt:530:9>
 if Token_Pos258 /= No_Token_Index then
    Row_Pos189 := Token_Pos258;
 else
    Row_Pos189 := No_Token_Index;
    goto Exit_Row189_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:535:16>
+--  BEGIN <Defer (for 'expr') at parser.lkt:530:16>
 --  pos=Defer_Pos234, res=Defer_Res234, nobt=None
 Defer_Res234 :=
    Expr_Or_Parse0 (Parser, Row_Pos189);
 Defer_Pos234 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:535:16>
+--  END <Defer (for 'expr') at parser.lkt:530:16>
 if Defer_Pos234 /= No_Token_Index then
    Row_Pos189 := Defer_Pos234;
 else
    Row_Pos189 := No_Token_Index;
    goto Exit_Row189_0;
 end if;
---  BEGIN <Token(<WithText MatchKw>, ) (root of 'query_comprehension') at parser.lkt:536:9>
+--  BEGIN <Token(<WithText MatchKw>, ) (root of 'query_comprehension') at parser.lkt:530:21>
 --  pos=Token_Pos259, res=Token_Res259, nobt=None
 Token_Res259 := Row_Pos189;
 declare
@@ -34170,34 +34170,34 @@ begin
           Token_Pos259 := Row_Pos189 + 1;
    end if;
 end;
---  END <Token(<WithText MatchKw>, ) (root of 'query_comprehension') at parser.lkt:536:9>
+--  END <Token(<WithText MatchKw>, ) (root of 'query_comprehension') at parser.lkt:530:21>
 if Token_Pos259 /= No_Token_Index then
    Row_Pos189 := Token_Pos259;
 else
    Row_Pos189 := No_Token_Index;
    goto Exit_Row189_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:536:17>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:530:29>
 --  pos=Defer_Pos235, res=Defer_Res235, nobt=None
 Defer_Res235 :=
    Pattern_Or_Parse0 (Parser, Row_Pos189);
 Defer_Pos235 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:536:17>
+--  END <Defer (for 'pattern') at parser.lkt:530:29>
 if Defer_Pos235 /= No_Token_Index then
    Row_Pos189 := Defer_Pos235;
 else
    Row_Pos189 := No_Token_Index;
    goto Exit_Row189_0;
 end if;
---  BEGIN <Opt (root of 'query_comprehension') at parser.lkt:537:9>
+--  BEGIN <Opt (root of 'query_comprehension') at parser.lkt:530:37>
 --  pos=Row_Pos190, res=Defer_Res236, nobt=None
 Diag_Mark105 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'query_comprehension') at parser.lkt:537:10>
+--  BEGIN <_Extract (root of 'query_comprehension') at parser.lkt:530:38>
 --  pos=Row_Pos190, res=Defer_Res236, nobt=None
---  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:537:10>
+--  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:530:38>
 --  pos=Row_Pos190, res=None, nobt=None
 Row_Pos190 := Row_Pos189;
---  BEGIN <Token(<WithText SelectKw>, ) (root of 'query_comprehension') at parser.lkt:537:15>
+--  BEGIN <Token(<WithText SelectKw>, ) (root of 'query_comprehension') at parser.lkt:530:43>
 --  pos=Token_Pos260, res=Token_Res260, nobt=None
 Token_Res260 := Row_Pos190;
 declare
@@ -34220,19 +34220,19 @@ begin
           Token_Pos260 := Row_Pos190 + 1;
    end if;
 end;
---  END <Token(<WithText SelectKw>, ) (root of 'query_comprehension') at parser.lkt:537:15>
+--  END <Token(<WithText SelectKw>, ) (root of 'query_comprehension') at parser.lkt:530:43>
 if Token_Pos260 /= No_Token_Index then
    Row_Pos190 := Token_Pos260;
 else
    Row_Pos190 := No_Token_Index;
    goto Exit_Row190_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:537:24>
+--  BEGIN <Defer (for 'expr') at parser.lkt:530:52>
 --  pos=Defer_Pos236, res=Defer_Res236, nobt=None
 Defer_Res236 :=
    Expr_Or_Parse0 (Parser, Row_Pos190);
 Defer_Pos236 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:537:24>
+--  END <Defer (for 'expr') at parser.lkt:530:52>
 if Defer_Pos236 /= No_Token_Index then
    Row_Pos190 := Defer_Pos236;
 else
@@ -34242,29 +34242,29 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row190_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'query_comprehension') at parser.lkt:537:10>
---  END <_Extract (root of 'query_comprehension') at parser.lkt:537:10>
+--  END <_Row (root of 'query_comprehension') at parser.lkt:530:38>
+--  END <_Extract (root of 'query_comprehension') at parser.lkt:530:38>
 if Row_Pos190 = No_Token_Index then
    Defer_Res236 := No_Bare_Lkt_Node;
    Row_Pos190 := Row_Pos189;
       Parser.Last_Diag := Diag_Mark105;
 end if;
---  END <Opt (root of 'query_comprehension') at parser.lkt:537:9>
+--  END <Opt (root of 'query_comprehension') at parser.lkt:530:37>
 if Row_Pos190 /= No_Token_Index then
    Row_Pos189 := Row_Pos190;
 else
    Row_Pos189 := No_Token_Index;
    goto Exit_Row189_0;
 end if;
---  BEGIN <Opt (root of 'query_comprehension') at parser.lkt:538:9>
+--  BEGIN <Opt (root of 'query_comprehension') at parser.lkt:530:58>
 --  pos=Row_Pos191, res=Defer_Res237, nobt=None
 Diag_Mark106 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'query_comprehension') at parser.lkt:538:10>
+--  BEGIN <_Extract (root of 'query_comprehension') at parser.lkt:530:59>
 --  pos=Row_Pos191, res=Defer_Res237, nobt=None
---  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:538:10>
+--  BEGIN <_Row (root of 'query_comprehension') at parser.lkt:530:59>
 --  pos=Row_Pos191, res=None, nobt=None
 Row_Pos191 := Row_Pos189;
---  BEGIN <Token(<WithText IfKw>, ) (root of 'query_comprehension') at parser.lkt:538:15>
+--  BEGIN <Token(<WithText IfKw>, ) (root of 'query_comprehension') at parser.lkt:530:64>
 --  pos=Token_Pos261, res=Token_Res261, nobt=None
 Token_Res261 := Row_Pos191;
 declare
@@ -34287,19 +34287,19 @@ begin
           Token_Pos261 := Row_Pos191 + 1;
    end if;
 end;
---  END <Token(<WithText IfKw>, ) (root of 'query_comprehension') at parser.lkt:538:15>
+--  END <Token(<WithText IfKw>, ) (root of 'query_comprehension') at parser.lkt:530:64>
 if Token_Pos261 /= No_Token_Index then
    Row_Pos191 := Token_Pos261;
 else
    Row_Pos191 := No_Token_Index;
    goto Exit_Row191_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:538:20>
+--  BEGIN <Defer (for 'expr') at parser.lkt:530:69>
 --  pos=Defer_Pos237, res=Defer_Res237, nobt=None
 Defer_Res237 :=
    Expr_Or_Parse0 (Parser, Row_Pos191);
 Defer_Pos237 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:538:20>
+--  END <Defer (for 'expr') at parser.lkt:530:69>
 if Defer_Pos237 /= No_Token_Index then
    Row_Pos191 := Defer_Pos237;
 else
@@ -34309,14 +34309,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row191_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'query_comprehension') at parser.lkt:538:10>
---  END <_Extract (root of 'query_comprehension') at parser.lkt:538:10>
+--  END <_Row (root of 'query_comprehension') at parser.lkt:530:59>
+--  END <_Extract (root of 'query_comprehension') at parser.lkt:530:59>
 if Row_Pos191 = No_Token_Index then
    Defer_Res237 := No_Bare_Lkt_Node;
    Row_Pos191 := Row_Pos189;
       Parser.Last_Diag := Diag_Mark106;
 end if;
---  END <Opt (root of 'query_comprehension') at parser.lkt:538:9>
+--  END <Opt (root of 'query_comprehension') at parser.lkt:530:58>
 if Row_Pos191 /= No_Token_Index then
    Row_Pos189 := Row_Pos191;
 else
@@ -34326,7 +34326,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row189_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'query_comprehension') at parser.lkt:534:28>
+--  END <_Row (root of 'query_comprehension') at parser.lkt:529:28>
 if Row_Pos189 /= No_Token_Index then
    Transform_Res142 := Allocate_Query (Parser.Mem_Pool);
    Initialize
@@ -34364,7 +34364,7 @@ if Row_Pos189 /= No_Token_Index then
             Transform_Res142.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType Query>) (root of 'query_comprehension') at parser.lkt:534:28>
+--  END <Transform(<ASTNodeType Query>) (root of 'query_comprehension') at parser.lkt:529:28>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -34424,12 +34424,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType RaiseExpr>) (root of 'raise_expr') at parser.lkt:476:19>
+--  BEGIN <Transform(<ASTNodeType RaiseExpr>) (root of 'raise_expr') at parser.lkt:469:19>
 --  pos=Row_Pos192, res=Transform_Res143, nobt=Nobt55
---  BEGIN <_Row (root of 'raise_expr') at parser.lkt:476:19>
+--  BEGIN <_Row (root of 'raise_expr') at parser.lkt:469:19>
 --  pos=Row_Pos192, res=None, nobt=Nobt55
 Row_Pos192 := Pos;
---  BEGIN <Token(<WithText RaiseKw>, ) (root of 'raise_expr') at parser.lkt:476:29>
+--  BEGIN <Token(<WithText RaiseKw>, ) (root of 'raise_expr') at parser.lkt:469:29>
 --  pos=Token_Pos262, res=Token_Res262, nobt=None
 Token_Res262 := Row_Pos192;
 declare
@@ -34452,7 +34452,7 @@ begin
           Token_Pos262 := Row_Pos192 + 1;
    end if;
 end;
---  END <Token(<WithText RaiseKw>, ) (root of 'raise_expr') at parser.lkt:476:29>
+--  END <Token(<WithText RaiseKw>, ) (root of 'raise_expr') at parser.lkt:469:29>
 Row_Progress49 := 1;
 if Token_Pos262 /= No_Token_Index then
    Row_Pos192 := Token_Pos262;
@@ -34460,10 +34460,10 @@ else
    Row_Pos192 := No_Token_Index;
    goto Exit_Row192_0;
 end if;
---  BEGIN <Cut (root of 'raise_expr') at parser.lkt:476:37>
+--  BEGIN <Cut (root of 'raise_expr') at parser.lkt:469:37>
 --  pos=Row_Pos192, res=None, nobt=Nobt55
 Nobt55 := True;
---  END <Cut (root of 'raise_expr') at parser.lkt:476:37>
+--  END <Cut (root of 'raise_expr') at parser.lkt:469:37>
 Row_Progress49 := 2;
 if Row_Pos192 /= No_Token_Index then
    Row_Pos192 := Row_Pos192;
@@ -34471,15 +34471,15 @@ else
    Row_Pos192 := No_Token_Index;
    goto Exit_Row192_0;
 end if;
---  BEGIN <Opt (root of 'raise_expr') at parser.lkt:476:39>
+--  BEGIN <Opt (root of 'raise_expr') at parser.lkt:469:39>
 --  pos=Row_Pos193, res=Defer_Res238, nobt=Nobt56
 Diag_Mark107 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'raise_expr') at parser.lkt:476:40>
+--  BEGIN <_Extract (root of 'raise_expr') at parser.lkt:469:40>
 --  pos=Row_Pos193, res=Defer_Res238, nobt=Nobt56
---  BEGIN <_Row (root of 'raise_expr') at parser.lkt:476:40>
+--  BEGIN <_Row (root of 'raise_expr') at parser.lkt:469:40>
 --  pos=Row_Pos193, res=None, nobt=Nobt56
 Row_Pos193 := Row_Pos192;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'raise_expr') at parser.lkt:476:45>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'raise_expr') at parser.lkt:469:45>
 --  pos=Token_Pos263, res=Token_Res263, nobt=None
 Token_Res263 := Row_Pos193;
 declare
@@ -34502,36 +34502,36 @@ begin
           Token_Pos263 := Row_Pos193 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'raise_expr') at parser.lkt:476:45>
+--  END <Token(<WithText LBrack>, ) (root of 'raise_expr') at parser.lkt:469:45>
 if Token_Pos263 /= No_Token_Index then
    Row_Pos193 := Token_Pos263;
 else
    Row_Pos193 := No_Token_Index;
    goto Exit_Row193_0;
 end if;
---  BEGIN <Cut (root of 'raise_expr') at parser.lkt:476:49>
+--  BEGIN <Cut (root of 'raise_expr') at parser.lkt:469:49>
 --  pos=Row_Pos193, res=None, nobt=Nobt56
 Nobt56 := True;
---  END <Cut (root of 'raise_expr') at parser.lkt:476:49>
+--  END <Cut (root of 'raise_expr') at parser.lkt:469:49>
 if Row_Pos193 /= No_Token_Index then
    Row_Pos193 := Row_Pos193;
 else
    Row_Pos193 := No_Token_Index;
    goto Exit_Row193_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:476:51>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:469:51>
 --  pos=Defer_Pos238, res=Defer_Res238, nobt=None
 Defer_Res238 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos193);
 Defer_Pos238 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:476:51>
+--  END <Defer (for 'type_ref') at parser.lkt:469:51>
 if Defer_Pos238 /= No_Token_Index then
    Row_Pos193 := Defer_Pos238;
 else
    Row_Pos193 := No_Token_Index;
    goto Exit_Row193_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'raise_expr') at parser.lkt:476:60>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'raise_expr') at parser.lkt:469:60>
 --  pos=Token_Pos264, res=Token_Res264, nobt=None
 Token_Res264 := Row_Pos193;
 declare
@@ -34554,7 +34554,7 @@ begin
           Token_Pos264 := Row_Pos193 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'raise_expr') at parser.lkt:476:60>
+--  END <Token(<WithText RBrack>, ) (root of 'raise_expr') at parser.lkt:469:60>
 if Token_Pos264 /= No_Token_Index then
    Row_Pos193 := Token_Pos264;
 else
@@ -34564,8 +34564,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row193_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'raise_expr') at parser.lkt:476:40>
---  END <_Extract (root of 'raise_expr') at parser.lkt:476:40>
+--  END <_Row (root of 'raise_expr') at parser.lkt:469:40>
+--  END <_Extract (root of 'raise_expr') at parser.lkt:469:40>
 if Row_Pos193 = No_Token_Index then
    if Nobt56 then
       Row_Pos193 := Parser.Last_Fail.Pos;
@@ -34580,7 +34580,7 @@ if Row_Pos193 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark107;
        end if;
 end if;
---  END <Opt (root of 'raise_expr') at parser.lkt:476:39>
+--  END <Opt (root of 'raise_expr') at parser.lkt:469:39>
    Nobt55 := Nobt56;
 Row_Progress49 := 3;
 if Row_Pos193 /= No_Token_Index then
@@ -34589,12 +34589,12 @@ else
    Row_Pos192 := No_Token_Index;
    goto Exit_Row192_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:476:65>
+--  BEGIN <Defer (for 'expr') at parser.lkt:469:65>
 --  pos=Defer_Pos239, res=Defer_Res239, nobt=None
 Defer_Res239 :=
    Expr_Or_Parse0 (Parser, Row_Pos192);
 Defer_Pos239 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:476:65>
+--  END <Defer (for 'expr') at parser.lkt:469:65>
 Row_Progress49 := 4;
 if Defer_Pos239 /= No_Token_Index then
    Row_Pos192 := Defer_Pos239;
@@ -34605,7 +34605,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row192_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'raise_expr') at parser.lkt:476:19>
+--  END <_Row (root of 'raise_expr') at parser.lkt:469:19>
 if Row_Pos192 = No_Token_Index and then Nobt55 then
    Row_Pos192 := Parser.Last_Fail.Pos;
    Transform_Has_Failed49 := True;
@@ -34641,7 +34641,7 @@ if Row_Pos192 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType RaiseExpr>) (root of 'raise_expr') at parser.lkt:476:19>
+--  END <Transform(<ASTNodeType RaiseExpr>) (root of 'raise_expr') at parser.lkt:469:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -34785,12 +34785,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType RegexPattern>) (root of 'regex_pattern') at parser.lkt:361:22>
+--  BEGIN <Transform(<ASTNodeType RegexPattern>) (root of 'regex_pattern') at parser.lkt:350:22>
 --  pos=Row_Pos195, res=Transform_Res145, nobt=None
---  BEGIN <_Row (root of 'regex_pattern') at parser.lkt:361:22>
+--  BEGIN <_Row (root of 'regex_pattern') at parser.lkt:350:22>
 --  pos=Row_Pos195, res=None, nobt=None
 Row_Pos195 := Pos;
---  BEGIN <Token(<WithText String>, ) (root of 'regex_pattern') at parser.lkt:361:35>
+--  BEGIN <Token(<WithText String>, ) (root of 'regex_pattern') at parser.lkt:350:35>
 --  pos=Token_Pos266, res=Token_Res266, nobt=None
 Token_Res266 := Row_Pos195;
 declare
@@ -34813,7 +34813,7 @@ begin
           Token_Pos266 := Row_Pos195 + 1;
    end if;
 end;
---  END <Token(<WithText String>, ) (root of 'regex_pattern') at parser.lkt:361:35>
+--  END <Token(<WithText String>, ) (root of 'regex_pattern') at parser.lkt:350:35>
 if Token_Pos266 /= No_Token_Index then
    Row_Pos195 := Token_Pos266;
 else
@@ -34823,7 +34823,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row195_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'regex_pattern') at parser.lkt:361:22>
+--  END <_Row (root of 'regex_pattern') at parser.lkt:350:22>
 if Row_Pos195 /= No_Token_Index then
    Transform_Res145 := Allocate_Regex_Pattern (Parser.Mem_Pool);
    Initialize
@@ -34835,7 +34835,7 @@ if Row_Pos195 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos195 - 1));
 end if;
---  END <Transform(<ASTNodeType RegexPattern>) (root of 'regex_pattern') at parser.lkt:361:22>
+--  END <Transform(<ASTNodeType RegexPattern>) (root of 'regex_pattern') at parser.lkt:350:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -34891,7 +34891,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'rel') at parser.lkt:404:12>
+--  BEGIN <Or (root of 'rel') at parser.lkt:391:12>
 --  pos=Or_Pos37, res=Or_Res37, nobt=None
 Or_Pos37 := No_Token_Index;
 Or_Res37 := No_Bare_Lkt_Node;
@@ -34901,12 +34901,12 @@ Branch_Diag_Mark37 := Parser.Last_Diag;
 Branch_Last_Fail37 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark108;
     Parser.Last_Fail := Last_Fail37;
---  BEGIN <Transform(<ASTNodeType NotExpr>) (root of 'rel') at parser.lkt:404:15>
+--  BEGIN <Transform(<ASTNodeType NotExpr>) (root of 'rel') at parser.lkt:391:15>
 --  pos=Row_Pos196, res=Transform_Res146, nobt=None
---  BEGIN <_Row (root of 'rel') at parser.lkt:404:15>
+--  BEGIN <_Row (root of 'rel') at parser.lkt:391:15>
 --  pos=Row_Pos196, res=None, nobt=None
 Row_Pos196 := Pos;
---  BEGIN <Token(<WithText NotKw>, ) (root of 'rel') at parser.lkt:404:23>
+--  BEGIN <Token(<WithText NotKw>, ) (root of 'rel') at parser.lkt:391:23>
 --  pos=Token_Pos267, res=Token_Res267, nobt=None
 Token_Res267 := Row_Pos196;
 declare
@@ -34929,19 +34929,19 @@ begin
           Token_Pos267 := Row_Pos196 + 1;
    end if;
 end;
---  END <Token(<WithText NotKw>, ) (root of 'rel') at parser.lkt:404:23>
+--  END <Token(<WithText NotKw>, ) (root of 'rel') at parser.lkt:391:23>
 if Token_Pos267 /= No_Token_Index then
    Row_Pos196 := Token_Pos267;
 else
    Row_Pos196 := No_Token_Index;
    goto Exit_Row196_0;
 end if;
---  BEGIN <Defer (for 'eq') at parser.lkt:404:29>
+--  BEGIN <Defer (for 'eq') at parser.lkt:391:29>
 --  pos=Defer_Pos240, res=Defer_Res240, nobt=None
 Defer_Res240 :=
    Eq_Or_Parse1 (Parser, Row_Pos196);
 Defer_Pos240 := Parser.Current_Pos;
---  END <Defer (for 'eq') at parser.lkt:404:29>
+--  END <Defer (for 'eq') at parser.lkt:391:29>
 if Defer_Pos240 /= No_Token_Index then
    Row_Pos196 := Defer_Pos240;
 else
@@ -34951,7 +34951,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row196_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'rel') at parser.lkt:404:15>
+--  END <_Row (root of 'rel') at parser.lkt:391:15>
 if Row_Pos196 /= No_Token_Index then
    Transform_Res146 := Allocate_Not_Expr (Parser.Mem_Pool);
    Initialize
@@ -34971,7 +34971,7 @@ if Row_Pos196 /= No_Token_Index then
             Transform_Res146.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType NotExpr>) (root of 'rel') at parser.lkt:404:15>
+--  END <Transform(<ASTNodeType NotExpr>) (root of 'rel') at parser.lkt:391:15>
     if Row_Pos196 /= No_Token_Index then
         Or_Pos37 := Row_Pos196;
         Or_Res37 := Transform_Res146;
@@ -34983,12 +34983,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark108;
     Parser.Last_Fail := Last_Fail37;
---  BEGIN <Defer (for 'eq') at parser.lkt:404:35>
+--  BEGIN <Defer (for 'eq') at parser.lkt:391:35>
 --  pos=Defer_Pos241, res=Defer_Res241, nobt=None
 Defer_Res241 :=
    Eq_Or_Parse1 (Parser, Pos);
 Defer_Pos241 := Parser.Current_Pos;
---  END <Defer (for 'eq') at parser.lkt:404:35>
+--  END <Defer (for 'eq') at parser.lkt:391:35>
     if Defer_Pos241 /= No_Token_Index then
         Or_Pos37 := Defer_Pos241;
         Or_Res37 := Defer_Res241;
@@ -35001,7 +35001,7 @@ Defer_Pos241 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark37;
 Parser.Last_Fail := Branch_Last_Fail37;
 <<Exit_Or41>>
---  END <Or (root of 'rel') at parser.lkt:404:12>
+--  END <Or (root of 'rel') at parser.lkt:391:12>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -35061,7 +35061,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'stream_concat') at parser.lkt:386:22>
+--  BEGIN <Or (root of 'stream_concat') at parser.lkt:373:22>
 --  pos=Or_Pos38, res=Or_Res38, nobt=None
 Or_Pos38 := No_Token_Index;
 Or_Res38 := No_Bare_Lkt_Node;
@@ -35071,29 +35071,29 @@ Branch_Diag_Mark38 := Parser.Last_Diag;
 Branch_Last_Fail38 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark109;
     Parser.Last_Fail := Last_Fail38;
---  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'stream_concat') at parser.lkt:387:11>
+--  BEGIN <Transform(<ASTNodeType BinOp>) (root of 'stream_concat') at parser.lkt:374:11>
 --  pos=Row_Pos197, res=Transform_Res148, nobt=None
---  BEGIN <_Row (root of 'stream_concat') at parser.lkt:387:11>
+--  BEGIN <_Row (root of 'stream_concat') at parser.lkt:374:11>
 --  pos=Row_Pos197, res=None, nobt=None
 Row_Pos197 := Pos;
---  BEGIN <Defer (for 'logic') at parser.lkt:387:17>
+--  BEGIN <Defer (for 'logic') at parser.lkt:374:17>
 --  pos=Defer_Pos242, res=Defer_Res242, nobt=None
 Defer_Res242 :=
    Logic_Or_Parse1 (Parser, Row_Pos197);
 Defer_Pos242 := Parser.Current_Pos;
---  END <Defer (for 'logic') at parser.lkt:387:17>
+--  END <Defer (for 'logic') at parser.lkt:374:17>
 if Defer_Pos242 /= No_Token_Index then
    Row_Pos197 := Defer_Pos242;
 else
    Row_Pos197 := No_Token_Index;
    goto Exit_Row197_0;
 end if;
---  BEGIN <Transform(<ASTNodeType Op.StreamCons>) (root of 'stream_concat') at parser.lkt:387:23>
+--  BEGIN <Transform(<ASTNodeType Op.StreamCons>) (root of 'stream_concat') at parser.lkt:374:23>
 --  pos=Row_Pos198, res=Transform_Res147, nobt=None
---  BEGIN <_Row (root of 'stream_concat') at parser.lkt:387:23>
+--  BEGIN <_Row (root of 'stream_concat') at parser.lkt:374:23>
 --  pos=Row_Pos198, res=None, nobt=None
 Row_Pos198 := Row_Pos197;
---  BEGIN <Token(<WithText DoubleColon>, ) (root of 'stream_concat') at parser.lkt:387:37>
+--  BEGIN <Token(<WithText DoubleColon>, ) (root of 'stream_concat') at parser.lkt:374:37>
 --  pos=Token_Pos268, res=Token_Res268, nobt=None
 Token_Res268 := Row_Pos198;
 declare
@@ -35116,7 +35116,7 @@ begin
           Token_Pos268 := Row_Pos198 + 1;
    end if;
 end;
---  END <Token(<WithText DoubleColon>, ) (root of 'stream_concat') at parser.lkt:387:37>
+--  END <Token(<WithText DoubleColon>, ) (root of 'stream_concat') at parser.lkt:374:37>
 if Token_Pos268 /= No_Token_Index then
    Row_Pos198 := Token_Pos268;
 else
@@ -35126,7 +35126,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row198_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'stream_concat') at parser.lkt:387:23>
+--  END <_Row (root of 'stream_concat') at parser.lkt:374:23>
 if Row_Pos198 /= No_Token_Index then
    Transform_Res147 := Allocate_Op_Stream_Cons (Parser.Mem_Pool);
    Initialize
@@ -35138,19 +35138,19 @@ if Row_Pos198 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos198 - 1));
 end if;
---  END <Transform(<ASTNodeType Op.StreamCons>) (root of 'stream_concat') at parser.lkt:387:23>
+--  END <Transform(<ASTNodeType Op.StreamCons>) (root of 'stream_concat') at parser.lkt:374:23>
 if Row_Pos198 /= No_Token_Index then
    Row_Pos197 := Row_Pos198;
 else
    Row_Pos197 := No_Token_Index;
    goto Exit_Row197_0;
 end if;
---  BEGIN <Defer (for 'stream_concat') at parser.lkt:387:43>
+--  BEGIN <Defer (for 'stream_concat') at parser.lkt:374:43>
 --  pos=Defer_Pos243, res=Defer_Res243, nobt=None
 Defer_Res243 :=
    Stream_Concat_Or_Parse0 (Parser, Row_Pos197);
 Defer_Pos243 := Parser.Current_Pos;
---  END <Defer (for 'stream_concat') at parser.lkt:387:43>
+--  END <Defer (for 'stream_concat') at parser.lkt:374:43>
 if Defer_Pos243 /= No_Token_Index then
    Row_Pos197 := Defer_Pos243;
 else
@@ -35160,7 +35160,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row197_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'stream_concat') at parser.lkt:387:11>
+--  END <_Row (root of 'stream_concat') at parser.lkt:374:11>
 if Row_Pos197 /= No_Token_Index then
    Transform_Res148 := Allocate_Bin_Op (Parser.Mem_Pool);
    Initialize
@@ -35192,7 +35192,7 @@ if Row_Pos197 /= No_Token_Index then
             Transform_Res148.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType BinOp>) (root of 'stream_concat') at parser.lkt:387:11>
+--  END <Transform(<ASTNodeType BinOp>) (root of 'stream_concat') at parser.lkt:374:11>
     if Row_Pos197 /= No_Token_Index then
         Or_Pos38 := Row_Pos197;
         Or_Res38 := Transform_Res148;
@@ -35204,12 +35204,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark109;
     Parser.Last_Fail := Last_Fail38;
---  BEGIN <Defer (for 'logic') at parser.lkt:388:11>
+--  BEGIN <Defer (for 'logic') at parser.lkt:375:11>
 --  pos=Defer_Pos244, res=Defer_Res244, nobt=None
 Defer_Res244 :=
    Logic_Or_Parse1 (Parser, Pos);
 Defer_Pos244 := Parser.Current_Pos;
---  END <Defer (for 'logic') at parser.lkt:388:11>
+--  END <Defer (for 'logic') at parser.lkt:375:11>
     if Defer_Pos244 /= No_Token_Index then
         Or_Pos38 := Defer_Pos244;
         Or_Res38 := Defer_Res244;
@@ -35222,7 +35222,7 @@ Defer_Pos244 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark38;
 Parser.Last_Fail := Branch_Last_Fail38;
 <<Exit_Or42>>
---  END <Or (root of 'stream_concat') at parser.lkt:386:22>
+--  END <Or (root of 'stream_concat') at parser.lkt:373:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -35280,7 +35280,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'string_lit') at parser.lkt:457:19>
+--  BEGIN <Or (root of 'string_lit') at parser.lkt:450:19>
 --  pos=Or_Pos39, res=Or_Res39, nobt=None
 Or_Pos39 := No_Token_Index;
 Or_Res39 := No_Bare_Lkt_Node;
@@ -35290,12 +35290,12 @@ Branch_Diag_Mark39 := Parser.Last_Diag;
 Branch_Last_Fail39 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark110;
     Parser.Last_Fail := Last_Fail39;
---  BEGIN <Transform(<ASTNodeType SingleLineStringLit>) (root of 'string_lit') at parser.lkt:458:11>
+--  BEGIN <Transform(<ASTNodeType SingleLineStringLit>) (root of 'string_lit') at parser.lkt:451:11>
 --  pos=Row_Pos199, res=Transform_Res149, nobt=None
---  BEGIN <_Row (root of 'string_lit') at parser.lkt:458:11>
+--  BEGIN <_Row (root of 'string_lit') at parser.lkt:451:11>
 --  pos=Row_Pos199, res=None, nobt=None
 Row_Pos199 := Pos;
---  BEGIN <Token(<WithText String>, ) (root of 'string_lit') at parser.lkt:458:31>
+--  BEGIN <Token(<WithText String>, ) (root of 'string_lit') at parser.lkt:451:31>
 --  pos=Token_Pos269, res=Token_Res269, nobt=None
 Token_Res269 := Row_Pos199;
 declare
@@ -35318,7 +35318,7 @@ begin
           Token_Pos269 := Row_Pos199 + 1;
    end if;
 end;
---  END <Token(<WithText String>, ) (root of 'string_lit') at parser.lkt:458:31>
+--  END <Token(<WithText String>, ) (root of 'string_lit') at parser.lkt:451:31>
 if Token_Pos269 /= No_Token_Index then
    Row_Pos199 := Token_Pos269;
 else
@@ -35328,7 +35328,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row199_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'string_lit') at parser.lkt:458:11>
+--  END <_Row (root of 'string_lit') at parser.lkt:451:11>
 if Row_Pos199 /= No_Token_Index then
    Transform_Res149 := Allocate_Single_Line_String_Lit (Parser.Mem_Pool);
    Initialize
@@ -35342,7 +35342,7 @@ if Row_Pos199 /= No_Token_Index then
       Initialize_Fields_For_Single_Line_String_Lit
         (Self => Transform_Res149);
 end if;
---  END <Transform(<ASTNodeType SingleLineStringLit>) (root of 'string_lit') at parser.lkt:458:11>
+--  END <Transform(<ASTNodeType SingleLineStringLit>) (root of 'string_lit') at parser.lkt:451:11>
     if Row_Pos199 /= No_Token_Index then
         Or_Pos39 := Row_Pos199;
         Or_Res39 := Transform_Res149;
@@ -35354,12 +35354,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark110;
     Parser.Last_Fail := Last_Fail39;
---  BEGIN <Transform(<ASTNodeType PatternSingleLineStringLit>) (root of 'string_lit') at parser.lkt:459:11>
+--  BEGIN <Transform(<ASTNodeType PatternSingleLineStringLit>) (root of 'string_lit') at parser.lkt:452:11>
 --  pos=Row_Pos200, res=Transform_Res150, nobt=None
---  BEGIN <_Row (root of 'string_lit') at parser.lkt:459:11>
+--  BEGIN <_Row (root of 'string_lit') at parser.lkt:452:11>
 --  pos=Row_Pos200, res=None, nobt=None
 Row_Pos200 := Pos;
---  BEGIN <Token(<WithText PString>, ) (root of 'string_lit') at parser.lkt:459:38>
+--  BEGIN <Token(<WithText PString>, ) (root of 'string_lit') at parser.lkt:452:38>
 --  pos=Token_Pos270, res=Token_Res270, nobt=None
 Token_Res270 := Row_Pos200;
 declare
@@ -35382,7 +35382,7 @@ begin
           Token_Pos270 := Row_Pos200 + 1;
    end if;
 end;
---  END <Token(<WithText PString>, ) (root of 'string_lit') at parser.lkt:459:38>
+--  END <Token(<WithText PString>, ) (root of 'string_lit') at parser.lkt:452:38>
 if Token_Pos270 /= No_Token_Index then
    Row_Pos200 := Token_Pos270;
 else
@@ -35392,7 +35392,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row200_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'string_lit') at parser.lkt:459:11>
+--  END <_Row (root of 'string_lit') at parser.lkt:452:11>
 if Row_Pos200 /= No_Token_Index then
    Transform_Res150 := Allocate_Pattern_Single_Line_String_Lit (Parser.Mem_Pool);
    Initialize
@@ -35406,7 +35406,7 @@ if Row_Pos200 /= No_Token_Index then
       Initialize_Fields_For_Pattern_Single_Line_String_Lit
         (Self => Transform_Res150);
 end if;
---  END <Transform(<ASTNodeType PatternSingleLineStringLit>) (root of 'string_lit') at parser.lkt:459:11>
+--  END <Transform(<ASTNodeType PatternSingleLineStringLit>) (root of 'string_lit') at parser.lkt:452:11>
     if Row_Pos200 /= No_Token_Index then
         Or_Pos39 := Row_Pos200;
         Or_Res39 := Transform_Res150;
@@ -35418,12 +35418,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark110;
     Parser.Last_Fail := Last_Fail39;
---  BEGIN <Defer (for 'block_string_lit') at parser.lkt:460:11>
+--  BEGIN <Defer (for 'block_string_lit') at parser.lkt:453:11>
 --  pos=Defer_Pos245, res=Defer_Res245, nobt=None
 Defer_Res245 :=
    Block_String_Lit_Transform_Parse1 (Parser, Pos);
 Defer_Pos245 := Parser.Current_Pos;
---  END <Defer (for 'block_string_lit') at parser.lkt:460:11>
+--  END <Defer (for 'block_string_lit') at parser.lkt:453:11>
     if Defer_Pos245 /= No_Token_Index then
         Or_Pos39 := Defer_Pos245;
         Or_Res39 := Defer_Res245;
@@ -35436,7 +35436,7 @@ Defer_Pos245 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark39;
 Parser.Last_Fail := Branch_Last_Fail39;
 <<Exit_Or43>>
---  END <Or (root of 'string_lit') at parser.lkt:457:19>
+--  END <Or (root of 'string_lit') at parser.lkt:450:19>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -35515,7 +35515,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'term') at parser.lkt:510:13>
+--  BEGIN <Or (root of 'term') at parser.lkt:504:13>
 --  pos=Or_Pos40, res=Or_Res40, nobt=None
 Or_Pos40 := No_Token_Index;
 Or_Res40 := No_Bare_Lkt_Node;
@@ -35525,12 +35525,12 @@ Branch_Diag_Mark40 := Parser.Last_Diag;
 Branch_Last_Fail40 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Transform(<ASTNodeType ParenExpr>) (root of 'term') at parser.lkt:511:11>
+--  BEGIN <Transform(<ASTNodeType ParenExpr>) (root of 'term') at parser.lkt:505:11>
 --  pos=Row_Pos201, res=Transform_Res151, nobt=Nobt57
---  BEGIN <_Row (root of 'term') at parser.lkt:511:11>
+--  BEGIN <_Row (root of 'term') at parser.lkt:505:11>
 --  pos=Row_Pos201, res=None, nobt=Nobt57
 Row_Pos201 := Pos;
---  BEGIN <Token(<WithText LPar>, ) (root of 'term') at parser.lkt:511:21>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'term') at parser.lkt:505:21>
 --  pos=Token_Pos271, res=Token_Res271, nobt=None
 Token_Res271 := Row_Pos201;
 declare
@@ -35553,7 +35553,7 @@ begin
           Token_Pos271 := Row_Pos201 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'term') at parser.lkt:511:21>
+--  END <Token(<WithText LPar>, ) (root of 'term') at parser.lkt:505:21>
 Row_Progress50 := 1;
 if Token_Pos271 /= No_Token_Index then
    Row_Pos201 := Token_Pos271;
@@ -35561,10 +35561,10 @@ else
    Row_Pos201 := No_Token_Index;
    goto Exit_Row201_0;
 end if;
---  BEGIN <Cut (root of 'term') at parser.lkt:511:25>
+--  BEGIN <Cut (root of 'term') at parser.lkt:505:25>
 --  pos=Row_Pos201, res=None, nobt=Nobt57
 Nobt57 := True;
---  END <Cut (root of 'term') at parser.lkt:511:25>
+--  END <Cut (root of 'term') at parser.lkt:505:25>
 Row_Progress50 := 2;
 if Row_Pos201 /= No_Token_Index then
    Row_Pos201 := Row_Pos201;
@@ -35572,12 +35572,12 @@ else
    Row_Pos201 := No_Token_Index;
    goto Exit_Row201_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:511:27>
+--  BEGIN <Defer (for 'expr') at parser.lkt:505:27>
 --  pos=Defer_Pos246, res=Defer_Res246, nobt=None
 Defer_Res246 :=
    Expr_Or_Parse0 (Parser, Row_Pos201);
 Defer_Pos246 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:511:27>
+--  END <Defer (for 'expr') at parser.lkt:505:27>
 Row_Progress50 := 3;
 if Defer_Pos246 /= No_Token_Index then
    Row_Pos201 := Defer_Pos246;
@@ -35585,7 +35585,7 @@ else
    Row_Pos201 := No_Token_Index;
    goto Exit_Row201_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'term') at parser.lkt:511:32>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'term') at parser.lkt:505:32>
 --  pos=Token_Pos272, res=Token_Res272, nobt=None
 Token_Res272 := Row_Pos201;
 declare
@@ -35608,7 +35608,7 @@ begin
           Token_Pos272 := Row_Pos201 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'term') at parser.lkt:511:32>
+--  END <Token(<WithText RPar>, ) (root of 'term') at parser.lkt:505:32>
 Row_Progress50 := 4;
 if Token_Pos272 /= No_Token_Index then
    Row_Pos201 := Token_Pos272;
@@ -35619,7 +35619,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row201_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'term') at parser.lkt:511:11>
+--  END <_Row (root of 'term') at parser.lkt:505:11>
 if Row_Pos201 = No_Token_Index and then Nobt57 then
    Row_Pos201 := Parser.Last_Fail.Pos;
    Transform_Has_Failed50 := True;
@@ -35649,7 +35649,7 @@ if Row_Pos201 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ParenExpr>) (root of 'term') at parser.lkt:511:11>
+--  END <Transform(<ASTNodeType ParenExpr>) (root of 'term') at parser.lkt:505:11>
     if Row_Pos201 /= No_Token_Index then
         Or_Pos40 := Row_Pos201;
         Or_Res40 := Transform_Res151;
@@ -35661,12 +35661,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'match_expr') at parser.lkt:512:11>
+--  BEGIN <Defer (for 'match_expr') at parser.lkt:506:11>
 --  pos=Defer_Pos247, res=Defer_Res247, nobt=None
 Defer_Res247 :=
    Match_Expr_Transform_Parse3 (Parser, Pos);
 Defer_Pos247 := Parser.Current_Pos;
---  END <Defer (for 'match_expr') at parser.lkt:512:11>
+--  END <Defer (for 'match_expr') at parser.lkt:506:11>
     if Defer_Pos247 /= No_Token_Index then
         Or_Pos40 := Defer_Pos247;
         Or_Res40 := Defer_Res247;
@@ -35678,12 +35678,12 @@ Defer_Pos247 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'null_lit') at parser.lkt:513:11>
+--  BEGIN <Defer (for 'null_lit') at parser.lkt:507:11>
 --  pos=Defer_Pos248, res=Defer_Res248, nobt=None
 Defer_Res248 :=
    Null_Lit_Transform_Parse0 (Parser, Pos);
 Defer_Pos248 := Parser.Current_Pos;
---  END <Defer (for 'null_lit') at parser.lkt:513:11>
+--  END <Defer (for 'null_lit') at parser.lkt:507:11>
     if Defer_Pos248 /= No_Token_Index then
         Or_Pos40 := Defer_Pos248;
         Or_Res40 := Defer_Res248;
@@ -35695,12 +35695,12 @@ Defer_Pos248 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:514:11>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:508:11>
 --  pos=Defer_Pos249, res=Defer_Res249, nobt=None
 Defer_Res249 :=
    Ref_Id_Transform_Parse0 (Parser, Pos);
 Defer_Pos249 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:514:11>
+--  END <Defer (for 'ref_id') at parser.lkt:508:11>
     if Defer_Pos249 /= No_Token_Index then
         Or_Pos40 := Defer_Pos249;
         Or_Res40 := Defer_Res249;
@@ -35712,12 +35712,12 @@ Defer_Pos249 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'block') at parser.lkt:515:11>
+--  BEGIN <Defer (for 'block') at parser.lkt:509:11>
 --  pos=Defer_Pos250, res=Defer_Res250, nobt=None
 Defer_Res250 :=
    Block_Transform_Parse2 (Parser, Pos);
 Defer_Pos250 := Parser.Current_Pos;
---  END <Defer (for 'block') at parser.lkt:515:11>
+--  END <Defer (for 'block') at parser.lkt:509:11>
     if Defer_Pos250 /= No_Token_Index then
         Or_Pos40 := Defer_Pos250;
         Or_Res40 := Defer_Res250;
@@ -35729,12 +35729,12 @@ Defer_Pos250 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'num_lit') at parser.lkt:516:11>
+--  BEGIN <Defer (for 'num_lit') at parser.lkt:510:11>
 --  pos=Defer_Pos251, res=Defer_Res251, nobt=None
 Defer_Res251 :=
    Num_Lit_Transform_Parse0 (Parser, Pos);
 Defer_Pos251 := Parser.Current_Pos;
---  END <Defer (for 'num_lit') at parser.lkt:516:11>
+--  END <Defer (for 'num_lit') at parser.lkt:510:11>
     if Defer_Pos251 /= No_Token_Index then
         Or_Pos40 := Defer_Pos251;
         Or_Res40 := Defer_Res251;
@@ -35746,12 +35746,12 @@ Defer_Pos251 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'big_num_lit') at parser.lkt:517:11>
+--  BEGIN <Defer (for 'big_num_lit') at parser.lkt:511:11>
 --  pos=Defer_Pos252, res=Defer_Res252, nobt=None
 Defer_Res252 :=
    Big_Num_Lit_Transform_Parse0 (Parser, Pos);
 Defer_Pos252 := Parser.Current_Pos;
---  END <Defer (for 'big_num_lit') at parser.lkt:517:11>
+--  END <Defer (for 'big_num_lit') at parser.lkt:511:11>
     if Defer_Pos252 /= No_Token_Index then
         Or_Pos40 := Defer_Pos252;
         Or_Res40 := Defer_Res252;
@@ -35763,12 +35763,12 @@ Defer_Pos252 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'string_lit') at parser.lkt:518:11>
+--  BEGIN <Defer (for 'string_lit') at parser.lkt:512:11>
 --  pos=Defer_Pos253, res=Defer_Res253, nobt=None
 Defer_Res253 :=
    String_Lit_Or_Parse0 (Parser, Pos);
 Defer_Pos253 := Parser.Current_Pos;
---  END <Defer (for 'string_lit') at parser.lkt:518:11>
+--  END <Defer (for 'string_lit') at parser.lkt:512:11>
     if Defer_Pos253 /= No_Token_Index then
         Or_Pos40 := Defer_Pos253;
         Or_Res40 := Defer_Res253;
@@ -35780,12 +35780,12 @@ Defer_Pos253 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'char_lit') at parser.lkt:519:11>
+--  BEGIN <Defer (for 'char_lit') at parser.lkt:513:11>
 --  pos=Defer_Pos254, res=Defer_Res254, nobt=None
 Defer_Res254 :=
    Char_Lit_Transform_Parse0 (Parser, Pos);
 Defer_Pos254 := Parser.Current_Pos;
---  END <Defer (for 'char_lit') at parser.lkt:519:11>
+--  END <Defer (for 'char_lit') at parser.lkt:513:11>
     if Defer_Pos254 /= No_Token_Index then
         Or_Pos40 := Defer_Pos254;
         Or_Res40 := Defer_Res254;
@@ -35797,12 +35797,12 @@ Defer_Pos254 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'query_comprehension') at parser.lkt:520:11>
+--  BEGIN <Defer (for 'query_comprehension') at parser.lkt:514:11>
 --  pos=Defer_Pos255, res=Defer_Res255, nobt=None
 Defer_Res255 :=
    Query_Comprehension_Transform_Parse0 (Parser, Pos);
 Defer_Pos255 := Parser.Current_Pos;
---  END <Defer (for 'query_comprehension') at parser.lkt:520:11>
+--  END <Defer (for 'query_comprehension') at parser.lkt:514:11>
     if Defer_Pos255 /= No_Token_Index then
         Or_Pos40 := Defer_Pos255;
         Or_Res40 := Defer_Res255;
@@ -35814,12 +35814,12 @@ Defer_Pos255 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark111;
     Parser.Last_Fail := Last_Fail40;
---  BEGIN <Defer (for 'array_literal') at parser.lkt:521:11>
+--  BEGIN <Defer (for 'array_literal') at parser.lkt:515:11>
 --  pos=Defer_Pos256, res=Defer_Res256, nobt=None
 Defer_Res256 :=
    Array_Literal_Transform_Parse0 (Parser, Pos);
 Defer_Pos256 := Parser.Current_Pos;
---  END <Defer (for 'array_literal') at parser.lkt:521:11>
+--  END <Defer (for 'array_literal') at parser.lkt:515:11>
     if Defer_Pos256 /= No_Token_Index then
         Or_Pos40 := Defer_Pos256;
         Or_Res40 := Defer_Res256;
@@ -35832,7 +35832,7 @@ Defer_Pos256 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark40;
 Parser.Last_Fail := Branch_Last_Fail40;
 <<Exit_Or44>>
---  END <Or (root of 'term') at parser.lkt:510:13>
+--  END <Or (root of 'term') at parser.lkt:504:13>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -35878,12 +35878,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType TokenLit>) (root of 'token_literal') at parser.lkt:116:22>
+--  BEGIN <Transform(<ASTNodeType TokenLit>) (root of 'token_literal') at parser.lkt:114:22>
 --  pos=Row_Pos202, res=Transform_Res152, nobt=None
---  BEGIN <_Row (root of 'token_literal') at parser.lkt:116:22>
+--  BEGIN <_Row (root of 'token_literal') at parser.lkt:114:22>
 --  pos=Row_Pos202, res=None, nobt=None
 Row_Pos202 := Pos;
---  BEGIN <Token(<WithText String>, ) (root of 'token_literal') at parser.lkt:116:31>
+--  BEGIN <Token(<WithText String>, ) (root of 'token_literal') at parser.lkt:114:31>
 --  pos=Token_Pos273, res=Token_Res273, nobt=None
 Token_Res273 := Row_Pos202;
 declare
@@ -35906,7 +35906,7 @@ begin
           Token_Pos273 := Row_Pos202 + 1;
    end if;
 end;
---  END <Token(<WithText String>, ) (root of 'token_literal') at parser.lkt:116:31>
+--  END <Token(<WithText String>, ) (root of 'token_literal') at parser.lkt:114:31>
 if Token_Pos273 /= No_Token_Index then
    Row_Pos202 := Token_Pos273;
 else
@@ -35916,7 +35916,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row202_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'token_literal') at parser.lkt:116:22>
+--  END <_Row (root of 'token_literal') at parser.lkt:114:22>
 if Row_Pos202 /= No_Token_Index then
    Transform_Res152 := Allocate_Token_Lit (Parser.Mem_Pool);
    Initialize
@@ -35930,7 +35930,7 @@ if Row_Pos202 /= No_Token_Index then
       Initialize_Fields_For_Token_Lit
         (Self => Transform_Res152);
 end if;
---  END <Transform(<ASTNodeType TokenLit>) (root of 'token_literal') at parser.lkt:116:22>
+--  END <Transform(<ASTNodeType TokenLit>) (root of 'token_literal') at parser.lkt:114:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -35982,12 +35982,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType TokenNoCaseLit>) (root of 'token_no_case_literal') at parser.lkt:117:30>
+--  BEGIN <Transform(<ASTNodeType TokenNoCaseLit>) (root of 'token_no_case_literal') at parser.lkt:115:30>
 --  pos=Row_Pos203, res=Transform_Res153, nobt=None
---  BEGIN <_Row (root of 'token_no_case_literal') at parser.lkt:117:30>
+--  BEGIN <_Row (root of 'token_no_case_literal') at parser.lkt:115:30>
 --  pos=Row_Pos203, res=None, nobt=None
 Row_Pos203 := Pos;
---  BEGIN <Token(<WithSymbol Identifier>, no_case) (root of 'token_no_case_literal') at parser.lkt:118:9>
+--  BEGIN <Token(<WithSymbol Identifier>, no_case) (root of 'token_no_case_literal') at parser.lkt:116:9>
 --  pos=Token_Pos274, res=Token_Res274, nobt=None
 Token_Res274 := Row_Pos203;
 declare
@@ -36013,14 +36013,14 @@ begin
           Token_Pos274 := Row_Pos203 + 1;
    end if;
 end;
---  END <Token(<WithSymbol Identifier>, no_case) (root of 'token_no_case_literal') at parser.lkt:118:9>
+--  END <Token(<WithSymbol Identifier>, no_case) (root of 'token_no_case_literal') at parser.lkt:116:9>
 if Token_Pos274 /= No_Token_Index then
    Row_Pos203 := Token_Pos274;
 else
    Row_Pos203 := No_Token_Index;
    goto Exit_Row203_0;
 end if;
---  BEGIN <Token(<WithText LPar>, ) (root of 'token_no_case_literal') at parser.lkt:118:32>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'token_no_case_literal') at parser.lkt:116:32>
 --  pos=Token_Pos275, res=Token_Res275, nobt=None
 Token_Res275 := Row_Pos203;
 declare
@@ -36043,26 +36043,26 @@ begin
           Token_Pos275 := Row_Pos203 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'token_no_case_literal') at parser.lkt:118:32>
+--  END <Token(<WithText LPar>, ) (root of 'token_no_case_literal') at parser.lkt:116:32>
 if Token_Pos275 /= No_Token_Index then
    Row_Pos203 := Token_Pos275;
 else
    Row_Pos203 := No_Token_Index;
    goto Exit_Row203_0;
 end if;
---  BEGIN <Defer (for 'token_literal') at parser.lkt:118:36>
+--  BEGIN <Defer (for 'token_literal') at parser.lkt:116:36>
 --  pos=Defer_Pos257, res=Defer_Res257, nobt=None
 Defer_Res257 :=
    Token_Literal_Transform_Parse0 (Parser, Row_Pos203);
 Defer_Pos257 := Parser.Current_Pos;
---  END <Defer (for 'token_literal') at parser.lkt:118:36>
+--  END <Defer (for 'token_literal') at parser.lkt:116:36>
 if Defer_Pos257 /= No_Token_Index then
    Row_Pos203 := Defer_Pos257;
 else
    Row_Pos203 := No_Token_Index;
    goto Exit_Row203_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'token_no_case_literal') at parser.lkt:118:50>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'token_no_case_literal') at parser.lkt:116:50>
 --  pos=Token_Pos276, res=Token_Res276, nobt=None
 Token_Res276 := Row_Pos203;
 declare
@@ -36085,7 +36085,7 @@ begin
           Token_Pos276 := Row_Pos203 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'token_no_case_literal') at parser.lkt:118:50>
+--  END <Token(<WithText RPar>, ) (root of 'token_no_case_literal') at parser.lkt:116:50>
 if Token_Pos276 /= No_Token_Index then
    Row_Pos203 := Token_Pos276;
 else
@@ -36095,7 +36095,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row203_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'token_no_case_literal') at parser.lkt:117:30>
+--  END <_Row (root of 'token_no_case_literal') at parser.lkt:115:30>
 if Row_Pos203 /= No_Token_Index then
    Transform_Res153 := Allocate_Token_No_Case_Lit (Parser.Mem_Pool);
    Initialize
@@ -36115,7 +36115,7 @@ if Row_Pos203 /= No_Token_Index then
             Transform_Res153.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType TokenNoCaseLit>) (root of 'token_no_case_literal') at parser.lkt:117:30>
+--  END <Transform(<ASTNodeType TokenNoCaseLit>) (root of 'token_no_case_literal') at parser.lkt:115:30>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -36183,7 +36183,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'token_pattern') at parser.lkt:120:22>
+--  BEGIN <Or (root of 'token_pattern') at parser.lkt:118:22>
 --  pos=Or_Pos41, res=Or_Res41, nobt=None
 Or_Pos41 := No_Token_Index;
 Or_Res41 := No_Bare_Lkt_Node;
@@ -36193,24 +36193,24 @@ Branch_Diag_Mark41 := Parser.Last_Diag;
 Branch_Last_Fail41 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark112;
     Parser.Last_Fail := Last_Fail41;
---  BEGIN <Transform(<ASTNodeType TokenPatternConcat>) (root of 'token_pattern') at parser.lkt:121:11>
+--  BEGIN <Transform(<ASTNodeType TokenPatternConcat>) (root of 'token_pattern') at parser.lkt:119:11>
 --  pos=Row_Pos204, res=Transform_Res154, nobt=None
---  BEGIN <_Row (root of 'token_pattern') at parser.lkt:121:11>
+--  BEGIN <_Row (root of 'token_pattern') at parser.lkt:119:11>
 --  pos=Row_Pos204, res=None, nobt=None
 Row_Pos204 := Pos;
---  BEGIN <Defer (for 'token_pattern') at parser.lkt:121:30>
+--  BEGIN <Defer (for 'token_pattern') at parser.lkt:119:30>
 --  pos=Defer_Pos258, res=Defer_Res258, nobt=None
 Defer_Res258 :=
    Token_Pattern_Or_Parse0 (Parser, Row_Pos204);
 Defer_Pos258 := Parser.Current_Pos;
---  END <Defer (for 'token_pattern') at parser.lkt:121:30>
+--  END <Defer (for 'token_pattern') at parser.lkt:119:30>
 if Defer_Pos258 /= No_Token_Index then
    Row_Pos204 := Defer_Pos258;
 else
    Row_Pos204 := No_Token_Index;
    goto Exit_Row204_0;
 end if;
---  BEGIN <Token(<WithText Amp>, ) (root of 'token_pattern') at parser.lkt:121:44>
+--  BEGIN <Token(<WithText Amp>, ) (root of 'token_pattern') at parser.lkt:119:44>
 --  pos=Token_Pos277, res=Token_Res277, nobt=None
 Token_Res277 := Row_Pos204;
 declare
@@ -36233,19 +36233,19 @@ begin
           Token_Pos277 := Row_Pos204 + 1;
    end if;
 end;
---  END <Token(<WithText Amp>, ) (root of 'token_pattern') at parser.lkt:121:44>
+--  END <Token(<WithText Amp>, ) (root of 'token_pattern') at parser.lkt:119:44>
 if Token_Pos277 /= No_Token_Index then
    Row_Pos204 := Token_Pos277;
 else
    Row_Pos204 := No_Token_Index;
    goto Exit_Row204_0;
 end if;
---  BEGIN <Defer (for 'token_pattern_literal') at parser.lkt:121:48>
+--  BEGIN <Defer (for 'token_pattern_literal') at parser.lkt:119:48>
 --  pos=Defer_Pos259, res=Defer_Res259, nobt=None
 Defer_Res259 :=
    Token_Pattern_Literal_Transform_Parse0 (Parser, Row_Pos204);
 Defer_Pos259 := Parser.Current_Pos;
---  END <Defer (for 'token_pattern_literal') at parser.lkt:121:48>
+--  END <Defer (for 'token_pattern_literal') at parser.lkt:119:48>
 if Defer_Pos259 /= No_Token_Index then
    Row_Pos204 := Defer_Pos259;
 else
@@ -36255,7 +36255,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row204_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'token_pattern') at parser.lkt:121:11>
+--  END <_Row (root of 'token_pattern') at parser.lkt:119:11>
 if Row_Pos204 /= No_Token_Index then
    Transform_Res154 := Allocate_Token_Pattern_Concat (Parser.Mem_Pool);
    Initialize
@@ -36281,7 +36281,7 @@ if Row_Pos204 /= No_Token_Index then
             Transform_Res154.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType TokenPatternConcat>) (root of 'token_pattern') at parser.lkt:121:11>
+--  END <Transform(<ASTNodeType TokenPatternConcat>) (root of 'token_pattern') at parser.lkt:119:11>
     if Row_Pos204 /= No_Token_Index then
         Or_Pos41 := Row_Pos204;
         Or_Res41 := Transform_Res154;
@@ -36293,12 +36293,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark112;
     Parser.Last_Fail := Last_Fail41;
---  BEGIN <Defer (for 'token_pattern_literal') at parser.lkt:122:11>
+--  BEGIN <Defer (for 'token_pattern_literal') at parser.lkt:120:11>
 --  pos=Defer_Pos260, res=Defer_Res260, nobt=None
 Defer_Res260 :=
    Token_Pattern_Literal_Transform_Parse0 (Parser, Pos);
 Defer_Pos260 := Parser.Current_Pos;
---  END <Defer (for 'token_pattern_literal') at parser.lkt:122:11>
+--  END <Defer (for 'token_pattern_literal') at parser.lkt:120:11>
     if Defer_Pos260 /= No_Token_Index then
         Or_Pos41 := Defer_Pos260;
         Or_Res41 := Defer_Res260;
@@ -36311,7 +36311,7 @@ Defer_Pos260 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark41;
 Parser.Last_Fail := Branch_Last_Fail41;
 <<Exit_Or45>>
---  END <Or (root of 'token_pattern') at parser.lkt:120:22>
+--  END <Or (root of 'token_pattern') at parser.lkt:118:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -36379,12 +36379,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType TokenPatternLit>) (root of 'token_pattern_literal') at parser.lkt:124:30>
+--  BEGIN <Transform(<ASTNodeType TokenPatternLit>) (root of 'token_pattern_literal') at parser.lkt:122:30>
 --  pos=Row_Pos205, res=Transform_Res155, nobt=None
---  BEGIN <_Row (root of 'token_pattern_literal') at parser.lkt:124:30>
+--  BEGIN <_Row (root of 'token_pattern_literal') at parser.lkt:122:30>
 --  pos=Row_Pos205, res=None, nobt=None
 Row_Pos205 := Pos;
---  BEGIN <Token(<WithText PString>, ) (root of 'token_pattern_literal') at parser.lkt:124:46>
+--  BEGIN <Token(<WithText PString>, ) (root of 'token_pattern_literal') at parser.lkt:122:46>
 --  pos=Token_Pos278, res=Token_Res278, nobt=None
 Token_Res278 := Row_Pos205;
 declare
@@ -36407,7 +36407,7 @@ begin
           Token_Pos278 := Row_Pos205 + 1;
    end if;
 end;
---  END <Token(<WithText PString>, ) (root of 'token_pattern_literal') at parser.lkt:124:46>
+--  END <Token(<WithText PString>, ) (root of 'token_pattern_literal') at parser.lkt:122:46>
 if Token_Pos278 /= No_Token_Index then
    Row_Pos205 := Token_Pos278;
 else
@@ -36417,7 +36417,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row205_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'token_pattern_literal') at parser.lkt:124:30>
+--  END <_Row (root of 'token_pattern_literal') at parser.lkt:122:30>
 if Row_Pos205 /= No_Token_Index then
    Transform_Res155 := Allocate_Token_Pattern_Lit (Parser.Mem_Pool);
    Initialize
@@ -36431,7 +36431,7 @@ if Row_Pos205 /= No_Token_Index then
       Initialize_Fields_For_Token_Pattern_Lit
         (Self => Transform_Res155);
 end if;
---  END <Transform(<ASTNodeType TokenPatternLit>) (root of 'token_pattern_literal') at parser.lkt:124:30>
+--  END <Transform(<ASTNodeType TokenPatternLit>) (root of 'token_pattern_literal') at parser.lkt:122:30>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -36489,12 +36489,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType TryExpr>) (root of 'try_expr') at parser.lkt:477:17>
+--  BEGIN <Transform(<ASTNodeType TryExpr>) (root of 'try_expr') at parser.lkt:470:17>
 --  pos=Row_Pos206, res=Transform_Res156, nobt=Nobt58
---  BEGIN <_Row (root of 'try_expr') at parser.lkt:477:17>
+--  BEGIN <_Row (root of 'try_expr') at parser.lkt:470:17>
 --  pos=Row_Pos206, res=None, nobt=Nobt58
 Row_Pos206 := Pos;
---  BEGIN <Token(<WithText TryKw>, ) (root of 'try_expr') at parser.lkt:477:25>
+--  BEGIN <Token(<WithText TryKw>, ) (root of 'try_expr') at parser.lkt:470:25>
 --  pos=Token_Pos279, res=Token_Res279, nobt=None
 Token_Res279 := Row_Pos206;
 declare
@@ -36517,7 +36517,7 @@ begin
           Token_Pos279 := Row_Pos206 + 1;
    end if;
 end;
---  END <Token(<WithText TryKw>, ) (root of 'try_expr') at parser.lkt:477:25>
+--  END <Token(<WithText TryKw>, ) (root of 'try_expr') at parser.lkt:470:25>
 Row_Progress51 := 1;
 if Token_Pos279 /= No_Token_Index then
    Row_Pos206 := Token_Pos279;
@@ -36525,10 +36525,10 @@ else
    Row_Pos206 := No_Token_Index;
    goto Exit_Row206_0;
 end if;
---  BEGIN <Cut (root of 'try_expr') at parser.lkt:477:31>
+--  BEGIN <Cut (root of 'try_expr') at parser.lkt:470:31>
 --  pos=Row_Pos206, res=None, nobt=Nobt58
 Nobt58 := True;
---  END <Cut (root of 'try_expr') at parser.lkt:477:31>
+--  END <Cut (root of 'try_expr') at parser.lkt:470:31>
 Row_Progress51 := 2;
 if Row_Pos206 /= No_Token_Index then
    Row_Pos206 := Row_Pos206;
@@ -36536,12 +36536,12 @@ else
    Row_Pos206 := No_Token_Index;
    goto Exit_Row206_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:477:33>
+--  BEGIN <Defer (for 'expr') at parser.lkt:470:33>
 --  pos=Defer_Pos261, res=Defer_Res261, nobt=None
 Defer_Res261 :=
    Expr_Or_Parse0 (Parser, Row_Pos206);
 Defer_Pos261 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:477:33>
+--  END <Defer (for 'expr') at parser.lkt:470:33>
 Row_Progress51 := 3;
 if Defer_Pos261 /= No_Token_Index then
    Row_Pos206 := Defer_Pos261;
@@ -36549,15 +36549,15 @@ else
    Row_Pos206 := No_Token_Index;
    goto Exit_Row206_0;
 end if;
---  BEGIN <Opt (root of 'try_expr') at parser.lkt:477:38>
+--  BEGIN <Opt (root of 'try_expr') at parser.lkt:470:38>
 --  pos=Row_Pos207, res=Defer_Res262, nobt=Nobt59
 Diag_Mark113 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'try_expr') at parser.lkt:477:39>
+--  BEGIN <_Extract (root of 'try_expr') at parser.lkt:470:39>
 --  pos=Row_Pos207, res=Defer_Res262, nobt=Nobt59
---  BEGIN <_Row (root of 'try_expr') at parser.lkt:477:39>
+--  BEGIN <_Row (root of 'try_expr') at parser.lkt:470:39>
 --  pos=Row_Pos207, res=None, nobt=Nobt59
 Row_Pos207 := Row_Pos206;
---  BEGIN <Token(<WithText ElseKw>, ) (root of 'try_expr') at parser.lkt:477:44>
+--  BEGIN <Token(<WithText ElseKw>, ) (root of 'try_expr') at parser.lkt:470:44>
 --  pos=Token_Pos280, res=Token_Res280, nobt=None
 Token_Res280 := Row_Pos207;
 declare
@@ -36580,29 +36580,29 @@ begin
           Token_Pos280 := Row_Pos207 + 1;
    end if;
 end;
---  END <Token(<WithText ElseKw>, ) (root of 'try_expr') at parser.lkt:477:44>
+--  END <Token(<WithText ElseKw>, ) (root of 'try_expr') at parser.lkt:470:44>
 if Token_Pos280 /= No_Token_Index then
    Row_Pos207 := Token_Pos280;
 else
    Row_Pos207 := No_Token_Index;
    goto Exit_Row207_0;
 end if;
---  BEGIN <Cut (root of 'try_expr') at parser.lkt:477:51>
+--  BEGIN <Cut (root of 'try_expr') at parser.lkt:470:51>
 --  pos=Row_Pos207, res=None, nobt=Nobt59
 Nobt59 := True;
---  END <Cut (root of 'try_expr') at parser.lkt:477:51>
+--  END <Cut (root of 'try_expr') at parser.lkt:470:51>
 if Row_Pos207 /= No_Token_Index then
    Row_Pos207 := Row_Pos207;
 else
    Row_Pos207 := No_Token_Index;
    goto Exit_Row207_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:477:53>
+--  BEGIN <Defer (for 'expr') at parser.lkt:470:53>
 --  pos=Defer_Pos262, res=Defer_Res262, nobt=None
 Defer_Res262 :=
    Expr_Or_Parse0 (Parser, Row_Pos207);
 Defer_Pos262 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:477:53>
+--  END <Defer (for 'expr') at parser.lkt:470:53>
 if Defer_Pos262 /= No_Token_Index then
    Row_Pos207 := Defer_Pos262;
 else
@@ -36612,8 +36612,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row207_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'try_expr') at parser.lkt:477:39>
---  END <_Extract (root of 'try_expr') at parser.lkt:477:39>
+--  END <_Row (root of 'try_expr') at parser.lkt:470:39>
+--  END <_Extract (root of 'try_expr') at parser.lkt:470:39>
 if Row_Pos207 = No_Token_Index then
    if Nobt59 then
       Row_Pos207 := Parser.Last_Fail.Pos;
@@ -36628,7 +36628,7 @@ if Row_Pos207 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark113;
        end if;
 end if;
---  END <Opt (root of 'try_expr') at parser.lkt:477:38>
+--  END <Opt (root of 'try_expr') at parser.lkt:470:38>
    Nobt58 := Nobt59;
 Row_Progress51 := 4;
 if Row_Pos207 /= No_Token_Index then
@@ -36640,7 +36640,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row206_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'try_expr') at parser.lkt:477:17>
+--  END <_Row (root of 'try_expr') at parser.lkt:470:17>
 if Row_Pos206 = No_Token_Index and then Nobt58 then
    Row_Pos206 := Parser.Last_Fail.Pos;
    Transform_Has_Failed51 := True;
@@ -36676,7 +36676,7 @@ if Row_Pos206 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType TryExpr>) (root of 'try_expr') at parser.lkt:477:17>
+--  END <Transform(<ASTNodeType TryExpr>) (root of 'try_expr') at parser.lkt:470:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -36873,7 +36873,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'type_decl') at parser.lkt:152:18>
+--  BEGIN <Or (root of 'type_decl') at parser.lkt:146:18>
 --  pos=Or_Pos42, res=Or_Res42, nobt=None
 Or_Pos42 := No_Token_Index;
 Or_Res42 := No_Bare_Lkt_Node;
@@ -36883,12 +36883,12 @@ Branch_Diag_Mark42 := Parser.Last_Diag;
 Branch_Last_Fail42 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark123;
     Parser.Last_Fail := Last_Fail42;
---  BEGIN <Transform(<ASTNodeType StructDecl>) (root of 'type_decl') at parser.lkt:153:11>
+--  BEGIN <Transform(<ASTNodeType StructDecl>) (root of 'type_decl') at parser.lkt:147:11>
 --  pos=Row_Pos208, res=Transform_Res157, nobt=Nobt60
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:153:11>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:147:11>
 --  pos=Row_Pos208, res=None, nobt=Nobt60
 Row_Pos208 := Pos;
---  BEGIN <Token(<WithText StructKw>, ) (root of 'type_decl') at parser.lkt:154:13>
+--  BEGIN <Token(<WithText StructKw>, ) (root of 'type_decl') at parser.lkt:148:13>
 --  pos=Token_Pos281, res=Token_Res281, nobt=None
 Token_Res281 := Row_Pos208;
 declare
@@ -36911,7 +36911,7 @@ begin
           Token_Pos281 := Row_Pos208 + 1;
    end if;
 end;
---  END <Token(<WithText StructKw>, ) (root of 'type_decl') at parser.lkt:154:13>
+--  END <Token(<WithText StructKw>, ) (root of 'type_decl') at parser.lkt:148:13>
 Row_Progress52 := 1;
 if Token_Pos281 /= No_Token_Index then
    Row_Pos208 := Token_Pos281;
@@ -36919,10 +36919,10 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:155:13>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:149:13>
 --  pos=Row_Pos208, res=None, nobt=Nobt60
 Nobt60 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:155:13>
+--  END <Cut (root of 'type_decl') at parser.lkt:149:13>
 Row_Progress52 := 2;
 if Row_Pos208 /= No_Token_Index then
    Row_Pos208 := Row_Pos208;
@@ -36930,12 +36930,12 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:156:13>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:150:13>
 --  pos=Defer_Pos263, res=Defer_Res263, nobt=None
 Defer_Res263 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos208);
 Defer_Pos263 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:156:13>
+--  END <Defer (for 'def_id') at parser.lkt:150:13>
 Row_Progress52 := 3;
 if Defer_Pos263 /= No_Token_Index then
    Row_Pos208 := Defer_Pos263;
@@ -36943,15 +36943,15 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:157:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:151:13>
 --  pos=Row_Pos209, res=Defer_Res264, nobt=Nobt61
 Diag_Mark114 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:157:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:151:14>
 --  pos=Row_Pos209, res=Defer_Res264, nobt=Nobt61
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:157:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:151:14>
 --  pos=Row_Pos209, res=None, nobt=Nobt61
 Row_Pos209 := Row_Pos208;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:157:19>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:151:19>
 --  pos=Token_Pos282, res=Token_Res282, nobt=None
 Token_Res282 := Row_Pos209;
 declare
@@ -36974,29 +36974,29 @@ begin
           Token_Pos282 := Row_Pos209 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:157:19>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:151:19>
 if Token_Pos282 /= No_Token_Index then
    Row_Pos209 := Token_Pos282;
 else
    Row_Pos209 := No_Token_Index;
    goto Exit_Row209_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:157:32>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:151:32>
 --  pos=Row_Pos209, res=None, nobt=Nobt61
 Nobt61 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:157:32>
+--  END <Cut (root of 'type_decl') at parser.lkt:151:32>
 if Row_Pos209 /= No_Token_Index then
    Row_Pos209 := Row_Pos209;
 else
    Row_Pos209 := No_Token_Index;
    goto Exit_Row209_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:157:34>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:151:34>
 --  pos=Defer_Pos264, res=Defer_Res264, nobt=None
 Defer_Res264 :=
    Type_List_List_Parse0 (Parser, Row_Pos209);
 Defer_Pos264 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:157:34>
+--  END <Defer (for 'type_list') at parser.lkt:151:34>
 if Defer_Pos264 /= No_Token_Index then
    Row_Pos209 := Defer_Pos264;
 else
@@ -37006,8 +37006,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row209_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:157:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:157:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:151:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:151:14>
 if Row_Pos209 = No_Token_Index then
    if Nobt61 then
       Row_Pos209 := Parser.Last_Fail.Pos;
@@ -37033,7 +37033,7 @@ if Row_Pos209 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark114;
        end if;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:157:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:151:13>
    Nobt60 := Nobt61;
 Row_Progress52 := 4;
 if Row_Pos209 /= No_Token_Index then
@@ -37042,7 +37042,7 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:158:13>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:152:13>
 --  pos=Token_Pos283, res=Token_Res283, nobt=None
 Token_Res283 := Row_Pos208;
 declare
@@ -37065,7 +37065,7 @@ begin
           Token_Pos283 := Row_Pos208 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:158:13>
+--  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:152:13>
 Row_Progress52 := 5;
 if Token_Pos283 /= No_Token_Index then
    Row_Pos208 := Token_Pos283;
@@ -37073,17 +37073,17 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:159:13>
+--  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:153:13>
 --  pos=Defer_Pos265, res=Defer_Res265, nobt=None
         PP.Dont_Skip.Append (Dontskip_Type_Decl0_Extract_Parse0'Access);
---  BEGIN <Defer (for 'decl_block') at parser.lkt:159:13>
+--  BEGIN <Defer (for 'decl_block') at parser.lkt:153:13>
 --  pos=Defer_Pos265, res=Defer_Res265, nobt=None
 Defer_Res265 :=
    Decl_Block_List_Parse0 (Parser, Row_Pos208);
 Defer_Pos265 := Parser.Current_Pos;
---  END <Defer (for 'decl_block') at parser.lkt:159:13>
+--  END <Defer (for 'decl_block') at parser.lkt:153:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'type_decl') at parser.lkt:159:13>
+--  END <DontSkip (root of 'type_decl') at parser.lkt:153:13>
 Row_Progress52 := 6;
 if Defer_Pos265 /= No_Token_Index then
    Row_Pos208 := Defer_Pos265;
@@ -37091,7 +37091,7 @@ else
    Row_Pos208 := No_Token_Index;
    goto Exit_Row208_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:160:13>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:154:13>
 --  pos=Token_Pos284, res=Token_Res284, nobt=None
 Token_Res284 := Row_Pos208;
 declare
@@ -37114,7 +37114,7 @@ begin
           Token_Pos284 := Row_Pos208 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:160:13>
+--  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:154:13>
 Row_Progress52 := 7;
 if Token_Pos284 /= No_Token_Index then
    Row_Pos208 := Token_Pos284;
@@ -37125,7 +37125,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row208_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:153:11>
+--  END <_Row (root of 'type_decl') at parser.lkt:147:11>
 if Row_Pos208 = No_Token_Index and then Nobt60 then
    Row_Pos208 := Parser.Last_Fail.Pos;
    Transform_Has_Failed52 := True;
@@ -37167,7 +37167,7 @@ if Row_Pos208 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType StructDecl>) (root of 'type_decl') at parser.lkt:153:11>
+--  END <Transform(<ASTNodeType StructDecl>) (root of 'type_decl') at parser.lkt:147:11>
     if Row_Pos208 /= No_Token_Index then
         Or_Pos42 := Row_Pos208;
         Or_Res42 := Transform_Res157;
@@ -37179,12 +37179,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark123;
     Parser.Last_Fail := Last_Fail42;
---  BEGIN <Transform(<ASTNodeType EnumClassDecl>) (root of 'type_decl') at parser.lkt:162:11>
+--  BEGIN <Transform(<ASTNodeType EnumClassDecl>) (root of 'type_decl') at parser.lkt:156:11>
 --  pos=Row_Pos210, res=Transform_Res160, nobt=Nobt62
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:162:11>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:156:11>
 --  pos=Row_Pos210, res=None, nobt=Nobt62
 Row_Pos210 := Pos;
---  BEGIN <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:163:13>
+--  BEGIN <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:157:13>
 --  pos=Token_Pos285, res=Token_Res285, nobt=None
 Token_Res285 := Row_Pos210;
 declare
@@ -37207,7 +37207,7 @@ begin
           Token_Pos285 := Row_Pos210 + 1;
    end if;
 end;
---  END <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:163:13>
+--  END <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:157:13>
 Row_Progress53 := 1;
 if Token_Pos285 /= No_Token_Index then
    Row_Pos210 := Token_Pos285;
@@ -37215,7 +37215,7 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:164:13>
+--  BEGIN <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:158:13>
 --  pos=Token_Pos286, res=Token_Res286, nobt=None
 Token_Res286 := Row_Pos210;
 declare
@@ -37238,7 +37238,7 @@ begin
           Token_Pos286 := Row_Pos210 + 1;
    end if;
 end;
---  END <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:164:13>
+--  END <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:158:13>
 Row_Progress53 := 2;
 if Token_Pos286 /= No_Token_Index then
    Row_Pos210 := Token_Pos286;
@@ -37246,10 +37246,10 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:165:13>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:159:13>
 --  pos=Row_Pos210, res=None, nobt=Nobt62
 Nobt62 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:165:13>
+--  END <Cut (root of 'type_decl') at parser.lkt:159:13>
 Row_Progress53 := 3;
 if Row_Pos210 /= No_Token_Index then
    Row_Pos210 := Row_Pos210;
@@ -37257,12 +37257,12 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:166:13>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:160:13>
 --  pos=Defer_Pos266, res=Defer_Res266, nobt=None
 Defer_Res266 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos210);
 Defer_Pos266 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:166:13>
+--  END <Defer (for 'def_id') at parser.lkt:160:13>
 Row_Progress53 := 4;
 if Defer_Pos266 /= No_Token_Index then
    Row_Pos210 := Defer_Pos266;
@@ -37270,15 +37270,15 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:167:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:161:13>
 --  pos=Row_Pos211, res=Defer_Res267, nobt=None
 Diag_Mark115 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:167:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:161:14>
 --  pos=Row_Pos211, res=Defer_Res267, nobt=None
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:167:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:161:14>
 --  pos=Row_Pos211, res=None, nobt=None
 Row_Pos211 := Row_Pos210;
---  BEGIN <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:167:19>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:161:19>
 --  pos=Token_Pos287, res=Token_Res287, nobt=None
 Token_Res287 := Row_Pos211;
 declare
@@ -37301,19 +37301,19 @@ begin
           Token_Pos287 := Row_Pos211 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:167:19>
+--  END <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:161:19>
 if Token_Pos287 /= No_Token_Index then
    Row_Pos211 := Token_Pos287;
 else
    Row_Pos211 := No_Token_Index;
    goto Exit_Row211_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:167:23>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:161:23>
 --  pos=Defer_Pos267, res=Defer_Res267, nobt=None
 Defer_Res267 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos211);
 Defer_Pos267 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:167:23>
+--  END <Defer (for 'type_ref') at parser.lkt:161:23>
 if Defer_Pos267 /= No_Token_Index then
    Row_Pos211 := Defer_Pos267;
 else
@@ -37323,14 +37323,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row211_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:167:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:167:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:161:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:161:14>
 if Row_Pos211 = No_Token_Index then
    Defer_Res267 := No_Bare_Lkt_Node;
    Row_Pos211 := Row_Pos210;
       Parser.Last_Diag := Diag_Mark115;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:167:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:161:13>
 Row_Progress53 := 5;
 if Row_Pos211 /= No_Token_Index then
    Row_Pos210 := Row_Pos211;
@@ -37338,15 +37338,15 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:168:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:162:13>
 --  pos=Row_Pos212, res=Defer_Res268, nobt=None
 Diag_Mark116 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:168:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:162:14>
 --  pos=Row_Pos212, res=Defer_Res268, nobt=None
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:168:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:162:14>
 --  pos=Row_Pos212, res=None, nobt=None
 Row_Pos212 := Row_Pos210;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:168:19>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:162:19>
 --  pos=Token_Pos288, res=Token_Res288, nobt=None
 Token_Res288 := Row_Pos212;
 declare
@@ -37369,19 +37369,19 @@ begin
           Token_Pos288 := Row_Pos212 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:168:19>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:162:19>
 if Token_Pos288 /= No_Token_Index then
    Row_Pos212 := Token_Pos288;
 else
    Row_Pos212 := No_Token_Index;
    goto Exit_Row212_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:168:32>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:162:32>
 --  pos=Defer_Pos268, res=Defer_Res268, nobt=None
 Defer_Res268 :=
    Type_List_List_Parse0 (Parser, Row_Pos212);
 Defer_Pos268 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:168:32>
+--  END <Defer (for 'type_list') at parser.lkt:162:32>
 if Defer_Pos268 /= No_Token_Index then
    Row_Pos212 := Defer_Pos268;
 else
@@ -37391,8 +37391,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row212_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:168:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:168:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:162:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:162:14>
 if Row_Pos212 = No_Token_Index then
    Defer_Res268 :=
      Allocate_Type_Ref_List (Parser.Mem_Pool);
@@ -37409,7 +37409,7 @@ if Row_Pos212 = No_Token_Index then
    Row_Pos212 := Row_Pos210;
       Parser.Last_Diag := Diag_Mark116;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:168:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:162:13>
 Row_Progress53 := 6;
 if Row_Pos212 /= No_Token_Index then
    Row_Pos210 := Row_Pos212;
@@ -37417,7 +37417,7 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:169:13>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:163:13>
 --  pos=Token_Pos289, res=Token_Res289, nobt=None
 Token_Res289 := Row_Pos210;
 declare
@@ -37440,7 +37440,7 @@ begin
           Token_Pos289 := Row_Pos210 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:169:13>
+--  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:163:13>
 Row_Progress53 := 7;
 if Token_Pos289 /= No_Token_Index then
    Row_Pos210 := Token_Pos289;
@@ -37448,19 +37448,19 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <List (root of 'type_decl') at parser.lkt:170:13>
+--  BEGIN <List (root of 'type_decl') at parser.lkt:164:13>
 --  pos=List_Pos35, res=List_Res35, nobt=None
     List_Pos35 := Row_Pos210;
 Lst_Cpos34 := Row_Pos210;
 Tmp_List34 := Get_Parse_List (Parser);
 Diag_Mark118 := Parser.Last_Diag;
 loop
---  BEGIN <Transform(<ASTNodeType EnumClassCase>) (root of 'type_decl') at parser.lkt:171:17>
+--  BEGIN <Transform(<ASTNodeType EnumClassCase>) (root of 'type_decl') at parser.lkt:165:17>
 --  pos=Row_Pos213, res=Transform_Res159, nobt=None
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:171:17>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:165:17>
 --  pos=Row_Pos213, res=None, nobt=None
 Row_Pos213 := Lst_Cpos34;
---  BEGIN <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:172:21>
+--  BEGIN <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:166:21>
 --  pos=Token_Pos290, res=Token_Res290, nobt=None
 Token_Res290 := Row_Pos213;
 declare
@@ -37483,38 +37483,38 @@ begin
           Token_Pos290 := Row_Pos213 + 1;
    end if;
 end;
---  END <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:172:21>
+--  END <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:166:21>
 if Token_Pos290 /= No_Token_Index then
    Row_Pos213 := Token_Pos290;
 else
    Row_Pos213 := No_Token_Index;
    goto Exit_Row213_0;
 end if;
---  BEGIN <List (root of 'type_decl') at parser.lkt:173:21>
+--  BEGIN <List (root of 'type_decl') at parser.lkt:167:21>
 --  pos=List_Pos34, res=List_Res34, nobt=None
     List_Pos34 := No_Token_Index;
 Lst_Cpos35 := Row_Pos213;
 Tmp_List35 := Get_Parse_List (Parser);
 Diag_Mark117 := Parser.Last_Diag;
 loop
---  BEGIN <Transform(<ASTNodeType EnumClassAltDecl>) (root of 'type_decl') at parser.lkt:174:25>
+--  BEGIN <Transform(<ASTNodeType EnumClassAltDecl>) (root of 'type_decl') at parser.lkt:168:25>
 --  pos=Row_Pos214, res=Transform_Res158, nobt=None
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:174:25>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:168:25>
 --  pos=Row_Pos214, res=None, nobt=None
 Row_Pos214 := Lst_Cpos35;
---  BEGIN <Defer (for 'def_id') at parser.lkt:174:42>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:168:42>
 --  pos=Defer_Pos269, res=Defer_Res269, nobt=None
 Defer_Res269 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos214);
 Defer_Pos269 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:174:42>
+--  END <Defer (for 'def_id') at parser.lkt:168:42>
 if Defer_Pos269 /= No_Token_Index then
    Row_Pos214 := Defer_Pos269;
 else
    Row_Pos214 := No_Token_Index;
    goto Exit_Row214_0;
 end if;
---  BEGIN <Null (root of 'type_decl') at parser.lkt:174:49>
+--  BEGIN <Null (root of 'type_decl') at parser.lkt:168:49>
 --  pos=Row_Pos214, res=Null_Res23, nobt=None
    Null_Res23 := Allocate_Type_Ref_List (Parser.Mem_Pool);
    Initialize
@@ -37527,7 +37527,7 @@ end if;
      (Self   => Null_Res23,
       Parser => Parser,
       Count  => 0);
---  END <Null (root of 'type_decl') at parser.lkt:174:49>
+--  END <Null (root of 'type_decl') at parser.lkt:168:49>
 if Row_Pos214 /= No_Token_Index then
    Row_Pos214 := Row_Pos214;
 else
@@ -37537,7 +37537,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row214_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:174:25>
+--  END <_Row (root of 'type_decl') at parser.lkt:168:25>
 if Row_Pos214 /= No_Token_Index then
    Transform_Res158 := Allocate_Enum_Class_Alt_Decl (Parser.Mem_Pool);
    Initialize
@@ -37563,13 +37563,13 @@ if Row_Pos214 /= No_Token_Index then
             Transform_Res158.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType EnumClassAltDecl>) (root of 'type_decl') at parser.lkt:174:25>
+--  END <Transform(<ASTNodeType EnumClassAltDecl>) (root of 'type_decl') at parser.lkt:168:25>
    exit when Row_Pos214 = No_Token_Index;
    List_Pos34 := Row_Pos214;
    Lst_Cpos35 := List_Pos34;
    Diag_Mark117 := Parser.Last_Diag;
    Tmp_List35.Nodes.Append (Transform_Res158);
---  BEGIN <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:175:25>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:169:25>
 --  pos=Token_Pos291, res=Token_Res291, nobt=None
 Token_Res291 := Lst_Cpos35;
 declare
@@ -37592,7 +37592,7 @@ begin
           Token_Pos291 := Lst_Cpos35 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:175:25>
+--  END <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:169:25>
       exit when Token_Pos291 = No_Token_Index;
       Lst_Cpos35 := Token_Pos291;
          List_Pos34 := Lst_Cpos35;
@@ -37635,7 +37635,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List35);
---  END <List (root of 'type_decl') at parser.lkt:173:21>
+--  END <List (root of 'type_decl') at parser.lkt:167:21>
 if List_Pos34 /= No_Token_Index then
    Row_Pos213 := List_Pos34;
 else
@@ -37645,7 +37645,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row213_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:171:17>
+--  END <_Row (root of 'type_decl') at parser.lkt:165:17>
 if Row_Pos213 /= No_Token_Index then
    Transform_Res159 := Allocate_Enum_Class_Case (Parser.Mem_Pool);
    Initialize
@@ -37665,7 +37665,7 @@ if Row_Pos213 /= No_Token_Index then
             Transform_Res159.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType EnumClassCase>) (root of 'type_decl') at parser.lkt:171:17>
+--  END <Transform(<ASTNodeType EnumClassCase>) (root of 'type_decl') at parser.lkt:165:17>
    exit when Row_Pos213 = No_Token_Index;
    List_Pos35 := Row_Pos213;
    Lst_Cpos34 := List_Pos35;
@@ -37710,7 +37710,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List34);
---  END <List (root of 'type_decl') at parser.lkt:170:13>
+--  END <List (root of 'type_decl') at parser.lkt:164:13>
 Row_Progress53 := 8;
 if List_Pos35 /= No_Token_Index then
    Row_Pos210 := List_Pos35;
@@ -37718,17 +37718,17 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:180:13>
+--  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:174:13>
 --  pos=Defer_Pos270, res=Defer_Res270, nobt=None
         PP.Dont_Skip.Append (Dontskip_Type_Decl1_Extract_Parse0'Access);
---  BEGIN <Defer (for 'decl_block') at parser.lkt:180:13>
+--  BEGIN <Defer (for 'decl_block') at parser.lkt:174:13>
 --  pos=Defer_Pos270, res=Defer_Res270, nobt=None
 Defer_Res270 :=
    Decl_Block_List_Parse0 (Parser, Row_Pos210);
 Defer_Pos270 := Parser.Current_Pos;
---  END <Defer (for 'decl_block') at parser.lkt:180:13>
+--  END <Defer (for 'decl_block') at parser.lkt:174:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'type_decl') at parser.lkt:180:13>
+--  END <DontSkip (root of 'type_decl') at parser.lkt:174:13>
 Row_Progress53 := 9;
 if Defer_Pos270 /= No_Token_Index then
    Row_Pos210 := Defer_Pos270;
@@ -37736,7 +37736,7 @@ else
    Row_Pos210 := No_Token_Index;
    goto Exit_Row210_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:181:13>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:175:13>
 --  pos=Token_Pos292, res=Token_Res292, nobt=None
 Token_Res292 := Row_Pos210;
 declare
@@ -37759,7 +37759,7 @@ begin
           Token_Pos292 := Row_Pos210 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:181:13>
+--  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:175:13>
 Row_Progress53 := 10;
 if Token_Pos292 /= No_Token_Index then
    Row_Pos210 := Token_Pos292;
@@ -37770,7 +37770,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row210_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:162:11>
+--  END <_Row (root of 'type_decl') at parser.lkt:156:11>
 if Row_Pos210 = No_Token_Index and then Nobt62 then
    Row_Pos210 := Parser.Last_Fail.Pos;
    Transform_Has_Failed53 := True;
@@ -37824,7 +37824,7 @@ if Row_Pos210 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType EnumClassDecl>) (root of 'type_decl') at parser.lkt:162:11>
+--  END <Transform(<ASTNodeType EnumClassDecl>) (root of 'type_decl') at parser.lkt:156:11>
     if Row_Pos210 /= No_Token_Index then
         Or_Pos42 := Row_Pos210;
         Or_Res42 := Transform_Res160;
@@ -37836,12 +37836,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark123;
     Parser.Last_Fail := Last_Fail42;
---  BEGIN <Transform(<ASTNodeType ClassDecl>) (root of 'type_decl') at parser.lkt:183:11>
+--  BEGIN <Transform(<ASTNodeType ClassDecl>) (root of 'type_decl') at parser.lkt:177:11>
 --  pos=Row_Pos215, res=Transform_Res161, nobt=Nobt63
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:183:11>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:177:11>
 --  pos=Row_Pos215, res=None, nobt=Nobt63
 Row_Pos215 := Pos;
---  BEGIN <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:184:13>
+--  BEGIN <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:178:13>
 --  pos=Token_Pos293, res=Token_Res293, nobt=None
 Token_Res293 := Row_Pos215;
 declare
@@ -37864,7 +37864,7 @@ begin
           Token_Pos293 := Row_Pos215 + 1;
    end if;
 end;
---  END <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:184:13>
+--  END <Token(<WithText ClassKw>, ) (root of 'type_decl') at parser.lkt:178:13>
 Row_Progress54 := 1;
 if Token_Pos293 /= No_Token_Index then
    Row_Pos215 := Token_Pos293;
@@ -37872,10 +37872,10 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:185:13>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:179:13>
 --  pos=Row_Pos215, res=None, nobt=Nobt63
 Nobt63 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:185:13>
+--  END <Cut (root of 'type_decl') at parser.lkt:179:13>
 Row_Progress54 := 2;
 if Row_Pos215 /= No_Token_Index then
    Row_Pos215 := Row_Pos215;
@@ -37883,12 +37883,12 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:186:13>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:180:13>
 --  pos=Defer_Pos271, res=Defer_Res271, nobt=None
 Defer_Res271 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos215);
 Defer_Pos271 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:186:13>
+--  END <Defer (for 'def_id') at parser.lkt:180:13>
 Row_Progress54 := 3;
 if Defer_Pos271 /= No_Token_Index then
    Row_Pos215 := Defer_Pos271;
@@ -37896,15 +37896,15 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:187:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:181:13>
 --  pos=Row_Pos216, res=Defer_Res272, nobt=Nobt64
 Diag_Mark119 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:187:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:181:14>
 --  pos=Row_Pos216, res=Defer_Res272, nobt=Nobt64
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:187:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:181:14>
 --  pos=Row_Pos216, res=None, nobt=Nobt64
 Row_Pos216 := Row_Pos215;
---  BEGIN <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:187:19>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:181:19>
 --  pos=Token_Pos294, res=Token_Res294, nobt=None
 Token_Res294 := Row_Pos216;
 declare
@@ -37927,29 +37927,29 @@ begin
           Token_Pos294 := Row_Pos216 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:187:19>
+--  END <Token(<WithText Colon>, ) (root of 'type_decl') at parser.lkt:181:19>
 if Token_Pos294 /= No_Token_Index then
    Row_Pos216 := Token_Pos294;
 else
    Row_Pos216 := No_Token_Index;
    goto Exit_Row216_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:187:23>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:181:23>
 --  pos=Row_Pos216, res=None, nobt=Nobt64
 Nobt64 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:187:23>
+--  END <Cut (root of 'type_decl') at parser.lkt:181:23>
 if Row_Pos216 /= No_Token_Index then
    Row_Pos216 := Row_Pos216;
 else
    Row_Pos216 := No_Token_Index;
    goto Exit_Row216_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:187:25>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:181:25>
 --  pos=Defer_Pos272, res=Defer_Res272, nobt=None
 Defer_Res272 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos216);
 Defer_Pos272 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:187:25>
+--  END <Defer (for 'type_ref') at parser.lkt:181:25>
 if Defer_Pos272 /= No_Token_Index then
    Row_Pos216 := Defer_Pos272;
 else
@@ -37959,8 +37959,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row216_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:187:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:187:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:181:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:181:14>
 if Row_Pos216 = No_Token_Index then
    if Nobt64 then
       Row_Pos216 := Parser.Last_Fail.Pos;
@@ -37975,7 +37975,7 @@ if Row_Pos216 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark119;
        end if;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:187:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:181:13>
    Nobt63 := Nobt64;
 Row_Progress54 := 4;
 if Row_Pos216 /= No_Token_Index then
@@ -37984,15 +37984,15 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:188:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:182:13>
 --  pos=Row_Pos217, res=Defer_Res273, nobt=Nobt65
 Diag_Mark120 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:188:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:182:14>
 --  pos=Row_Pos217, res=Defer_Res273, nobt=Nobt65
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:188:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:182:14>
 --  pos=Row_Pos217, res=None, nobt=Nobt65
 Row_Pos217 := Row_Pos215;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:188:19>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:182:19>
 --  pos=Token_Pos295, res=Token_Res295, nobt=None
 Token_Res295 := Row_Pos217;
 declare
@@ -38015,29 +38015,29 @@ begin
           Token_Pos295 := Row_Pos217 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:188:19>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:182:19>
 if Token_Pos295 /= No_Token_Index then
    Row_Pos217 := Token_Pos295;
 else
    Row_Pos217 := No_Token_Index;
    goto Exit_Row217_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:188:32>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:182:32>
 --  pos=Row_Pos217, res=None, nobt=Nobt65
 Nobt65 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:188:32>
+--  END <Cut (root of 'type_decl') at parser.lkt:182:32>
 if Row_Pos217 /= No_Token_Index then
    Row_Pos217 := Row_Pos217;
 else
    Row_Pos217 := No_Token_Index;
    goto Exit_Row217_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:188:34>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:182:34>
 --  pos=Defer_Pos273, res=Defer_Res273, nobt=None
 Defer_Res273 :=
    Type_List_List_Parse0 (Parser, Row_Pos217);
 Defer_Pos273 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:188:34>
+--  END <Defer (for 'type_list') at parser.lkt:182:34>
 if Defer_Pos273 /= No_Token_Index then
    Row_Pos217 := Defer_Pos273;
 else
@@ -38047,8 +38047,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row217_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:188:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:188:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:182:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:182:14>
 if Row_Pos217 = No_Token_Index then
    if Nobt65 then
       Row_Pos217 := Parser.Last_Fail.Pos;
@@ -38074,7 +38074,7 @@ if Row_Pos217 = No_Token_Index then
       Parser.Last_Diag := Diag_Mark120;
        end if;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:188:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:182:13>
    Nobt63 := Nobt65;
 Row_Progress54 := 5;
 if Row_Pos217 /= No_Token_Index then
@@ -38083,7 +38083,7 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:189:13>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:183:13>
 --  pos=Token_Pos296, res=Token_Res296, nobt=None
 Token_Res296 := Row_Pos215;
 declare
@@ -38106,7 +38106,7 @@ begin
           Token_Pos296 := Row_Pos215 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:189:13>
+--  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:183:13>
 Row_Progress54 := 6;
 if Token_Pos296 /= No_Token_Index then
    Row_Pos215 := Token_Pos296;
@@ -38114,17 +38114,17 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:190:13>
+--  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:184:13>
 --  pos=Defer_Pos274, res=Defer_Res274, nobt=None
         PP.Dont_Skip.Append (Dontskip_Type_Decl2_Extract_Parse0'Access);
---  BEGIN <Defer (for 'decl_block') at parser.lkt:190:13>
+--  BEGIN <Defer (for 'decl_block') at parser.lkt:184:13>
 --  pos=Defer_Pos274, res=Defer_Res274, nobt=None
 Defer_Res274 :=
    Decl_Block_List_Parse0 (Parser, Row_Pos215);
 Defer_Pos274 := Parser.Current_Pos;
---  END <Defer (for 'decl_block') at parser.lkt:190:13>
+--  END <Defer (for 'decl_block') at parser.lkt:184:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'type_decl') at parser.lkt:190:13>
+--  END <DontSkip (root of 'type_decl') at parser.lkt:184:13>
 Row_Progress54 := 7;
 if Defer_Pos274 /= No_Token_Index then
    Row_Pos215 := Defer_Pos274;
@@ -38132,7 +38132,7 @@ else
    Row_Pos215 := No_Token_Index;
    goto Exit_Row215_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:191:13>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:185:13>
 --  pos=Token_Pos297, res=Token_Res297, nobt=None
 Token_Res297 := Row_Pos215;
 declare
@@ -38155,7 +38155,7 @@ begin
           Token_Pos297 := Row_Pos215 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:191:13>
+--  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:185:13>
 Row_Progress54 := 8;
 if Token_Pos297 /= No_Token_Index then
    Row_Pos215 := Token_Pos297;
@@ -38166,7 +38166,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row215_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:183:11>
+--  END <_Row (root of 'type_decl') at parser.lkt:177:11>
 if Row_Pos215 = No_Token_Index and then Nobt63 then
    Row_Pos215 := Parser.Last_Fail.Pos;
    Transform_Has_Failed54 := True;
@@ -38214,7 +38214,7 @@ if Row_Pos215 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ClassDecl>) (root of 'type_decl') at parser.lkt:183:11>
+--  END <Transform(<ASTNodeType ClassDecl>) (root of 'type_decl') at parser.lkt:177:11>
     if Row_Pos215 /= No_Token_Index then
         Or_Pos42 := Row_Pos215;
         Or_Res42 := Transform_Res161;
@@ -38226,12 +38226,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark123;
     Parser.Last_Fail := Last_Fail42;
---  BEGIN <Transform(<ASTNodeType EnumTypeDecl>) (root of 'type_decl') at parser.lkt:193:11>
+--  BEGIN <Transform(<ASTNodeType EnumTypeDecl>) (root of 'type_decl') at parser.lkt:187:11>
 --  pos=Row_Pos218, res=Transform_Res162, nobt=Nobt66
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:193:11>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:187:11>
 --  pos=Row_Pos218, res=None, nobt=Nobt66
 Row_Pos218 := Pos;
---  BEGIN <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:194:13>
+--  BEGIN <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:188:13>
 --  pos=Token_Pos298, res=Token_Res298, nobt=None
 Token_Res298 := Row_Pos218;
 declare
@@ -38254,7 +38254,7 @@ begin
           Token_Pos298 := Row_Pos218 + 1;
    end if;
 end;
---  END <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:194:13>
+--  END <Token(<WithText EnumKw>, ) (root of 'type_decl') at parser.lkt:188:13>
 Row_Progress55 := 1;
 if Token_Pos298 /= No_Token_Index then
    Row_Pos218 := Token_Pos298;
@@ -38262,10 +38262,10 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:195:13>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:189:13>
 --  pos=Row_Pos218, res=None, nobt=Nobt66
 Nobt66 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:195:13>
+--  END <Cut (root of 'type_decl') at parser.lkt:189:13>
 Row_Progress55 := 2;
 if Row_Pos218 /= No_Token_Index then
    Row_Pos218 := Row_Pos218;
@@ -38273,12 +38273,12 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:196:13>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:190:13>
 --  pos=Defer_Pos275, res=Defer_Res275, nobt=None
 Defer_Res275 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos218);
 Defer_Pos275 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:196:13>
+--  END <Defer (for 'def_id') at parser.lkt:190:13>
 Row_Progress55 := 3;
 if Defer_Pos275 /= No_Token_Index then
    Row_Pos218 := Defer_Pos275;
@@ -38286,15 +38286,15 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Opt (root of 'type_decl') at parser.lkt:197:13>
+--  BEGIN <Opt (root of 'type_decl') at parser.lkt:191:13>
 --  pos=Row_Pos219, res=Defer_Res276, nobt=None
 Diag_Mark121 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'type_decl') at parser.lkt:197:14>
+--  BEGIN <_Extract (root of 'type_decl') at parser.lkt:191:14>
 --  pos=Row_Pos219, res=Defer_Res276, nobt=None
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:197:14>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:191:14>
 --  pos=Row_Pos219, res=None, nobt=None
 Row_Pos219 := Row_Pos218;
---  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:197:19>
+--  BEGIN <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:191:19>
 --  pos=Token_Pos299, res=Token_Res299, nobt=None
 Token_Res299 := Row_Pos219;
 declare
@@ -38317,19 +38317,19 @@ begin
           Token_Pos299 := Row_Pos219 + 1;
    end if;
 end;
---  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:197:19>
+--  END <Token(<WithText ImplementsKw>, ) (root of 'type_decl') at parser.lkt:191:19>
 if Token_Pos299 /= No_Token_Index then
    Row_Pos219 := Token_Pos299;
 else
    Row_Pos219 := No_Token_Index;
    goto Exit_Row219_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:197:32>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:191:32>
 --  pos=Defer_Pos276, res=Defer_Res276, nobt=None
 Defer_Res276 :=
    Type_List_List_Parse0 (Parser, Row_Pos219);
 Defer_Pos276 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:197:32>
+--  END <Defer (for 'type_list') at parser.lkt:191:32>
 if Defer_Pos276 /= No_Token_Index then
    Row_Pos219 := Defer_Pos276;
 else
@@ -38339,8 +38339,8 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row219_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:197:14>
---  END <_Extract (root of 'type_decl') at parser.lkt:197:14>
+--  END <_Row (root of 'type_decl') at parser.lkt:191:14>
+--  END <_Extract (root of 'type_decl') at parser.lkt:191:14>
 if Row_Pos219 = No_Token_Index then
    Defer_Res276 :=
      Allocate_Type_Ref_List (Parser.Mem_Pool);
@@ -38357,7 +38357,7 @@ if Row_Pos219 = No_Token_Index then
    Row_Pos219 := Row_Pos218;
       Parser.Last_Diag := Diag_Mark121;
 end if;
---  END <Opt (root of 'type_decl') at parser.lkt:197:13>
+--  END <Opt (root of 'type_decl') at parser.lkt:191:13>
 Row_Progress55 := 4;
 if Row_Pos219 /= No_Token_Index then
    Row_Pos218 := Row_Pos219;
@@ -38365,7 +38365,7 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:198:13>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:192:13>
 --  pos=Token_Pos300, res=Token_Res300, nobt=None
 Token_Res300 := Row_Pos218;
 declare
@@ -38388,7 +38388,7 @@ begin
           Token_Pos300 := Row_Pos218 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:198:13>
+--  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:192:13>
 Row_Progress55 := 5;
 if Token_Pos300 /= No_Token_Index then
    Row_Pos218 := Token_Pos300;
@@ -38396,7 +38396,7 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:199:13>
+--  BEGIN <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:193:13>
 --  pos=Token_Pos301, res=Token_Res301, nobt=None
 Token_Res301 := Row_Pos218;
 declare
@@ -38419,7 +38419,7 @@ begin
           Token_Pos301 := Row_Pos218 + 1;
    end if;
 end;
---  END <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:199:13>
+--  END <Token(<WithText CaseKw>, ) (root of 'type_decl') at parser.lkt:193:13>
 Row_Progress55 := 6;
 if Token_Pos301 /= No_Token_Index then
    Row_Pos218 := Token_Pos301;
@@ -38427,25 +38427,25 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <List (root of 'type_decl') at parser.lkt:200:13>
+--  BEGIN <List (root of 'type_decl') at parser.lkt:194:13>
 --  pos=List_Pos36, res=List_Res36, nobt=None
     List_Pos36 := No_Token_Index;
 Lst_Cpos36 := Row_Pos218;
 Tmp_List36 := Get_Parse_List (Parser);
 Diag_Mark122 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'enum_lit_decl') at parser.lkt:200:19>
+--  BEGIN <Defer (for 'enum_lit_decl') at parser.lkt:194:19>
 --  pos=Defer_Pos277, res=Defer_Res277, nobt=None
 Defer_Res277 :=
    Enum_Lit_Decl_Transform_Parse0 (Parser, Lst_Cpos36);
 Defer_Pos277 := Parser.Current_Pos;
---  END <Defer (for 'enum_lit_decl') at parser.lkt:200:19>
+--  END <Defer (for 'enum_lit_decl') at parser.lkt:194:19>
    exit when Defer_Pos277 = No_Token_Index;
    List_Pos36 := Defer_Pos277;
    Lst_Cpos36 := List_Pos36;
    Diag_Mark122 := Parser.Last_Diag;
    Tmp_List36.Nodes.Append (Defer_Res277);
---  BEGIN <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:200:34>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:194:34>
 --  pos=Token_Pos302, res=Token_Res302, nobt=None
 Token_Res302 := Lst_Cpos36;
 declare
@@ -38468,7 +38468,7 @@ begin
           Token_Pos302 := Lst_Cpos36 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:200:34>
+--  END <Token(<WithText Comma>, ) (root of 'type_decl') at parser.lkt:194:34>
       exit when Token_Pos302 = No_Token_Index;
       Lst_Cpos36 := Token_Pos302;
          List_Pos36 := Lst_Cpos36;
@@ -38511,7 +38511,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List36);
---  END <List (root of 'type_decl') at parser.lkt:200:13>
+--  END <List (root of 'type_decl') at parser.lkt:194:13>
 Row_Progress55 := 7;
 if List_Pos36 /= No_Token_Index then
    Row_Pos218 := List_Pos36;
@@ -38519,17 +38519,17 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:201:13>
+--  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:195:13>
 --  pos=Defer_Pos278, res=Defer_Res278, nobt=None
         PP.Dont_Skip.Append (Dontskip_Type_Decl3_Extract_Parse0'Access);
---  BEGIN <Defer (for 'decl_block') at parser.lkt:201:13>
+--  BEGIN <Defer (for 'decl_block') at parser.lkt:195:13>
 --  pos=Defer_Pos278, res=Defer_Res278, nobt=None
 Defer_Res278 :=
    Decl_Block_List_Parse0 (Parser, Row_Pos218);
 Defer_Pos278 := Parser.Current_Pos;
---  END <Defer (for 'decl_block') at parser.lkt:201:13>
+--  END <Defer (for 'decl_block') at parser.lkt:195:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'type_decl') at parser.lkt:201:13>
+--  END <DontSkip (root of 'type_decl') at parser.lkt:195:13>
 Row_Progress55 := 8;
 if Defer_Pos278 /= No_Token_Index then
    Row_Pos218 := Defer_Pos278;
@@ -38537,7 +38537,7 @@ else
    Row_Pos218 := No_Token_Index;
    goto Exit_Row218_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:202:13>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:196:13>
 --  pos=Token_Pos303, res=Token_Res303, nobt=None
 Token_Res303 := Row_Pos218;
 declare
@@ -38560,7 +38560,7 @@ begin
           Token_Pos303 := Row_Pos218 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:202:13>
+--  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:196:13>
 Row_Progress55 := 9;
 if Token_Pos303 /= No_Token_Index then
    Row_Pos218 := Token_Pos303;
@@ -38571,7 +38571,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row218_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:193:11>
+--  END <_Row (root of 'type_decl') at parser.lkt:187:11>
 if Row_Pos218 = No_Token_Index and then Nobt66 then
    Row_Pos218 := Parser.Last_Fail.Pos;
    Transform_Has_Failed55 := True;
@@ -38619,7 +38619,7 @@ if Row_Pos218 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType EnumTypeDecl>) (root of 'type_decl') at parser.lkt:193:11>
+--  END <Transform(<ASTNodeType EnumTypeDecl>) (root of 'type_decl') at parser.lkt:187:11>
     if Row_Pos218 /= No_Token_Index then
         Or_Pos42 := Row_Pos218;
         Or_Res42 := Transform_Res162;
@@ -38631,12 +38631,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark123;
     Parser.Last_Fail := Last_Fail42;
---  BEGIN <Transform(<ASTNodeType TraitDecl>) (root of 'type_decl') at parser.lkt:204:11>
+--  BEGIN <Transform(<ASTNodeType TraitDecl>) (root of 'type_decl') at parser.lkt:198:11>
 --  pos=Row_Pos220, res=Transform_Res163, nobt=Nobt67
---  BEGIN <_Row (root of 'type_decl') at parser.lkt:204:11>
+--  BEGIN <_Row (root of 'type_decl') at parser.lkt:198:11>
 --  pos=Row_Pos220, res=None, nobt=Nobt67
 Row_Pos220 := Pos;
---  BEGIN <Token(<WithText TraitKw>, ) (root of 'type_decl') at parser.lkt:205:13>
+--  BEGIN <Token(<WithText TraitKw>, ) (root of 'type_decl') at parser.lkt:199:13>
 --  pos=Token_Pos304, res=Token_Res304, nobt=None
 Token_Res304 := Row_Pos220;
 declare
@@ -38659,7 +38659,7 @@ begin
           Token_Pos304 := Row_Pos220 + 1;
    end if;
 end;
---  END <Token(<WithText TraitKw>, ) (root of 'type_decl') at parser.lkt:205:13>
+--  END <Token(<WithText TraitKw>, ) (root of 'type_decl') at parser.lkt:199:13>
 Row_Progress56 := 1;
 if Token_Pos304 /= No_Token_Index then
    Row_Pos220 := Token_Pos304;
@@ -38667,10 +38667,10 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <Cut (root of 'type_decl') at parser.lkt:206:13>
+--  BEGIN <Cut (root of 'type_decl') at parser.lkt:200:13>
 --  pos=Row_Pos220, res=None, nobt=Nobt67
 Nobt67 := True;
---  END <Cut (root of 'type_decl') at parser.lkt:206:13>
+--  END <Cut (root of 'type_decl') at parser.lkt:200:13>
 Row_Progress56 := 2;
 if Row_Pos220 /= No_Token_Index then
    Row_Pos220 := Row_Pos220;
@@ -38678,12 +38678,12 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:207:13>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:201:13>
 --  pos=Defer_Pos279, res=Defer_Res279, nobt=None
 Defer_Res279 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos220);
 Defer_Pos279 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:207:13>
+--  END <Defer (for 'def_id') at parser.lkt:201:13>
 Row_Progress56 := 3;
 if Defer_Pos279 /= No_Token_Index then
    Row_Pos220 := Defer_Pos279;
@@ -38691,7 +38691,7 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <Null (root of 'type_decl') at parser.lkt:208:13>
+--  BEGIN <Null (root of 'type_decl') at parser.lkt:202:13>
 --  pos=Row_Pos220, res=Null_Res24, nobt=None
    Null_Res24 := Allocate_Type_Ref_List (Parser.Mem_Pool);
    Initialize
@@ -38704,7 +38704,7 @@ end if;
      (Self   => Null_Res24,
       Parser => Parser,
       Count  => 0);
---  END <Null (root of 'type_decl') at parser.lkt:208:13>
+--  END <Null (root of 'type_decl') at parser.lkt:202:13>
 Row_Progress56 := 4;
 if Row_Pos220 /= No_Token_Index then
    Row_Pos220 := Row_Pos220;
@@ -38712,7 +38712,7 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:209:13>
+--  BEGIN <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:203:13>
 --  pos=Token_Pos305, res=Token_Res305, nobt=None
 Token_Res305 := Row_Pos220;
 declare
@@ -38735,7 +38735,7 @@ begin
           Token_Pos305 := Row_Pos220 + 1;
    end if;
 end;
---  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:209:13>
+--  END <Token(<WithText LBrace>, ) (root of 'type_decl') at parser.lkt:203:13>
 Row_Progress56 := 5;
 if Token_Pos305 /= No_Token_Index then
    Row_Pos220 := Token_Pos305;
@@ -38743,17 +38743,17 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:210:13>
+--  BEGIN <DontSkip (root of 'type_decl') at parser.lkt:204:13>
 --  pos=Defer_Pos280, res=Defer_Res280, nobt=None
         PP.Dont_Skip.Append (Dontskip_Type_Decl4_Extract_Parse0'Access);
---  BEGIN <Defer (for 'decl_block') at parser.lkt:210:13>
+--  BEGIN <Defer (for 'decl_block') at parser.lkt:204:13>
 --  pos=Defer_Pos280, res=Defer_Res280, nobt=None
 Defer_Res280 :=
    Decl_Block_List_Parse0 (Parser, Row_Pos220);
 Defer_Pos280 := Parser.Current_Pos;
---  END <Defer (for 'decl_block') at parser.lkt:210:13>
+--  END <Defer (for 'decl_block') at parser.lkt:204:13>
         PP.Dont_Skip.Delete_Last;
---  END <DontSkip (root of 'type_decl') at parser.lkt:210:13>
+--  END <DontSkip (root of 'type_decl') at parser.lkt:204:13>
 Row_Progress56 := 6;
 if Defer_Pos280 /= No_Token_Index then
    Row_Pos220 := Defer_Pos280;
@@ -38761,7 +38761,7 @@ else
    Row_Pos220 := No_Token_Index;
    goto Exit_Row220_0;
 end if;
---  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:211:13>
+--  BEGIN <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:205:13>
 --  pos=Token_Pos306, res=Token_Res306, nobt=None
 Token_Res306 := Row_Pos220;
 declare
@@ -38784,7 +38784,7 @@ begin
           Token_Pos306 := Row_Pos220 + 1;
    end if;
 end;
---  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:211:13>
+--  END <Token(<WithText RBrace>, ) (root of 'type_decl') at parser.lkt:205:13>
 Row_Progress56 := 7;
 if Token_Pos306 /= No_Token_Index then
    Row_Pos220 := Token_Pos306;
@@ -38795,7 +38795,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row220_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_decl') at parser.lkt:204:11>
+--  END <_Row (root of 'type_decl') at parser.lkt:198:11>
 if Row_Pos220 = No_Token_Index and then Nobt67 then
    Row_Pos220 := Parser.Last_Fail.Pos;
    Transform_Has_Failed56 := True;
@@ -38837,7 +38837,7 @@ if Row_Pos220 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType TraitDecl>) (root of 'type_decl') at parser.lkt:204:11>
+--  END <Transform(<ASTNodeType TraitDecl>) (root of 'type_decl') at parser.lkt:198:11>
     if Row_Pos220 /= No_Token_Index then
         Or_Pos42 := Row_Pos220;
         Or_Res42 := Transform_Res163;
@@ -38850,7 +38850,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark42;
 Parser.Last_Fail := Branch_Last_Fail42;
 <<Exit_Or46>>
---  END <Or (root of 'type_decl') at parser.lkt:152:18>
+--  END <Or (root of 'type_decl') at parser.lkt:146:18>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -38936,7 +38936,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'type_expr') at parser.lkt:285:18>
+--  BEGIN <Or (root of 'type_expr') at parser.lkt:274:18>
 --  pos=Or_Pos43, res=Or_Res43, nobt=None
 Or_Pos43 := No_Token_Index;
 Or_Res43 := No_Bare_Lkt_Node;
@@ -38946,17 +38946,17 @@ Branch_Diag_Mark43 := Parser.Last_Diag;
 Branch_Last_Fail43 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark124;
     Parser.Last_Fail := Last_Fail43;
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:286:11>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:275:11>
 --  pos=Row_Pos221, res=Transform_Res164, nobt=Nobt68
---  BEGIN <_Row (root of 'type_expr') at parser.lkt:286:11>
+--  BEGIN <_Row (root of 'type_expr') at parser.lkt:275:11>
 --  pos=Row_Pos221, res=None, nobt=Nobt68
 Row_Pos221 := Pos;
---  BEGIN <Defer (for 'module_id') at parser.lkt:286:19>
+--  BEGIN <Defer (for 'module_id') at parser.lkt:275:19>
 --  pos=Defer_Pos281, res=Defer_Res281, nobt=None
 Defer_Res281 :=
    Module_Id_Predicate_Parse0 (Parser, Row_Pos221);
 Defer_Pos281 := Parser.Current_Pos;
---  END <Defer (for 'module_id') at parser.lkt:286:19>
+--  END <Defer (for 'module_id') at parser.lkt:275:19>
 Row_Progress57 := 1;
 if Defer_Pos281 /= No_Token_Index then
    Row_Pos221 := Defer_Pos281;
@@ -38964,7 +38964,7 @@ else
    Row_Pos221 := No_Token_Index;
    goto Exit_Row221_0;
 end if;
---  BEGIN <Null (root of 'type_expr') at parser.lkt:286:29>
+--  BEGIN <Null (root of 'type_expr') at parser.lkt:275:29>
 --  pos=Row_Pos221, res=Null_Res25, nobt=None
    Null_Res25 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
    Initialize
@@ -38973,7 +38973,7 @@ end if;
       Unit              => Parser.Unit,
       Token_Start_Index => Row_Pos221,
       Token_End_Index   => No_Token_Index);
---  END <Null (root of 'type_expr') at parser.lkt:286:29>
+--  END <Null (root of 'type_expr') at parser.lkt:275:29>
 Row_Progress57 := 2;
 if Row_Pos221 /= No_Token_Index then
    Row_Pos221 := Row_Pos221;
@@ -38981,7 +38981,7 @@ else
    Row_Pos221 := No_Token_Index;
    goto Exit_Row221_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:286:52>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:275:53>
 --  pos=Token_Pos307, res=Token_Res307, nobt=None
 Token_Res307 := Row_Pos221;
 declare
@@ -39004,7 +39004,7 @@ begin
           Token_Pos307 := Row_Pos221 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:286:52>
+--  END <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:275:53>
 Row_Progress57 := 3;
 if Token_Pos307 /= No_Token_Index then
    Row_Pos221 := Token_Pos307;
@@ -39012,10 +39012,10 @@ else
    Row_Pos221 := No_Token_Index;
    goto Exit_Row221_0;
 end if;
---  BEGIN <Cut (root of 'type_expr') at parser.lkt:286:56>
+--  BEGIN <Cut (root of 'type_expr') at parser.lkt:275:57>
 --  pos=Row_Pos221, res=None, nobt=Nobt68
 Nobt68 := True;
---  END <Cut (root of 'type_expr') at parser.lkt:286:56>
+--  END <Cut (root of 'type_expr') at parser.lkt:275:57>
 Row_Progress57 := 4;
 if Row_Pos221 /= No_Token_Index then
    Row_Pos221 := Row_Pos221;
@@ -39023,12 +39023,12 @@ else
    Row_Pos221 := No_Token_Index;
    goto Exit_Row221_0;
 end if;
---  BEGIN <Defer (for 'type_ref_id') at parser.lkt:286:58>
+--  BEGIN <Defer (for 'type_ref_id') at parser.lkt:275:59>
 --  pos=Defer_Pos282, res=Defer_Res282, nobt=None
 Defer_Res282 :=
    Type_Ref_Id_Predicate_Parse0 (Parser, Row_Pos221);
 Defer_Pos282 := Parser.Current_Pos;
---  END <Defer (for 'type_ref_id') at parser.lkt:286:58>
+--  END <Defer (for 'type_ref_id') at parser.lkt:275:59>
 Row_Progress57 := 5;
 if Defer_Pos282 /= No_Token_Index then
    Row_Pos221 := Defer_Pos282;
@@ -39039,7 +39039,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row221_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_expr') at parser.lkt:286:11>
+--  END <_Row (root of 'type_expr') at parser.lkt:275:11>
 if Row_Pos221 = No_Token_Index and then Nobt68 then
    Row_Pos221 := Parser.Last_Fail.Pos;
    Transform_Has_Failed57 := True;
@@ -39081,7 +39081,7 @@ if Row_Pos221 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:286:11>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:275:11>
     if Row_Pos221 /= No_Token_Index then
         Or_Pos43 := Row_Pos221;
         Or_Res43 := Transform_Res164;
@@ -39093,17 +39093,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark124;
     Parser.Last_Fail := Last_Fail43;
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:287:11>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:276:11>
 --  pos=Row_Pos222, res=Transform_Res165, nobt=Nobt69
---  BEGIN <_Row (root of 'type_expr') at parser.lkt:287:11>
+--  BEGIN <_Row (root of 'type_expr') at parser.lkt:276:11>
 --  pos=Row_Pos222, res=None, nobt=Nobt69
 Row_Pos222 := Pos;
---  BEGIN <Defer (for 'type_expr') at parser.lkt:287:19>
+--  BEGIN <Defer (for 'type_expr') at parser.lkt:276:19>
 --  pos=Defer_Pos283, res=Defer_Res283, nobt=None
 Defer_Res283 :=
    Type_Expr_Or_Parse0 (Parser, Row_Pos222);
 Defer_Pos283 := Parser.Current_Pos;
---  END <Defer (for 'type_expr') at parser.lkt:287:19>
+--  END <Defer (for 'type_expr') at parser.lkt:276:19>
 Row_Progress58 := 1;
 if Defer_Pos283 /= No_Token_Index then
    Row_Pos222 := Defer_Pos283;
@@ -39111,7 +39111,7 @@ else
    Row_Pos222 := No_Token_Index;
    goto Exit_Row222_0;
 end if;
---  BEGIN <Null (root of 'type_expr') at parser.lkt:287:29>
+--  BEGIN <Null (root of 'type_expr') at parser.lkt:276:29>
 --  pos=Row_Pos222, res=Null_Res26, nobt=None
    Null_Res26 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
    Initialize
@@ -39120,7 +39120,7 @@ end if;
       Unit              => Parser.Unit,
       Token_Start_Index => Row_Pos222,
       Token_End_Index   => No_Token_Index);
---  END <Null (root of 'type_expr') at parser.lkt:287:29>
+--  END <Null (root of 'type_expr') at parser.lkt:276:29>
 Row_Progress58 := 2;
 if Row_Pos222 /= No_Token_Index then
    Row_Pos222 := Row_Pos222;
@@ -39128,7 +39128,7 @@ else
    Row_Pos222 := No_Token_Index;
    goto Exit_Row222_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:287:52>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:276:53>
 --  pos=Token_Pos308, res=Token_Res308, nobt=None
 Token_Res308 := Row_Pos222;
 declare
@@ -39151,7 +39151,7 @@ begin
           Token_Pos308 := Row_Pos222 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:287:52>
+--  END <Token(<WithText Dot>, ) (root of 'type_expr') at parser.lkt:276:53>
 Row_Progress58 := 3;
 if Token_Pos308 /= No_Token_Index then
    Row_Pos222 := Token_Pos308;
@@ -39159,10 +39159,10 @@ else
    Row_Pos222 := No_Token_Index;
    goto Exit_Row222_0;
 end if;
---  BEGIN <Cut (root of 'type_expr') at parser.lkt:287:56>
+--  BEGIN <Cut (root of 'type_expr') at parser.lkt:276:57>
 --  pos=Row_Pos222, res=None, nobt=Nobt69
 Nobt69 := True;
---  END <Cut (root of 'type_expr') at parser.lkt:287:56>
+--  END <Cut (root of 'type_expr') at parser.lkt:276:57>
 Row_Progress58 := 4;
 if Row_Pos222 /= No_Token_Index then
    Row_Pos222 := Row_Pos222;
@@ -39170,12 +39170,12 @@ else
    Row_Pos222 := No_Token_Index;
    goto Exit_Row222_0;
 end if;
---  BEGIN <Defer (for 'type_ref_id') at parser.lkt:287:58>
+--  BEGIN <Defer (for 'type_ref_id') at parser.lkt:276:59>
 --  pos=Defer_Pos284, res=Defer_Res284, nobt=None
 Defer_Res284 :=
    Type_Ref_Id_Predicate_Parse0 (Parser, Row_Pos222);
 Defer_Pos284 := Parser.Current_Pos;
---  END <Defer (for 'type_ref_id') at parser.lkt:287:58>
+--  END <Defer (for 'type_ref_id') at parser.lkt:276:59>
 Row_Progress58 := 5;
 if Defer_Pos284 /= No_Token_Index then
    Row_Pos222 := Defer_Pos284;
@@ -39186,7 +39186,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row222_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_expr') at parser.lkt:287:11>
+--  END <_Row (root of 'type_expr') at parser.lkt:276:11>
 if Row_Pos222 = No_Token_Index and then Nobt69 then
    Row_Pos222 := Parser.Last_Fail.Pos;
    Transform_Has_Failed58 := True;
@@ -39228,7 +39228,7 @@ if Row_Pos222 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:287:11>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'type_expr') at parser.lkt:276:11>
     if Row_Pos222 /= No_Token_Index then
         Or_Pos43 := Row_Pos222;
         Or_Res43 := Transform_Res165;
@@ -39240,12 +39240,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark124;
     Parser.Last_Fail := Last_Fail43;
---  BEGIN <Defer (for 'type_ref_id') at parser.lkt:288:11>
+--  BEGIN <Defer (for 'type_ref_id') at parser.lkt:277:11>
 --  pos=Defer_Pos285, res=Defer_Res285, nobt=None
 Defer_Res285 :=
    Type_Ref_Id_Predicate_Parse0 (Parser, Pos);
 Defer_Pos285 := Parser.Current_Pos;
---  END <Defer (for 'type_ref_id') at parser.lkt:288:11>
+--  END <Defer (for 'type_ref_id') at parser.lkt:277:11>
     if Defer_Pos285 /= No_Token_Index then
         Or_Pos43 := Defer_Pos285;
         Or_Res43 := Defer_Res285;
@@ -39258,7 +39258,7 @@ Defer_Pos285 := Parser.Current_Pos;
 Parser.Last_Diag := Branch_Diag_Mark43;
 Parser.Last_Fail := Branch_Last_Fail43;
 <<Exit_Or47>>
---  END <Or (root of 'type_expr') at parser.lkt:285:18>
+--  END <Or (root of 'type_expr') at parser.lkt:274:18>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -39331,25 +39331,25 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <List (root of 'type_list') at parser.lkt:295:18>
+--  BEGIN <List (root of 'type_list') at parser.lkt:284:18>
 --  pos=List_Pos37, res=List_Res37, nobt=None
     List_Pos37 := No_Token_Index;
 Lst_Cpos37 := Pos;
 Tmp_List37 := Get_Parse_List (Parser);
 Diag_Mark125 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'type_ref') at parser.lkt:295:24>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:284:24>
 --  pos=Defer_Pos286, res=Defer_Res286, nobt=None
 Defer_Res286 :=
    Type_Ref_Or_Parse0 (Parser, Lst_Cpos37);
 Defer_Pos286 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:295:24>
+--  END <Defer (for 'type_ref') at parser.lkt:284:24>
    exit when Defer_Pos286 = No_Token_Index;
    List_Pos37 := Defer_Pos286;
    Lst_Cpos37 := List_Pos37;
    Diag_Mark125 := Parser.Last_Diag;
    Tmp_List37.Nodes.Append (Defer_Res286);
---  BEGIN <Token(<WithText Comma>, ) (root of 'type_list') at parser.lkt:295:34>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'type_list') at parser.lkt:284:34>
 --  pos=Token_Pos309, res=Token_Res309, nobt=None
 Token_Res309 := Lst_Cpos37;
 declare
@@ -39372,7 +39372,7 @@ begin
           Token_Pos309 := Lst_Cpos37 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'type_list') at parser.lkt:295:34>
+--  END <Token(<WithText Comma>, ) (root of 'type_list') at parser.lkt:284:34>
       exit when Token_Pos309 = No_Token_Index;
       Lst_Cpos37 := Token_Pos309;
 end loop;
@@ -39414,7 +39414,7 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List37);
---  END <List (root of 'type_list') at parser.lkt:295:18>
+--  END <List (root of 'type_list') at parser.lkt:284:18>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -39468,17 +39468,17 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_member_ref') at parser.lkt:284:24>
+--  BEGIN <Transform(<ASTNodeType DotExpr>) (root of 'type_member_ref') at parser.lkt:271:24>
 --  pos=Row_Pos223, res=Transform_Res166, nobt=Nobt70
---  BEGIN <_Row (root of 'type_member_ref') at parser.lkt:284:24>
+--  BEGIN <_Row (root of 'type_member_ref') at parser.lkt:271:24>
 --  pos=Row_Pos223, res=None, nobt=Nobt70
 Row_Pos223 := Pos;
---  BEGIN <Defer (for 'type_ref_id') at parser.lkt:284:32>
+--  BEGIN <Defer (for 'type_ref_id') at parser.lkt:272:9>
 --  pos=Defer_Pos287, res=Defer_Res287, nobt=None
 Defer_Res287 :=
    Type_Ref_Id_Predicate_Parse0 (Parser, Row_Pos223);
 Defer_Pos287 := Parser.Current_Pos;
---  END <Defer (for 'type_ref_id') at parser.lkt:284:32>
+--  END <Defer (for 'type_ref_id') at parser.lkt:272:9>
 Row_Progress59 := 1;
 if Defer_Pos287 /= No_Token_Index then
    Row_Pos223 := Defer_Pos287;
@@ -39486,7 +39486,7 @@ else
    Row_Pos223 := No_Token_Index;
    goto Exit_Row223_0;
 end if;
---  BEGIN <Null (root of 'type_member_ref') at parser.lkt:284:44>
+--  BEGIN <Null (root of 'type_member_ref') at parser.lkt:272:21>
 --  pos=Row_Pos223, res=Null_Res27, nobt=None
    Null_Res27 := Allocate_Null_Cond_Qualifier_Absent (Parser.Mem_Pool);
    Initialize
@@ -39495,7 +39495,7 @@ end if;
       Unit              => Parser.Unit,
       Token_Start_Index => Row_Pos223,
       Token_End_Index   => No_Token_Index);
---  END <Null (root of 'type_member_ref') at parser.lkt:284:44>
+--  END <Null (root of 'type_member_ref') at parser.lkt:272:21>
 Row_Progress59 := 2;
 if Row_Pos223 /= No_Token_Index then
    Row_Pos223 := Row_Pos223;
@@ -39503,7 +39503,7 @@ else
    Row_Pos223 := No_Token_Index;
    goto Exit_Row223_0;
 end if;
---  BEGIN <Token(<WithText Dot>, ) (root of 'type_member_ref') at parser.lkt:284:67>
+--  BEGIN <Token(<WithText Dot>, ) (root of 'type_member_ref') at parser.lkt:272:45>
 --  pos=Token_Pos310, res=Token_Res310, nobt=None
 Token_Res310 := Row_Pos223;
 declare
@@ -39526,7 +39526,7 @@ begin
           Token_Pos310 := Row_Pos223 + 1;
    end if;
 end;
---  END <Token(<WithText Dot>, ) (root of 'type_member_ref') at parser.lkt:284:67>
+--  END <Token(<WithText Dot>, ) (root of 'type_member_ref') at parser.lkt:272:45>
 Row_Progress59 := 3;
 if Token_Pos310 /= No_Token_Index then
    Row_Pos223 := Token_Pos310;
@@ -39534,10 +39534,10 @@ else
    Row_Pos223 := No_Token_Index;
    goto Exit_Row223_0;
 end if;
---  BEGIN <Cut (root of 'type_member_ref') at parser.lkt:284:71>
+--  BEGIN <Cut (root of 'type_member_ref') at parser.lkt:272:49>
 --  pos=Row_Pos223, res=None, nobt=Nobt70
 Nobt70 := True;
---  END <Cut (root of 'type_member_ref') at parser.lkt:284:71>
+--  END <Cut (root of 'type_member_ref') at parser.lkt:272:49>
 Row_Progress59 := 4;
 if Row_Pos223 /= No_Token_Index then
    Row_Pos223 := Row_Pos223;
@@ -39545,12 +39545,12 @@ else
    Row_Pos223 := No_Token_Index;
    goto Exit_Row223_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:284:73>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:272:51>
 --  pos=Defer_Pos288, res=Defer_Res288, nobt=None
 Defer_Res288 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos223);
 Defer_Pos288 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:284:73>
+--  END <Defer (for 'ref_id') at parser.lkt:272:51>
 Row_Progress59 := 5;
 if Defer_Pos288 /= No_Token_Index then
    Row_Pos223 := Defer_Pos288;
@@ -39561,7 +39561,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row223_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_member_ref') at parser.lkt:284:24>
+--  END <_Row (root of 'type_member_ref') at parser.lkt:271:24>
 if Row_Pos223 = No_Token_Index and then Nobt70 then
    Row_Pos223 := Parser.Last_Fail.Pos;
    Transform_Has_Failed59 := True;
@@ -39603,7 +39603,7 @@ if Row_Pos223 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType DotExpr>) (root of 'type_member_ref') at parser.lkt:284:24>
+--  END <Transform(<ASTNodeType DotExpr>) (root of 'type_member_ref') at parser.lkt:271:24>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -39684,7 +39684,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'type_ref') at parser.lkt:290:17>
+--  BEGIN <Or (root of 'type_ref') at parser.lkt:279:17>
 --  pos=Or_Pos44, res=Or_Res44, nobt=None
 Or_Pos44 := No_Token_Index;
 Or_Res44 := No_Bare_Lkt_Node;
@@ -39694,24 +39694,24 @@ Branch_Diag_Mark44 := Parser.Last_Diag;
 Branch_Last_Fail44 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark127;
     Parser.Last_Fail := Last_Fail44;
---  BEGIN <Transform(<ASTNodeType GenericTypeRef>) (root of 'type_ref') at parser.lkt:291:11>
+--  BEGIN <Transform(<ASTNodeType GenericTypeRef>) (root of 'type_ref') at parser.lkt:280:11>
 --  pos=Row_Pos224, res=Transform_Res167, nobt=None
---  BEGIN <_Row (root of 'type_ref') at parser.lkt:291:11>
+--  BEGIN <_Row (root of 'type_ref') at parser.lkt:280:11>
 --  pos=Row_Pos224, res=None, nobt=None
 Row_Pos224 := Pos;
---  BEGIN <Defer (for 'type_expr') at parser.lkt:291:26>
+--  BEGIN <Defer (for 'type_expr') at parser.lkt:280:26>
 --  pos=Defer_Pos289, res=Defer_Res289, nobt=None
 Defer_Res289 :=
    Type_Expr_Or_Parse0 (Parser, Row_Pos224);
 Defer_Pos289 := Parser.Current_Pos;
---  END <Defer (for 'type_expr') at parser.lkt:291:26>
+--  END <Defer (for 'type_expr') at parser.lkt:280:26>
 if Defer_Pos289 /= No_Token_Index then
    Row_Pos224 := Defer_Pos289;
 else
    Row_Pos224 := No_Token_Index;
    goto Exit_Row224_0;
 end if;
---  BEGIN <Token(<WithText LBrack>, ) (root of 'type_ref') at parser.lkt:291:36>
+--  BEGIN <Token(<WithText LBrack>, ) (root of 'type_ref') at parser.lkt:280:36>
 --  pos=Token_Pos311, res=Token_Res311, nobt=None
 Token_Res311 := Row_Pos224;
 declare
@@ -39734,26 +39734,26 @@ begin
           Token_Pos311 := Row_Pos224 + 1;
    end if;
 end;
---  END <Token(<WithText LBrack>, ) (root of 'type_ref') at parser.lkt:291:36>
+--  END <Token(<WithText LBrack>, ) (root of 'type_ref') at parser.lkt:280:36>
 if Token_Pos311 /= No_Token_Index then
    Row_Pos224 := Token_Pos311;
 else
    Row_Pos224 := No_Token_Index;
    goto Exit_Row224_0;
 end if;
---  BEGIN <Defer (for 'type_list') at parser.lkt:291:40>
+--  BEGIN <Defer (for 'type_list') at parser.lkt:280:40>
 --  pos=Defer_Pos290, res=Defer_Res290, nobt=None
 Defer_Res290 :=
    Type_List_List_Parse0 (Parser, Row_Pos224);
 Defer_Pos290 := Parser.Current_Pos;
---  END <Defer (for 'type_list') at parser.lkt:291:40>
+--  END <Defer (for 'type_list') at parser.lkt:280:40>
 if Defer_Pos290 /= No_Token_Index then
    Row_Pos224 := Defer_Pos290;
 else
    Row_Pos224 := No_Token_Index;
    goto Exit_Row224_0;
 end if;
---  BEGIN <Token(<WithText RBrack>, ) (root of 'type_ref') at parser.lkt:291:50>
+--  BEGIN <Token(<WithText RBrack>, ) (root of 'type_ref') at parser.lkt:280:50>
 --  pos=Token_Pos312, res=Token_Res312, nobt=None
 Token_Res312 := Row_Pos224;
 declare
@@ -39776,7 +39776,7 @@ begin
           Token_Pos312 := Row_Pos224 + 1;
    end if;
 end;
---  END <Token(<WithText RBrack>, ) (root of 'type_ref') at parser.lkt:291:50>
+--  END <Token(<WithText RBrack>, ) (root of 'type_ref') at parser.lkt:280:50>
 if Token_Pos312 /= No_Token_Index then
    Row_Pos224 := Token_Pos312;
 else
@@ -39786,7 +39786,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row224_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_ref') at parser.lkt:291:11>
+--  END <_Row (root of 'type_ref') at parser.lkt:280:11>
 if Row_Pos224 /= No_Token_Index then
    Transform_Res167 := Allocate_Generic_Type_Ref (Parser.Mem_Pool);
    Initialize
@@ -39812,7 +39812,7 @@ if Row_Pos224 /= No_Token_Index then
             Transform_Res167.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType GenericTypeRef>) (root of 'type_ref') at parser.lkt:291:11>
+--  END <Transform(<ASTNodeType GenericTypeRef>) (root of 'type_ref') at parser.lkt:280:11>
     if Row_Pos224 /= No_Token_Index then
         Or_Pos44 := Row_Pos224;
         Or_Res44 := Transform_Res167;
@@ -39824,17 +39824,17 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark127;
     Parser.Last_Fail := Last_Fail44;
---  BEGIN <Transform(<ASTNodeType SimpleTypeRef>) (root of 'type_ref') at parser.lkt:292:11>
+--  BEGIN <Transform(<ASTNodeType SimpleTypeRef>) (root of 'type_ref') at parser.lkt:281:11>
 --  pos=Row_Pos225, res=Transform_Res168, nobt=None
---  BEGIN <_Row (root of 'type_ref') at parser.lkt:292:11>
+--  BEGIN <_Row (root of 'type_ref') at parser.lkt:281:11>
 --  pos=Row_Pos225, res=None, nobt=None
 Row_Pos225 := Pos;
---  BEGIN <Defer (for 'type_expr') at parser.lkt:292:25>
+--  BEGIN <Defer (for 'type_expr') at parser.lkt:281:25>
 --  pos=Defer_Pos291, res=Defer_Res291, nobt=None
 Defer_Res291 :=
    Type_Expr_Or_Parse0 (Parser, Row_Pos225);
 Defer_Pos291 := Parser.Current_Pos;
---  END <Defer (for 'type_expr') at parser.lkt:292:25>
+--  END <Defer (for 'type_expr') at parser.lkt:281:25>
 if Defer_Pos291 /= No_Token_Index then
    Row_Pos225 := Defer_Pos291;
 else
@@ -39844,7 +39844,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row225_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_ref') at parser.lkt:292:11>
+--  END <_Row (root of 'type_ref') at parser.lkt:281:11>
 if Row_Pos225 /= No_Token_Index then
    Transform_Res168 := Allocate_Simple_Type_Ref (Parser.Mem_Pool);
    Initialize
@@ -39864,7 +39864,7 @@ if Row_Pos225 /= No_Token_Index then
             Transform_Res168.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType SimpleTypeRef>) (root of 'type_ref') at parser.lkt:292:11>
+--  END <Transform(<ASTNodeType SimpleTypeRef>) (root of 'type_ref') at parser.lkt:281:11>
     if Row_Pos225 /= No_Token_Index then
         Or_Pos44 := Row_Pos225;
         Or_Res44 := Transform_Res168;
@@ -39876,12 +39876,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark127;
     Parser.Last_Fail := Last_Fail44;
---  BEGIN <Transform(<ASTNodeType FunctionTypeRef>) (root of 'type_ref') at parser.lkt:293:11>
+--  BEGIN <Transform(<ASTNodeType FunctionTypeRef>) (root of 'type_ref') at parser.lkt:282:11>
 --  pos=Row_Pos226, res=Transform_Res169, nobt=None
---  BEGIN <_Row (root of 'type_ref') at parser.lkt:293:11>
+--  BEGIN <_Row (root of 'type_ref') at parser.lkt:282:11>
 --  pos=Row_Pos226, res=None, nobt=None
 Row_Pos226 := Pos;
---  BEGIN <Token(<WithText LPar>, ) (root of 'type_ref') at parser.lkt:293:27>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'type_ref') at parser.lkt:282:27>
 --  pos=Token_Pos313, res=Token_Res313, nobt=None
 Token_Res313 := Row_Pos226;
 declare
@@ -39904,32 +39904,32 @@ begin
           Token_Pos313 := Row_Pos226 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'type_ref') at parser.lkt:293:27>
+--  END <Token(<WithText LPar>, ) (root of 'type_ref') at parser.lkt:282:27>
 if Token_Pos313 /= No_Token_Index then
    Row_Pos226 := Token_Pos313;
 else
    Row_Pos226 := No_Token_Index;
    goto Exit_Row226_0;
 end if;
---  BEGIN <List (root of 'type_ref') at parser.lkt:293:31>
+--  BEGIN <List (root of 'type_ref') at parser.lkt:282:31>
 --  pos=List_Pos38, res=List_Res38, nobt=None
     List_Pos38 := Row_Pos226;
 Lst_Cpos38 := Row_Pos226;
 Tmp_List38 := Get_Parse_List (Parser);
 Diag_Mark126 := Parser.Last_Diag;
 loop
---  BEGIN <Defer (for 'type_ref') at parser.lkt:293:37>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:282:37>
 --  pos=Defer_Pos292, res=Defer_Res292, nobt=None
 Defer_Res292 :=
    Type_Ref_Or_Parse0 (Parser, Lst_Cpos38);
 Defer_Pos292 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:293:37>
+--  END <Defer (for 'type_ref') at parser.lkt:282:37>
    exit when Defer_Pos292 = No_Token_Index;
    List_Pos38 := Defer_Pos292;
    Lst_Cpos38 := List_Pos38;
    Diag_Mark126 := Parser.Last_Diag;
    Tmp_List38.Nodes.Append (Defer_Res292);
---  BEGIN <Token(<WithText Comma>, ) (root of 'type_ref') at parser.lkt:293:47>
+--  BEGIN <Token(<WithText Comma>, ) (root of 'type_ref') at parser.lkt:282:47>
 --  pos=Token_Pos314, res=Token_Res314, nobt=None
 Token_Res314 := Lst_Cpos38;
 declare
@@ -39952,7 +39952,7 @@ begin
           Token_Pos314 := Lst_Cpos38 + 1;
    end if;
 end;
---  END <Token(<WithText Comma>, ) (root of 'type_ref') at parser.lkt:293:47>
+--  END <Token(<WithText Comma>, ) (root of 'type_ref') at parser.lkt:282:47>
       exit when Token_Pos314 = No_Token_Index;
       Lst_Cpos38 := Token_Pos314;
 end loop;
@@ -39994,14 +39994,14 @@ begin
    end;
 end;
 Release_Parse_List (Parser, Tmp_List38);
---  END <List (root of 'type_ref') at parser.lkt:293:31>
+--  END <List (root of 'type_ref') at parser.lkt:282:31>
 if List_Pos38 /= No_Token_Index then
    Row_Pos226 := List_Pos38;
 else
    Row_Pos226 := No_Token_Index;
    goto Exit_Row226_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'type_ref') at parser.lkt:293:52>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'type_ref') at parser.lkt:282:52>
 --  pos=Token_Pos315, res=Token_Res315, nobt=None
 Token_Res315 := Row_Pos226;
 declare
@@ -40024,14 +40024,14 @@ begin
           Token_Pos315 := Row_Pos226 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'type_ref') at parser.lkt:293:52>
+--  END <Token(<WithText RPar>, ) (root of 'type_ref') at parser.lkt:282:52>
 if Token_Pos315 /= No_Token_Index then
    Row_Pos226 := Token_Pos315;
 else
    Row_Pos226 := No_Token_Index;
    goto Exit_Row226_0;
 end if;
---  BEGIN <Token(<WithText RightArrow>, ) (root of 'type_ref') at parser.lkt:293:56>
+--  BEGIN <Token(<WithText RightArrow>, ) (root of 'type_ref') at parser.lkt:282:56>
 --  pos=Token_Pos316, res=Token_Res316, nobt=None
 Token_Res316 := Row_Pos226;
 declare
@@ -40054,19 +40054,19 @@ begin
           Token_Pos316 := Row_Pos226 + 1;
    end if;
 end;
---  END <Token(<WithText RightArrow>, ) (root of 'type_ref') at parser.lkt:293:56>
+--  END <Token(<WithText RightArrow>, ) (root of 'type_ref') at parser.lkt:282:56>
 if Token_Pos316 /= No_Token_Index then
    Row_Pos226 := Token_Pos316;
 else
    Row_Pos226 := No_Token_Index;
    goto Exit_Row226_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:293:61>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:282:61>
 --  pos=Defer_Pos293, res=Defer_Res293, nobt=None
 Defer_Res293 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos226);
 Defer_Pos293 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:293:61>
+--  END <Defer (for 'type_ref') at parser.lkt:282:61>
 if Defer_Pos293 /= No_Token_Index then
    Row_Pos226 := Defer_Pos293;
 else
@@ -40076,7 +40076,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row226_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'type_ref') at parser.lkt:293:11>
+--  END <_Row (root of 'type_ref') at parser.lkt:282:11>
 if Row_Pos226 /= No_Token_Index then
    Transform_Res169 := Allocate_Function_Type_Ref (Parser.Mem_Pool);
    Initialize
@@ -40102,7 +40102,7 @@ if Row_Pos226 /= No_Token_Index then
             Transform_Res169.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType FunctionTypeRef>) (root of 'type_ref') at parser.lkt:293:11>
+--  END <Transform(<ASTNodeType FunctionTypeRef>) (root of 'type_ref') at parser.lkt:282:11>
     if Row_Pos226 /= No_Token_Index then
         Or_Pos44 := Row_Pos226;
         Or_Res44 := Transform_Res169;
@@ -40115,7 +40115,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark44;
 Parser.Last_Fail := Branch_Last_Fail44;
 <<Exit_Or48>>
---  END <Or (root of 'type_ref') at parser.lkt:290:17>
+--  END <Or (root of 'type_ref') at parser.lkt:279:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -40243,12 +40243,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType ValDecl>) (root of 'val_decl') at parser.lkt:298:17>
+--  BEGIN <Transform(<ASTNodeType ValDecl>) (root of 'val_decl') at parser.lkt:287:17>
 --  pos=Row_Pos227, res=Transform_Res170, nobt=Nobt71
---  BEGIN <_Row (root of 'val_decl') at parser.lkt:298:17>
+--  BEGIN <_Row (root of 'val_decl') at parser.lkt:287:17>
 --  pos=Row_Pos227, res=None, nobt=Nobt71
 Row_Pos227 := Pos;
---  BEGIN <Token(<WithText ValKw>, ) (root of 'val_decl') at parser.lkt:298:25>
+--  BEGIN <Token(<WithText ValKw>, ) (root of 'val_decl') at parser.lkt:287:25>
 --  pos=Token_Pos317, res=Token_Res317, nobt=None
 Token_Res317 := Row_Pos227;
 declare
@@ -40271,7 +40271,7 @@ begin
           Token_Pos317 := Row_Pos227 + 1;
    end if;
 end;
---  END <Token(<WithText ValKw>, ) (root of 'val_decl') at parser.lkt:298:25>
+--  END <Token(<WithText ValKw>, ) (root of 'val_decl') at parser.lkt:287:25>
 Row_Progress60 := 1;
 if Token_Pos317 /= No_Token_Index then
    Row_Pos227 := Token_Pos317;
@@ -40279,10 +40279,10 @@ else
    Row_Pos227 := No_Token_Index;
    goto Exit_Row227_0;
 end if;
---  BEGIN <Cut (root of 'val_decl') at parser.lkt:298:31>
+--  BEGIN <Cut (root of 'val_decl') at parser.lkt:287:31>
 --  pos=Row_Pos227, res=None, nobt=Nobt71
 Nobt71 := True;
---  END <Cut (root of 'val_decl') at parser.lkt:298:31>
+--  END <Cut (root of 'val_decl') at parser.lkt:287:31>
 Row_Progress60 := 2;
 if Row_Pos227 /= No_Token_Index then
    Row_Pos227 := Row_Pos227;
@@ -40290,12 +40290,12 @@ else
    Row_Pos227 := No_Token_Index;
    goto Exit_Row227_0;
 end if;
---  BEGIN <Defer (for 'def_id') at parser.lkt:298:33>
+--  BEGIN <Defer (for 'def_id') at parser.lkt:287:33>
 --  pos=Defer_Pos295, res=Defer_Res295, nobt=None
 Defer_Res295 :=
    Def_Id_Transform_Parse0 (Parser, Row_Pos227);
 Defer_Pos295 := Parser.Current_Pos;
---  END <Defer (for 'def_id') at parser.lkt:298:33>
+--  END <Defer (for 'def_id') at parser.lkt:287:33>
 Row_Progress60 := 3;
 if Defer_Pos295 /= No_Token_Index then
    Row_Pos227 := Defer_Pos295;
@@ -40303,15 +40303,15 @@ else
    Row_Pos227 := No_Token_Index;
    goto Exit_Row227_0;
 end if;
---  BEGIN <Opt (root of 'val_decl') at parser.lkt:298:40>
+--  BEGIN <Opt (root of 'val_decl') at parser.lkt:287:40>
 --  pos=Row_Pos228, res=Defer_Res296, nobt=None
 Diag_Mark128 := Parser.Last_Diag;
---  BEGIN <_Extract (root of 'val_decl') at parser.lkt:298:41>
+--  BEGIN <_Extract (root of 'val_decl') at parser.lkt:287:41>
 --  pos=Row_Pos228, res=Defer_Res296, nobt=None
---  BEGIN <_Row (root of 'val_decl') at parser.lkt:298:41>
+--  BEGIN <_Row (root of 'val_decl') at parser.lkt:287:41>
 --  pos=Row_Pos228, res=None, nobt=None
 Row_Pos228 := Row_Pos227;
---  BEGIN <Token(<WithText Colon>, ) (root of 'val_decl') at parser.lkt:298:46>
+--  BEGIN <Token(<WithText Colon>, ) (root of 'val_decl') at parser.lkt:287:46>
 --  pos=Token_Pos318, res=Token_Res318, nobt=None
 Token_Res318 := Row_Pos228;
 declare
@@ -40334,19 +40334,19 @@ begin
           Token_Pos318 := Row_Pos228 + 1;
    end if;
 end;
---  END <Token(<WithText Colon>, ) (root of 'val_decl') at parser.lkt:298:46>
+--  END <Token(<WithText Colon>, ) (root of 'val_decl') at parser.lkt:287:46>
 if Token_Pos318 /= No_Token_Index then
    Row_Pos228 := Token_Pos318;
 else
    Row_Pos228 := No_Token_Index;
    goto Exit_Row228_0;
 end if;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:298:50>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:287:50>
 --  pos=Defer_Pos296, res=Defer_Res296, nobt=None
 Defer_Res296 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos228);
 Defer_Pos296 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:298:50>
+--  END <Defer (for 'type_ref') at parser.lkt:287:50>
 if Defer_Pos296 /= No_Token_Index then
    Row_Pos228 := Defer_Pos296;
 else
@@ -40356,14 +40356,14 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row228_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'val_decl') at parser.lkt:298:41>
---  END <_Extract (root of 'val_decl') at parser.lkt:298:41>
+--  END <_Row (root of 'val_decl') at parser.lkt:287:41>
+--  END <_Extract (root of 'val_decl') at parser.lkt:287:41>
 if Row_Pos228 = No_Token_Index then
    Defer_Res296 := No_Bare_Lkt_Node;
    Row_Pos228 := Row_Pos227;
       Parser.Last_Diag := Diag_Mark128;
 end if;
---  END <Opt (root of 'val_decl') at parser.lkt:298:40>
+--  END <Opt (root of 'val_decl') at parser.lkt:287:40>
 Row_Progress60 := 4;
 if Row_Pos228 /= No_Token_Index then
    Row_Pos227 := Row_Pos228;
@@ -40371,7 +40371,7 @@ else
    Row_Pos227 := No_Token_Index;
    goto Exit_Row227_0;
 end if;
---  BEGIN <Token(<WithText Equal>, ) (root of 'val_decl') at parser.lkt:298:60>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'val_decl') at parser.lkt:287:60>
 --  pos=Token_Pos319, res=Token_Res319, nobt=None
 Token_Res319 := Row_Pos227;
 declare
@@ -40394,7 +40394,7 @@ begin
           Token_Pos319 := Row_Pos227 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'val_decl') at parser.lkt:298:60>
+--  END <Token(<WithText Equal>, ) (root of 'val_decl') at parser.lkt:287:60>
 Row_Progress60 := 5;
 if Token_Pos319 /= No_Token_Index then
    Row_Pos227 := Token_Pos319;
@@ -40402,12 +40402,12 @@ else
    Row_Pos227 := No_Token_Index;
    goto Exit_Row227_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:298:64>
+--  BEGIN <Defer (for 'expr') at parser.lkt:287:64>
 --  pos=Defer_Pos297, res=Defer_Res297, nobt=None
 Defer_Res297 :=
    Expr_Or_Parse0 (Parser, Row_Pos227);
 Defer_Pos297 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:298:64>
+--  END <Defer (for 'expr') at parser.lkt:287:64>
 Row_Progress60 := 6;
 if Defer_Pos297 /= No_Token_Index then
    Row_Pos227 := Defer_Pos297;
@@ -40418,7 +40418,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row227_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'val_decl') at parser.lkt:298:17>
+--  END <_Row (root of 'val_decl') at parser.lkt:287:17>
 if Row_Pos227 = No_Token_Index and then Nobt71 then
    Row_Pos227 := Parser.Last_Fail.Pos;
    Transform_Has_Failed60 := True;
@@ -40460,7 +40460,7 @@ if Row_Pos227 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType ValDecl>) (root of 'val_decl') at parser.lkt:298:17>
+--  END <Transform(<ASTNodeType ValDecl>) (root of 'val_decl') at parser.lkt:287:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -40532,7 +40532,7 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Or (root of 'value_pattern') at parser.lkt:352:22>
+--  BEGIN <Or (root of 'value_pattern') at parser.lkt:341:22>
 --  pos=Or_Pos45, res=Or_Res45, nobt=None
 Or_Pos45 := No_Token_Index;
 Or_Res45 := No_Bare_Lkt_Node;
@@ -40542,17 +40542,17 @@ Branch_Diag_Mark45 := Parser.Last_Diag;
 Branch_Last_Fail45 := Parser.Last_Fail;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Transform(<ASTNodeType TypePattern>) (root of 'value_pattern') at parser.lkt:353:11>
+--  BEGIN <Transform(<ASTNodeType TypePattern>) (root of 'value_pattern') at parser.lkt:342:11>
 --  pos=Row_Pos229, res=Transform_Res171, nobt=None
---  BEGIN <_Row (root of 'value_pattern') at parser.lkt:353:11>
+--  BEGIN <_Row (root of 'value_pattern') at parser.lkt:342:11>
 --  pos=Row_Pos229, res=None, nobt=None
 Row_Pos229 := Pos;
---  BEGIN <Defer (for 'type_ref') at parser.lkt:353:23>
+--  BEGIN <Defer (for 'type_ref') at parser.lkt:342:23>
 --  pos=Defer_Pos298, res=Defer_Res298, nobt=None
 Defer_Res298 :=
    Type_Ref_Or_Parse0 (Parser, Row_Pos229);
 Defer_Pos298 := Parser.Current_Pos;
---  END <Defer (for 'type_ref') at parser.lkt:353:23>
+--  END <Defer (for 'type_ref') at parser.lkt:342:23>
 if Defer_Pos298 /= No_Token_Index then
    Row_Pos229 := Defer_Pos298;
 else
@@ -40562,7 +40562,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row229_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'value_pattern') at parser.lkt:353:11>
+--  END <_Row (root of 'value_pattern') at parser.lkt:342:11>
 if Row_Pos229 /= No_Token_Index then
    Transform_Res171 := Allocate_Type_Pattern (Parser.Mem_Pool);
    Initialize
@@ -40582,7 +40582,7 @@ if Row_Pos229 /= No_Token_Index then
             Transform_Res171.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType TypePattern>) (root of 'value_pattern') at parser.lkt:353:11>
+--  END <Transform(<ASTNodeType TypePattern>) (root of 'value_pattern') at parser.lkt:342:11>
     if Row_Pos229 /= No_Token_Index then
         Or_Pos45 := Row_Pos229;
         Or_Res45 := Transform_Res171;
@@ -40594,12 +40594,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Transform(<ASTNodeType NullPattern>) (root of 'value_pattern') at parser.lkt:354:11>
+--  BEGIN <Transform(<ASTNodeType NullPattern>) (root of 'value_pattern') at parser.lkt:343:11>
 --  pos=Row_Pos230, res=Transform_Res172, nobt=None
---  BEGIN <_Row (root of 'value_pattern') at parser.lkt:354:11>
+--  BEGIN <_Row (root of 'value_pattern') at parser.lkt:343:11>
 --  pos=Row_Pos230, res=None, nobt=None
 Row_Pos230 := Pos;
---  BEGIN <Token(<WithText NullKw>, ) (root of 'value_pattern') at parser.lkt:354:23>
+--  BEGIN <Token(<WithText NullKw>, ) (root of 'value_pattern') at parser.lkt:343:23>
 --  pos=Token_Pos320, res=Token_Res320, nobt=None
 Token_Res320 := Row_Pos230;
 declare
@@ -40622,7 +40622,7 @@ begin
           Token_Pos320 := Row_Pos230 + 1;
    end if;
 end;
---  END <Token(<WithText NullKw>, ) (root of 'value_pattern') at parser.lkt:354:23>
+--  END <Token(<WithText NullKw>, ) (root of 'value_pattern') at parser.lkt:343:23>
 if Token_Pos320 /= No_Token_Index then
    Row_Pos230 := Token_Pos320;
 else
@@ -40632,7 +40632,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row230_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'value_pattern') at parser.lkt:354:11>
+--  END <_Row (root of 'value_pattern') at parser.lkt:343:11>
 if Row_Pos230 /= No_Token_Index then
    Transform_Res172 := Allocate_Null_Pattern (Parser.Mem_Pool);
    Initialize
@@ -40644,7 +40644,7 @@ if Row_Pos230 /= No_Token_Index then
                             then No_Token_Index
                             else Row_Pos230 - 1));
 end if;
---  END <Transform(<ASTNodeType NullPattern>) (root of 'value_pattern') at parser.lkt:354:11>
+--  END <Transform(<ASTNodeType NullPattern>) (root of 'value_pattern') at parser.lkt:343:11>
     if Row_Pos230 /= No_Token_Index then
         Or_Pos45 := Row_Pos230;
         Or_Res45 := Transform_Res172;
@@ -40656,12 +40656,12 @@ end if;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Defer (for 'regex_pattern') at parser.lkt:355:11>
+--  BEGIN <Defer (for 'regex_pattern') at parser.lkt:344:11>
 --  pos=Defer_Pos299, res=Defer_Res299, nobt=None
 Defer_Res299 :=
    Regex_Pattern_Transform_Parse0 (Parser, Pos);
 Defer_Pos299 := Parser.Current_Pos;
---  END <Defer (for 'regex_pattern') at parser.lkt:355:11>
+--  END <Defer (for 'regex_pattern') at parser.lkt:344:11>
     if Defer_Pos299 /= No_Token_Index then
         Or_Pos45 := Defer_Pos299;
         Or_Res45 := Defer_Res299;
@@ -40673,12 +40673,12 @@ Defer_Pos299 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Defer (for 'bool_pattern') at parser.lkt:356:11>
+--  BEGIN <Defer (for 'bool_pattern') at parser.lkt:345:11>
 --  pos=Defer_Pos300, res=Defer_Res300, nobt=None
 Defer_Res300 :=
    Bool_Pattern_Or_Parse0 (Parser, Pos);
 Defer_Pos300 := Parser.Current_Pos;
---  END <Defer (for 'bool_pattern') at parser.lkt:356:11>
+--  END <Defer (for 'bool_pattern') at parser.lkt:345:11>
     if Defer_Pos300 /= No_Token_Index then
         Or_Pos45 := Defer_Pos300;
         Or_Res45 := Defer_Res300;
@@ -40690,12 +40690,12 @@ Defer_Pos300 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Defer (for 'integer_pattern') at parser.lkt:357:11>
+--  BEGIN <Defer (for 'integer_pattern') at parser.lkt:346:11>
 --  pos=Defer_Pos301, res=Defer_Res301, nobt=None
 Defer_Res301 :=
    Integer_Pattern_Transform_Parse0 (Parser, Pos);
 Defer_Pos301 := Parser.Current_Pos;
---  END <Defer (for 'integer_pattern') at parser.lkt:357:11>
+--  END <Defer (for 'integer_pattern') at parser.lkt:346:11>
     if Defer_Pos301 /= No_Token_Index then
         Or_Pos45 := Defer_Pos301;
         Or_Res45 := Defer_Res301;
@@ -40707,12 +40707,12 @@ Defer_Pos301 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Defer (for 'list_pattern') at parser.lkt:358:11>
+--  BEGIN <Defer (for 'list_pattern') at parser.lkt:347:11>
 --  pos=Defer_Pos302, res=Defer_Res302, nobt=None
 Defer_Res302 :=
    List_Pattern_Transform_Parse0 (Parser, Pos);
 Defer_Pos302 := Parser.Current_Pos;
---  END <Defer (for 'list_pattern') at parser.lkt:358:11>
+--  END <Defer (for 'list_pattern') at parser.lkt:347:11>
     if Defer_Pos302 /= No_Token_Index then
         Or_Pos45 := Defer_Pos302;
         Or_Res45 := Defer_Res302;
@@ -40724,12 +40724,12 @@ Defer_Pos302 := Parser.Current_Pos;
     end if;
     Parser.Last_Diag := Diag_Mark129;
     Parser.Last_Fail := Last_Fail45;
---  BEGIN <Transform(<ASTNodeType ParenPattern>) (root of 'value_pattern') at parser.lkt:359:11>
+--  BEGIN <Transform(<ASTNodeType ParenPattern>) (root of 'value_pattern') at parser.lkt:348:11>
 --  pos=Row_Pos231, res=Transform_Res173, nobt=None
---  BEGIN <_Row (root of 'value_pattern') at parser.lkt:359:11>
+--  BEGIN <_Row (root of 'value_pattern') at parser.lkt:348:11>
 --  pos=Row_Pos231, res=None, nobt=None
 Row_Pos231 := Pos;
---  BEGIN <Token(<WithText LPar>, ) (root of 'value_pattern') at parser.lkt:359:24>
+--  BEGIN <Token(<WithText LPar>, ) (root of 'value_pattern') at parser.lkt:348:24>
 --  pos=Token_Pos321, res=Token_Res321, nobt=None
 Token_Res321 := Row_Pos231;
 declare
@@ -40752,26 +40752,26 @@ begin
           Token_Pos321 := Row_Pos231 + 1;
    end if;
 end;
---  END <Token(<WithText LPar>, ) (root of 'value_pattern') at parser.lkt:359:24>
+--  END <Token(<WithText LPar>, ) (root of 'value_pattern') at parser.lkt:348:24>
 if Token_Pos321 /= No_Token_Index then
    Row_Pos231 := Token_Pos321;
 else
    Row_Pos231 := No_Token_Index;
    goto Exit_Row231_0;
 end if;
---  BEGIN <Defer (for 'pattern') at parser.lkt:359:28>
+--  BEGIN <Defer (for 'pattern') at parser.lkt:348:28>
 --  pos=Defer_Pos303, res=Defer_Res303, nobt=None
 Defer_Res303 :=
    Pattern_Or_Parse0 (Parser, Row_Pos231);
 Defer_Pos303 := Parser.Current_Pos;
---  END <Defer (for 'pattern') at parser.lkt:359:28>
+--  END <Defer (for 'pattern') at parser.lkt:348:28>
 if Defer_Pos303 /= No_Token_Index then
    Row_Pos231 := Defer_Pos303;
 else
    Row_Pos231 := No_Token_Index;
    goto Exit_Row231_0;
 end if;
---  BEGIN <Token(<WithText RPar>, ) (root of 'value_pattern') at parser.lkt:359:36>
+--  BEGIN <Token(<WithText RPar>, ) (root of 'value_pattern') at parser.lkt:348:36>
 --  pos=Token_Pos322, res=Token_Res322, nobt=None
 Token_Res322 := Row_Pos231;
 declare
@@ -40794,7 +40794,7 @@ begin
           Token_Pos322 := Row_Pos231 + 1;
    end if;
 end;
---  END <Token(<WithText RPar>, ) (root of 'value_pattern') at parser.lkt:359:36>
+--  END <Token(<WithText RPar>, ) (root of 'value_pattern') at parser.lkt:348:36>
 if Token_Pos322 /= No_Token_Index then
    Row_Pos231 := Token_Pos322;
 else
@@ -40804,7 +40804,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row231_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'value_pattern') at parser.lkt:359:11>
+--  END <_Row (root of 'value_pattern') at parser.lkt:348:11>
 if Row_Pos231 /= No_Token_Index then
    Transform_Res173 := Allocate_Paren_Pattern (Parser.Mem_Pool);
    Initialize
@@ -40824,7 +40824,7 @@ if Row_Pos231 /= No_Token_Index then
             Transform_Res173.Last_Attempted_Child := -1;
          end if;
 end if;
---  END <Transform(<ASTNodeType ParenPattern>) (root of 'value_pattern') at parser.lkt:359:11>
+--  END <Transform(<ASTNodeType ParenPattern>) (root of 'value_pattern') at parser.lkt:348:11>
     if Row_Pos231 /= No_Token_Index then
         Or_Pos45 := Row_Pos231;
         Or_Res45 := Transform_Res173;
@@ -40837,7 +40837,7 @@ end if;
 Parser.Last_Diag := Branch_Diag_Mark45;
 Parser.Last_Fail := Branch_Last_Fail45;
 <<Exit_Or49>>
---  END <Or (root of 'value_pattern') at parser.lkt:352:22>
+--  END <Or (root of 'value_pattern') at parser.lkt:341:22>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------
@@ -40892,12 +40892,12 @@ begin
    ---------------------------
    -- MAIN COMBINATORS CODE --
    ---------------------------
---  BEGIN <Transform(<ASTNodeType VarBind>) (root of 'var_bind') at parser.lkt:300:17>
+--  BEGIN <Transform(<ASTNodeType VarBind>) (root of 'var_bind') at parser.lkt:289:17>
 --  pos=Row_Pos232, res=Transform_Res174, nobt=Nobt72
---  BEGIN <_Row (root of 'var_bind') at parser.lkt:300:17>
+--  BEGIN <_Row (root of 'var_bind') at parser.lkt:289:17>
 --  pos=Row_Pos232, res=None, nobt=Nobt72
 Row_Pos232 := Pos;
---  BEGIN <Token(<WithText BindKw>, ) (root of 'var_bind') at parser.lkt:300:25>
+--  BEGIN <Token(<WithText BindKw>, ) (root of 'var_bind') at parser.lkt:289:25>
 --  pos=Token_Pos323, res=Token_Res323, nobt=None
 Token_Res323 := Row_Pos232;
 declare
@@ -40920,7 +40920,7 @@ begin
           Token_Pos323 := Row_Pos232 + 1;
    end if;
 end;
---  END <Token(<WithText BindKw>, ) (root of 'var_bind') at parser.lkt:300:25>
+--  END <Token(<WithText BindKw>, ) (root of 'var_bind') at parser.lkt:289:25>
 Row_Progress61 := 1;
 if Token_Pos323 /= No_Token_Index then
    Row_Pos232 := Token_Pos323;
@@ -40928,10 +40928,10 @@ else
    Row_Pos232 := No_Token_Index;
    goto Exit_Row232_0;
 end if;
---  BEGIN <Cut (root of 'var_bind') at parser.lkt:300:32>
+--  BEGIN <Cut (root of 'var_bind') at parser.lkt:289:32>
 --  pos=Row_Pos232, res=None, nobt=Nobt72
 Nobt72 := True;
---  END <Cut (root of 'var_bind') at parser.lkt:300:32>
+--  END <Cut (root of 'var_bind') at parser.lkt:289:32>
 Row_Progress61 := 2;
 if Row_Pos232 /= No_Token_Index then
    Row_Pos232 := Row_Pos232;
@@ -40939,12 +40939,12 @@ else
    Row_Pos232 := No_Token_Index;
    goto Exit_Row232_0;
 end if;
---  BEGIN <Defer (for 'ref_id') at parser.lkt:300:34>
+--  BEGIN <Defer (for 'ref_id') at parser.lkt:289:34>
 --  pos=Defer_Pos304, res=Defer_Res304, nobt=None
 Defer_Res304 :=
    Ref_Id_Transform_Parse0 (Parser, Row_Pos232);
 Defer_Pos304 := Parser.Current_Pos;
---  END <Defer (for 'ref_id') at parser.lkt:300:34>
+--  END <Defer (for 'ref_id') at parser.lkt:289:34>
 Row_Progress61 := 3;
 if Defer_Pos304 /= No_Token_Index then
    Row_Pos232 := Defer_Pos304;
@@ -40952,7 +40952,7 @@ else
    Row_Pos232 := No_Token_Index;
    goto Exit_Row232_0;
 end if;
---  BEGIN <Token(<WithText Equal>, ) (root of 'var_bind') at parser.lkt:300:41>
+--  BEGIN <Token(<WithText Equal>, ) (root of 'var_bind') at parser.lkt:289:41>
 --  pos=Token_Pos324, res=Token_Res324, nobt=None
 Token_Res324 := Row_Pos232;
 declare
@@ -40975,7 +40975,7 @@ begin
           Token_Pos324 := Row_Pos232 + 1;
    end if;
 end;
---  END <Token(<WithText Equal>, ) (root of 'var_bind') at parser.lkt:300:41>
+--  END <Token(<WithText Equal>, ) (root of 'var_bind') at parser.lkt:289:41>
 Row_Progress61 := 4;
 if Token_Pos324 /= No_Token_Index then
    Row_Pos232 := Token_Pos324;
@@ -40983,12 +40983,12 @@ else
    Row_Pos232 := No_Token_Index;
    goto Exit_Row232_0;
 end if;
---  BEGIN <Defer (for 'expr') at parser.lkt:300:45>
+--  BEGIN <Defer (for 'expr') at parser.lkt:289:45>
 --  pos=Defer_Pos305, res=Defer_Res305, nobt=None
 Defer_Res305 :=
    Expr_Or_Parse0 (Parser, Row_Pos232);
 Defer_Pos305 := Parser.Current_Pos;
---  END <Defer (for 'expr') at parser.lkt:300:45>
+--  END <Defer (for 'expr') at parser.lkt:289:45>
 Row_Progress61 := 5;
 if Defer_Pos305 /= No_Token_Index then
    Row_Pos232 := Defer_Pos305;
@@ -40999,7 +40999,7 @@ end if;
 pragma Warnings (Off, "referenced");
 <<Exit_Row232_0>>
 pragma Warnings (On, "referenced");
---  END <_Row (root of 'var_bind') at parser.lkt:300:17>
+--  END <_Row (root of 'var_bind') at parser.lkt:289:17>
 if Row_Pos232 = No_Token_Index and then Nobt72 then
    Row_Pos232 := Parser.Last_Fail.Pos;
    Transform_Has_Failed61 := True;
@@ -41035,7 +41035,7 @@ if Row_Pos232 /= No_Token_Index then
       Add_Last_Fail_Diagnostic (Parser);
    end if;
 end if;
---  END <Transform(<ASTNodeType VarBind>) (root of 'var_bind') at parser.lkt:300:17>
+--  END <Transform(<ASTNodeType VarBind>) (root of 'var_bind') at parser.lkt:289:17>
    -------------------------------
    -- END MAIN COMBINATORS CODE --
    -------------------------------

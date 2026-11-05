@@ -86,692 +86,695 @@ package Liblktlang.Generic_API.Introspection is
          Analysis_Unit_Array : constant G.Type_Ref :=
            G.From_Index (Self_Id, 24);
            --  @exclude-value
-         Complete_Item : constant G.Type_Ref :=
+         Text_Type_Array : constant G.Type_Ref :=
            G.From_Index (Self_Id, 25);
            --  @exclude-value
-         Decoded_Char_Value : constant G.Type_Ref :=
+         Complete_Item : constant G.Type_Ref :=
            G.From_Index (Self_Id, 26);
            --  @exclude-value
-         Decoded_String_Value : constant G.Type_Ref :=
+         Decoded_Char_Value : constant G.Type_Ref :=
            G.From_Index (Self_Id, 27);
            --  @exclude-value
-         Logic_Context : constant G.Type_Ref :=
+         Decoded_String_Value : constant G.Type_Ref :=
            G.From_Index (Self_Id, 28);
            --  @exclude-value
-         Ref_Result : constant G.Type_Ref :=
+         Logic_Context : constant G.Type_Ref :=
            G.From_Index (Self_Id, 29);
            --  @exclude-value
-         Solver_Diagnostic : constant G.Type_Ref :=
+         Ref_Result : constant G.Type_Ref :=
            G.From_Index (Self_Id, 30);
            --  @exclude-value
-         Solver_Result : constant G.Type_Ref :=
+         Solver_Diagnostic : constant G.Type_Ref :=
            G.From_Index (Self_Id, 31);
            --  @exclude-value
-         Lkt_Node : constant G.Type_Ref :=
+         Solver_Result : constant G.Type_Ref :=
            G.From_Index (Self_Id, 32);
            --  @exclude-value
-         Argument : constant G.Type_Ref :=
+         Lkt_Node : constant G.Type_Ref :=
            G.From_Index (Self_Id, 33);
            --  @exclude-value
-         Base_Import : constant G.Type_Ref :=
+         Argument : constant G.Type_Ref :=
            G.From_Index (Self_Id, 34);
            --  @exclude-value
-         Import : constant G.Type_Ref :=
+         Base_Import : constant G.Type_Ref :=
            G.From_Index (Self_Id, 35);
            --  @exclude-value
-         Import_All_From : constant G.Type_Ref :=
+         Import : constant G.Type_Ref :=
            G.From_Index (Self_Id, 36);
            --  @exclude-value
-         Import_From : constant G.Type_Ref :=
+         Import_All_From : constant G.Type_Ref :=
            G.From_Index (Self_Id, 37);
            --  @exclude-value
-         Base_Lexer_Case_Rule_Alt : constant G.Type_Ref :=
+         Import_From : constant G.Type_Ref :=
            G.From_Index (Self_Id, 38);
            --  @exclude-value
-         Error_Lexer_Case_Rule_Alt : constant G.Type_Ref :=
+         Base_Lexer_Case_Rule_Alt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 39);
            --  @exclude-value
-         Lexer_Case_Rule_Cond_Alt : constant G.Type_Ref :=
+         Error_Lexer_Case_Rule_Alt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 40);
            --  @exclude-value
-         Lexer_Case_Rule_Default_Alt : constant G.Type_Ref :=
+         Lexer_Case_Rule_Cond_Alt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 41);
            --  @exclude-value
-         Base_Match_Branch : constant G.Type_Ref :=
+         Lexer_Case_Rule_Default_Alt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 42);
            --  @exclude-value
-         Match_Branch : constant G.Type_Ref :=
+         Base_Match_Branch : constant G.Type_Ref :=
            G.From_Index (Self_Id, 43);
            --  @exclude-value
-         Pattern_Match_Branch : constant G.Type_Ref :=
+         Match_Branch : constant G.Type_Ref :=
            G.From_Index (Self_Id, 44);
            --  @exclude-value
-         Block_Expr_Clause : constant G.Type_Ref :=
+         Pattern_Match_Branch : constant G.Type_Ref :=
            G.From_Index (Self_Id, 45);
            --  @exclude-value
-         Block_String_Line : constant G.Type_Ref :=
+         Block_Expr_Clause : constant G.Type_Ref :=
            G.From_Index (Self_Id, 46);
            --  @exclude-value
-         Decl : constant G.Type_Ref :=
+         Block_String_Line : constant G.Type_Ref :=
            G.From_Index (Self_Id, 47);
            --  @exclude-value
-         Base_Grammar_Rule_Decl : constant G.Type_Ref :=
+         Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 48);
            --  @exclude-value
-         Grammar_Rule_Decl : constant G.Type_Ref :=
+         Base_Grammar_Rule_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 49);
            --  @exclude-value
-         Synthetic_Lexer_Decl : constant G.Type_Ref :=
+         Grammar_Rule_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 50);
            --  @exclude-value
-         Base_Val_Decl : constant G.Type_Ref :=
+         Synthetic_Lexer_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 51);
            --  @exclude-value
-         Node_Decl : constant G.Type_Ref :=
+         Base_Val_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 52);
            --  @exclude-value
-         Self_Decl : constant G.Type_Ref :=
+         Node_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 53);
            --  @exclude-value
-         User_Val_Decl : constant G.Type_Ref :=
+         Self_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 54);
            --  @exclude-value
-         Binding_Val_Decl : constant G.Type_Ref :=
+         User_Val_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 55);
            --  @exclude-value
-         Enum_Lit_Decl : constant G.Type_Ref :=
+         Binding_Val_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 56);
            --  @exclude-value
-         Explicitly_Typed_Decl : constant G.Type_Ref :=
+         Enum_Lit_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 57);
            --  @exclude-value
-         Component_Decl : constant G.Type_Ref :=
+         Explicitly_Typed_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 58);
            --  @exclude-value
-         Field_Decl : constant G.Type_Ref :=
+         Component_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 59);
            --  @exclude-value
-         Fun_Param_Decl : constant G.Type_Ref :=
+         Field_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 60);
            --  @exclude-value
-         Lambda_Param_Decl : constant G.Type_Ref :=
+         Fun_Param_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 61);
            --  @exclude-value
-         Dyn_Var_Decl : constant G.Type_Ref :=
+         Lambda_Param_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 62);
            --  @exclude-value
-         Match_Val_Decl : constant G.Type_Ref :=
+         Dyn_Var_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 63);
            --  @exclude-value
-         Val_Decl : constant G.Type_Ref :=
+         Match_Val_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 64);
            --  @exclude-value
-         Fun_Decl : constant G.Type_Ref :=
+         Val_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 65);
            --  @exclude-value
-         Env_Spec_Decl : constant G.Type_Ref :=
+         Fun_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 66);
            --  @exclude-value
-         Error_Decl : constant G.Type_Ref :=
+         Env_Spec_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 67);
            --  @exclude-value
-         Generic_Decl : constant G.Type_Ref :=
+         Error_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 68);
            --  @exclude-value
-         Grammar_Decl : constant G.Type_Ref :=
+         Generic_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 69);
            --  @exclude-value
-         Langkit_Root : constant G.Type_Ref :=
+         Grammar_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 70);
            --  @exclude-value
-         Lexer_Decl : constant G.Type_Ref :=
+         Langkit_Root : constant G.Type_Ref :=
            G.From_Index (Self_Id, 71);
            --  @exclude-value
-         Lexer_Family_Decl : constant G.Type_Ref :=
+         Lexer_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 72);
            --  @exclude-value
-         Synth_Fun_Decl : constant G.Type_Ref :=
+         Lexer_Family_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 73);
            --  @exclude-value
-         Synth_Param_Decl : constant G.Type_Ref :=
+         Synth_Fun_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 74);
            --  @exclude-value
-         Type_Decl : constant G.Type_Ref :=
+         Synth_Param_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 75);
            --  @exclude-value
-         Any_Type_Decl : constant G.Type_Ref :=
+         Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 76);
            --  @exclude-value
-         Base_Generic_Param_Type_Decl : constant G.Type_Ref :=
+         Any_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 77);
            --  @exclude-value
-         Generic_Class_Param_Type_Decl : constant G.Type_Ref :=
+         Base_Generic_Param_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 78);
            --  @exclude-value
-         Generic_Param_Type_Decl : constant G.Type_Ref :=
+         Generic_Class_Param_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 79);
            --  @exclude-value
-         Enum_Class_Alt_Decl : constant G.Type_Ref :=
+         Generic_Param_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 80);
            --  @exclude-value
-         Function_Type : constant G.Type_Ref :=
+         Enum_Class_Alt_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 81);
            --  @exclude-value
-         Named_Type_Decl : constant G.Type_Ref :=
+         Function_Type : constant G.Type_Ref :=
            G.From_Index (Self_Id, 82);
            --  @exclude-value
-         Basic_Class_Decl : constant G.Type_Ref :=
+         Named_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 83);
            --  @exclude-value
-         Class_Decl : constant G.Type_Ref :=
+         Basic_Class_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 84);
            --  @exclude-value
-         Enum_Class_Decl : constant G.Type_Ref :=
+         Class_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 85);
            --  @exclude-value
-         Enum_Type_Decl : constant G.Type_Ref :=
+         Enum_Class_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 86);
            --  @exclude-value
-         Struct_Decl : constant G.Type_Ref :=
+         Enum_Type_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 87);
            --  @exclude-value
-         Trait_Decl : constant G.Type_Ref :=
+         Struct_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 88);
            --  @exclude-value
-         Decl_Annotation : constant G.Type_Ref :=
+         Trait_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 89);
            --  @exclude-value
-         Decl_Annotation_Args : constant G.Type_Ref :=
+         Decl_Annotation : constant G.Type_Ref :=
            G.From_Index (Self_Id, 90);
            --  @exclude-value
-         Dyn_Env_Wrapper : constant G.Type_Ref :=
+         Decl_Annotation_Args : constant G.Type_Ref :=
            G.From_Index (Self_Id, 91);
            --  @exclude-value
-         Elsif_Branch : constant G.Type_Ref :=
+         Dyn_Env_Wrapper : constant G.Type_Ref :=
            G.From_Index (Self_Id, 92);
            --  @exclude-value
-         Enum_Class_Case : constant G.Type_Ref :=
+         Elsif_Branch : constant G.Type_Ref :=
            G.From_Index (Self_Id, 93);
            --  @exclude-value
-         Excludes_Null : constant G.Type_Ref :=
+         Enum_Class_Case : constant G.Type_Ref :=
            G.From_Index (Self_Id, 94);
            --  @exclude-value
-         Excludes_Null_Absent : constant G.Type_Ref :=
+         Excludes_Null : constant G.Type_Ref :=
            G.From_Index (Self_Id, 95);
            --  @exclude-value
-         Excludes_Null_Present : constant G.Type_Ref :=
+         Excludes_Null_Absent : constant G.Type_Ref :=
            G.From_Index (Self_Id, 96);
            --  @exclude-value
-         Expr : constant G.Type_Ref :=
+         Excludes_Null_Present : constant G.Type_Ref :=
            G.From_Index (Self_Id, 97);
            --  @exclude-value
-         Any_Of : constant G.Type_Ref :=
+         Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 98);
            --  @exclude-value
-         Array_Literal : constant G.Type_Ref :=
+         Any_Of : constant G.Type_Ref :=
            G.From_Index (Self_Id, 99);
            --  @exclude-value
-         Base_Call_Expr : constant G.Type_Ref :=
+         Array_Literal : constant G.Type_Ref :=
            G.From_Index (Self_Id, 100);
            --  @exclude-value
-         Call_Expr : constant G.Type_Ref :=
+         Base_Call_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 101);
            --  @exclude-value
-         Logic_Call_Expr : constant G.Type_Ref :=
+         Call_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 102);
            --  @exclude-value
-         Logic_Predicate : constant G.Type_Ref :=
+         Logic_Call_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 103);
            --  @exclude-value
-         Logic_Propagate_Call : constant G.Type_Ref :=
+         Logic_Predicate : constant G.Type_Ref :=
            G.From_Index (Self_Id, 104);
            --  @exclude-value
-         Bin_Op : constant G.Type_Ref :=
+         Logic_Propagate_Call : constant G.Type_Ref :=
            G.From_Index (Self_Id, 105);
            --  @exclude-value
-         Block_Expr : constant G.Type_Ref :=
+         Bin_Op : constant G.Type_Ref :=
            G.From_Index (Self_Id, 106);
            --  @exclude-value
-         Cast_Expr : constant G.Type_Ref :=
+         Block_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 107);
            --  @exclude-value
-         Dot_Expr : constant G.Type_Ref :=
+         Cast_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 108);
            --  @exclude-value
-         Error_On_Null : constant G.Type_Ref :=
+         Dot_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 109);
            --  @exclude-value
-         Generic_Instantiation : constant G.Type_Ref :=
+         Error_On_Null : constant G.Type_Ref :=
            G.From_Index (Self_Id, 110);
            --  @exclude-value
-         Grammar_Expr : constant G.Type_Ref :=
+         Generic_Instantiation : constant G.Type_Ref :=
            G.From_Index (Self_Id, 111);
            --  @exclude-value
-         Error_Grammar_Expr : constant G.Type_Ref :=
+         Grammar_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 112);
            --  @exclude-value
-         Grammar_Cut : constant G.Type_Ref :=
+         Error_Grammar_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 113);
            --  @exclude-value
-         Grammar_Discard : constant G.Type_Ref :=
+         Grammar_Cut : constant G.Type_Ref :=
            G.From_Index (Self_Id, 114);
            --  @exclude-value
-         Grammar_Dont_Skip : constant G.Type_Ref :=
+         Grammar_Discard : constant G.Type_Ref :=
            G.From_Index (Self_Id, 115);
            --  @exclude-value
-         Grammar_List : constant G.Type_Ref :=
+         Grammar_Dont_Skip : constant G.Type_Ref :=
            G.From_Index (Self_Id, 116);
            --  @exclude-value
-         Grammar_Null : constant G.Type_Ref :=
+         Grammar_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 117);
            --  @exclude-value
-         Grammar_Opt : constant G.Type_Ref :=
+         Grammar_Null : constant G.Type_Ref :=
            G.From_Index (Self_Id, 118);
            --  @exclude-value
-         Grammar_Opt_Error : constant G.Type_Ref :=
+         Grammar_Opt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 119);
            --  @exclude-value
-         Grammar_Opt_Error_Group : constant G.Type_Ref :=
+         Grammar_Opt_Error : constant G.Type_Ref :=
            G.From_Index (Self_Id, 120);
            --  @exclude-value
-         Grammar_Opt_Group : constant G.Type_Ref :=
+         Grammar_Opt_Error_Group : constant G.Type_Ref :=
            G.From_Index (Self_Id, 121);
            --  @exclude-value
-         Grammar_Or_Expr : constant G.Type_Ref :=
+         Grammar_Opt_Group : constant G.Type_Ref :=
            G.From_Index (Self_Id, 122);
            --  @exclude-value
-         Grammar_Pick : constant G.Type_Ref :=
+         Grammar_Or_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 123);
            --  @exclude-value
-         Grammar_Implicit_Pick : constant G.Type_Ref :=
+         Grammar_Pick : constant G.Type_Ref :=
            G.From_Index (Self_Id, 124);
            --  @exclude-value
-         Grammar_Predicate : constant G.Type_Ref :=
+         Grammar_Implicit_Pick : constant G.Type_Ref :=
            G.From_Index (Self_Id, 125);
            --  @exclude-value
-         Grammar_Rule_Ref : constant G.Type_Ref :=
+         Grammar_Predicate : constant G.Type_Ref :=
            G.From_Index (Self_Id, 126);
            --  @exclude-value
-         Grammar_Skip : constant G.Type_Ref :=
+         Grammar_Rule_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 127);
            --  @exclude-value
-         Grammar_Stop_Cut : constant G.Type_Ref :=
+         Grammar_Skip : constant G.Type_Ref :=
            G.From_Index (Self_Id, 128);
            --  @exclude-value
-         Parse_Node_Expr : constant G.Type_Ref :=
+         Grammar_Stop_Cut : constant G.Type_Ref :=
            G.From_Index (Self_Id, 129);
            --  @exclude-value
-         Token_Lit : constant G.Type_Ref :=
+         Parse_Node_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 130);
            --  @exclude-value
-         Token_No_Case_Lit : constant G.Type_Ref :=
+         Token_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 131);
            --  @exclude-value
-         Token_Pattern_Concat : constant G.Type_Ref :=
+         Token_No_Case_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 132);
            --  @exclude-value
-         Token_Pattern_Lit : constant G.Type_Ref :=
+         Token_Pattern_Concat : constant G.Type_Ref :=
            G.From_Index (Self_Id, 133);
            --  @exclude-value
-         Token_Ref : constant G.Type_Ref :=
+         Token_Pattern_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 134);
            --  @exclude-value
-         Id : constant G.Type_Ref :=
+         Token_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 135);
            --  @exclude-value
-         Def_Id : constant G.Type_Ref :=
+         Id : constant G.Type_Ref :=
            G.From_Index (Self_Id, 136);
            --  @exclude-value
-         Imported_Id : constant G.Type_Ref :=
+         Def_Id : constant G.Type_Ref :=
            G.From_Index (Self_Id, 137);
            --  @exclude-value
-         Module_Id : constant G.Type_Ref :=
+         Imported_Id : constant G.Type_Ref :=
            G.From_Index (Self_Id, 138);
            --  @exclude-value
-         Ref_Id : constant G.Type_Ref :=
+         Module_Id : constant G.Type_Ref :=
            G.From_Index (Self_Id, 139);
            --  @exclude-value
-         If_Expr : constant G.Type_Ref :=
+         Ref_Id : constant G.Type_Ref :=
            G.From_Index (Self_Id, 140);
            --  @exclude-value
-         Isa : constant G.Type_Ref :=
+         If_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 141);
            --  @exclude-value
-         Keep_Expr : constant G.Type_Ref :=
+         Isa : constant G.Type_Ref :=
            G.From_Index (Self_Id, 142);
            --  @exclude-value
-         Lambda_Expr : constant G.Type_Ref :=
+         Keep_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 143);
            --  @exclude-value
-         Lit : constant G.Type_Ref :=
+         Lambda_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 144);
            --  @exclude-value
-         Big_Num_Lit : constant G.Type_Ref :=
+         Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 145);
            --  @exclude-value
-         Char_Lit : constant G.Type_Ref :=
+         Big_Num_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 146);
            --  @exclude-value
-         Null_Lit : constant G.Type_Ref :=
+         Char_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 147);
            --  @exclude-value
-         Num_Lit : constant G.Type_Ref :=
+         Null_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 148);
            --  @exclude-value
-         String_Lit : constant G.Type_Ref :=
+         Num_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 149);
            --  @exclude-value
-         Block_String_Lit : constant G.Type_Ref :=
+         String_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 150);
            --  @exclude-value
-         Module_Doc_String_Lit : constant G.Type_Ref :=
+         Block_String_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 151);
            --  @exclude-value
-         Single_Line_String_Lit : constant G.Type_Ref :=
+         Module_Doc_String_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 152);
            --  @exclude-value
-         Pattern_Single_Line_String_Lit : constant G.Type_Ref :=
+         Single_Line_String_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 153);
            --  @exclude-value
-         Logic_Assign : constant G.Type_Ref :=
+         Pattern_Single_Line_String_Lit : constant G.Type_Ref :=
            G.From_Index (Self_Id, 154);
            --  @exclude-value
-         Logic_Expr : constant G.Type_Ref :=
+         Logic_Assign : constant G.Type_Ref :=
            G.From_Index (Self_Id, 155);
            --  @exclude-value
-         Logic_Propagate : constant G.Type_Ref :=
+         Logic_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 156);
            --  @exclude-value
-         Logic_Unify : constant G.Type_Ref :=
+         Logic_Propagate : constant G.Type_Ref :=
            G.From_Index (Self_Id, 157);
            --  @exclude-value
-         Match_Expr : constant G.Type_Ref :=
+         Logic_Unify : constant G.Type_Ref :=
            G.From_Index (Self_Id, 158);
            --  @exclude-value
-         Not_Expr : constant G.Type_Ref :=
+         Match_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 159);
            --  @exclude-value
-         Paren_Expr : constant G.Type_Ref :=
+         Not_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 160);
            --  @exclude-value
-         Query : constant G.Type_Ref :=
+         Paren_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 161);
            --  @exclude-value
-         Raise_Expr : constant G.Type_Ref :=
+         Query : constant G.Type_Ref :=
            G.From_Index (Self_Id, 162);
            --  @exclude-value
-         Subscript_Expr : constant G.Type_Ref :=
+         Raise_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 163);
            --  @exclude-value
-         Try_Expr : constant G.Type_Ref :=
+         Subscript_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 164);
            --  @exclude-value
-         Un_Op : constant G.Type_Ref :=
+         Try_Expr : constant G.Type_Ref :=
            G.From_Index (Self_Id, 165);
            --  @exclude-value
-         Full_Decl : constant G.Type_Ref :=
+         Un_Op : constant G.Type_Ref :=
            G.From_Index (Self_Id, 166);
            --  @exclude-value
-         Grammar_List_Sep : constant G.Type_Ref :=
+         Full_Decl : constant G.Type_Ref :=
            G.From_Index (Self_Id, 167);
            --  @exclude-value
-         Imported_Name : constant G.Type_Ref :=
+         Grammar_List_Sep : constant G.Type_Ref :=
            G.From_Index (Self_Id, 168);
            --  @exclude-value
-         Lexer_Case_Rule : constant G.Type_Ref :=
+         Imported_Name : constant G.Type_Ref :=
            G.From_Index (Self_Id, 169);
            --  @exclude-value
-         Lexer_Case_Rule_Send : constant G.Type_Ref :=
+         Lexer_Case_Rule : constant G.Type_Ref :=
            G.From_Index (Self_Id, 170);
            --  @exclude-value
-         List_Kind : constant G.Type_Ref :=
+         Lexer_Case_Rule_Send : constant G.Type_Ref :=
            G.From_Index (Self_Id, 171);
            --  @exclude-value
-         List_Kind_One : constant G.Type_Ref :=
+         List_Kind : constant G.Type_Ref :=
            G.From_Index (Self_Id, 172);
            --  @exclude-value
-         List_Kind_Zero : constant G.Type_Ref :=
+         List_Kind_One : constant G.Type_Ref :=
            G.From_Index (Self_Id, 173);
            --  @exclude-value
-         Lkt_Node_Base_List : constant G.Type_Ref :=
+         List_Kind_Zero : constant G.Type_Ref :=
            G.From_Index (Self_Id, 174);
            --  @exclude-value
-         Argument_List : constant G.Type_Ref :=
+         Lkt_Node_Base_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 175);
            --  @exclude-value
-         Base_Import_List : constant G.Type_Ref :=
+         Argument_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 176);
            --  @exclude-value
-         Base_Lexer_Case_Rule_Alt_List : constant G.Type_Ref :=
+         Base_Import_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 177);
            --  @exclude-value
-         Base_Match_Branch_List : constant G.Type_Ref :=
+         Base_Lexer_Case_Rule_Alt_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 178);
            --  @exclude-value
-         Block_String_Line_List : constant G.Type_Ref :=
+         Base_Match_Branch_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 179);
            --  @exclude-value
-         Call_Expr_List : constant G.Type_Ref :=
+         Block_String_Line_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 180);
            --  @exclude-value
-         Decl_Annotation_List : constant G.Type_Ref :=
+         Call_Expr_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 181);
            --  @exclude-value
-         Elsif_Branch_List : constant G.Type_Ref :=
+         Decl_Annotation_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 182);
            --  @exclude-value
-         Enum_Class_Alt_Decl_List : constant G.Type_Ref :=
+         Elsif_Branch_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 183);
            --  @exclude-value
-         Enum_Class_Case_List : constant G.Type_Ref :=
+         Enum_Class_Alt_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 184);
            --  @exclude-value
-         Enum_Lit_Decl_List : constant G.Type_Ref :=
+         Enum_Class_Case_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 185);
            --  @exclude-value
-         Expr_List : constant G.Type_Ref :=
+         Enum_Lit_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 186);
            --  @exclude-value
-         Any_Of_List : constant G.Type_Ref :=
+         Expr_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 187);
            --  @exclude-value
-         Full_Decl_List : constant G.Type_Ref :=
+         Any_Of_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 188);
            --  @exclude-value
-         Decl_Block : constant G.Type_Ref :=
+         Full_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 189);
            --  @exclude-value
-         Generic_Param_Decl_List : constant G.Type_Ref :=
+         Decl_Block : constant G.Type_Ref :=
            G.From_Index (Self_Id, 190);
            --  @exclude-value
-         Fun_Param_Decl_List : constant G.Type_Ref :=
+         Generic_Param_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 191);
            --  @exclude-value
-         Grammar_Expr_List : constant G.Type_Ref :=
+         Fun_Param_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 192);
            --  @exclude-value
-         Grammar_Expr_List_List : constant G.Type_Ref :=
+         Grammar_Expr_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 193);
            --  @exclude-value
-         Imported_Name_List : constant G.Type_Ref :=
+         Grammar_Expr_List_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 194);
            --  @exclude-value
-         Lambda_Param_Decl_List : constant G.Type_Ref :=
+         Imported_Name_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 195);
            --  @exclude-value
-         Lkt_Node_List : constant G.Type_Ref :=
+         Lambda_Param_Decl_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 196);
            --  @exclude-value
-         Module_Doc_String_Line_List : constant G.Type_Ref :=
+         Lkt_Node_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 197);
            --  @exclude-value
-         Pattern_Detail_List : constant G.Type_Ref :=
+         Module_Doc_String_Line_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 198);
            --  @exclude-value
-         Pattern_List : constant G.Type_Ref :=
+         Pattern_Detail_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 199);
            --  @exclude-value
-         Ref_Id_List : constant G.Type_Ref :=
+         Pattern_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 200);
            --  @exclude-value
-         Type_Ref_List : constant G.Type_Ref :=
+         Ref_Id_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 201);
            --  @exclude-value
-         Synthetic_Type_Ref_List : constant G.Type_Ref :=
+         Type_Ref_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 202);
            --  @exclude-value
-         Module_Doc_String_Line : constant G.Type_Ref :=
+         Synthetic_Type_Ref_List : constant G.Type_Ref :=
            G.From_Index (Self_Id, 203);
            --  @exclude-value
-         Null_Cond_Qualifier : constant G.Type_Ref :=
+         Module_Doc_String_Line : constant G.Type_Ref :=
            G.From_Index (Self_Id, 204);
            --  @exclude-value
-         Null_Cond_Qualifier_Absent : constant G.Type_Ref :=
+         Null_Cond_Qualifier : constant G.Type_Ref :=
            G.From_Index (Self_Id, 205);
            --  @exclude-value
-         Null_Cond_Qualifier_Present : constant G.Type_Ref :=
+         Null_Cond_Qualifier_Absent : constant G.Type_Ref :=
            G.From_Index (Self_Id, 206);
            --  @exclude-value
-         Op : constant G.Type_Ref :=
+         Null_Cond_Qualifier_Present : constant G.Type_Ref :=
            G.From_Index (Self_Id, 207);
            --  @exclude-value
-         Op_Amp : constant G.Type_Ref :=
+         Op : constant G.Type_Ref :=
            G.From_Index (Self_Id, 208);
            --  @exclude-value
-         Op_And : constant G.Type_Ref :=
+         Op_Amp : constant G.Type_Ref :=
            G.From_Index (Self_Id, 209);
            --  @exclude-value
-         Op_Div : constant G.Type_Ref :=
+         Op_And : constant G.Type_Ref :=
            G.From_Index (Self_Id, 210);
            --  @exclude-value
-         Op_Eq : constant G.Type_Ref :=
+         Op_Div : constant G.Type_Ref :=
            G.From_Index (Self_Id, 211);
            --  @exclude-value
-         Op_Gt : constant G.Type_Ref :=
+         Op_Eq : constant G.Type_Ref :=
            G.From_Index (Self_Id, 212);
            --  @exclude-value
-         Op_Gte : constant G.Type_Ref :=
+         Op_Gt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 213);
            --  @exclude-value
-         Op_Logic_And : constant G.Type_Ref :=
+         Op_Gte : constant G.Type_Ref :=
            G.From_Index (Self_Id, 214);
            --  @exclude-value
-         Op_Logic_Or : constant G.Type_Ref :=
+         Op_Logic_And : constant G.Type_Ref :=
            G.From_Index (Self_Id, 215);
            --  @exclude-value
-         Op_Lt : constant G.Type_Ref :=
+         Op_Logic_Or : constant G.Type_Ref :=
            G.From_Index (Self_Id, 216);
            --  @exclude-value
-         Op_Lte : constant G.Type_Ref :=
+         Op_Lt : constant G.Type_Ref :=
            G.From_Index (Self_Id, 217);
            --  @exclude-value
-         Op_Minus : constant G.Type_Ref :=
+         Op_Lte : constant G.Type_Ref :=
            G.From_Index (Self_Id, 218);
            --  @exclude-value
-         Op_Mult : constant G.Type_Ref :=
+         Op_Minus : constant G.Type_Ref :=
            G.From_Index (Self_Id, 219);
            --  @exclude-value
-         Op_Ne : constant G.Type_Ref :=
+         Op_Mult : constant G.Type_Ref :=
            G.From_Index (Self_Id, 220);
            --  @exclude-value
-         Op_Or : constant G.Type_Ref :=
+         Op_Ne : constant G.Type_Ref :=
            G.From_Index (Self_Id, 221);
            --  @exclude-value
-         Op_Or_Int : constant G.Type_Ref :=
+         Op_Or : constant G.Type_Ref :=
            G.From_Index (Self_Id, 222);
            --  @exclude-value
-         Op_Plus : constant G.Type_Ref :=
+         Op_Or_Int : constant G.Type_Ref :=
            G.From_Index (Self_Id, 223);
            --  @exclude-value
-         Op_Stream_Concat : constant G.Type_Ref :=
+         Op_Plus : constant G.Type_Ref :=
            G.From_Index (Self_Id, 224);
            --  @exclude-value
-         Op_Stream_Cons : constant G.Type_Ref :=
+         Op_Stream_Concat : constant G.Type_Ref :=
            G.From_Index (Self_Id, 225);
            --  @exclude-value
-         Pattern : constant G.Type_Ref :=
+         Op_Stream_Cons : constant G.Type_Ref :=
            G.From_Index (Self_Id, 226);
            --  @exclude-value
-         Any_Type_Pattern : constant G.Type_Ref :=
+         Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 227);
            --  @exclude-value
-         Binding_Pattern : constant G.Type_Ref :=
+         Any_Type_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 228);
            --  @exclude-value
-         Complex_Pattern : constant G.Type_Ref :=
+         Binding_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 229);
            --  @exclude-value
-         Renaming_Complex_Pattern : constant G.Type_Ref :=
+         Complex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 230);
            --  @exclude-value
-         Ellipsis_Pattern : constant G.Type_Ref :=
+         Renaming_Complex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 231);
            --  @exclude-value
-         Bool_Pattern : constant G.Type_Ref :=
+         Ellipsis_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 232);
            --  @exclude-value
-         Bool_Pattern_False : constant G.Type_Ref :=
+         Bool_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 233);
            --  @exclude-value
-         Bool_Pattern_True : constant G.Type_Ref :=
+         Bool_Pattern_False : constant G.Type_Ref :=
            G.From_Index (Self_Id, 234);
            --  @exclude-value
-         Integer_Pattern : constant G.Type_Ref :=
+         Bool_Pattern_True : constant G.Type_Ref :=
            G.From_Index (Self_Id, 235);
            --  @exclude-value
-         List_Pattern : constant G.Type_Ref :=
+         Integer_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 236);
            --  @exclude-value
-         Null_Pattern : constant G.Type_Ref :=
+         List_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 237);
            --  @exclude-value
-         Or_Pattern : constant G.Type_Ref :=
+         Null_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 238);
            --  @exclude-value
-         Paren_Pattern : constant G.Type_Ref :=
+         Or_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 239);
            --  @exclude-value
-         Regex_Pattern : constant G.Type_Ref :=
+         Paren_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 240);
            --  @exclude-value
-         Scoped_Pattern : constant G.Type_Ref :=
+         Regex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 241);
            --  @exclude-value
-         Not_Pattern : constant G.Type_Ref :=
+         Scoped_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 242);
            --  @exclude-value
-         Type_Pattern : constant G.Type_Ref :=
+         Not_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 243);
            --  @exclude-value
-         Pattern_Detail : constant G.Type_Ref :=
+         Type_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 244);
            --  @exclude-value
-         Destructuring_Pattern_Detail : constant G.Type_Ref :=
+         Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 245);
            --  @exclude-value
-         Field_Pattern_Detail : constant G.Type_Ref :=
+         Destructuring_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 246);
            --  @exclude-value
-         Property_Pattern_Detail : constant G.Type_Ref :=
+         Field_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 247);
            --  @exclude-value
-         Type_Ref : constant G.Type_Ref :=
+         Property_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 248);
            --  @exclude-value
-         Default_List_Type_Ref : constant G.Type_Ref :=
+         Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 249);
            --  @exclude-value
-         Function_Type_Ref : constant G.Type_Ref :=
+         Default_List_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 250);
            --  @exclude-value
-         Generic_Type_Ref : constant G.Type_Ref :=
+         Function_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 251);
            --  @exclude-value
-         Simple_Type_Ref : constant G.Type_Ref :=
+         Generic_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 252);
            --  @exclude-value
-         Var_Bind : constant G.Type_Ref :=
+         Simple_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 253);
+           --  @exclude-value
+         Var_Bind : constant G.Type_Ref :=
+           G.From_Index (Self_Id, 254);
            --  @exclude-value
    end Type_Refs;
 
@@ -1719,92 +1722,98 @@ package Liblktlang.Generic_API.Introspection is
          Decl_P_Full_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 248);
          --  @exclude-value
-         Fun_Decl_P_Is_Dynamic_Combiner : constant G.Struct_Member_Ref :=
+         Decl_P_Full_Names : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 249);
          --  @exclude-value
-         Fun_Decl_P_Find_All_Overrides : constant G.Struct_Member_Ref :=
+         Fun_Decl_P_Is_Dynamic_Combiner : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 250);
          --  @exclude-value
-         Type_Decl_P_Def_Id : constant G.Struct_Member_Ref :=
+         Fun_Decl_P_Find_All_Overrides : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 251);
          --  @exclude-value
-         Type_Decl_P_Base_Type : constant G.Struct_Member_Ref :=
+         Type_Decl_P_Def_Id : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 252);
          --  @exclude-value
-         Excludes_Null_P_As_Bool : constant G.Struct_Member_Ref :=
+         Type_Decl_P_Base_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 253);
          --  @exclude-value
-         Expr_P_Get_Type : constant G.Struct_Member_Ref :=
+         Excludes_Null_P_As_Bool : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 254);
          --  @exclude-value
-         Expr_P_Get_Generic_Type : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 255);
          --  @exclude-value
-         Expr_P_Get_Expected_Type : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Generic_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 256);
          --  @exclude-value
-         Expr_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Expected_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 257);
          --  @exclude-value
-         Token_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Expr_P_Referenced_Decl : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 258);
          --  @exclude-value
-         Token_Pattern_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Token_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 259);
          --  @exclude-value
-         Id_P_Custom_Image : constant G.Struct_Member_Ref :=
+         Token_Pattern_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 260);
          --  @exclude-value
-         Def_Id_P_Name : constant G.Struct_Member_Ref :=
+         Id_P_Custom_Image : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 261);
          --  @exclude-value
-         Def_Id_P_Get_Implementatinons : constant G.Struct_Member_Ref :=
+         Def_Id_P_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 262);
          --  @exclude-value
-         Def_Id_P_Decl_Detail : constant G.Struct_Member_Ref :=
+         Def_Id_P_Get_Implementatinons : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 263);
          --  @exclude-value
-         Def_Id_P_Completion_Item_Kind : constant G.Struct_Member_Ref :=
+         Def_Id_P_Decl_Detail : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 264);
          --  @exclude-value
-         Def_Id_P_Doc : constant G.Struct_Member_Ref :=
+         Def_Id_P_Completion_Item_Kind : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 265);
          --  @exclude-value
-         Def_Id_P_Find_All_References : constant G.Struct_Member_Ref :=
+         Def_Id_P_Doc : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 266);
          --  @exclude-value
-         Ref_Id_P_Referenced_Defining_Name : constant G.Struct_Member_Ref :=
+         Def_Id_P_Find_All_References : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 267);
          --  @exclude-value
-         Char_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Ref_Id_P_Referenced_Defining_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 268);
          --  @exclude-value
-         String_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Char_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 269);
          --  @exclude-value
-         String_Lit_P_Is_Prefixed_String : constant G.Struct_Member_Ref :=
+         String_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 270);
          --  @exclude-value
-         String_Lit_P_Prefix : constant G.Struct_Member_Ref :=
+         String_Lit_P_Is_Prefixed_String : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 271);
          --  @exclude-value
-         String_Lit_P_Is_Regexp_Literal : constant G.Struct_Member_Ref :=
+         String_Lit_P_Prefix : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 272);
          --  @exclude-value
-         Full_Decl_P_Has_Annotation : constant G.Struct_Member_Ref :=
+         String_Lit_P_Is_Regexp_Literal : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 273);
          --  @exclude-value
-         Is_Empty_List : constant G.Struct_Member_Ref :=
+         Full_Decl_P_Has_Annotation : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 274);
          --  @exclude-value
-         Null_Cond_Qualifier_P_As_Bool : constant G.Struct_Member_Ref :=
+         Is_Empty_List : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 275);
          --  @exclude-value
-         Regex_Pattern_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Null_Cond_Qualifier_P_As_Bool : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 276);
          --  @exclude-value
-         Type_Ref_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+         Op_P_Parsing_Precedence : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 277);
+         --  @exclude-value
+         Regex_Pattern_P_Denoted_Value : constant G.Struct_Member_Ref :=
+           G.From_Index (Self_Id, 278);
+         --  @exclude-value
+         Type_Ref_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+           G.From_Index (Self_Id, 279);
          --  @exclude-value
    end Member_Refs;
 

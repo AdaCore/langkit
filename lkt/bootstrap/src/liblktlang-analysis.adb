@@ -100,6 +100,13 @@ package body Liblktlang.Analysis is
 
         
 
+        
+      function To_Public_Text_Type_Array
+         (Value : String_Type_Array_Access) return Text_Type_Array;
+
+
+        
+
 
 
          
@@ -7256,6 +7263,18 @@ package body Liblktlang.Analysis is
 
 
       
+      function To_Public_Text_Type_Array
+         (Value : String_Type_Array_Access) return Text_Type_Array is
+      begin
+         return Result : Text_Type_Array (1 .. Value.N) do
+            for I in Result'Range loop
+               
+               Result (I - Value.Items'First + Result'First)
+                     := To_Unbounded_Text (Value.Items (I).Content)
+               ;
+            end loop;
+         end return;
+      end;
 
 
       
@@ -10081,6 +10100,52 @@ package body Liblktlang.Analysis is
             (Bare_Lkt_Node (Node.Internal.Node), E_Info => Node.Internal.Info);
 
       return Result : Text_Type := Property_Result.Content do
+
+            Free_Internal;
+
+      end return;
+
+      exception
+         when Liblktlang_Support.Errors.Property_Error =>
+            Free_Internal;
+            raise;
+   end;
+
+         
+   function P_Full_Names
+     (Node : Decl'Class) return Text_Type_Array is
+      
+
+
+      Property_Result : String_Type_Array_Access;
+
+         procedure Free_Internal;
+         --  Dec-ref all internal arguments and the property result, when
+         --  applicable.
+
+         -------------------
+         -- Free_Internal --
+         -------------------
+
+         procedure Free_Internal is
+         begin
+               Dec_Ref (Property_Result);
+         end Free_Internal;
+
+   begin
+      if Node.Internal.Node = null then
+         raise Precondition_Failure with "null node argument";
+      end if;
+
+      Check_Safety_Net (Node);
+
+
+      
+      Property_Result :=
+         Liblktlang.Impl_0.Decl_P_Full_Names
+            (Bare_Lkt_Node (Node.Internal.Node), E_Info => Node.Internal.Info);
+
+      return Result : Text_Type_Array := To_Public_Text_Type_Array (Property_Result) do
 
             Free_Internal;
 
@@ -16082,6 +16147,36 @@ package body Liblktlang.Analysis is
 
 
 
+
+         
+   function P_Parsing_Precedence
+     (Node : Op'Class) return Integer is
+      
+
+
+      Property_Result : Integer;
+
+
+   begin
+      if Node.Internal.Node = null then
+         raise Precondition_Failure with "null node argument";
+      end if;
+
+      Check_Safety_Net (Node);
+
+
+      
+      Property_Result :=
+         Liblktlang.Impl_0.Op_P_Parsing_Precedence
+            (Bare_Lkt_Node (Node.Internal.Node));
+
+      return Result : Integer := Property_Result do
+
+
+            null;
+      end return;
+
+   end;
 
 
 
