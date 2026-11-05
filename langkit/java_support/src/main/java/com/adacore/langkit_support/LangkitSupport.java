@@ -1145,6 +1145,11 @@ public class LangkitSupport {
      * name.
      */
     public interface DeclarationInterface extends NodeInterface {
+        /** Return the full name declared by this node. */
+        public default String[] gFullNames() {
+            throw new NotImplementedException();
+        }
+
         /** Return the list of names defined by this definition. */
         public default DefiningNameInterface[] gDefiningNames() {
             throw new NotImplementedException();

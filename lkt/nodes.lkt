@@ -1053,6 +1053,12 @@ class Decl: LktNode implements DeclarationInterface {
     @exported
     fun full_name(): String = self.full_name_internal()
 
+    |" Return an array of all full names declared by this node.
+    @exported
+    fun full_names(): Array[String]
+        implements DeclarationInterface.full_names
+    = [self.full_name()]
+
     |" Return the lexical environment defined by the declaration (ie. fields
     |" of a StructDecl).
     @with_dynvars(origin)
