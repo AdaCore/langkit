@@ -48,15 +48,35 @@ public final class InterfaceTests {
         ) {
             AnalysisUnit unit = context.getUnitFromFile("foo.txt");
 
+            // Test the declaration interface
+            LangkitSupport.DeclarationInterface decl =
+                (LangkitSupport.DeclarationInterface) unit
+                    .getRoot()
+                    .children()[0];
+            System.out.println("DeclarationInterface: " + decl);
+            System.out.println(
+                "DeclarationInterface.defining_names: "
+                + Arrays.toString(decl.gDefiningNames())
+            );
+            System.out.println(
+                "DeclarationInterface.full_names: "
+                + Arrays.toString(decl.gFullNames())
+            );
+
+            // Test the type interface
             LangkitSupport.TypeInterface type =
-                (LangkitSupport.TypeInterface) unit.getRoot().children()[0];
+                (LangkitSupport.TypeInterface) decl;
             System.out.println("TypeInterface: " + type);
             System.out.println("TypeInterface.full_name: " + type.gFullName());
+
+            // Test the defining name interface
             LangkitSupport.DefiningNameInterface typeId = type.gDefiningName();
             System.out.println("DefiningNameInterface: " + typeId);
             System.out.println(
                 "DefiningNameInterface.full_name: " + typeId.gFullName()
             );
+
+            // Test reference result interface
             LangkitSupport.RefResultInterface[] refs =
                 typeId.gFindAllReferences(new AnalysisUnit[] {unit});
             System.out.println("Uses:");

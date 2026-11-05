@@ -98,6 +98,10 @@ class Decl: FooNode implements DeclarationInterface {
     @exported
     fun full_name(): String = self.def_id.full_name()
 
+    @exported
+    fun full_names(): Array[String] implements DeclarationInterface.full_names =
+        [self.full_name()]
+
     @abstract
     fun get_type(): Entity[TypeDecl]
 }

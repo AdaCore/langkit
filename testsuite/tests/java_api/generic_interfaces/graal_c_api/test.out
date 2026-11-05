@@ -1,6 +1,9 @@
 ===== Start the Java tests =====
 
 --- Interfaces ---
+DeclarationInterface: <TypeDecl foo.txt:1:1-1:8>
+DeclarationInterface.defining_names: [<DefId foo.txt:1:5-1:8>]
+DeclarationInterface.full_names: [int]
 TypeInterface: <TypeDecl foo.txt:1:1-1:8>
 TypeInterface.full_name: int
 DefiningNameInterface: <DefId foo.txt:1:5-1:8>
