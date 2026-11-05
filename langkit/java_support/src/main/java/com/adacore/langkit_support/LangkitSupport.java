@@ -392,10 +392,8 @@ public class LangkitSupport {
             String str;
             if (arg instanceof LangkitSupport.TypeInterface decl)
                 str = decl.gFullName();
-            else if (arg instanceof LangkitSupport.TypeInterface decl)
-                str = decl.gFullName();
             else if (arg instanceof LangkitSupport.DeclarationInterface decl)
-                str = decl.gDefiningNames()[0].gFullName();
+                str = decl.gFullNames()[0];
             else
                 str = arg.getText();
             message = message.replaceFirst("\\{\\}", str);
