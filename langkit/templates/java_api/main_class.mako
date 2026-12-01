@@ -3672,6 +3672,11 @@ public final class ${ctx.lib_name.camel}
             return this.eventHandler;
         }
 
+        @Override
+        public Symbol createSymbol(String text) {
+            return Symbol.create(text);
+        }
+
         % if ctx.generate_unparsers:
         /** Return the NONE rewriting node for this library. */
         @Override
