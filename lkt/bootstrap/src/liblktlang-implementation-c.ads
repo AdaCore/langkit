@@ -6201,6 +6201,24 @@ procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access)
    
    
 
+   function lkt_base_string_pattern_p_denoted_value
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_internal_decoded_string_value) return int
+
+      with Export        => True,
+           Convention    => C,
+           External_name => "lkt_base_string_pattern_p_denoted_value";
+   --  Return the equivalent string for this pattern (denoted value for string
+   --  patterns, and regexp notation for regexp patterns).
+
+           
+   
+
+   
+   
+
    function lkt_binding_pattern_f_decl
      (Node : lkt_node_Ptr;
 
@@ -6228,10 +6246,11 @@ procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access)
            Convention    => C,
            External_name => "lkt_complex_pattern_f_pattern";
    --  This field can contain one of the following nodes:
-   --  :ada:ref:`Any_Type_Pattern`, :ada:ref:`Bool_Pattern`,
+   --  :ada:ref:`Any_Type_Pattern`, :ada:ref:`Base_String_Pattern`,
+   --  :ada:ref:`Bool_Pattern`, :ada:ref:`Enum_Literal_Pattern`,
    --  :ada:ref:`Integer_Pattern`, :ada:ref:`List_Pattern`,
    --  :ada:ref:`Null_Pattern`, :ada:ref:`Paren_Pattern`,
-   --  :ada:ref:`Regex_Pattern`, :ada:ref:`Type_Pattern`
+   --  :ada:ref:`Type_Pattern`
    --
    --  This field may be null even when there are no parsing errors.
 
@@ -6283,6 +6302,44 @@ procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access)
    --  :ada:ref:`Try_Expr`, :ada:ref:`Un_Op`
    --
    --  This field may be null even when there are no parsing errors.
+
+           
+   
+
+   
+   
+
+   function lkt_enum_literal_pattern_f_type_ref
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_node) return int
+
+      with Export        => True,
+           Convention    => C,
+           External_name => "lkt_enum_literal_pattern_f_type_ref";
+   --  This field can contain one of the following nodes:
+   --  :ada:ref:`Function_Type_Ref`, :ada:ref:`Generic_Type_Ref`,
+   --  :ada:ref:`Simple_Type_Ref`
+   --
+   --  When there are no parsing errors, this field is never null.
+
+           
+   
+
+   
+   
+
+   function lkt_enum_literal_pattern_f_member_ref
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_node) return int
+
+      with Export        => True,
+           Convention    => C,
+           External_name => "lkt_enum_literal_pattern_f_member_ref";
+   --  When there are no parsing errors, this field is never null.
 
            
    
@@ -6358,23 +6415,6 @@ procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access)
    --  :ada:ref:`Or_Pattern`
    --
    --  When there are no parsing errors, this field is never null.
-
-           
-   
-
-   
-   
-
-   function lkt_regex_pattern_p_denoted_value
-     (Node : lkt_node_Ptr;
-
-
-      Value_P : access lkt_internal_decoded_string_value) return int
-
-      with Export        => True,
-           Convention    => C,
-           External_name => "lkt_regex_pattern_p_denoted_value";
-   --  Return the equivalent string for this regular expression.
 
            
    

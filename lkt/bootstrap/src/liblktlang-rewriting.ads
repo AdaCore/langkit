@@ -1080,6 +1080,13 @@ package Liblktlang.Rewriting is
             ) return Node_Rewriting_Handle;
 
 
+         function Create_Enum_Literal_Pattern
+           (Handle : Rewriting_Handle
+               ; F_Type_Ref : Node_Rewriting_Handle
+               ; F_Member_Ref : Node_Rewriting_Handle
+            ) return Node_Rewriting_Handle;
+
+
          function Create_List_Pattern
            (Handle : Rewriting_Handle
                ; F_Sub_Patterns : Node_Rewriting_Handle

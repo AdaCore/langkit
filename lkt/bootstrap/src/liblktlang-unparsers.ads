@@ -2071,6 +2071,18 @@ private package Liblktlang.Unparsers is
 
          
 
+         Bare_Enum_Literal_Pattern_Fields_Unparser_List
+            : aliased constant Field_Unparser_List_Impl
+            := (N               => 2,
+                Field_Unparsers =>
+                  (1 => (Member_Index_For_Enum_Literal_Pattern_F_Type_Ref, Empty_Token_Sequence, Empty_Token_Sequence, False),
+                   2 => (Member_Index_For_Enum_Literal_Pattern_F_Member_Ref, Empty_Token_Sequence, Empty_Token_Sequence, False)),
+                Inter_Tokens    =>
+                  (1 => Empty_Token_Sequence,
+                   2 => Token_Sequence_17'Access));
+
+         
+
          Bare_List_Pattern_Fields_Unparser_List
             : aliased constant Field_Unparser_List_Impl
             := (N               => 1,
@@ -3329,6 +3341,16 @@ private package Liblktlang.Unparsers is
 
       
 
+         Unparser_For_Regex_Pattern : aliased constant Node_Unparser_Impl :=
+           (Kind => Token);
+      
+
+         Unparser_For_String_Pattern : aliased constant Node_Unparser_Impl :=
+           (Kind => Token);
+      
+
+      
+
          Unparser_For_Complex_Pattern : aliased constant Node_Unparser_Impl :=
            (Kind => Regular,
             Pre_Tokens => Empty_Token_Sequence,
@@ -3366,6 +3388,13 @@ private package Liblktlang.Unparsers is
             Post_Tokens => Empty_Token_Sequence);
       
 
+         Unparser_For_Enum_Literal_Pattern : aliased constant Node_Unparser_Impl :=
+           (Kind => Regular,
+            Pre_Tokens => Empty_Token_Sequence,
+            Field_Unparsers => Bare_Enum_Literal_Pattern_Fields_Unparser_List'Access,
+            Post_Tokens => Empty_Token_Sequence);
+      
+
          Unparser_For_Integer_Pattern : aliased constant Node_Unparser_Impl :=
            (Kind => Token);
       
@@ -3396,10 +3425,6 @@ private package Liblktlang.Unparsers is
             Pre_Tokens => Token_Sequence_9'Access,
             Field_Unparsers => Bare_Paren_Pattern_Fields_Unparser_List'Access,
             Post_Tokens => Token_Sequence_10'Access);
-      
-
-         Unparser_For_Regex_Pattern : aliased constant Node_Unparser_Impl :=
-           (Kind => Token);
       
 
          Unparser_For_Scoped_Pattern : aliased constant Node_Unparser_Impl :=
@@ -3874,6 +3899,12 @@ private package Liblktlang.Unparsers is
          ,
          Type_Index_For_Any_Type_Pattern => Unparser_For_Any_Type_Pattern'Access
          ,
+         Type_Index_For_Base_String_Pattern => null
+         ,
+         Type_Index_For_Regex_Pattern => Unparser_For_Regex_Pattern'Access
+         ,
+         Type_Index_For_String_Pattern => Unparser_For_String_Pattern'Access
+         ,
          Type_Index_For_Binding_Pattern => null
          ,
          Type_Index_For_Complex_Pattern => Unparser_For_Complex_Pattern'Access
@@ -3888,6 +3919,8 @@ private package Liblktlang.Unparsers is
          ,
          Type_Index_For_Bool_Pattern_True => Unparser_For_Bool_Pattern_True'Access
          ,
+         Type_Index_For_Enum_Literal_Pattern => Unparser_For_Enum_Literal_Pattern'Access
+         ,
          Type_Index_For_Integer_Pattern => Unparser_For_Integer_Pattern'Access
          ,
          Type_Index_For_List_Pattern => Unparser_For_List_Pattern'Access
@@ -3897,8 +3930,6 @@ private package Liblktlang.Unparsers is
          Type_Index_For_Or_Pattern => Unparser_For_Or_Pattern'Access
          ,
          Type_Index_For_Paren_Pattern => Unparser_For_Paren_Pattern'Access
-         ,
-         Type_Index_For_Regex_Pattern => Unparser_For_Regex_Pattern'Access
          ,
          Type_Index_For_Scoped_Pattern => Unparser_For_Scoped_Pattern'Access
          ,

@@ -698,83 +698,92 @@ package Liblktlang.Generic_API.Introspection is
          Any_Type_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 228);
            --  @exclude-value
-         Binding_Pattern : constant G.Type_Ref :=
+         Base_String_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 229);
            --  @exclude-value
-         Complex_Pattern : constant G.Type_Ref :=
+         Regex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 230);
            --  @exclude-value
-         Renaming_Complex_Pattern : constant G.Type_Ref :=
+         String_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 231);
            --  @exclude-value
-         Ellipsis_Pattern : constant G.Type_Ref :=
+         Binding_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 232);
            --  @exclude-value
-         Bool_Pattern : constant G.Type_Ref :=
+         Complex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 233);
            --  @exclude-value
-         Bool_Pattern_False : constant G.Type_Ref :=
+         Renaming_Complex_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 234);
            --  @exclude-value
-         Bool_Pattern_True : constant G.Type_Ref :=
+         Ellipsis_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 235);
            --  @exclude-value
-         Integer_Pattern : constant G.Type_Ref :=
+         Bool_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 236);
            --  @exclude-value
-         List_Pattern : constant G.Type_Ref :=
+         Bool_Pattern_False : constant G.Type_Ref :=
            G.From_Index (Self_Id, 237);
            --  @exclude-value
-         Null_Pattern : constant G.Type_Ref :=
+         Bool_Pattern_True : constant G.Type_Ref :=
            G.From_Index (Self_Id, 238);
            --  @exclude-value
-         Or_Pattern : constant G.Type_Ref :=
+         Enum_Literal_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 239);
            --  @exclude-value
-         Paren_Pattern : constant G.Type_Ref :=
+         Integer_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 240);
            --  @exclude-value
-         Regex_Pattern : constant G.Type_Ref :=
+         List_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 241);
            --  @exclude-value
-         Scoped_Pattern : constant G.Type_Ref :=
+         Null_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 242);
            --  @exclude-value
-         Not_Pattern : constant G.Type_Ref :=
+         Or_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 243);
            --  @exclude-value
-         Type_Pattern : constant G.Type_Ref :=
+         Paren_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 244);
            --  @exclude-value
-         Pattern_Detail : constant G.Type_Ref :=
+         Scoped_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 245);
            --  @exclude-value
-         Destructuring_Pattern_Detail : constant G.Type_Ref :=
+         Not_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 246);
            --  @exclude-value
-         Field_Pattern_Detail : constant G.Type_Ref :=
+         Type_Pattern : constant G.Type_Ref :=
            G.From_Index (Self_Id, 247);
            --  @exclude-value
-         Property_Pattern_Detail : constant G.Type_Ref :=
+         Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 248);
            --  @exclude-value
-         Type_Ref : constant G.Type_Ref :=
+         Destructuring_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 249);
            --  @exclude-value
-         Default_List_Type_Ref : constant G.Type_Ref :=
+         Field_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 250);
            --  @exclude-value
-         Function_Type_Ref : constant G.Type_Ref :=
+         Property_Pattern_Detail : constant G.Type_Ref :=
            G.From_Index (Self_Id, 251);
            --  @exclude-value
-         Generic_Type_Ref : constant G.Type_Ref :=
+         Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 252);
            --  @exclude-value
-         Simple_Type_Ref : constant G.Type_Ref :=
+         Default_List_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 253);
            --  @exclude-value
-         Var_Bind : constant G.Type_Ref :=
+         Function_Type_Ref : constant G.Type_Ref :=
            G.From_Index (Self_Id, 254);
+           --  @exclude-value
+         Generic_Type_Ref : constant G.Type_Ref :=
+           G.From_Index (Self_Id, 255);
+           --  @exclude-value
+         Simple_Type_Ref : constant G.Type_Ref :=
+           G.From_Index (Self_Id, 256);
+           --  @exclude-value
+         Var_Bind : constant G.Type_Ref :=
+           G.From_Index (Self_Id, 257);
            --  @exclude-value
    end Type_Refs;
 
@@ -949,17 +958,19 @@ package Liblktlang.Generic_API.Introspection is
       Lkt_Op_Stream_Concat => Type_Refs.Op_Stream_Concat,
       Lkt_Op_Stream_Cons => Type_Refs.Op_Stream_Cons,
       Lkt_Any_Type_Pattern => Type_Refs.Any_Type_Pattern,
+      Lkt_Regex_Pattern => Type_Refs.Regex_Pattern,
+      Lkt_String_Pattern => Type_Refs.String_Pattern,
       Lkt_Complex_Pattern => Type_Refs.Complex_Pattern,
       Lkt_Renaming_Complex_Pattern => Type_Refs.Renaming_Complex_Pattern,
       Lkt_Ellipsis_Pattern => Type_Refs.Ellipsis_Pattern,
       Lkt_Bool_Pattern_False => Type_Refs.Bool_Pattern_False,
       Lkt_Bool_Pattern_True => Type_Refs.Bool_Pattern_True,
+      Lkt_Enum_Literal_Pattern => Type_Refs.Enum_Literal_Pattern,
       Lkt_Integer_Pattern => Type_Refs.Integer_Pattern,
       Lkt_List_Pattern => Type_Refs.List_Pattern,
       Lkt_Null_Pattern => Type_Refs.Null_Pattern,
       Lkt_Or_Pattern => Type_Refs.Or_Pattern,
       Lkt_Paren_Pattern => Type_Refs.Paren_Pattern,
-      Lkt_Regex_Pattern => Type_Refs.Regex_Pattern,
       Lkt_Scoped_Pattern => Type_Refs.Scoped_Pattern,
       Lkt_Not_Pattern => Type_Refs.Not_Pattern,
       Lkt_Type_Pattern => Type_Refs.Type_Pattern,
@@ -1467,353 +1478,359 @@ package Liblktlang.Generic_API.Introspection is
          Complex_Pattern_F_Predicate : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 163);
          --  @exclude-value
-         List_Pattern_F_Sub_Patterns : constant G.Struct_Member_Ref :=
+         Enum_Literal_Pattern_F_Type_Ref : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 164);
          --  @exclude-value
-         Or_Pattern_F_Left_Sub_Pattern : constant G.Struct_Member_Ref :=
+         Enum_Literal_Pattern_F_Member_Ref : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 165);
          --  @exclude-value
-         Or_Pattern_F_Right_Sub_Pattern : constant G.Struct_Member_Ref :=
+         List_Pattern_F_Sub_Patterns : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 166);
          --  @exclude-value
-         Paren_Pattern_F_Sub_Pattern : constant G.Struct_Member_Ref :=
+         Or_Pattern_F_Left_Sub_Pattern : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 167);
          --  @exclude-value
-         Scoped_Pattern_F_Sub_Pattern : constant G.Struct_Member_Ref :=
+         Or_Pattern_F_Right_Sub_Pattern : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 168);
          --  @exclude-value
-         Type_Pattern_F_Type_Name : constant G.Struct_Member_Ref :=
+         Paren_Pattern_F_Sub_Pattern : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 169);
          --  @exclude-value
-         Destructuring_Pattern_Detail_F_Decl : constant G.Struct_Member_Ref :=
+         Scoped_Pattern_F_Sub_Pattern : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 170);
          --  @exclude-value
-         Field_Pattern_Detail_F_Id : constant G.Struct_Member_Ref :=
+         Type_Pattern_F_Type_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 171);
          --  @exclude-value
-         Field_Pattern_Detail_F_Expected_Value : constant G.Struct_Member_Ref :=
+         Destructuring_Pattern_Detail_F_Decl : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 172);
          --  @exclude-value
-         Property_Pattern_Detail_F_Call : constant G.Struct_Member_Ref :=
+         Field_Pattern_Detail_F_Id : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 173);
          --  @exclude-value
-         Property_Pattern_Detail_F_Expected_Value : constant G.Struct_Member_Ref :=
+         Field_Pattern_Detail_F_Expected_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 174);
          --  @exclude-value
-         Function_Type_Ref_F_Param_Types : constant G.Struct_Member_Ref :=
+         Property_Pattern_Detail_F_Call : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 175);
          --  @exclude-value
-         Function_Type_Ref_F_Return_Type : constant G.Struct_Member_Ref :=
+         Property_Pattern_Detail_F_Expected_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 176);
          --  @exclude-value
-         Generic_Type_Ref_F_Type_Name : constant G.Struct_Member_Ref :=
+         Function_Type_Ref_F_Param_Types : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 177);
          --  @exclude-value
-         Generic_Type_Ref_F_Args : constant G.Struct_Member_Ref :=
+         Function_Type_Ref_F_Return_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 178);
          --  @exclude-value
-         Simple_Type_Ref_F_Type_Name : constant G.Struct_Member_Ref :=
+         Generic_Type_Ref_F_Type_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 179);
          --  @exclude-value
-         Var_Bind_F_Name : constant G.Struct_Member_Ref :=
+         Generic_Type_Ref_F_Args : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 180);
          --  @exclude-value
-         Var_Bind_F_Expr : constant G.Struct_Member_Ref :=
+         Simple_Type_Ref_F_Type_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 181);
          --  @exclude-value
-         Parent : constant G.Struct_Member_Ref :=
+         Var_Bind_F_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 182);
          --  @exclude-value
-         Parents : constant G.Struct_Member_Ref :=
+         Var_Bind_F_Expr : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 183);
          --  @exclude-value
-         Children : constant G.Struct_Member_Ref :=
+         Parent : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 184);
          --  @exclude-value
-         Token_Start : constant G.Struct_Member_Ref :=
+         Parents : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 185);
          --  @exclude-value
-         Token_End : constant G.Struct_Member_Ref :=
+         Children : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 186);
          --  @exclude-value
-         Child_Index : constant G.Struct_Member_Ref :=
+         Token_Start : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 187);
          --  @exclude-value
-         Previous_Sibling : constant G.Struct_Member_Ref :=
+         Token_End : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 188);
          --  @exclude-value
-         Next_Sibling : constant G.Struct_Member_Ref :=
+         Child_Index : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 189);
          --  @exclude-value
-         Unit : constant G.Struct_Member_Ref :=
+         Previous_Sibling : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 190);
          --  @exclude-value
-         Is_Ghost : constant G.Struct_Member_Ref :=
+         Next_Sibling : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 191);
          --  @exclude-value
-         Full_Sloc_Image : constant G.Struct_Member_Ref :=
+         Unit : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 192);
          --  @exclude-value
-         Completion_Item_Kind_To_Int : constant G.Struct_Member_Ref :=
+         Is_Ghost : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 193);
          --  @exclude-value
-         Lkt_Node_P_Set_Solver_Debug_Mode : constant G.Struct_Member_Ref :=
+         Full_Sloc_Image : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 194);
          --  @exclude-value
-         Lkt_Node_P_Prelude_Unit : constant G.Struct_Member_Ref :=
+         Completion_Item_Kind_To_Int : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 195);
          --  @exclude-value
-         Lkt_Node_P_Basic_Trait_Gen : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Set_Solver_Debug_Mode : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 196);
          --  @exclude-value
-         Lkt_Node_P_Basic_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Prelude_Unit : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 197);
          --  @exclude-value
-         Lkt_Node_P_Node_Gen_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Basic_Trait_Gen : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 198);
          --  @exclude-value
-         Lkt_Node_P_Node_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Basic_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 199);
          --  @exclude-value
-         Lkt_Node_P_Indexable_Gen_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Node_Gen_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 200);
          --  @exclude-value
-         Lkt_Node_P_Indexable_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Node_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 201);
          --  @exclude-value
-         Lkt_Node_P_Iterable_Gen_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Indexable_Gen_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 202);
          --  @exclude-value
-         Lkt_Node_P_Iterable_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Indexable_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 203);
          --  @exclude-value
-         Lkt_Node_P_Token_Node_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Iterable_Gen_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 204);
          --  @exclude-value
-         Lkt_Node_P_Error_Node_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Iterable_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 205);
          --  @exclude-value
-         Lkt_Node_P_Char_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Token_Node_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 206);
          --  @exclude-value
-         Lkt_Node_P_Int_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Error_Node_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 207);
          --  @exclude-value
-         Lkt_Node_P_Bool_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Char_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 208);
          --  @exclude-value
-         Lkt_Node_P_Bigint_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Int_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 209);
          --  @exclude-value
-         Lkt_Node_P_String_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Bool_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 210);
          --  @exclude-value
-         Lkt_Node_P_Symbol_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Bigint_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 211);
          --  @exclude-value
-         Lkt_Node_P_Property_Error_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_String_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 212);
          --  @exclude-value
-         Lkt_Node_P_Regexp_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Symbol_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 213);
          --  @exclude-value
-         Lkt_Node_P_Entity_Gen_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Property_Error_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 214);
          --  @exclude-value
-         Lkt_Node_P_Entity_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Regexp_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 215);
          --  @exclude-value
-         Lkt_Node_P_Logicvar_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Entity_Gen_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 216);
          --  @exclude-value
-         Lkt_Node_P_Equation_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Entity_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 217);
          --  @exclude-value
-         Lkt_Node_P_Array_Gen_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Logicvar_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 218);
          --  @exclude-value
-         Lkt_Node_P_Array_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Equation_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 219);
          --  @exclude-value
-         Lkt_Node_P_Stream_Gen_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Array_Gen_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 220);
          --  @exclude-value
-         Lkt_Node_P_Stream_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Array_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 221);
          --  @exclude-value
-         Lkt_Node_P_Astlist_Gen_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Stream_Gen_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 222);
          --  @exclude-value
-         Lkt_Node_P_Astlist_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Stream_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 223);
          --  @exclude-value
-         Lkt_Node_P_Node_Builder_Gen_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Astlist_Gen_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 224);
          --  @exclude-value
-         Lkt_Node_P_Node_Builder_Type : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Astlist_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 225);
          --  @exclude-value
-         Lkt_Node_P_Iterator_Gen_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Node_Builder_Gen_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 226);
          --  @exclude-value
-         Lkt_Node_P_Iterator_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Node_Builder_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 227);
          --  @exclude-value
-         Lkt_Node_P_Analysis_Unit_Gen_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Iterator_Gen_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 228);
          --  @exclude-value
-         Lkt_Node_P_Analysis_Unit_Trait : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Iterator_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 229);
          --  @exclude-value
-         Lkt_Node_P_Topmost_Invalid_Decl : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Analysis_Unit_Gen_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 230);
          --  @exclude-value
-         Lkt_Node_P_Nameres_Diagnostics : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Analysis_Unit_Trait : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 231);
          --  @exclude-value
-         Lkt_Node_P_Solve_Enclosing_Context : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Topmost_Invalid_Decl : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 232);
          --  @exclude-value
-         Lkt_Node_P_Xref_Entry_Point : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Nameres_Diagnostics : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 233);
          --  @exclude-value
-         Lkt_Node_P_Complete : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Solve_Enclosing_Context : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 234);
          --  @exclude-value
-         Base_Import_P_Referenced_Units : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Xref_Entry_Point : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 235);
          --  @exclude-value
-         Base_Match_Branch_P_Match_Part : constant G.Struct_Member_Ref :=
+         Lkt_Node_P_Complete : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 236);
          --  @exclude-value
-         Decl_P_Custom_Image : constant G.Struct_Member_Ref :=
+         Base_Import_P_Referenced_Units : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 237);
          --  @exclude-value
-         Decl_P_Decl_Type_Name : constant G.Struct_Member_Ref :=
+         Base_Match_Branch_P_Match_Part : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 238);
          --  @exclude-value
-         Decl_P_Def_Ids : constant G.Struct_Member_Ref :=
+         Decl_P_Custom_Image : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 239);
          --  @exclude-value
-         Decl_P_As_Bare_Decl : constant G.Struct_Member_Ref :=
+         Decl_P_Decl_Type_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 240);
          --  @exclude-value
-         Decl_P_Get_Type : constant G.Struct_Member_Ref :=
+         Decl_P_Def_Ids : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 241);
          --  @exclude-value
-         Decl_P_Get_Cast_Type : constant G.Struct_Member_Ref :=
+         Decl_P_As_Bare_Decl : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 242);
          --  @exclude-value
-         Decl_P_Get_Keep_Type : constant G.Struct_Member_Ref :=
+         Decl_P_Get_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 243);
          --  @exclude-value
-         Decl_P_Get_Suffix_Type : constant G.Struct_Member_Ref :=
+         Decl_P_Get_Cast_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 244);
          --  @exclude-value
-         Decl_P_Is_Generic : constant G.Struct_Member_Ref :=
+         Decl_P_Get_Keep_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 245);
          --  @exclude-value
-         Decl_P_Return_Type_Is_Instantiated : constant G.Struct_Member_Ref :=
+         Decl_P_Get_Suffix_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 246);
          --  @exclude-value
-         Decl_P_Name : constant G.Struct_Member_Ref :=
+         Decl_P_Is_Generic : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 247);
          --  @exclude-value
-         Decl_P_Full_Name : constant G.Struct_Member_Ref :=
+         Decl_P_Return_Type_Is_Instantiated : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 248);
          --  @exclude-value
-         Decl_P_Full_Names : constant G.Struct_Member_Ref :=
+         Decl_P_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 249);
          --  @exclude-value
-         Fun_Decl_P_Is_Dynamic_Combiner : constant G.Struct_Member_Ref :=
+         Decl_P_Full_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 250);
          --  @exclude-value
-         Fun_Decl_P_Find_All_Overrides : constant G.Struct_Member_Ref :=
+         Decl_P_Full_Names : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 251);
          --  @exclude-value
-         Type_Decl_P_Def_Id : constant G.Struct_Member_Ref :=
+         Fun_Decl_P_Is_Dynamic_Combiner : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 252);
          --  @exclude-value
-         Type_Decl_P_Base_Type : constant G.Struct_Member_Ref :=
+         Fun_Decl_P_Find_All_Overrides : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 253);
          --  @exclude-value
-         Excludes_Null_P_As_Bool : constant G.Struct_Member_Ref :=
+         Type_Decl_P_Def_Id : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 254);
          --  @exclude-value
-         Expr_P_Get_Type : constant G.Struct_Member_Ref :=
+         Type_Decl_P_Base_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 255);
          --  @exclude-value
-         Expr_P_Get_Generic_Type : constant G.Struct_Member_Ref :=
+         Excludes_Null_P_As_Bool : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 256);
          --  @exclude-value
-         Expr_P_Get_Expected_Type : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 257);
          --  @exclude-value
-         Expr_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Generic_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 258);
          --  @exclude-value
-         Token_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Expr_P_Get_Expected_Type : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 259);
          --  @exclude-value
-         Token_Pattern_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Expr_P_Referenced_Decl : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 260);
          --  @exclude-value
-         Id_P_Custom_Image : constant G.Struct_Member_Ref :=
+         Token_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 261);
          --  @exclude-value
-         Def_Id_P_Name : constant G.Struct_Member_Ref :=
+         Token_Pattern_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 262);
          --  @exclude-value
-         Def_Id_P_Get_Implementatinons : constant G.Struct_Member_Ref :=
+         Id_P_Custom_Image : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 263);
          --  @exclude-value
-         Def_Id_P_Decl_Detail : constant G.Struct_Member_Ref :=
+         Def_Id_P_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 264);
          --  @exclude-value
-         Def_Id_P_Completion_Item_Kind : constant G.Struct_Member_Ref :=
+         Def_Id_P_Get_Implementatinons : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 265);
          --  @exclude-value
-         Def_Id_P_Doc : constant G.Struct_Member_Ref :=
+         Def_Id_P_Decl_Detail : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 266);
          --  @exclude-value
-         Def_Id_P_Find_All_References : constant G.Struct_Member_Ref :=
+         Def_Id_P_Completion_Item_Kind : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 267);
          --  @exclude-value
-         Ref_Id_P_Referenced_Defining_Name : constant G.Struct_Member_Ref :=
+         Def_Id_P_Doc : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 268);
          --  @exclude-value
-         Char_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Def_Id_P_Find_All_References : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 269);
          --  @exclude-value
-         String_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Ref_Id_P_Referenced_Defining_Name : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 270);
          --  @exclude-value
-         String_Lit_P_Is_Prefixed_String : constant G.Struct_Member_Ref :=
+         Char_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 271);
          --  @exclude-value
-         String_Lit_P_Prefix : constant G.Struct_Member_Ref :=
+         String_Lit_P_Denoted_Value : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 272);
          --  @exclude-value
-         String_Lit_P_Is_Regexp_Literal : constant G.Struct_Member_Ref :=
+         String_Lit_P_Is_Prefixed_String : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 273);
          --  @exclude-value
-         Full_Decl_P_Has_Annotation : constant G.Struct_Member_Ref :=
+         String_Lit_P_Prefix : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 274);
          --  @exclude-value
-         Is_Empty_List : constant G.Struct_Member_Ref :=
+         String_Lit_P_Is_Regexp_Literal : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 275);
          --  @exclude-value
-         Null_Cond_Qualifier_P_As_Bool : constant G.Struct_Member_Ref :=
+         Full_Decl_P_Has_Annotation : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 276);
          --  @exclude-value
-         Op_P_Parsing_Precedence : constant G.Struct_Member_Ref :=
+         Is_Empty_List : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 277);
          --  @exclude-value
-         Regex_Pattern_P_Denoted_Value : constant G.Struct_Member_Ref :=
+         Null_Cond_Qualifier_P_As_Bool : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 278);
          --  @exclude-value
-         Type_Ref_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+         Op_P_Parsing_Precedence : constant G.Struct_Member_Ref :=
            G.From_Index (Self_Id, 279);
+         --  @exclude-value
+         Base_String_Pattern_P_Denoted_Value : constant G.Struct_Member_Ref :=
+           G.From_Index (Self_Id, 280);
+         --  @exclude-value
+         Type_Ref_P_Referenced_Decl : constant G.Struct_Member_Ref :=
+           G.From_Index (Self_Id, 281);
          --  @exclude-value
    end Member_Refs;
 

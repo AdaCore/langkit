@@ -1868,6 +1868,112 @@ function Decl_P_Is_Type_Decl
 
 
 
+function Decl_P_Is_Enum_Type_Decl
+   
+  (Node : Bare_Decl
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+         
+   type Decl_P_Is_Enum_Type_Decl_0_Predicate is new Solver_Ifc.Predicate_Type with record
+         Error_Location : Bare_Lkt_Node;
+   end record
+   with First_Controlling_Parameter;
+
+   
+   
+
+   function Create_Decl_P_Is_Enum_Type_Decl_0_Predicate
+   (
+         Error_Location : Bare_Lkt_Node
+   )
+      return Decl_P_Is_Enum_Type_Decl_0_Predicate
+;
+
+   
+   overriding function Call
+     (Self : Decl_P_Is_Enum_Type_Decl_0_Predicate;
+         Entity : Internal_Entity
+     ) return Boolean
+;
+
+   
+   overriding procedure Failed
+     (Self : Decl_P_Is_Enum_Type_Decl_0_Predicate;
+         Entity : Internal_Entity;
+      Ctxs    : Solver_Ifc.Logic_Context_Array;
+      Round   : Natural;
+      Emitter : Solver_Ifc.Diagnostic_Emitter)
+;
+
+   overriding function Image (Self : Decl_P_Is_Enum_Type_Decl_0_Predicate) return String;
+
+
+      
+
+
+
+
+function Decl_P_Is_Enum_Lit_Decl
+   
+  (Node : Bare_Decl
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+         
+   type Decl_P_Is_Enum_Lit_Decl_0_Predicate is new Solver_Ifc.Predicate_Type with record
+         Error_Location : Bare_Lkt_Node;
+   end record
+   with First_Controlling_Parameter;
+
+   
+   
+
+   function Create_Decl_P_Is_Enum_Lit_Decl_0_Predicate
+   (
+         Error_Location : Bare_Lkt_Node
+   )
+      return Decl_P_Is_Enum_Lit_Decl_0_Predicate
+;
+
+   
+   overriding function Call
+     (Self : Decl_P_Is_Enum_Lit_Decl_0_Predicate;
+         Entity : Internal_Entity
+     ) return Boolean
+;
+
+   
+   overriding procedure Failed
+     (Self : Decl_P_Is_Enum_Lit_Decl_0_Predicate;
+         Entity : Internal_Entity;
+      Ctxs    : Solver_Ifc.Logic_Context_Array;
+      Round   : Natural;
+      Emitter : Solver_Ifc.Diagnostic_Emitter)
+;
+
+   overriding function Image (Self : Decl_P_Is_Enum_Lit_Decl_0_Predicate) return String;
+
+
+      
+
+
+
+
 function Decl_P_Is_Defined
    
   (Node : Bare_Decl
@@ -2245,6 +2351,28 @@ function Decl_P_Get_Suffix_Type
    ;
 --  Return the type of ``E.F`` when ``self`` is the declaration of the ``F``
 --  member and ``prefix_type`` is the type of ``E``.
+
+
+
+
+      
+
+
+
+
+function Decl_P_Is_Parse_Field
+   
+  (Node : Bare_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+--  Return whether this field is a node parse field (is annotated with
+--  ``@parse_field``).
 
 
 
@@ -5189,6 +5317,48 @@ function Type_Decl_P_Is_Int_Type
 
 
 
+function Type_Decl_P_Is_Node_Type
+   
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+--  Return whether ``self`` is a node type, or is null.
+
+
+
+
+      
+
+
+
+
+function Type_Decl_P_Is_Entity_Type
+   
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+--  Return whether the type is an instantiation of the ``Entity`` type.
+
+
+
+
+      
+
+
+
+
 function Type_Decl_P_Is_Int_Or_Node
    
   (Node : Bare_Type_Decl
@@ -5292,6 +5462,64 @@ function Type_Decl_P_Is_Stream
 ;
 
    overriding function Image (Self : Type_Decl_P_Is_Stream_0_Predicate) return String;
+
+
+      
+
+
+
+
+function Type_Decl_P_Have_Common_Ancestor
+   
+  (Node : Bare_Type_Decl
+      ; Other : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+         
+   type Type_Decl_P_Have_Common_Ancestor_0_Predicate is new Solver_Ifc.Predicate_Type with record
+         Field_0 : Internal_Entity;
+         Error_Location : Bare_Lkt_Node;
+   end record
+   with First_Controlling_Parameter;
+
+   
+   
+
+   function Create_Type_Decl_P_Have_Common_Ancestor_0_Predicate
+   (
+         Other : Internal_Entity;
+         Error_Location : Bare_Lkt_Node
+   )
+      return Type_Decl_P_Have_Common_Ancestor_0_Predicate
+;
+
+   
+   overriding function Call
+     (Self : Type_Decl_P_Have_Common_Ancestor_0_Predicate;
+         Entity : Internal_Entity
+     ) return Boolean
+;
+
+   
+   overriding procedure Failed
+     (Self : Type_Decl_P_Have_Common_Ancestor_0_Predicate;
+         Entity : Internal_Entity;
+      Ctxs    : Solver_Ifc.Logic_Context_Array;
+      Round   : Natural;
+      Emitter : Solver_Ifc.Diagnostic_Emitter)
+;
+
+   overriding function Image (Self : Type_Decl_P_Have_Common_Ancestor_0_Predicate) return String;
 
 
       
@@ -5510,10 +5738,12 @@ function Type_Decl_P_Common_Ancestor_Helper
 
 
 
-function Type_Decl_P_Imprecise_Common_Ancestor_List
+function Type_Decl_P_Common_Ancestor_List
    
   (Node : Bare_Type_Decl
       ; Other_Types : Internal_Entity_Array_Access
+      ; Imprecise : Boolean
+         := False
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
@@ -5522,34 +5752,39 @@ function Type_Decl_P_Imprecise_Common_Ancestor_List
 
    
    ;
---  Return the nearest common ancestor of ``self`` and ``other_types``,
---  ignoring any type that does not share a common ancestor with the rest of
---  the types.
+--  Return the nearest common ancestor of ``self`` and ``other_types``.
+--
+--  If no common ancestor exists for all types, the behavior depends on
+--  ``imprecise``: - If true, return the common ancestor of the lowest-indexed
+--  types that share a common ancestor. - If false, return null.
 
 
 
 
          
-   type Type_Decl_P_Imprecise_Common_Ancestor_List_0_Functor is new Solver_Ifc.Combiner_Type with
-      null record
+   type Type_Decl_P_Common_Ancestor_List_0_Functor is new Solver_Ifc.Combiner_Type with
+      record
+            Imprecise : Boolean;
+      end record
    with First_Controlling_Parameter;
 
    
    overriding function Combine (
-      Self : Type_Decl_P_Imprecise_Common_Ancestor_List_0_Functor;
+      Self : Type_Decl_P_Common_Ancestor_List_0_Functor;
          Vals : Entity_Vars.Value_Array
    ) return Internal_Entity
  with Inline;
-   overriding function Image (Self : Type_Decl_P_Imprecise_Common_Ancestor_List_0_Functor) return String;
+   overriding function Image (Self : Type_Decl_P_Common_Ancestor_List_0_Functor) return String;
 
 
    
    
-   function Create_Type_Decl_P_Imprecise_Common_Ancestor_List_0_Functor
+   function Create_Type_Decl_P_Common_Ancestor_List_0_Functor
    (
-         N : Positive
+         N : Positive;
+         Imprecise : Boolean
    )
-     return Type_Decl_P_Imprecise_Common_Ancestor_List_0_Functor
+     return Type_Decl_P_Common_Ancestor_List_0_Functor
 ;
 
       
@@ -6264,6 +6499,122 @@ function Type_Decl_P_Is_Valid_Call
 
 
 
+function Type_Decl_P_Is_Valid_Pattern_Input
+   
+  (Node : Bare_Type_Decl
+      ; Output_Type : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+         
+   type Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate is new Solver_Ifc.Predicate_Type with record
+         Field_0 : Internal_Entity;
+         Error_Location : Bare_Lkt_Node;
+   end record
+   with First_Controlling_Parameter;
+
+   
+   
+
+   function Create_Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate
+   (
+         Output_Type : Internal_Entity;
+         Error_Location : Bare_Lkt_Node
+   )
+      return Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate
+;
+
+   
+   overriding function Call
+     (Self : Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate;
+         Entity : Internal_Entity
+     ) return Boolean
+;
+
+   
+   overriding procedure Failed
+     (Self : Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate;
+         Entity : Internal_Entity;
+      Ctxs    : Solver_Ifc.Logic_Context_Array;
+      Round   : Natural;
+      Emitter : Solver_Ifc.Diagnostic_Emitter)
+;
+
+   overriding function Image (Self : Type_Decl_P_Is_Valid_Pattern_Input_0_Predicate) return String;
+
+
+      
+
+
+
+
+function Type_Decl_P_Is_List_Pattern_Homogeneous
+   
+  (Node : Bare_Type_Decl
+      ; Sub_Pattern_Type : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+         
+   type Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate is new Solver_Ifc.Predicate_Type with record
+         Field_0 : Internal_Entity;
+         Error_Location : Bare_Lkt_Node;
+   end record
+   with First_Controlling_Parameter;
+
+   
+   
+
+   function Create_Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate
+   (
+         Sub_Pattern_Type : Internal_Entity;
+         Error_Location : Bare_Lkt_Node
+   )
+      return Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate
+;
+
+   
+   overriding function Call
+     (Self : Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate;
+         Entity : Internal_Entity
+     ) return Boolean
+;
+
+   
+   overriding procedure Failed
+     (Self : Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate;
+         Entity : Internal_Entity;
+      Ctxs    : Solver_Ifc.Logic_Context_Array;
+      Round   : Natural;
+      Emitter : Solver_Ifc.Diagnostic_Emitter)
+;
+
+   overriding function Image (Self : Type_Decl_P_Is_List_Pattern_Homogeneous_0_Predicate) return String;
+
+
+      
+
+
+
+
 function Type_Decl_P_Get_Return_Type
    
   (Node : Bare_Type_Decl
@@ -6435,6 +6786,28 @@ function Type_Decl_P_Make_Stream_Type
 
 
 
+function Type_Decl_P_Make_Entity_Type
+   
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Create a rebound ``Entity`` type declaration, using ``self`` as the type
+--  parameter.
+
+
+
+
+      
+
+
+
+
 function Type_Decl_P_Make_Stream_Of_Common_Ancestor
    
   (Node : Bare_Type_Decl
@@ -6493,7 +6866,7 @@ function Type_Decl_P_Get_Indexable_Content_Type
 
    
    ;
---  Get the type parameter used to rebind the Array type declaration.
+--  Return the type parameter used to rebind the Array type declaration.
 
 
 
@@ -9452,7 +9825,7 @@ function Ref_Id_P_First_Var_In_Env
 
    
    ;
---  Get the first declaration found for this RefId. This first tries to get
+--  Return the first declaration found for this RefId. This first tries to get
 --  variables declared before Self.from_node, if no variable was found, find a
 --  type or function anywhere in the node environment.
 
@@ -10986,6 +11359,70 @@ function Op_P_Parsing_Precedence
 
 
 
+function Pattern_P_Xref_Entry_Point
+   
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Pattern_P_Xref_Equation
+   
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Pattern_P_Is_Top_Level
+   
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Boolean
+
+   
+   ;
+--  Return whether this pattern is the top-level one in the pattern owning
+--  expression.
+
+
+
+
+      
+
+
+
+
 function Pattern_P_Get_Input_Type
    
   (Node : Bare_Pattern
@@ -11030,27 +11467,6 @@ function Dispatcher_Pattern_P_Get_Output_Type
 
 
 
-function Pattern_P_Xref_Equation
-   
-  (Node : Bare_Pattern
-   ; E_Info : Internal_Entity_Info :=
-      No_Entity_Info
-  )
-
-   return Logic_Equation
-
-   
-   ;
-
-
-
-
-
-      
-
-
-
-
 function Pattern_P_Get_Output_Type
    
   (Node : Bare_Pattern
@@ -11072,14 +11488,14 @@ function Pattern_P_Get_Output_Type
 
 
 
-function Complex_Pattern_P_Xref_Entry_Point
+function Base_String_Pattern_P_Get_Output_Type
    
-  (Node : Bare_Complex_Pattern
+  (Node : Bare_Base_String_Pattern
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
 
-   return Boolean
+   return Internal_Entity
 
    
    ;
@@ -11156,6 +11572,195 @@ function Bool_Pattern_P_Get_Output_Type
 
 
 
+function Enum_Literal_Pattern_P_Xref_Equation
+   
+  (Node : Bare_Enum_Literal_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Enum_Literal_Pattern_P_Get_Output_Type
+   
+  (Node : Bare_Enum_Literal_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Integer_Pattern_P_Get_Output_Type
+   
+  (Node : Bare_Integer_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function List_Pattern_P_Xref_Equation
+   
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function List_Pattern_P_Get_Output_Type
+   
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function List_Pattern_P_Non_Ellipsis_Sub_Patterns
+   
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity_Array_Access
+
+   
+   ;
+--  Return all sub-pattern nodes that aren't of the ``EllipsisPattern`` type.
+
+
+
+
+      
+
+
+
+
+function List_Pattern_P_Get_Elem_Input_Type
+   
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the type to input to subpatterns of this list.
+
+
+
+
+      
+
+
+
+
+function List_Pattern_P_Get_Elem_Output_Type
+   
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the output type that sub-patterns of this list should have.
+
+
+
+
+      
+
+
+
+
+function Or_Pattern_P_Xref_Equation
+   
+  (Node : Bare_Or_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
 function Or_Pattern_P_Get_Output_Type
    
   (Node : Bare_Or_Pattern
@@ -11164,6 +11769,27 @@ function Or_Pattern_P_Get_Output_Type
   )
 
    return Internal_Entity
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Paren_Pattern_P_Xref_Equation
+   
+  (Node : Bare_Paren_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
 
    
    ;
@@ -11198,14 +11824,14 @@ function Paren_Pattern_P_Get_Output_Type
 
 
 
-function Regex_Pattern_P_Get_Output_Type
+function Scoped_Pattern_P_Xref_Equation
    
-  (Node : Bare_Regex_Pattern
+  (Node : Bare_Scoped_Pattern
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
 
-   return Internal_Entity
+   return Logic_Equation
 
    
    ;
@@ -11227,6 +11853,27 @@ function Scoped_Pattern_P_Get_Output_Type
   )
 
    return Internal_Entity
+
+   
+   ;
+
+
+
+
+
+      
+
+
+
+
+function Not_Pattern_P_Xref_Equation
+   
+  (Node : Bare_Not_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Logic_Equation
 
    
    ;
@@ -11282,6 +11929,49 @@ function Type_Pattern_P_Get_Output_Type
 
 
 
+function Type_Pattern_P_Instantiated_Referenced_Type
+   
+  (Node : Bare_Type_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the ``TypeDecl`` referenced by this type pattern, instantiated with
+--  generic parameters provided by the input type if required.
+
+
+
+
+      
+
+
+
+
+function Type_Pattern_P_Referenced_Type
+   
+  (Node : Bare_Type_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the ``TypeDecl`` referenced by this type pattern.
+
+
+
+
+      
+
+
+
+
 function Dispatcher_Pattern_Detail_P_Xref_Detail_Equation
    
   (Node : Bare_Pattern_Detail
@@ -11297,6 +11987,29 @@ function Dispatcher_Pattern_Detail_P_Xref_Detail_Equation
    ;
 --  Base property for constructing equations that will resolve names and types
 --  in this pattern detail.
+
+
+
+
+      
+
+
+
+
+function Dispatcher_Pattern_Detail_P_Get_Type
+   
+  (Node : Bare_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+      with
+        Inline_Always
+   ;
+--  Return the type of values that this pattern detail matches.
 
 
 
@@ -11327,6 +12040,74 @@ function Pattern_Detail_P_Parent_Pattern
 
 
 
+function Pattern_Detail_P_Wrap_Type_In_Entity
+   
+  (Node : Bare_Pattern_Detail
+      ; Decl : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the type of the provided ``decl`` wrapped in an ``Entity``
+--  instantiation if this declaration designates a parse field and the output
+--  type of the parent pattern is also an instance of ``Entity``.
+
+
+
+
+      
+
+
+
+
+function Destructuring_Pattern_Detail_P_Strip_Pattern
+   
+  (Node : Bare_Destructuring_Pattern_Detail
+      ; Pattern : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Strip all wrapping patterns that don't modify the matched type and return
+--  the resulting pattern.
+
+
+
+
+      
+
+
+
+
+function Destructuring_Pattern_Detail_P_Pattern_Designated_Type
+   
+  (Node : Bare_Destructuring_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+--  Return the type designated by the parent pattern.
+
+
+
+
+      
+
+
+
+
 function Destructuring_Pattern_Detail_P_Referenced_Decl
    
   (Node : Bare_Destructuring_Pattern_Detail
@@ -11339,6 +12120,27 @@ function Destructuring_Pattern_Detail_P_Referenced_Decl
    
    ;
 --  Return the member that this pattern detail matches.
+
+
+
+
+      
+
+
+
+
+function Destructuring_Pattern_Detail_P_Get_Type
+   
+  (Node : Bare_Destructuring_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
 
 
 
@@ -11381,6 +12183,27 @@ function Field_Pattern_Detail_P_Referenced_Decl
    
    ;
 --  Return the member that "id" references.
+
+
+
+
+      
+
+
+
+
+function Field_Pattern_Detail_P_Get_Type
+   
+  (Node : Bare_Field_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
 
 
 
@@ -11445,6 +12268,27 @@ function Property_Pattern_Detail_P_Referenced_Decl
    
    ;
 --  Return the property referenced by this pattern detail.
+
+
+
+
+      
+
+
+
+
+function Property_Pattern_Detail_P_Get_Type
+   
+  (Node : Bare_Property_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return Internal_Entity
+
+   
+   ;
+
 
 
 

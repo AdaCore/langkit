@@ -192,17 +192,19 @@ package body Liblktlang.Common is
       Lkt_Op_Stream_Concat => False,
       Lkt_Op_Stream_Cons => False,
       Lkt_Any_Type_Pattern => False,
+      Lkt_Regex_Pattern => True,
+      Lkt_String_Pattern => True,
       Lkt_Complex_Pattern => False,
       Lkt_Renaming_Complex_Pattern => False,
       Lkt_Ellipsis_Pattern => False,
       Lkt_Bool_Pattern_False => False,
       Lkt_Bool_Pattern_True => False,
+      Lkt_Enum_Literal_Pattern => False,
       Lkt_Integer_Pattern => True,
       Lkt_List_Pattern => False,
       Lkt_Null_Pattern => False,
       Lkt_Or_Pattern => False,
       Lkt_Paren_Pattern => False,
-      Lkt_Regex_Pattern => True,
       Lkt_Scoped_Pattern => False,
       Lkt_Not_Pattern => False,
       Lkt_Type_Pattern => False,
@@ -388,17 +390,19 @@ package body Liblktlang.Common is
       Lkt_Op_Stream_Concat => False,
       Lkt_Op_Stream_Cons => False,
       Lkt_Any_Type_Pattern => False,
+      Lkt_Regex_Pattern => False,
+      Lkt_String_Pattern => False,
       Lkt_Complex_Pattern => False,
       Lkt_Renaming_Complex_Pattern => False,
       Lkt_Ellipsis_Pattern => False,
       Lkt_Bool_Pattern_False => False,
       Lkt_Bool_Pattern_True => False,
+      Lkt_Enum_Literal_Pattern => False,
       Lkt_Integer_Pattern => False,
       Lkt_List_Pattern => False,
       Lkt_Null_Pattern => False,
       Lkt_Or_Pattern => False,
       Lkt_Paren_Pattern => False,
-      Lkt_Regex_Pattern => False,
       Lkt_Scoped_Pattern => False,
       Lkt_Not_Pattern => False,
       Lkt_Type_Pattern => False,
@@ -1368,10 +1372,12 @@ package body Liblktlang.Common is
                   return Lkt_P_String;
                when Lkt_Module_Doc_String_Line =>
                   return Lkt_Module_Doc_String_Line;
+               when Lkt_Regex_Pattern =>
+                  return Lkt_P_String;
+               when Lkt_String_Pattern =>
+                  return Lkt_String;
                when Lkt_Integer_Pattern =>
                   return Lkt_Number;
-               when Lkt_Regex_Pattern =>
-                  return Lkt_String;
                when Lkt_Default_List_Type_Ref =>
                   return Lkt_Identifier;
 

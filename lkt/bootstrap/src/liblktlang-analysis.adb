@@ -1451,6 +1451,34 @@ package body Liblktlang.Analysis is
          
             end if;
       end;
+      function As_Base_String_Pattern
+        (Node : Lkt_Node'Class) return Base_String_Pattern
+      is
+         N : constant Bare_Lkt_Node := Node.Internal.Node;
+      begin
+         if N = null then
+            return No_Base_String_Pattern;
+         end if;
+
+         Check_Safety_Net (Node);
+
+         
+         
+
+            if N.Kind in Lkt_Base_String_Pattern then
+               
+            return (Internal   => (Node => N, Info => Node.Internal.Info),
+                    Safety_Net => Node.Safety_Net);
+         
+            else
+               
+            raise Constraint_Error with
+              "Liblktlang: invalid type conversion from "
+              & Node.Kind_Name
+              & " to BaseStringPattern";
+         
+            end if;
+      end;
       function As_Base_Val_Decl
         (Node : Lkt_Node'Class) return Base_Val_Decl
       is
@@ -2848,6 +2876,34 @@ package body Liblktlang.Analysis is
               "Liblktlang: invalid type conversion from "
               & Node.Kind_Name
               & " to ASTList[EnumLitDecl]";
+         
+            end if;
+      end;
+      function As_Enum_Literal_Pattern
+        (Node : Lkt_Node'Class) return Enum_Literal_Pattern
+      is
+         N : constant Bare_Lkt_Node := Node.Internal.Node;
+      begin
+         if N = null then
+            return No_Enum_Literal_Pattern;
+         end if;
+
+         Check_Safety_Net (Node);
+
+         
+         
+
+            if N.Kind in Lkt_Enum_Literal_Pattern_Range then
+               
+            return (Internal   => (Node => N, Info => Node.Internal.Info),
+                    Safety_Net => Node.Safety_Net);
+         
+            else
+               
+            raise Constraint_Error with
+              "Liblktlang: invalid type conversion from "
+              & Node.Kind_Name
+              & " to EnumLiteralPattern";
          
             end if;
       end;
@@ -6519,6 +6575,34 @@ package body Liblktlang.Analysis is
          
             end if;
       end;
+      function As_String_Pattern
+        (Node : Lkt_Node'Class) return String_Pattern
+      is
+         N : constant Bare_Lkt_Node := Node.Internal.Node;
+      begin
+         if N = null then
+            return No_String_Pattern;
+         end if;
+
+         Check_Safety_Net (Node);
+
+         
+         
+
+            if N.Kind in Lkt_String_Pattern_Range then
+               
+            return (Internal   => (Node => N, Info => Node.Internal.Info),
+                    Safety_Net => Node.Safety_Net);
+         
+            else
+               
+            raise Constraint_Error with
+              "Liblktlang: invalid type conversion from "
+              & Node.Kind_Name
+              & " to StringPattern";
+         
+            end if;
+      end;
       function As_Struct_Decl
         (Node : Lkt_Node'Class) return Struct_Decl
       is
@@ -7156,6 +7240,9 @@ package body Liblktlang.Analysis is
             end loop;
          end return;
       end;
+
+
+      
 
 
       
@@ -11129,6 +11216,57 @@ package body Liblktlang.Analysis is
 
 
 
+         
+   function P_Denoted_Value
+     (Node : Base_String_Pattern'Class) return Decoded_String_Value is
+      
+
+
+      Property_Result : Internal_Decoded_String_Value;
+
+         procedure Free_Internal;
+         --  Dec-ref all internal arguments and the property result, when
+         --  applicable.
+
+         -------------------
+         -- Free_Internal --
+         -------------------
+
+         procedure Free_Internal is
+         begin
+               Dec_Ref (Property_Result);
+         end Free_Internal;
+
+   begin
+      if Node.Internal.Node = null then
+         raise Precondition_Failure with "null node argument";
+      end if;
+
+      Check_Safety_Net (Node);
+
+
+      
+      Property_Result :=
+         Liblktlang.Implementation.Extensions.Base_String_Pattern_P_Denoted_Value
+            (Bare_Lkt_Node (Node.Internal.Node));
+
+      return Result : Decoded_String_Value := To_Public_Decoded_String_Value (Property_Result) do
+
+            Free_Internal;
+
+      end return;
+
+      exception
+         when Liblktlang_Support.Errors.Property_Error =>
+            Free_Internal;
+            raise;
+   end;
+
+
+
+
+
+
 
 
 
@@ -13039,6 +13177,57 @@ package body Liblktlang.Analysis is
             Child := Node.Child (Cursor);
             return Enum_Lit_Decl'(Child.As_Enum_Lit_Decl);
          end;
+
+
+
+
+
+
+         
+   
+
+   function F_Type_Ref
+     (Node : Enum_Literal_Pattern'Class) return Type_Ref
+   is
+      Result : Bare_Type_Ref;
+   begin
+      if Node.Internal.Node = null then
+         raise Precondition_Failure with "null node argument";
+      end if;
+
+      Check_Safety_Net (Node);
+      Result := Implementation.Enum_Literal_Pattern_F_Type_Ref (Node.Internal.Node);
+         if Result = null then
+            return No_Type_Ref;
+         else
+            return (Internal   => (Result, Node.Internal.Info),
+                    Safety_Net => Node.Safety_Net);
+         end if;
+   end F_Type_Ref;
+
+
+         
+   
+
+   function F_Member_Ref
+     (Node : Enum_Literal_Pattern'Class) return Ref_Id
+   is
+      Result : Bare_Ref_Id;
+   begin
+      if Node.Internal.Node = null then
+         raise Precondition_Failure with "null node argument";
+      end if;
+
+      Check_Safety_Net (Node);
+      Result := Implementation.Enum_Literal_Pattern_F_Member_Ref (Node.Internal.Node);
+         if Result = null then
+            return No_Ref_Id;
+         else
+            return (Internal   => (Result, Node.Internal.Info),
+                    Safety_Net => Node.Safety_Net);
+         end if;
+   end F_Member_Ref;
+
 
 
 
@@ -16898,52 +17087,6 @@ package body Liblktlang.Analysis is
 
 
 
-         
-   function P_Denoted_Value
-     (Node : Regex_Pattern'Class) return Decoded_String_Value is
-      
-
-
-      Property_Result : Internal_Decoded_String_Value;
-
-         procedure Free_Internal;
-         --  Dec-ref all internal arguments and the property result, when
-         --  applicable.
-
-         -------------------
-         -- Free_Internal --
-         -------------------
-
-         procedure Free_Internal is
-         begin
-               Dec_Ref (Property_Result);
-         end Free_Internal;
-
-   begin
-      if Node.Internal.Node = null then
-         raise Precondition_Failure with "null node argument";
-      end if;
-
-      Check_Safety_Net (Node);
-
-
-      
-      Property_Result :=
-         Liblktlang.Implementation.Extensions.Regex_Pattern_P_Denoted_Value
-            (Bare_Lkt_Node (Node.Internal.Node));
-
-      return Result : Decoded_String_Value := To_Public_Decoded_String_Value (Property_Result) do
-
-            Free_Internal;
-
-      end return;
-
-      exception
-         when Liblktlang_Support.Errors.Property_Error =>
-            Free_Internal;
-            raise;
-   end;
-
 
 
 
@@ -16979,6 +17122,11 @@ package body Liblktlang.Analysis is
                     Safety_Net => Node.Safety_Net);
          end if;
    end F_Type_Name;
+
+
+
+
+
 
 
 

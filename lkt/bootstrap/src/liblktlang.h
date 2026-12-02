@@ -1778,10 +1778,12 @@ typedef enum {
          * The only patterns that are currently used and implemented in Lkt's
          * IsA are ``OrPattern`` and ``TypePattern``.
          *
-         * Derived nodes: ``lkt_any_type_pattern``, ``lkt_binding_pattern``,
-         * ``lkt_bool_pattern``, ``lkt_integer_pattern``, ``lkt_list_pattern``,
-         * ``lkt_null_pattern``, ``lkt_or_pattern``, ``lkt_paren_pattern``,
-         * ``lkt_regex_pattern``, ``lkt_scoped_pattern``, ``lkt_type_pattern``
+         * Derived nodes: ``lkt_any_type_pattern``,
+         * ``lkt_base_string_pattern``, ``lkt_binding_pattern``,
+         * ``lkt_bool_pattern``, ``lkt_enum_literal_pattern``,
+         * ``lkt_integer_pattern``, ``lkt_list_pattern``, ``lkt_null_pattern``,
+         * ``lkt_or_pattern``, ``lkt_paren_pattern``, ``lkt_scoped_pattern``,
+         * ``lkt_type_pattern``
          */
     
 
@@ -1803,6 +1805,31 @@ typedef enum {
          * This node type has no derivation.
          */
         lkt_any_type_pattern = 170,
+    
+
+        /* base_string_pattern (abstract)  */
+        /*
+         * Base class for string/regexp patterns.
+         *
+         * Derived nodes: ``lkt_regex_pattern``, ``lkt_string_pattern``
+         */
+    
+
+        /*
+         * Pattern that considers the value as text and matches it against the
+         * given regular expression.
+         *
+         * This node type has no derivation.
+         */
+        lkt_regex_pattern = 171,
+    
+
+        /*
+         * Pattern to match a specific string value.
+         *
+         * This node type has no derivation.
+         */
+        lkt_string_pattern = 172,
     
 
         /* binding_pattern (abstract)  */
@@ -1834,7 +1861,7 @@ typedef enum {
          *
          * Derived nodes: ``lkt_renaming_complex_pattern``
          */
-        lkt_complex_pattern = 171,
+        lkt_complex_pattern = 173,
     
 
         /*
@@ -1843,7 +1870,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_renaming_complex_pattern = 172,
+        lkt_renaming_complex_pattern = 174,
     
 
         /*
@@ -1851,7 +1878,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_ellipsis_pattern = 173,
+        lkt_ellipsis_pattern = 175,
     
 
         /* bool_pattern (abstract)  */
@@ -1865,13 +1892,21 @@ typedef enum {
         /*
          * This node type has no derivation.
          */
-        lkt_bool_pattern_false = 174,
+        lkt_bool_pattern_false = 176,
     
 
         /*
          * This node type has no derivation.
          */
-        lkt_bool_pattern_true = 175,
+        lkt_bool_pattern_true = 177,
+    
+
+        /*
+         * Pattern to match enum literals.
+         *
+         * This node type has no derivation.
+         */
+        lkt_enum_literal_pattern = 178,
     
 
         /*
@@ -1879,7 +1914,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_integer_pattern = 176,
+        lkt_integer_pattern = 179,
     
 
         /*
@@ -1887,7 +1922,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_list_pattern = 177,
+        lkt_list_pattern = 180,
     
 
         /*
@@ -1895,7 +1930,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_null_pattern = 178,
+        lkt_null_pattern = 181,
     
 
         /*
@@ -1909,7 +1944,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_or_pattern = 179,
+        lkt_or_pattern = 182,
     
 
         /*
@@ -1918,16 +1953,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_paren_pattern = 180,
-    
-
-        /*
-         * Pattern that considers the value as text and matches it against the
-         * given regular expression.
-         *
-         * This node type has no derivation.
-         */
-        lkt_regex_pattern = 181,
+        lkt_paren_pattern = 183,
     
 
         /*
@@ -1936,7 +1962,7 @@ typedef enum {
          *
          * Derived nodes: ``lkt_not_pattern``
          */
-        lkt_scoped_pattern = 182,
+        lkt_scoped_pattern = 184,
     
 
         /*
@@ -1950,7 +1976,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_not_pattern = 183,
+        lkt_not_pattern = 185,
     
 
         /*
@@ -1958,7 +1984,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_type_pattern = 184,
+        lkt_type_pattern = 186,
     
 
         /* pattern_detail (abstract)  */
@@ -1975,7 +2001,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_destructuring_pattern_detail = 185,
+        lkt_destructuring_pattern_detail = 187,
     
 
         /*
@@ -1983,7 +2009,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_field_pattern_detail = 186,
+        lkt_field_pattern_detail = 188,
     
 
         /*
@@ -1991,7 +2017,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_property_pattern_detail = 187,
+        lkt_property_pattern_detail = 189,
     
 
         /* type_ref (abstract)  */
@@ -2009,7 +2035,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_default_list_type_ref = 188,
+        lkt_default_list_type_ref = 190,
     
 
         /*
@@ -2017,7 +2043,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_function_type_ref = 189,
+        lkt_function_type_ref = 191,
     
 
         /*
@@ -2025,7 +2051,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_generic_type_ref = 190,
+        lkt_generic_type_ref = 192,
     
 
         /*
@@ -2033,7 +2059,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_simple_type_ref = 191,
+        lkt_simple_type_ref = 193,
     
 
         /*
@@ -2041,7 +2067,7 @@ typedef enum {
          *
          * This node type has no derivation.
          */
-        lkt_var_bind = 192,
+        lkt_var_bind = 194,
 } lkt_node_kind_enum;
 
 /*
@@ -2326,10 +2352,10 @@ typedef struct {
     * Discriminant for DesignatedEnv structures.
     */
    typedef enum {
-      LKT_GRAMMAR_RULE_MAIN_RULE_RULE, LKT_GRAMMAR_RULE_ID_RULE, LKT_GRAMMAR_RULE_REF_ID_RULE, LKT_GRAMMAR_RULE_TYPE_REF_ID_RULE, LKT_GRAMMAR_RULE_MODULE_ID_RULE, LKT_GRAMMAR_RULE_DEF_ID_RULE, LKT_GRAMMAR_RULE_DOC_RULE, LKT_GRAMMAR_RULE_MODULE_DOC_RULE, LKT_GRAMMAR_RULE_IMPORTED_NAMES_RULE, LKT_GRAMMAR_RULE_IMPORT_CLAUSE_RULE, LKT_GRAMMAR_RULE_IMPORTS_RULE, LKT_GRAMMAR_RULE_LEXER_DECL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_DECL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_RULE_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_RULE_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_ALT_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_SEND_RULE, LKT_GRAMMAR_RULE_GRAMMAR_PRIMARY_RULE, LKT_GRAMMAR_RULE_GRAMMAR_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_PICK_RULE, LKT_GRAMMAR_RULE_GRAMMAR_IMPLICIT_PICK_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OPT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OPT_ERROR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_CUT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_STOPCUT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OR_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_DISCARD_EXPR_RULE, LKT_GRAMMAR_RULE_TOKEN_LITERAL_RULE, LKT_GRAMMAR_RULE_TOKEN_NO_CASE_LITERAL_RULE, LKT_GRAMMAR_RULE_TOKEN_PATTERN_RULE, LKT_GRAMMAR_RULE_TOKEN_PATTERN_LITERAL_RULE, LKT_GRAMMAR_RULE_PARSE_NODE_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_RULE_REF_RULE, LKT_GRAMMAR_RULE_GRAMMAR_LIST_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_LIST_SEP_RULE, LKT_GRAMMAR_RULE_GRAMMAR_SKIP_RULE, LKT_GRAMMAR_RULE_GRAMMAR_NULL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_TOKEN_RULE, LKT_GRAMMAR_RULE_TYPE_DECL_RULE, LKT_GRAMMAR_RULE_GENERIC_DECL_RULE, LKT_GRAMMAR_RULE_GENERIC_PARAM_TYPE_RULE, LKT_GRAMMAR_RULE_ENUM_LIT_DECL_RULE, LKT_GRAMMAR_RULE_FUN_DECL_RULE, LKT_GRAMMAR_RULE_LAMBDA_PARAM_DECL_RULE, LKT_GRAMMAR_RULE_FUN_PARAM_DECL_RULE, LKT_GRAMMAR_RULE_FUN_PARAM_LIST_RULE, LKT_GRAMMAR_RULE_LAMBDA_PARAM_LIST_RULE, LKT_GRAMMAR_RULE_FIELD_DECL_RULE, LKT_GRAMMAR_RULE_LEXER_FAMILY_DECL_RULE, LKT_GRAMMAR_RULE_BARE_DECL_RULE, LKT_GRAMMAR_RULE_DECL_RULE, LKT_GRAMMAR_RULE_TYPE_MEMBER_REF_RULE, LKT_GRAMMAR_RULE_TYPE_EXPR_RULE, LKT_GRAMMAR_RULE_TYPE_REF_RULE, LKT_GRAMMAR_RULE_TYPE_LIST_RULE, LKT_GRAMMAR_RULE_DECLS_RULE, LKT_GRAMMAR_RULE_DECL_BLOCK_RULE, LKT_GRAMMAR_RULE_VAL_DECL_RULE, LKT_GRAMMAR_RULE_DYNVAR_DECL_RULE, LKT_GRAMMAR_RULE_VAR_BIND_RULE, LKT_GRAMMAR_RULE_ENV_SPEC_ACTION_RULE, LKT_GRAMMAR_RULE_ENV_SPEC_DECL_RULE, LKT_GRAMMAR_RULE_BLOCK_RULE, LKT_GRAMMAR_RULE_PATTERN_RULE, LKT_GRAMMAR_RULE_NEG_PATTERN_RULE, LKT_GRAMMAR_RULE_PATTERN_BINDING_RULE, LKT_GRAMMAR_RULE_COMPLEX_PATTERN_RULE, LKT_GRAMMAR_RULE_VALUE_PATTERN_RULE, LKT_GRAMMAR_RULE_REGEX_PATTERN_RULE, LKT_GRAMMAR_RULE_BOOL_PATTERN_RULE, LKT_GRAMMAR_RULE_ELLIPSIS_PATTERN_RULE, LKT_GRAMMAR_RULE_INTEGER_PATTERN_RULE, LKT_GRAMMAR_RULE_LIST_PATTERN_RULE, LKT_GRAMMAR_RULE_PATTERN_ARG_RULE, LKT_GRAMMAR_RULE_EXPR_RULE, LKT_GRAMMAR_RULE_STREAM_CONCAT_RULE, LKT_GRAMMAR_RULE_LOGIC_RULE, LKT_GRAMMAR_RULE_REL_RULE, LKT_GRAMMAR_RULE_EQ_RULE, LKT_GRAMMAR_RULE_ARITH_1_RULE, LKT_GRAMMAR_RULE_ARITH_2_RULE, LKT_GRAMMAR_RULE_ARITH_3_RULE, LKT_GRAMMAR_RULE_ISA_OR_PRIMARY_RULE, LKT_GRAMMAR_RULE_LOGIC_PROPAGATE_CALL_RULE, LKT_GRAMMAR_RULE_PRIMARY_RULE, LKT_GRAMMAR_RULE_MATCH_EXPR_RULE, LKT_GRAMMAR_RULE_NUM_LIT_RULE, LKT_GRAMMAR_RULE_BIG_NUM_LIT_RULE, LKT_GRAMMAR_RULE_STRING_LIT_RULE, LKT_GRAMMAR_RULE_BLOCK_STRING_LIT_RULE, LKT_GRAMMAR_RULE_CHAR_LIT_RULE, LKT_GRAMMAR_RULE_IF_EXPR_RULE, LKT_GRAMMAR_RULE_RAISE_EXPR_RULE, LKT_GRAMMAR_RULE_TRY_EXPR_RULE, LKT_GRAMMAR_RULE_ARRAY_LITERAL_RULE, LKT_GRAMMAR_RULE_CALLABLE_REF_RULE, LKT_GRAMMAR_RULE_NULL_COND_QUAL_RULE, LKT_GRAMMAR_RULE_BASIC_EXPR_RULE, LKT_GRAMMAR_RULE_TERM_RULE, LKT_GRAMMAR_RULE_BASIC_NAME_RULE, LKT_GRAMMAR_RULE_LAMBDA_EXPR_RULE, LKT_GRAMMAR_RULE_NULL_LIT_RULE, LKT_GRAMMAR_RULE_ARGUMENT_RULE, LKT_GRAMMAR_RULE_ARGS_RULE, LKT_GRAMMAR_RULE_DECL_ANNOTATION_ARGS_RULE, LKT_GRAMMAR_RULE_DECL_ANNOTATION_RULE, LKT_GRAMMAR_RULE_QUERY_COMPREHENSION_RULE
+      LKT_GRAMMAR_RULE_MAIN_RULE_RULE, LKT_GRAMMAR_RULE_ID_RULE, LKT_GRAMMAR_RULE_REF_ID_RULE, LKT_GRAMMAR_RULE_TYPE_REF_ID_RULE, LKT_GRAMMAR_RULE_MODULE_ID_RULE, LKT_GRAMMAR_RULE_DEF_ID_RULE, LKT_GRAMMAR_RULE_DOC_RULE, LKT_GRAMMAR_RULE_MODULE_DOC_RULE, LKT_GRAMMAR_RULE_IMPORTED_NAMES_RULE, LKT_GRAMMAR_RULE_IMPORT_CLAUSE_RULE, LKT_GRAMMAR_RULE_IMPORTS_RULE, LKT_GRAMMAR_RULE_LEXER_DECL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_DECL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_RULE_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_RULE_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_ALT_RULE, LKT_GRAMMAR_RULE_LEXER_CASE_SEND_RULE, LKT_GRAMMAR_RULE_GRAMMAR_PRIMARY_RULE, LKT_GRAMMAR_RULE_GRAMMAR_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_PICK_RULE, LKT_GRAMMAR_RULE_GRAMMAR_IMPLICIT_PICK_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OPT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OPT_ERROR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_CUT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_STOPCUT_RULE, LKT_GRAMMAR_RULE_GRAMMAR_OR_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_DISCARD_EXPR_RULE, LKT_GRAMMAR_RULE_TOKEN_LITERAL_RULE, LKT_GRAMMAR_RULE_TOKEN_NO_CASE_LITERAL_RULE, LKT_GRAMMAR_RULE_TOKEN_PATTERN_RULE, LKT_GRAMMAR_RULE_TOKEN_PATTERN_LITERAL_RULE, LKT_GRAMMAR_RULE_PARSE_NODE_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_RULE_REF_RULE, LKT_GRAMMAR_RULE_GRAMMAR_LIST_EXPR_RULE, LKT_GRAMMAR_RULE_GRAMMAR_LIST_SEP_RULE, LKT_GRAMMAR_RULE_GRAMMAR_SKIP_RULE, LKT_GRAMMAR_RULE_GRAMMAR_NULL_RULE, LKT_GRAMMAR_RULE_GRAMMAR_TOKEN_RULE, LKT_GRAMMAR_RULE_TYPE_DECL_RULE, LKT_GRAMMAR_RULE_GENERIC_DECL_RULE, LKT_GRAMMAR_RULE_GENERIC_PARAM_TYPE_RULE, LKT_GRAMMAR_RULE_ENUM_LIT_DECL_RULE, LKT_GRAMMAR_RULE_FUN_DECL_RULE, LKT_GRAMMAR_RULE_LAMBDA_PARAM_DECL_RULE, LKT_GRAMMAR_RULE_FUN_PARAM_DECL_RULE, LKT_GRAMMAR_RULE_FUN_PARAM_LIST_RULE, LKT_GRAMMAR_RULE_LAMBDA_PARAM_LIST_RULE, LKT_GRAMMAR_RULE_FIELD_DECL_RULE, LKT_GRAMMAR_RULE_LEXER_FAMILY_DECL_RULE, LKT_GRAMMAR_RULE_BARE_DECL_RULE, LKT_GRAMMAR_RULE_DECL_RULE, LKT_GRAMMAR_RULE_TYPE_MEMBER_REF_RULE, LKT_GRAMMAR_RULE_TYPE_EXPR_RULE, LKT_GRAMMAR_RULE_TYPE_REF_RULE, LKT_GRAMMAR_RULE_TYPE_LIST_RULE, LKT_GRAMMAR_RULE_DECLS_RULE, LKT_GRAMMAR_RULE_DECL_BLOCK_RULE, LKT_GRAMMAR_RULE_VAL_DECL_RULE, LKT_GRAMMAR_RULE_DYNVAR_DECL_RULE, LKT_GRAMMAR_RULE_VAR_BIND_RULE, LKT_GRAMMAR_RULE_ENV_SPEC_ACTION_RULE, LKT_GRAMMAR_RULE_ENV_SPEC_DECL_RULE, LKT_GRAMMAR_RULE_BLOCK_RULE, LKT_GRAMMAR_RULE_PATTERN_RULE, LKT_GRAMMAR_RULE_NEG_PATTERN_RULE, LKT_GRAMMAR_RULE_PATTERN_BINDING_RULE, LKT_GRAMMAR_RULE_COMPLEX_PATTERN_RULE, LKT_GRAMMAR_RULE_VALUE_PATTERN_RULE, LKT_GRAMMAR_RULE_BOOL_PATTERN_RULE, LKT_GRAMMAR_RULE_ELLIPSIS_PATTERN_RULE, LKT_GRAMMAR_RULE_INTEGER_PATTERN_RULE, LKT_GRAMMAR_RULE_LIST_PATTERN_RULE, LKT_GRAMMAR_RULE_PATTERN_ARG_RULE, LKT_GRAMMAR_RULE_EXPR_RULE, LKT_GRAMMAR_RULE_STREAM_CONCAT_RULE, LKT_GRAMMAR_RULE_LOGIC_RULE, LKT_GRAMMAR_RULE_REL_RULE, LKT_GRAMMAR_RULE_EQ_RULE, LKT_GRAMMAR_RULE_ARITH_1_RULE, LKT_GRAMMAR_RULE_ARITH_2_RULE, LKT_GRAMMAR_RULE_ARITH_3_RULE, LKT_GRAMMAR_RULE_ISA_OR_PRIMARY_RULE, LKT_GRAMMAR_RULE_LOGIC_PROPAGATE_CALL_RULE, LKT_GRAMMAR_RULE_PRIMARY_RULE, LKT_GRAMMAR_RULE_MATCH_EXPR_RULE, LKT_GRAMMAR_RULE_NUM_LIT_RULE, LKT_GRAMMAR_RULE_BIG_NUM_LIT_RULE, LKT_GRAMMAR_RULE_STRING_LIT_RULE, LKT_GRAMMAR_RULE_BLOCK_STRING_LIT_RULE, LKT_GRAMMAR_RULE_CHAR_LIT_RULE, LKT_GRAMMAR_RULE_IF_EXPR_RULE, LKT_GRAMMAR_RULE_RAISE_EXPR_RULE, LKT_GRAMMAR_RULE_TRY_EXPR_RULE, LKT_GRAMMAR_RULE_ARRAY_LITERAL_RULE, LKT_GRAMMAR_RULE_CALLABLE_REF_RULE, LKT_GRAMMAR_RULE_NULL_COND_QUAL_RULE, LKT_GRAMMAR_RULE_BASIC_EXPR_RULE, LKT_GRAMMAR_RULE_TERM_RULE, LKT_GRAMMAR_RULE_BASIC_NAME_RULE, LKT_GRAMMAR_RULE_LAMBDA_EXPR_RULE, LKT_GRAMMAR_RULE_NULL_LIT_RULE, LKT_GRAMMAR_RULE_ARGUMENT_RULE, LKT_GRAMMAR_RULE_ARGS_RULE, LKT_GRAMMAR_RULE_DECL_ANNOTATION_ARGS_RULE, LKT_GRAMMAR_RULE_DECL_ANNOTATION_RULE, LKT_GRAMMAR_RULE_QUERY_COMPREHENSION_RULE
    } lkt_grammar_rule;
    /*
-    * Gramar rule to use for parsing.
+    * Grammar rule to use for parsing.
     */
    typedef enum {
       LKT_LANGUAGE_MODE_LKT, LKT_LANGUAGE_MODE_LKQL
@@ -3072,238 +3098,242 @@ typedef enum {
         = 162,
       lkt_member_ref_complex_pattern_f_predicate
         = 163,
-      lkt_member_ref_list_pattern_f_sub_patterns
+      lkt_member_ref_enum_literal_pattern_f_type_ref
         = 164,
-      lkt_member_ref_or_pattern_f_left_sub_pattern
+      lkt_member_ref_enum_literal_pattern_f_member_ref
         = 165,
-      lkt_member_ref_or_pattern_f_right_sub_pattern
+      lkt_member_ref_list_pattern_f_sub_patterns
         = 166,
-      lkt_member_ref_paren_pattern_f_sub_pattern
+      lkt_member_ref_or_pattern_f_left_sub_pattern
         = 167,
-      lkt_member_ref_scoped_pattern_f_sub_pattern
+      lkt_member_ref_or_pattern_f_right_sub_pattern
         = 168,
-      lkt_member_ref_type_pattern_f_type_name
+      lkt_member_ref_paren_pattern_f_sub_pattern
         = 169,
-      lkt_member_ref_destructuring_pattern_detail_f_decl
+      lkt_member_ref_scoped_pattern_f_sub_pattern
         = 170,
-      lkt_member_ref_field_pattern_detail_f_id
+      lkt_member_ref_type_pattern_f_type_name
         = 171,
-      lkt_member_ref_field_pattern_detail_f_expected_value
+      lkt_member_ref_destructuring_pattern_detail_f_decl
         = 172,
-      lkt_member_ref_property_pattern_detail_f_call
+      lkt_member_ref_field_pattern_detail_f_id
         = 173,
-      lkt_member_ref_property_pattern_detail_f_expected_value
+      lkt_member_ref_field_pattern_detail_f_expected_value
         = 174,
-      lkt_member_ref_function_type_ref_f_param_types
+      lkt_member_ref_property_pattern_detail_f_call
         = 175,
-      lkt_member_ref_function_type_ref_f_return_type
+      lkt_member_ref_property_pattern_detail_f_expected_value
         = 176,
-      lkt_member_ref_generic_type_ref_f_type_name
+      lkt_member_ref_function_type_ref_f_param_types
         = 177,
-      lkt_member_ref_generic_type_ref_f_args
+      lkt_member_ref_function_type_ref_f_return_type
         = 178,
-      lkt_member_ref_simple_type_ref_f_type_name
+      lkt_member_ref_generic_type_ref_f_type_name
         = 179,
-      lkt_member_ref_var_bind_f_name
+      lkt_member_ref_generic_type_ref_f_args
         = 180,
-      lkt_member_ref_var_bind_f_expr
+      lkt_member_ref_simple_type_ref_f_type_name
         = 181,
-      lkt_member_ref_parent
+      lkt_member_ref_var_bind_f_name
         = 182,
-      lkt_member_ref_parents
+      lkt_member_ref_var_bind_f_expr
         = 183,
-      lkt_member_ref_children
+      lkt_member_ref_parent
         = 184,
-      lkt_member_ref_token_start
+      lkt_member_ref_parents
         = 185,
-      lkt_member_ref_token_end
+      lkt_member_ref_children
         = 186,
-      lkt_member_ref_child_index
+      lkt_member_ref_token_start
         = 187,
-      lkt_member_ref_previous_sibling
+      lkt_member_ref_token_end
         = 188,
-      lkt_member_ref_next_sibling
+      lkt_member_ref_child_index
         = 189,
-      lkt_member_ref_unit
+      lkt_member_ref_previous_sibling
         = 190,
-      lkt_member_ref_is_ghost
+      lkt_member_ref_next_sibling
         = 191,
-      lkt_member_ref_full_sloc_image
+      lkt_member_ref_unit
         = 192,
-      lkt_member_ref_completion_item_kind_to_int
+      lkt_member_ref_is_ghost
         = 193,
-      lkt_member_ref_lkt_node_p_set_solver_debug_mode
+      lkt_member_ref_full_sloc_image
         = 194,
-      lkt_member_ref_lkt_node_p_prelude_unit
+      lkt_member_ref_completion_item_kind_to_int
         = 195,
-      lkt_member_ref_lkt_node_p_basic_trait_gen
+      lkt_member_ref_lkt_node_p_set_solver_debug_mode
         = 196,
-      lkt_member_ref_lkt_node_p_basic_trait
+      lkt_member_ref_lkt_node_p_prelude_unit
         = 197,
-      lkt_member_ref_lkt_node_p_node_gen_trait
+      lkt_member_ref_lkt_node_p_basic_trait_gen
         = 198,
-      lkt_member_ref_lkt_node_p_node_trait
+      lkt_member_ref_lkt_node_p_basic_trait
         = 199,
-      lkt_member_ref_lkt_node_p_indexable_gen_trait
+      lkt_member_ref_lkt_node_p_node_gen_trait
         = 200,
-      lkt_member_ref_lkt_node_p_indexable_trait
+      lkt_member_ref_lkt_node_p_node_trait
         = 201,
-      lkt_member_ref_lkt_node_p_iterable_gen_trait
+      lkt_member_ref_lkt_node_p_indexable_gen_trait
         = 202,
-      lkt_member_ref_lkt_node_p_iterable_trait
+      lkt_member_ref_lkt_node_p_indexable_trait
         = 203,
-      lkt_member_ref_lkt_node_p_token_node_trait
+      lkt_member_ref_lkt_node_p_iterable_gen_trait
         = 204,
-      lkt_member_ref_lkt_node_p_error_node_trait
+      lkt_member_ref_lkt_node_p_iterable_trait
         = 205,
-      lkt_member_ref_lkt_node_p_char_type
+      lkt_member_ref_lkt_node_p_token_node_trait
         = 206,
-      lkt_member_ref_lkt_node_p_int_type
+      lkt_member_ref_lkt_node_p_error_node_trait
         = 207,
-      lkt_member_ref_lkt_node_p_bool_type
+      lkt_member_ref_lkt_node_p_char_type
         = 208,
-      lkt_member_ref_lkt_node_p_bigint_type
+      lkt_member_ref_lkt_node_p_int_type
         = 209,
-      lkt_member_ref_lkt_node_p_string_type
+      lkt_member_ref_lkt_node_p_bool_type
         = 210,
-      lkt_member_ref_lkt_node_p_symbol_type
+      lkt_member_ref_lkt_node_p_bigint_type
         = 211,
-      lkt_member_ref_lkt_node_p_property_error_type
+      lkt_member_ref_lkt_node_p_string_type
         = 212,
-      lkt_member_ref_lkt_node_p_regexp_type
+      lkt_member_ref_lkt_node_p_symbol_type
         = 213,
-      lkt_member_ref_lkt_node_p_entity_gen_type
+      lkt_member_ref_lkt_node_p_property_error_type
         = 214,
-      lkt_member_ref_lkt_node_p_entity_type
+      lkt_member_ref_lkt_node_p_regexp_type
         = 215,
-      lkt_member_ref_lkt_node_p_logicvar_type
+      lkt_member_ref_lkt_node_p_entity_gen_type
         = 216,
-      lkt_member_ref_lkt_node_p_equation_type
+      lkt_member_ref_lkt_node_p_entity_type
         = 217,
-      lkt_member_ref_lkt_node_p_array_gen_type
+      lkt_member_ref_lkt_node_p_logicvar_type
         = 218,
-      lkt_member_ref_lkt_node_p_array_type
+      lkt_member_ref_lkt_node_p_equation_type
         = 219,
-      lkt_member_ref_lkt_node_p_stream_gen_type
+      lkt_member_ref_lkt_node_p_array_gen_type
         = 220,
-      lkt_member_ref_lkt_node_p_stream_type
+      lkt_member_ref_lkt_node_p_array_type
         = 221,
-      lkt_member_ref_lkt_node_p_astlist_gen_type
+      lkt_member_ref_lkt_node_p_stream_gen_type
         = 222,
-      lkt_member_ref_lkt_node_p_astlist_type
+      lkt_member_ref_lkt_node_p_stream_type
         = 223,
-      lkt_member_ref_lkt_node_p_node_builder_gen_type
+      lkt_member_ref_lkt_node_p_astlist_gen_type
         = 224,
-      lkt_member_ref_lkt_node_p_node_builder_type
+      lkt_member_ref_lkt_node_p_astlist_type
         = 225,
-      lkt_member_ref_lkt_node_p_iterator_gen_trait
+      lkt_member_ref_lkt_node_p_node_builder_gen_type
         = 226,
-      lkt_member_ref_lkt_node_p_iterator_trait
+      lkt_member_ref_lkt_node_p_node_builder_type
         = 227,
-      lkt_member_ref_lkt_node_p_analysis_unit_gen_trait
+      lkt_member_ref_lkt_node_p_iterator_gen_trait
         = 228,
-      lkt_member_ref_lkt_node_p_analysis_unit_trait
+      lkt_member_ref_lkt_node_p_iterator_trait
         = 229,
-      lkt_member_ref_lkt_node_p_topmost_invalid_decl
+      lkt_member_ref_lkt_node_p_analysis_unit_gen_trait
         = 230,
-      lkt_member_ref_lkt_node_p_nameres_diagnostics
+      lkt_member_ref_lkt_node_p_analysis_unit_trait
         = 231,
-      lkt_member_ref_lkt_node_p_solve_enclosing_context
+      lkt_member_ref_lkt_node_p_topmost_invalid_decl
         = 232,
-      lkt_member_ref_lkt_node_p_xref_entry_point
+      lkt_member_ref_lkt_node_p_nameres_diagnostics
         = 233,
-      lkt_member_ref_lkt_node_p_complete
+      lkt_member_ref_lkt_node_p_solve_enclosing_context
         = 234,
-      lkt_member_ref_base_import_p_referenced_units
+      lkt_member_ref_lkt_node_p_xref_entry_point
         = 235,
-      lkt_member_ref_base_match_branch_p_match_part
+      lkt_member_ref_lkt_node_p_complete
         = 236,
-      lkt_member_ref_decl_p_custom_image
+      lkt_member_ref_base_import_p_referenced_units
         = 237,
-      lkt_member_ref_decl_p_decl_type_name
+      lkt_member_ref_base_match_branch_p_match_part
         = 238,
-      lkt_member_ref_decl_p_def_ids
+      lkt_member_ref_decl_p_custom_image
         = 239,
-      lkt_member_ref_decl_p_as_bare_decl
+      lkt_member_ref_decl_p_decl_type_name
         = 240,
-      lkt_member_ref_decl_p_get_type
+      lkt_member_ref_decl_p_def_ids
         = 241,
-      lkt_member_ref_decl_p_get_cast_type
+      lkt_member_ref_decl_p_as_bare_decl
         = 242,
-      lkt_member_ref_decl_p_get_keep_type
+      lkt_member_ref_decl_p_get_type
         = 243,
-      lkt_member_ref_decl_p_get_suffix_type
+      lkt_member_ref_decl_p_get_cast_type
         = 244,
-      lkt_member_ref_decl_p_is_generic
+      lkt_member_ref_decl_p_get_keep_type
         = 245,
-      lkt_member_ref_decl_p_return_type_is_instantiated
+      lkt_member_ref_decl_p_get_suffix_type
         = 246,
-      lkt_member_ref_decl_p_name
+      lkt_member_ref_decl_p_is_generic
         = 247,
-      lkt_member_ref_decl_p_full_name
+      lkt_member_ref_decl_p_return_type_is_instantiated
         = 248,
-      lkt_member_ref_decl_p_full_names
+      lkt_member_ref_decl_p_name
         = 249,
-      lkt_member_ref_fun_decl_p_is_dynamic_combiner
+      lkt_member_ref_decl_p_full_name
         = 250,
-      lkt_member_ref_fun_decl_p_find_all_overrides
+      lkt_member_ref_decl_p_full_names
         = 251,
-      lkt_member_ref_type_decl_p_def_id
+      lkt_member_ref_fun_decl_p_is_dynamic_combiner
         = 252,
-      lkt_member_ref_type_decl_p_base_type
+      lkt_member_ref_fun_decl_p_find_all_overrides
         = 253,
-      lkt_member_ref_excludes_null_p_as_bool
+      lkt_member_ref_type_decl_p_def_id
         = 254,
-      lkt_member_ref_expr_p_get_type
+      lkt_member_ref_type_decl_p_base_type
         = 255,
-      lkt_member_ref_expr_p_get_generic_type
+      lkt_member_ref_excludes_null_p_as_bool
         = 256,
-      lkt_member_ref_expr_p_get_expected_type
+      lkt_member_ref_expr_p_get_type
         = 257,
-      lkt_member_ref_expr_p_referenced_decl
+      lkt_member_ref_expr_p_get_generic_type
         = 258,
-      lkt_member_ref_token_lit_p_denoted_value
+      lkt_member_ref_expr_p_get_expected_type
         = 259,
-      lkt_member_ref_token_pattern_lit_p_denoted_value
+      lkt_member_ref_expr_p_referenced_decl
         = 260,
-      lkt_member_ref_id_p_custom_image
+      lkt_member_ref_token_lit_p_denoted_value
         = 261,
-      lkt_member_ref_def_id_p_name
+      lkt_member_ref_token_pattern_lit_p_denoted_value
         = 262,
-      lkt_member_ref_def_id_p_get_implementatinons
+      lkt_member_ref_id_p_custom_image
         = 263,
-      lkt_member_ref_def_id_p_decl_detail
+      lkt_member_ref_def_id_p_name
         = 264,
-      lkt_member_ref_def_id_p_completion_item_kind
+      lkt_member_ref_def_id_p_get_implementatinons
         = 265,
-      lkt_member_ref_def_id_p_doc
+      lkt_member_ref_def_id_p_decl_detail
         = 266,
-      lkt_member_ref_def_id_p_find_all_references
+      lkt_member_ref_def_id_p_completion_item_kind
         = 267,
-      lkt_member_ref_ref_id_p_referenced_defining_name
+      lkt_member_ref_def_id_p_doc
         = 268,
-      lkt_member_ref_char_lit_p_denoted_value
+      lkt_member_ref_def_id_p_find_all_references
         = 269,
-      lkt_member_ref_string_lit_p_denoted_value
+      lkt_member_ref_ref_id_p_referenced_defining_name
         = 270,
-      lkt_member_ref_string_lit_p_is_prefixed_string
+      lkt_member_ref_char_lit_p_denoted_value
         = 271,
-      lkt_member_ref_string_lit_p_prefix
+      lkt_member_ref_string_lit_p_denoted_value
         = 272,
-      lkt_member_ref_string_lit_p_is_regexp_literal
+      lkt_member_ref_string_lit_p_is_prefixed_string
         = 273,
-      lkt_member_ref_full_decl_p_has_annotation
+      lkt_member_ref_string_lit_p_prefix
         = 274,
-      lkt_member_ref_is_empty_list
+      lkt_member_ref_string_lit_p_is_regexp_literal
         = 275,
-      lkt_member_ref_null_cond_qualifier_p_as_bool
+      lkt_member_ref_full_decl_p_has_annotation
         = 276,
-      lkt_member_ref_op_p_parsing_precedence
+      lkt_member_ref_is_empty_list
         = 277,
-      lkt_member_ref_regex_pattern_p_denoted_value
+      lkt_member_ref_null_cond_qualifier_p_as_bool
         = 278,
-      lkt_member_ref_type_ref_p_referenced_decl
+      lkt_member_ref_op_p_parsing_precedence
         = 279,
+      lkt_member_ref_base_string_pattern_p_denoted_value
+        = 280,
+      lkt_member_ref_type_ref_p_referenced_decl
+        = 281,
 } lkt_introspection_member_ref;
 
 /*
@@ -8241,6 +8271,22 @@ extern int lkt_op_p_parsing_precedence(
 
 
 /*
+ * Return the equivalent string for this pattern (denoted value for string
+ * patterns, and regexp notation for regexp patterns).
+ */
+extern int lkt_base_string_pattern_p_denoted_value(
+    lkt_node *node,
+
+
+    lkt_internal_decoded_string_value *value_p
+);
+
+
+        
+
+
+
+/*
  * This field may be null even when there are no parsing errors.
  */
 extern int lkt_binding_pattern_f_decl(
@@ -8257,9 +8303,9 @@ extern int lkt_binding_pattern_f_decl(
 
 /*
  * This field can contain one of the following nodes: ``lkt_any_type_pattern``,
- * ``lkt_bool_pattern``, ``lkt_integer_pattern``, ``lkt_list_pattern``,
- * ``lkt_null_pattern``, ``lkt_paren_pattern``, ``lkt_regex_pattern``,
- * ``lkt_type_pattern``
+ * ``lkt_base_string_pattern``, ``lkt_bool_pattern``,
+ * ``lkt_enum_literal_pattern``, ``lkt_integer_pattern``, ``lkt_list_pattern``,
+ * ``lkt_null_pattern``, ``lkt_paren_pattern``, ``lkt_type_pattern``
  *
  * This field may be null even when there are no parsing errors.
  */
@@ -8306,6 +8352,39 @@ extern int lkt_complex_pattern_f_details(
  * This field may be null even when there are no parsing errors.
  */
 extern int lkt_complex_pattern_f_predicate(
+    lkt_node *node,
+
+
+    lkt_node *value_p
+);
+
+
+        
+
+
+
+/*
+ * This field can contain one of the following nodes:
+ * ``lkt_function_type_ref``, ``lkt_generic_type_ref``, ``lkt_simple_type_ref``
+ *
+ * When there are no parsing errors, this field is never null.
+ */
+extern int lkt_enum_literal_pattern_f_type_ref(
+    lkt_node *node,
+
+
+    lkt_node *value_p
+);
+
+
+        
+
+
+
+/*
+ * When there are no parsing errors, this field is never null.
+ */
+extern int lkt_enum_literal_pattern_f_member_ref(
     lkt_node *node,
 
 
@@ -8376,21 +8455,6 @@ extern int lkt_paren_pattern_f_sub_pattern(
 
 
     lkt_node *value_p
-);
-
-
-        
-
-
-
-/*
- * Return the equivalent string for this regular expression.
- */
-extern int lkt_regex_pattern_p_denoted_value(
-    lkt_node *node,
-
-
-    lkt_internal_decoded_string_value *value_p
 );
 
 

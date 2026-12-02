@@ -255,32 +255,35 @@ private package Liblktlang.Generic_Introspection is
       Type_Index_For_Op_Stream_Cons : constant Type_Index := 226;
       Type_Index_For_Pattern : constant Type_Index := 227;
       Type_Index_For_Any_Type_Pattern : constant Type_Index := 228;
-      Type_Index_For_Binding_Pattern : constant Type_Index := 229;
-      Type_Index_For_Complex_Pattern : constant Type_Index := 230;
-      Type_Index_For_Renaming_Complex_Pattern : constant Type_Index := 231;
-      Type_Index_For_Ellipsis_Pattern : constant Type_Index := 232;
-      Type_Index_For_Bool_Pattern : constant Type_Index := 233;
-      Type_Index_For_Bool_Pattern_False : constant Type_Index := 234;
-      Type_Index_For_Bool_Pattern_True : constant Type_Index := 235;
-      Type_Index_For_Integer_Pattern : constant Type_Index := 236;
-      Type_Index_For_List_Pattern : constant Type_Index := 237;
-      Type_Index_For_Null_Pattern : constant Type_Index := 238;
-      Type_Index_For_Or_Pattern : constant Type_Index := 239;
-      Type_Index_For_Paren_Pattern : constant Type_Index := 240;
-      Type_Index_For_Regex_Pattern : constant Type_Index := 241;
-      Type_Index_For_Scoped_Pattern : constant Type_Index := 242;
-      Type_Index_For_Not_Pattern : constant Type_Index := 243;
-      Type_Index_For_Type_Pattern : constant Type_Index := 244;
-      Type_Index_For_Pattern_Detail : constant Type_Index := 245;
-      Type_Index_For_Destructuring_Pattern_Detail : constant Type_Index := 246;
-      Type_Index_For_Field_Pattern_Detail : constant Type_Index := 247;
-      Type_Index_For_Property_Pattern_Detail : constant Type_Index := 248;
-      Type_Index_For_Type_Ref : constant Type_Index := 249;
-      Type_Index_For_Default_List_Type_Ref : constant Type_Index := 250;
-      Type_Index_For_Function_Type_Ref : constant Type_Index := 251;
-      Type_Index_For_Generic_Type_Ref : constant Type_Index := 252;
-      Type_Index_For_Simple_Type_Ref : constant Type_Index := 253;
-      Type_Index_For_Var_Bind : constant Type_Index := 254;
+      Type_Index_For_Base_String_Pattern : constant Type_Index := 229;
+      Type_Index_For_Regex_Pattern : constant Type_Index := 230;
+      Type_Index_For_String_Pattern : constant Type_Index := 231;
+      Type_Index_For_Binding_Pattern : constant Type_Index := 232;
+      Type_Index_For_Complex_Pattern : constant Type_Index := 233;
+      Type_Index_For_Renaming_Complex_Pattern : constant Type_Index := 234;
+      Type_Index_For_Ellipsis_Pattern : constant Type_Index := 235;
+      Type_Index_For_Bool_Pattern : constant Type_Index := 236;
+      Type_Index_For_Bool_Pattern_False : constant Type_Index := 237;
+      Type_Index_For_Bool_Pattern_True : constant Type_Index := 238;
+      Type_Index_For_Enum_Literal_Pattern : constant Type_Index := 239;
+      Type_Index_For_Integer_Pattern : constant Type_Index := 240;
+      Type_Index_For_List_Pattern : constant Type_Index := 241;
+      Type_Index_For_Null_Pattern : constant Type_Index := 242;
+      Type_Index_For_Or_Pattern : constant Type_Index := 243;
+      Type_Index_For_Paren_Pattern : constant Type_Index := 244;
+      Type_Index_For_Scoped_Pattern : constant Type_Index := 245;
+      Type_Index_For_Not_Pattern : constant Type_Index := 246;
+      Type_Index_For_Type_Pattern : constant Type_Index := 247;
+      Type_Index_For_Pattern_Detail : constant Type_Index := 248;
+      Type_Index_For_Destructuring_Pattern_Detail : constant Type_Index := 249;
+      Type_Index_For_Field_Pattern_Detail : constant Type_Index := 250;
+      Type_Index_For_Property_Pattern_Detail : constant Type_Index := 251;
+      Type_Index_For_Type_Ref : constant Type_Index := 252;
+      Type_Index_For_Default_List_Type_Ref : constant Type_Index := 253;
+      Type_Index_For_Function_Type_Ref : constant Type_Index := 254;
+      Type_Index_For_Generic_Type_Ref : constant Type_Index := 255;
+      Type_Index_For_Simple_Type_Ref : constant Type_Index := 256;
+      Type_Index_For_Var_Bind : constant Type_Index := 257;
 
    ----------------------------
    -- Member index constants --
@@ -449,122 +452,124 @@ private package Liblktlang.Generic_Introspection is
       Member_Index_For_Complex_Pattern_F_Pattern : constant Struct_Member_Index := 161;
       Member_Index_For_Complex_Pattern_F_Details : constant Struct_Member_Index := 162;
       Member_Index_For_Complex_Pattern_F_Predicate : constant Struct_Member_Index := 163;
-      Member_Index_For_List_Pattern_F_Sub_Patterns : constant Struct_Member_Index := 164;
-      Member_Index_For_Or_Pattern_F_Left_Sub_Pattern : constant Struct_Member_Index := 165;
-      Member_Index_For_Or_Pattern_F_Right_Sub_Pattern : constant Struct_Member_Index := 166;
-      Member_Index_For_Paren_Pattern_F_Sub_Pattern : constant Struct_Member_Index := 167;
-      Member_Index_For_Scoped_Pattern_F_Sub_Pattern : constant Struct_Member_Index := 168;
-      Member_Index_For_Type_Pattern_F_Type_Name : constant Struct_Member_Index := 169;
-      Member_Index_For_Destructuring_Pattern_Detail_F_Decl : constant Struct_Member_Index := 170;
-      Member_Index_For_Field_Pattern_Detail_F_Id : constant Struct_Member_Index := 171;
-      Member_Index_For_Field_Pattern_Detail_F_Expected_Value : constant Struct_Member_Index := 172;
-      Member_Index_For_Property_Pattern_Detail_F_Call : constant Struct_Member_Index := 173;
-      Member_Index_For_Property_Pattern_Detail_F_Expected_Value : constant Struct_Member_Index := 174;
-      Member_Index_For_Function_Type_Ref_F_Param_Types : constant Struct_Member_Index := 175;
-      Member_Index_For_Function_Type_Ref_F_Return_Type : constant Struct_Member_Index := 176;
-      Member_Index_For_Generic_Type_Ref_F_Type_Name : constant Struct_Member_Index := 177;
-      Member_Index_For_Generic_Type_Ref_F_Args : constant Struct_Member_Index := 178;
-      Member_Index_For_Simple_Type_Ref_F_Type_Name : constant Struct_Member_Index := 179;
-      Member_Index_For_Var_Bind_F_Name : constant Struct_Member_Index := 180;
-      Member_Index_For_Var_Bind_F_Expr : constant Struct_Member_Index := 181;
-      Member_Index_For_Parent : constant Struct_Member_Index := 182;
-      Member_Index_For_Parents : constant Struct_Member_Index := 183;
-      Member_Index_For_Children : constant Struct_Member_Index := 184;
-      Member_Index_For_Token_Start : constant Struct_Member_Index := 185;
-      Member_Index_For_Token_End : constant Struct_Member_Index := 186;
-      Member_Index_For_Child_Index : constant Struct_Member_Index := 187;
-      Member_Index_For_Previous_Sibling : constant Struct_Member_Index := 188;
-      Member_Index_For_Next_Sibling : constant Struct_Member_Index := 189;
-      Member_Index_For_Unit : constant Struct_Member_Index := 190;
-      Member_Index_For_Is_Ghost : constant Struct_Member_Index := 191;
-      Member_Index_For_Full_Sloc_Image : constant Struct_Member_Index := 192;
-      Member_Index_For_Completion_Item_Kind_To_Int : constant Struct_Member_Index := 193;
-      Member_Index_For_Lkt_Node_P_Set_Solver_Debug_Mode : constant Struct_Member_Index := 194;
-      Member_Index_For_Lkt_Node_P_Prelude_Unit : constant Struct_Member_Index := 195;
-      Member_Index_For_Lkt_Node_P_Basic_Trait_Gen : constant Struct_Member_Index := 196;
-      Member_Index_For_Lkt_Node_P_Basic_Trait : constant Struct_Member_Index := 197;
-      Member_Index_For_Lkt_Node_P_Node_Gen_Trait : constant Struct_Member_Index := 198;
-      Member_Index_For_Lkt_Node_P_Node_Trait : constant Struct_Member_Index := 199;
-      Member_Index_For_Lkt_Node_P_Indexable_Gen_Trait : constant Struct_Member_Index := 200;
-      Member_Index_For_Lkt_Node_P_Indexable_Trait : constant Struct_Member_Index := 201;
-      Member_Index_For_Lkt_Node_P_Iterable_Gen_Trait : constant Struct_Member_Index := 202;
-      Member_Index_For_Lkt_Node_P_Iterable_Trait : constant Struct_Member_Index := 203;
-      Member_Index_For_Lkt_Node_P_Token_Node_Trait : constant Struct_Member_Index := 204;
-      Member_Index_For_Lkt_Node_P_Error_Node_Trait : constant Struct_Member_Index := 205;
-      Member_Index_For_Lkt_Node_P_Char_Type : constant Struct_Member_Index := 206;
-      Member_Index_For_Lkt_Node_P_Int_Type : constant Struct_Member_Index := 207;
-      Member_Index_For_Lkt_Node_P_Bool_Type : constant Struct_Member_Index := 208;
-      Member_Index_For_Lkt_Node_P_Bigint_Type : constant Struct_Member_Index := 209;
-      Member_Index_For_Lkt_Node_P_String_Type : constant Struct_Member_Index := 210;
-      Member_Index_For_Lkt_Node_P_Symbol_Type : constant Struct_Member_Index := 211;
-      Member_Index_For_Lkt_Node_P_Property_Error_Type : constant Struct_Member_Index := 212;
-      Member_Index_For_Lkt_Node_P_Regexp_Type : constant Struct_Member_Index := 213;
-      Member_Index_For_Lkt_Node_P_Entity_Gen_Type : constant Struct_Member_Index := 214;
-      Member_Index_For_Lkt_Node_P_Entity_Type : constant Struct_Member_Index := 215;
-      Member_Index_For_Lkt_Node_P_Logicvar_Type : constant Struct_Member_Index := 216;
-      Member_Index_For_Lkt_Node_P_Equation_Type : constant Struct_Member_Index := 217;
-      Member_Index_For_Lkt_Node_P_Array_Gen_Type : constant Struct_Member_Index := 218;
-      Member_Index_For_Lkt_Node_P_Array_Type : constant Struct_Member_Index := 219;
-      Member_Index_For_Lkt_Node_P_Stream_Gen_Type : constant Struct_Member_Index := 220;
-      Member_Index_For_Lkt_Node_P_Stream_Type : constant Struct_Member_Index := 221;
-      Member_Index_For_Lkt_Node_P_Astlist_Gen_Type : constant Struct_Member_Index := 222;
-      Member_Index_For_Lkt_Node_P_Astlist_Type : constant Struct_Member_Index := 223;
-      Member_Index_For_Lkt_Node_P_Node_Builder_Gen_Type : constant Struct_Member_Index := 224;
-      Member_Index_For_Lkt_Node_P_Node_Builder_Type : constant Struct_Member_Index := 225;
-      Member_Index_For_Lkt_Node_P_Iterator_Gen_Trait : constant Struct_Member_Index := 226;
-      Member_Index_For_Lkt_Node_P_Iterator_Trait : constant Struct_Member_Index := 227;
-      Member_Index_For_Lkt_Node_P_Analysis_Unit_Gen_Trait : constant Struct_Member_Index := 228;
-      Member_Index_For_Lkt_Node_P_Analysis_Unit_Trait : constant Struct_Member_Index := 229;
-      Member_Index_For_Lkt_Node_P_Topmost_Invalid_Decl : constant Struct_Member_Index := 230;
-      Member_Index_For_Lkt_Node_P_Nameres_Diagnostics : constant Struct_Member_Index := 231;
-      Member_Index_For_Lkt_Node_P_Solve_Enclosing_Context : constant Struct_Member_Index := 232;
-      Member_Index_For_Lkt_Node_P_Xref_Entry_Point : constant Struct_Member_Index := 233;
-      Member_Index_For_Lkt_Node_P_Complete : constant Struct_Member_Index := 234;
-      Member_Index_For_Base_Import_P_Referenced_Units : constant Struct_Member_Index := 235;
-      Member_Index_For_Base_Match_Branch_P_Match_Part : constant Struct_Member_Index := 236;
-      Member_Index_For_Decl_P_Custom_Image : constant Struct_Member_Index := 237;
-      Member_Index_For_Decl_P_Decl_Type_Name : constant Struct_Member_Index := 238;
-      Member_Index_For_Decl_P_Def_Ids : constant Struct_Member_Index := 239;
-      Member_Index_For_Decl_P_As_Bare_Decl : constant Struct_Member_Index := 240;
-      Member_Index_For_Decl_P_Get_Type : constant Struct_Member_Index := 241;
-      Member_Index_For_Decl_P_Get_Cast_Type : constant Struct_Member_Index := 242;
-      Member_Index_For_Decl_P_Get_Keep_Type : constant Struct_Member_Index := 243;
-      Member_Index_For_Decl_P_Get_Suffix_Type : constant Struct_Member_Index := 244;
-      Member_Index_For_Decl_P_Is_Generic : constant Struct_Member_Index := 245;
-      Member_Index_For_Decl_P_Return_Type_Is_Instantiated : constant Struct_Member_Index := 246;
-      Member_Index_For_Decl_P_Name : constant Struct_Member_Index := 247;
-      Member_Index_For_Decl_P_Full_Name : constant Struct_Member_Index := 248;
-      Member_Index_For_Decl_P_Full_Names : constant Struct_Member_Index := 249;
-      Member_Index_For_Fun_Decl_P_Is_Dynamic_Combiner : constant Struct_Member_Index := 250;
-      Member_Index_For_Fun_Decl_P_Find_All_Overrides : constant Struct_Member_Index := 251;
-      Member_Index_For_Type_Decl_P_Def_Id : constant Struct_Member_Index := 252;
-      Member_Index_For_Type_Decl_P_Base_Type : constant Struct_Member_Index := 253;
-      Member_Index_For_Excludes_Null_P_As_Bool : constant Struct_Member_Index := 254;
-      Member_Index_For_Expr_P_Get_Type : constant Struct_Member_Index := 255;
-      Member_Index_For_Expr_P_Get_Generic_Type : constant Struct_Member_Index := 256;
-      Member_Index_For_Expr_P_Get_Expected_Type : constant Struct_Member_Index := 257;
-      Member_Index_For_Expr_P_Referenced_Decl : constant Struct_Member_Index := 258;
-      Member_Index_For_Token_Lit_P_Denoted_Value : constant Struct_Member_Index := 259;
-      Member_Index_For_Token_Pattern_Lit_P_Denoted_Value : constant Struct_Member_Index := 260;
-      Member_Index_For_Id_P_Custom_Image : constant Struct_Member_Index := 261;
-      Member_Index_For_Def_Id_P_Name : constant Struct_Member_Index := 262;
-      Member_Index_For_Def_Id_P_Get_Implementatinons : constant Struct_Member_Index := 263;
-      Member_Index_For_Def_Id_P_Decl_Detail : constant Struct_Member_Index := 264;
-      Member_Index_For_Def_Id_P_Completion_Item_Kind : constant Struct_Member_Index := 265;
-      Member_Index_For_Def_Id_P_Doc : constant Struct_Member_Index := 266;
-      Member_Index_For_Def_Id_P_Find_All_References : constant Struct_Member_Index := 267;
-      Member_Index_For_Ref_Id_P_Referenced_Defining_Name : constant Struct_Member_Index := 268;
-      Member_Index_For_Char_Lit_P_Denoted_Value : constant Struct_Member_Index := 269;
-      Member_Index_For_String_Lit_P_Denoted_Value : constant Struct_Member_Index := 270;
-      Member_Index_For_String_Lit_P_Is_Prefixed_String : constant Struct_Member_Index := 271;
-      Member_Index_For_String_Lit_P_Prefix : constant Struct_Member_Index := 272;
-      Member_Index_For_String_Lit_P_Is_Regexp_Literal : constant Struct_Member_Index := 273;
-      Member_Index_For_Full_Decl_P_Has_Annotation : constant Struct_Member_Index := 274;
-      Member_Index_For_Is_Empty_List : constant Struct_Member_Index := 275;
-      Member_Index_For_Null_Cond_Qualifier_P_As_Bool : constant Struct_Member_Index := 276;
-      Member_Index_For_Op_P_Parsing_Precedence : constant Struct_Member_Index := 277;
-      Member_Index_For_Regex_Pattern_P_Denoted_Value : constant Struct_Member_Index := 278;
-      Member_Index_For_Type_Ref_P_Referenced_Decl : constant Struct_Member_Index := 279;
+      Member_Index_For_Enum_Literal_Pattern_F_Type_Ref : constant Struct_Member_Index := 164;
+      Member_Index_For_Enum_Literal_Pattern_F_Member_Ref : constant Struct_Member_Index := 165;
+      Member_Index_For_List_Pattern_F_Sub_Patterns : constant Struct_Member_Index := 166;
+      Member_Index_For_Or_Pattern_F_Left_Sub_Pattern : constant Struct_Member_Index := 167;
+      Member_Index_For_Or_Pattern_F_Right_Sub_Pattern : constant Struct_Member_Index := 168;
+      Member_Index_For_Paren_Pattern_F_Sub_Pattern : constant Struct_Member_Index := 169;
+      Member_Index_For_Scoped_Pattern_F_Sub_Pattern : constant Struct_Member_Index := 170;
+      Member_Index_For_Type_Pattern_F_Type_Name : constant Struct_Member_Index := 171;
+      Member_Index_For_Destructuring_Pattern_Detail_F_Decl : constant Struct_Member_Index := 172;
+      Member_Index_For_Field_Pattern_Detail_F_Id : constant Struct_Member_Index := 173;
+      Member_Index_For_Field_Pattern_Detail_F_Expected_Value : constant Struct_Member_Index := 174;
+      Member_Index_For_Property_Pattern_Detail_F_Call : constant Struct_Member_Index := 175;
+      Member_Index_For_Property_Pattern_Detail_F_Expected_Value : constant Struct_Member_Index := 176;
+      Member_Index_For_Function_Type_Ref_F_Param_Types : constant Struct_Member_Index := 177;
+      Member_Index_For_Function_Type_Ref_F_Return_Type : constant Struct_Member_Index := 178;
+      Member_Index_For_Generic_Type_Ref_F_Type_Name : constant Struct_Member_Index := 179;
+      Member_Index_For_Generic_Type_Ref_F_Args : constant Struct_Member_Index := 180;
+      Member_Index_For_Simple_Type_Ref_F_Type_Name : constant Struct_Member_Index := 181;
+      Member_Index_For_Var_Bind_F_Name : constant Struct_Member_Index := 182;
+      Member_Index_For_Var_Bind_F_Expr : constant Struct_Member_Index := 183;
+      Member_Index_For_Parent : constant Struct_Member_Index := 184;
+      Member_Index_For_Parents : constant Struct_Member_Index := 185;
+      Member_Index_For_Children : constant Struct_Member_Index := 186;
+      Member_Index_For_Token_Start : constant Struct_Member_Index := 187;
+      Member_Index_For_Token_End : constant Struct_Member_Index := 188;
+      Member_Index_For_Child_Index : constant Struct_Member_Index := 189;
+      Member_Index_For_Previous_Sibling : constant Struct_Member_Index := 190;
+      Member_Index_For_Next_Sibling : constant Struct_Member_Index := 191;
+      Member_Index_For_Unit : constant Struct_Member_Index := 192;
+      Member_Index_For_Is_Ghost : constant Struct_Member_Index := 193;
+      Member_Index_For_Full_Sloc_Image : constant Struct_Member_Index := 194;
+      Member_Index_For_Completion_Item_Kind_To_Int : constant Struct_Member_Index := 195;
+      Member_Index_For_Lkt_Node_P_Set_Solver_Debug_Mode : constant Struct_Member_Index := 196;
+      Member_Index_For_Lkt_Node_P_Prelude_Unit : constant Struct_Member_Index := 197;
+      Member_Index_For_Lkt_Node_P_Basic_Trait_Gen : constant Struct_Member_Index := 198;
+      Member_Index_For_Lkt_Node_P_Basic_Trait : constant Struct_Member_Index := 199;
+      Member_Index_For_Lkt_Node_P_Node_Gen_Trait : constant Struct_Member_Index := 200;
+      Member_Index_For_Lkt_Node_P_Node_Trait : constant Struct_Member_Index := 201;
+      Member_Index_For_Lkt_Node_P_Indexable_Gen_Trait : constant Struct_Member_Index := 202;
+      Member_Index_For_Lkt_Node_P_Indexable_Trait : constant Struct_Member_Index := 203;
+      Member_Index_For_Lkt_Node_P_Iterable_Gen_Trait : constant Struct_Member_Index := 204;
+      Member_Index_For_Lkt_Node_P_Iterable_Trait : constant Struct_Member_Index := 205;
+      Member_Index_For_Lkt_Node_P_Token_Node_Trait : constant Struct_Member_Index := 206;
+      Member_Index_For_Lkt_Node_P_Error_Node_Trait : constant Struct_Member_Index := 207;
+      Member_Index_For_Lkt_Node_P_Char_Type : constant Struct_Member_Index := 208;
+      Member_Index_For_Lkt_Node_P_Int_Type : constant Struct_Member_Index := 209;
+      Member_Index_For_Lkt_Node_P_Bool_Type : constant Struct_Member_Index := 210;
+      Member_Index_For_Lkt_Node_P_Bigint_Type : constant Struct_Member_Index := 211;
+      Member_Index_For_Lkt_Node_P_String_Type : constant Struct_Member_Index := 212;
+      Member_Index_For_Lkt_Node_P_Symbol_Type : constant Struct_Member_Index := 213;
+      Member_Index_For_Lkt_Node_P_Property_Error_Type : constant Struct_Member_Index := 214;
+      Member_Index_For_Lkt_Node_P_Regexp_Type : constant Struct_Member_Index := 215;
+      Member_Index_For_Lkt_Node_P_Entity_Gen_Type : constant Struct_Member_Index := 216;
+      Member_Index_For_Lkt_Node_P_Entity_Type : constant Struct_Member_Index := 217;
+      Member_Index_For_Lkt_Node_P_Logicvar_Type : constant Struct_Member_Index := 218;
+      Member_Index_For_Lkt_Node_P_Equation_Type : constant Struct_Member_Index := 219;
+      Member_Index_For_Lkt_Node_P_Array_Gen_Type : constant Struct_Member_Index := 220;
+      Member_Index_For_Lkt_Node_P_Array_Type : constant Struct_Member_Index := 221;
+      Member_Index_For_Lkt_Node_P_Stream_Gen_Type : constant Struct_Member_Index := 222;
+      Member_Index_For_Lkt_Node_P_Stream_Type : constant Struct_Member_Index := 223;
+      Member_Index_For_Lkt_Node_P_Astlist_Gen_Type : constant Struct_Member_Index := 224;
+      Member_Index_For_Lkt_Node_P_Astlist_Type : constant Struct_Member_Index := 225;
+      Member_Index_For_Lkt_Node_P_Node_Builder_Gen_Type : constant Struct_Member_Index := 226;
+      Member_Index_For_Lkt_Node_P_Node_Builder_Type : constant Struct_Member_Index := 227;
+      Member_Index_For_Lkt_Node_P_Iterator_Gen_Trait : constant Struct_Member_Index := 228;
+      Member_Index_For_Lkt_Node_P_Iterator_Trait : constant Struct_Member_Index := 229;
+      Member_Index_For_Lkt_Node_P_Analysis_Unit_Gen_Trait : constant Struct_Member_Index := 230;
+      Member_Index_For_Lkt_Node_P_Analysis_Unit_Trait : constant Struct_Member_Index := 231;
+      Member_Index_For_Lkt_Node_P_Topmost_Invalid_Decl : constant Struct_Member_Index := 232;
+      Member_Index_For_Lkt_Node_P_Nameres_Diagnostics : constant Struct_Member_Index := 233;
+      Member_Index_For_Lkt_Node_P_Solve_Enclosing_Context : constant Struct_Member_Index := 234;
+      Member_Index_For_Lkt_Node_P_Xref_Entry_Point : constant Struct_Member_Index := 235;
+      Member_Index_For_Lkt_Node_P_Complete : constant Struct_Member_Index := 236;
+      Member_Index_For_Base_Import_P_Referenced_Units : constant Struct_Member_Index := 237;
+      Member_Index_For_Base_Match_Branch_P_Match_Part : constant Struct_Member_Index := 238;
+      Member_Index_For_Decl_P_Custom_Image : constant Struct_Member_Index := 239;
+      Member_Index_For_Decl_P_Decl_Type_Name : constant Struct_Member_Index := 240;
+      Member_Index_For_Decl_P_Def_Ids : constant Struct_Member_Index := 241;
+      Member_Index_For_Decl_P_As_Bare_Decl : constant Struct_Member_Index := 242;
+      Member_Index_For_Decl_P_Get_Type : constant Struct_Member_Index := 243;
+      Member_Index_For_Decl_P_Get_Cast_Type : constant Struct_Member_Index := 244;
+      Member_Index_For_Decl_P_Get_Keep_Type : constant Struct_Member_Index := 245;
+      Member_Index_For_Decl_P_Get_Suffix_Type : constant Struct_Member_Index := 246;
+      Member_Index_For_Decl_P_Is_Generic : constant Struct_Member_Index := 247;
+      Member_Index_For_Decl_P_Return_Type_Is_Instantiated : constant Struct_Member_Index := 248;
+      Member_Index_For_Decl_P_Name : constant Struct_Member_Index := 249;
+      Member_Index_For_Decl_P_Full_Name : constant Struct_Member_Index := 250;
+      Member_Index_For_Decl_P_Full_Names : constant Struct_Member_Index := 251;
+      Member_Index_For_Fun_Decl_P_Is_Dynamic_Combiner : constant Struct_Member_Index := 252;
+      Member_Index_For_Fun_Decl_P_Find_All_Overrides : constant Struct_Member_Index := 253;
+      Member_Index_For_Type_Decl_P_Def_Id : constant Struct_Member_Index := 254;
+      Member_Index_For_Type_Decl_P_Base_Type : constant Struct_Member_Index := 255;
+      Member_Index_For_Excludes_Null_P_As_Bool : constant Struct_Member_Index := 256;
+      Member_Index_For_Expr_P_Get_Type : constant Struct_Member_Index := 257;
+      Member_Index_For_Expr_P_Get_Generic_Type : constant Struct_Member_Index := 258;
+      Member_Index_For_Expr_P_Get_Expected_Type : constant Struct_Member_Index := 259;
+      Member_Index_For_Expr_P_Referenced_Decl : constant Struct_Member_Index := 260;
+      Member_Index_For_Token_Lit_P_Denoted_Value : constant Struct_Member_Index := 261;
+      Member_Index_For_Token_Pattern_Lit_P_Denoted_Value : constant Struct_Member_Index := 262;
+      Member_Index_For_Id_P_Custom_Image : constant Struct_Member_Index := 263;
+      Member_Index_For_Def_Id_P_Name : constant Struct_Member_Index := 264;
+      Member_Index_For_Def_Id_P_Get_Implementatinons : constant Struct_Member_Index := 265;
+      Member_Index_For_Def_Id_P_Decl_Detail : constant Struct_Member_Index := 266;
+      Member_Index_For_Def_Id_P_Completion_Item_Kind : constant Struct_Member_Index := 267;
+      Member_Index_For_Def_Id_P_Doc : constant Struct_Member_Index := 268;
+      Member_Index_For_Def_Id_P_Find_All_References : constant Struct_Member_Index := 269;
+      Member_Index_For_Ref_Id_P_Referenced_Defining_Name : constant Struct_Member_Index := 270;
+      Member_Index_For_Char_Lit_P_Denoted_Value : constant Struct_Member_Index := 271;
+      Member_Index_For_String_Lit_P_Denoted_Value : constant Struct_Member_Index := 272;
+      Member_Index_For_String_Lit_P_Is_Prefixed_String : constant Struct_Member_Index := 273;
+      Member_Index_For_String_Lit_P_Prefix : constant Struct_Member_Index := 274;
+      Member_Index_For_String_Lit_P_Is_Regexp_Literal : constant Struct_Member_Index := 275;
+      Member_Index_For_Full_Decl_P_Has_Annotation : constant Struct_Member_Index := 276;
+      Member_Index_For_Is_Empty_List : constant Struct_Member_Index := 277;
+      Member_Index_For_Null_Cond_Qualifier_P_As_Bool : constant Struct_Member_Index := 278;
+      Member_Index_For_Op_P_Parsing_Precedence : constant Struct_Member_Index := 279;
+      Member_Index_For_Base_String_Pattern_P_Denoted_Value : constant Struct_Member_Index := 280;
+      Member_Index_For_Type_Ref_P_Referenced_Decl : constant Struct_Member_Index := 281;
 
    --------------------------------
    -- Token kind index constants --
@@ -1345,67 +1350,67 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Pattern);
       
       Rule_Name_69 : aliased constant Text_Type :=
-        "Regex_Pattern";
+        "Bool_Pattern";
       Rule_Doc_69 : aliased constant Text_Type :=
         "";
       Rule_Desc_69 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_69'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_69'Access,
-         Return_Type => Type_Index_For_Regex_Pattern);
+         Return_Type => Type_Index_For_Bool_Pattern);
       
       Rule_Name_70 : aliased constant Text_Type :=
-        "Bool_Pattern";
+        "Ellipsis_Pattern";
       Rule_Doc_70 : aliased constant Text_Type :=
         "";
       Rule_Desc_70 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_70'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_70'Access,
-         Return_Type => Type_Index_For_Bool_Pattern);
+         Return_Type => Type_Index_For_Ellipsis_Pattern);
       
       Rule_Name_71 : aliased constant Text_Type :=
-        "Ellipsis_Pattern";
+        "Integer_Pattern";
       Rule_Doc_71 : aliased constant Text_Type :=
         "";
       Rule_Desc_71 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_71'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_71'Access,
-         Return_Type => Type_Index_For_Ellipsis_Pattern);
+         Return_Type => Type_Index_For_Integer_Pattern);
       
       Rule_Name_72 : aliased constant Text_Type :=
-        "Integer_Pattern";
+        "List_Pattern";
       Rule_Doc_72 : aliased constant Text_Type :=
         "";
       Rule_Desc_72 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_72'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_72'Access,
-         Return_Type => Type_Index_For_Integer_Pattern);
+         Return_Type => Type_Index_For_List_Pattern);
       
       Rule_Name_73 : aliased constant Text_Type :=
-        "List_Pattern";
+        "Pattern_Arg";
       Rule_Doc_73 : aliased constant Text_Type :=
         "";
       Rule_Desc_73 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_73'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_73'Access,
-         Return_Type => Type_Index_For_List_Pattern);
+         Return_Type => Type_Index_For_Pattern_Detail);
       
       Rule_Name_74 : aliased constant Text_Type :=
-        "Pattern_Arg";
+        "Expr";
       Rule_Doc_74 : aliased constant Text_Type :=
         "";
       Rule_Desc_74 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_74'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_74'Access,
-         Return_Type => Type_Index_For_Pattern_Detail);
+         Return_Type => Type_Index_For_Expr);
       
       Rule_Name_75 : aliased constant Text_Type :=
-        "Expr";
+        "Stream_Concat";
       Rule_Doc_75 : aliased constant Text_Type :=
         "";
       Rule_Desc_75 : aliased constant Grammar_Rule_Descriptor :=
@@ -1415,7 +1420,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_76 : aliased constant Text_Type :=
-        "Stream_Concat";
+        "Logic";
       Rule_Doc_76 : aliased constant Text_Type :=
         "";
       Rule_Desc_76 : aliased constant Grammar_Rule_Descriptor :=
@@ -1425,7 +1430,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_77 : aliased constant Text_Type :=
-        "Logic";
+        "Rel";
       Rule_Doc_77 : aliased constant Text_Type :=
         "";
       Rule_Desc_77 : aliased constant Grammar_Rule_Descriptor :=
@@ -1435,7 +1440,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_78 : aliased constant Text_Type :=
-        "Rel";
+        "Eq";
       Rule_Doc_78 : aliased constant Text_Type :=
         "";
       Rule_Desc_78 : aliased constant Grammar_Rule_Descriptor :=
@@ -1445,7 +1450,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_79 : aliased constant Text_Type :=
-        "Eq";
+        "Arith_1";
       Rule_Doc_79 : aliased constant Text_Type :=
         "";
       Rule_Desc_79 : aliased constant Grammar_Rule_Descriptor :=
@@ -1455,7 +1460,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_80 : aliased constant Text_Type :=
-        "Arith_1";
+        "Arith_2";
       Rule_Doc_80 : aliased constant Text_Type :=
         "";
       Rule_Desc_80 : aliased constant Grammar_Rule_Descriptor :=
@@ -1465,7 +1470,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_81 : aliased constant Text_Type :=
-        "Arith_2";
+        "Arith_3";
       Rule_Doc_81 : aliased constant Text_Type :=
         "";
       Rule_Desc_81 : aliased constant Grammar_Rule_Descriptor :=
@@ -1475,7 +1480,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_82 : aliased constant Text_Type :=
-        "Arith_3";
+        "Isa_Or_Primary";
       Rule_Doc_82 : aliased constant Text_Type :=
         "";
       Rule_Desc_82 : aliased constant Grammar_Rule_Descriptor :=
@@ -1485,157 +1490,157 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_83 : aliased constant Text_Type :=
-        "Isa_Or_Primary";
+        "Logic_Propagate_Call";
       Rule_Doc_83 : aliased constant Text_Type :=
         "";
       Rule_Desc_83 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_83'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_83'Access,
-         Return_Type => Type_Index_For_Expr);
+         Return_Type => Type_Index_For_Logic_Propagate_Call);
       
       Rule_Name_84 : aliased constant Text_Type :=
-        "Logic_Propagate_Call";
+        "Primary";
       Rule_Doc_84 : aliased constant Text_Type :=
         "";
       Rule_Desc_84 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_84'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_84'Access,
-         Return_Type => Type_Index_For_Logic_Propagate_Call);
+         Return_Type => Type_Index_For_Expr);
       
       Rule_Name_85 : aliased constant Text_Type :=
-        "Primary";
+        "Match_Expr";
       Rule_Doc_85 : aliased constant Text_Type :=
         "";
       Rule_Desc_85 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_85'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_85'Access,
-         Return_Type => Type_Index_For_Expr);
+         Return_Type => Type_Index_For_Match_Expr);
       
       Rule_Name_86 : aliased constant Text_Type :=
-        "Match_Expr";
+        "Num_Lit";
       Rule_Doc_86 : aliased constant Text_Type :=
         "";
       Rule_Desc_86 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_86'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_86'Access,
-         Return_Type => Type_Index_For_Match_Expr);
+         Return_Type => Type_Index_For_Num_Lit);
       
       Rule_Name_87 : aliased constant Text_Type :=
-        "Num_Lit";
+        "Big_Num_Lit";
       Rule_Doc_87 : aliased constant Text_Type :=
         "";
       Rule_Desc_87 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_87'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_87'Access,
-         Return_Type => Type_Index_For_Num_Lit);
+         Return_Type => Type_Index_For_Big_Num_Lit);
       
       Rule_Name_88 : aliased constant Text_Type :=
-        "Big_Num_Lit";
+        "String_Lit";
       Rule_Doc_88 : aliased constant Text_Type :=
         "";
       Rule_Desc_88 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_88'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_88'Access,
-         Return_Type => Type_Index_For_Big_Num_Lit);
+         Return_Type => Type_Index_For_String_Lit);
       
       Rule_Name_89 : aliased constant Text_Type :=
-        "String_Lit";
+        "Block_String_Lit";
       Rule_Doc_89 : aliased constant Text_Type :=
         "";
       Rule_Desc_89 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_89'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_89'Access,
-         Return_Type => Type_Index_For_String_Lit);
+         Return_Type => Type_Index_For_Block_String_Lit);
       
       Rule_Name_90 : aliased constant Text_Type :=
-        "Block_String_Lit";
+        "Char_Lit";
       Rule_Doc_90 : aliased constant Text_Type :=
         "";
       Rule_Desc_90 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_90'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_90'Access,
-         Return_Type => Type_Index_For_Block_String_Lit);
+         Return_Type => Type_Index_For_Char_Lit);
       
       Rule_Name_91 : aliased constant Text_Type :=
-        "Char_Lit";
+        "If_Expr";
       Rule_Doc_91 : aliased constant Text_Type :=
         "";
       Rule_Desc_91 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_91'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_91'Access,
-         Return_Type => Type_Index_For_Char_Lit);
+         Return_Type => Type_Index_For_If_Expr);
       
       Rule_Name_92 : aliased constant Text_Type :=
-        "If_Expr";
+        "Raise_Expr";
       Rule_Doc_92 : aliased constant Text_Type :=
         "";
       Rule_Desc_92 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_92'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_92'Access,
-         Return_Type => Type_Index_For_If_Expr);
+         Return_Type => Type_Index_For_Raise_Expr);
       
       Rule_Name_93 : aliased constant Text_Type :=
-        "Raise_Expr";
+        "Try_Expr";
       Rule_Doc_93 : aliased constant Text_Type :=
         "";
       Rule_Desc_93 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_93'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_93'Access,
-         Return_Type => Type_Index_For_Raise_Expr);
+         Return_Type => Type_Index_For_Try_Expr);
       
       Rule_Name_94 : aliased constant Text_Type :=
-        "Try_Expr";
+        "Array_Literal";
       Rule_Doc_94 : aliased constant Text_Type :=
         "";
       Rule_Desc_94 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_94'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_94'Access,
-         Return_Type => Type_Index_For_Try_Expr);
+         Return_Type => Type_Index_For_Array_Literal);
       
       Rule_Name_95 : aliased constant Text_Type :=
-        "Array_Literal";
+        "Callable_Ref";
       Rule_Doc_95 : aliased constant Text_Type :=
         "";
       Rule_Desc_95 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_95'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_95'Access,
-         Return_Type => Type_Index_For_Array_Literal);
+         Return_Type => Type_Index_For_Expr);
       
       Rule_Name_96 : aliased constant Text_Type :=
-        "Callable_Ref";
+        "Null_Cond_Qual";
       Rule_Doc_96 : aliased constant Text_Type :=
         "";
       Rule_Desc_96 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_96'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_96'Access,
-         Return_Type => Type_Index_For_Expr);
+         Return_Type => Type_Index_For_Null_Cond_Qualifier);
       
       Rule_Name_97 : aliased constant Text_Type :=
-        "Null_Cond_Qual";
+        "Basic_Expr";
       Rule_Doc_97 : aliased constant Text_Type :=
         "";
       Rule_Desc_97 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_97'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_97'Access,
-         Return_Type => Type_Index_For_Null_Cond_Qualifier);
+         Return_Type => Type_Index_For_Expr);
       
       Rule_Name_98 : aliased constant Text_Type :=
-        "Basic_Expr";
+        "Term";
       Rule_Doc_98 : aliased constant Text_Type :=
         "";
       Rule_Desc_98 : aliased constant Grammar_Rule_Descriptor :=
@@ -1645,7 +1650,7 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_99 : aliased constant Text_Type :=
-        "Term";
+        "Basic_Name";
       Rule_Doc_99 : aliased constant Text_Type :=
         "";
       Rule_Desc_99 : aliased constant Grammar_Rule_Descriptor :=
@@ -1655,83 +1660,73 @@ private package Liblktlang.Generic_Introspection is
          Return_Type => Type_Index_For_Expr);
       
       Rule_Name_100 : aliased constant Text_Type :=
-        "Basic_Name";
+        "Lambda_Expr";
       Rule_Doc_100 : aliased constant Text_Type :=
         "";
       Rule_Desc_100 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_100'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_100'Access,
-         Return_Type => Type_Index_For_Expr);
+         Return_Type => Type_Index_For_Lambda_Expr);
       
       Rule_Name_101 : aliased constant Text_Type :=
-        "Lambda_Expr";
+        "Null_Lit";
       Rule_Doc_101 : aliased constant Text_Type :=
         "";
       Rule_Desc_101 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_101'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_101'Access,
-         Return_Type => Type_Index_For_Lambda_Expr);
+         Return_Type => Type_Index_For_Null_Lit);
       
       Rule_Name_102 : aliased constant Text_Type :=
-        "Null_Lit";
+        "Argument";
       Rule_Doc_102 : aliased constant Text_Type :=
         "";
       Rule_Desc_102 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_102'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_102'Access,
-         Return_Type => Type_Index_For_Null_Lit);
+         Return_Type => Type_Index_For_Argument);
       
       Rule_Name_103 : aliased constant Text_Type :=
-        "Argument";
+        "Args";
       Rule_Doc_103 : aliased constant Text_Type :=
         "";
       Rule_Desc_103 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_103'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_103'Access,
-         Return_Type => Type_Index_For_Argument);
+         Return_Type => Type_Index_For_Argument_List);
       
       Rule_Name_104 : aliased constant Text_Type :=
-        "Args";
+        "Decl_Annotation_Args";
       Rule_Doc_104 : aliased constant Text_Type :=
         "";
       Rule_Desc_104 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_104'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_104'Access,
-         Return_Type => Type_Index_For_Argument_List);
+         Return_Type => Type_Index_For_Decl_Annotation_Args);
       
       Rule_Name_105 : aliased constant Text_Type :=
-        "Decl_Annotation_Args";
+        "Decl_Annotation";
       Rule_Doc_105 : aliased constant Text_Type :=
         "";
       Rule_Desc_105 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_105'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_105'Access,
-         Return_Type => Type_Index_For_Decl_Annotation_Args);
+         Return_Type => Type_Index_For_Decl_Annotation);
       
       Rule_Name_106 : aliased constant Text_Type :=
-        "Decl_Annotation";
+        "Query_Comprehension";
       Rule_Doc_106 : aliased constant Text_Type :=
         "";
       Rule_Desc_106 : aliased constant Grammar_Rule_Descriptor :=
         (Name        => Rule_Name_106'Access,
          Is_Public   => False,
          Doc         => Rule_Doc_106'Access,
-         Return_Type => Type_Index_For_Decl_Annotation);
-      
-      Rule_Name_107 : aliased constant Text_Type :=
-        "Query_Comprehension";
-      Rule_Doc_107 : aliased constant Text_Type :=
-        "";
-      Rule_Desc_107 : aliased constant Grammar_Rule_Descriptor :=
-        (Name        => Rule_Name_107'Access,
-         Is_Public   => False,
-         Doc         => Rule_Doc_107'Access,
          Return_Type => Type_Index_For_Query);
 
    Grammar_Rules : aliased constant Grammar_Rule_Descriptor_Array := (
@@ -1840,8 +1835,7 @@ private package Liblktlang.Generic_Introspection is
 103 => Rule_Desc_103'Access,
 104 => Rule_Desc_104'Access,
 105 => Rule_Desc_105'Access,
-106 => Rule_Desc_106'Access,
-107 => Rule_Desc_107'Access
+106 => Rule_Desc_106'Access
    );
 
    ------------------------------------
@@ -1962,7 +1956,7 @@ private package Liblktlang.Generic_Introspection is
       
       Debug_Name_For_Grammar_Rule : aliased constant String :=
         "GrammarRule";
-      Type_Doc_For_Grammar_Rule        : aliased constant Text_Type := "Gramar rule to use for parsing.";
+      Type_Doc_For_Grammar_Rule        : aliased constant Text_Type := "Grammar rule to use for parsing.";
       Desc_For_Grammar_Rule       : aliased constant Type_Descriptor :=
         (Category      => Enum_Category,
          Debug_Name    => Debug_Name_For_Grammar_Rule'Access,
@@ -3731,6 +3725,30 @@ private package Liblktlang.Generic_Introspection is
          Debug_Name    => Debug_Name_For_Internal_Entity_Any_Type_Pattern'Access,
          Documentation => Type_Doc_For_Internal_Entity_Any_Type_Pattern'Access);
       
+      Debug_Name_For_Internal_Entity_Base_String_Pattern : aliased constant String :=
+        "BaseStringPattern";
+      Type_Doc_For_Internal_Entity_Base_String_Pattern        : aliased constant Text_Type := "";
+      Desc_For_Internal_Entity_Base_String_Pattern       : aliased constant Type_Descriptor :=
+        (Category      => Struct_Category,
+         Debug_Name    => Debug_Name_For_Internal_Entity_Base_String_Pattern'Access,
+         Documentation => Type_Doc_For_Internal_Entity_Base_String_Pattern'Access);
+      
+      Debug_Name_For_Internal_Entity_Regex_Pattern : aliased constant String :=
+        "RegexPattern";
+      Type_Doc_For_Internal_Entity_Regex_Pattern        : aliased constant Text_Type := "";
+      Desc_For_Internal_Entity_Regex_Pattern       : aliased constant Type_Descriptor :=
+        (Category      => Struct_Category,
+         Debug_Name    => Debug_Name_For_Internal_Entity_Regex_Pattern'Access,
+         Documentation => Type_Doc_For_Internal_Entity_Regex_Pattern'Access);
+      
+      Debug_Name_For_Internal_Entity_String_Pattern : aliased constant String :=
+        "StringPattern";
+      Type_Doc_For_Internal_Entity_String_Pattern        : aliased constant Text_Type := "";
+      Desc_For_Internal_Entity_String_Pattern       : aliased constant Type_Descriptor :=
+        (Category      => Struct_Category,
+         Debug_Name    => Debug_Name_For_Internal_Entity_String_Pattern'Access,
+         Documentation => Type_Doc_For_Internal_Entity_String_Pattern'Access);
+      
       Debug_Name_For_Internal_Entity_Binding_Pattern : aliased constant String :=
         "BindingPattern";
       Type_Doc_For_Internal_Entity_Binding_Pattern        : aliased constant Text_Type := "";
@@ -3787,6 +3805,14 @@ private package Liblktlang.Generic_Introspection is
          Debug_Name    => Debug_Name_For_Internal_Entity_Bool_Pattern_True'Access,
          Documentation => Type_Doc_For_Internal_Entity_Bool_Pattern_True'Access);
       
+      Debug_Name_For_Internal_Entity_Enum_Literal_Pattern : aliased constant String :=
+        "EnumLiteralPattern";
+      Type_Doc_For_Internal_Entity_Enum_Literal_Pattern        : aliased constant Text_Type := "";
+      Desc_For_Internal_Entity_Enum_Literal_Pattern       : aliased constant Type_Descriptor :=
+        (Category      => Struct_Category,
+         Debug_Name    => Debug_Name_For_Internal_Entity_Enum_Literal_Pattern'Access,
+         Documentation => Type_Doc_For_Internal_Entity_Enum_Literal_Pattern'Access);
+      
       Debug_Name_For_Internal_Entity_Integer_Pattern : aliased constant String :=
         "IntegerPattern";
       Type_Doc_For_Internal_Entity_Integer_Pattern        : aliased constant Text_Type := "";
@@ -3826,14 +3852,6 @@ private package Liblktlang.Generic_Introspection is
         (Category      => Struct_Category,
          Debug_Name    => Debug_Name_For_Internal_Entity_Paren_Pattern'Access,
          Documentation => Type_Doc_For_Internal_Entity_Paren_Pattern'Access);
-      
-      Debug_Name_For_Internal_Entity_Regex_Pattern : aliased constant String :=
-        "RegexPattern";
-      Type_Doc_For_Internal_Entity_Regex_Pattern        : aliased constant Text_Type := "";
-      Desc_For_Internal_Entity_Regex_Pattern       : aliased constant Type_Descriptor :=
-        (Category      => Struct_Category,
-         Debug_Name    => Debug_Name_For_Internal_Entity_Regex_Pattern'Access,
-         Documentation => Type_Doc_For_Internal_Entity_Regex_Pattern'Access);
       
       Debug_Name_For_Internal_Entity_Scoped_Pattern : aliased constant String :=
         "ScopedPattern";
@@ -4168,6 +4186,9 @@ Desc_For_Internal_Entity_Op_Stream_Concat'Access,
 Desc_For_Internal_Entity_Op_Stream_Cons'Access,
 Desc_For_Internal_Entity_Pattern'Access,
 Desc_For_Internal_Entity_Any_Type_Pattern'Access,
+Desc_For_Internal_Entity_Base_String_Pattern'Access,
+Desc_For_Internal_Entity_Regex_Pattern'Access,
+Desc_For_Internal_Entity_String_Pattern'Access,
 Desc_For_Internal_Entity_Binding_Pattern'Access,
 Desc_For_Internal_Entity_Complex_Pattern'Access,
 Desc_For_Internal_Entity_Renaming_Complex_Pattern'Access,
@@ -4175,12 +4196,12 @@ Desc_For_Internal_Entity_Ellipsis_Pattern'Access,
 Desc_For_Internal_Entity_Bool_Pattern'Access,
 Desc_For_Internal_Entity_Bool_Pattern_False'Access,
 Desc_For_Internal_Entity_Bool_Pattern_True'Access,
+Desc_For_Internal_Entity_Enum_Literal_Pattern'Access,
 Desc_For_Internal_Entity_Integer_Pattern'Access,
 Desc_For_Internal_Entity_List_Pattern'Access,
 Desc_For_Internal_Entity_Null_Pattern'Access,
 Desc_For_Internal_Entity_Or_Pattern'Access,
 Desc_For_Internal_Entity_Paren_Pattern'Access,
-Desc_For_Internal_Entity_Regex_Pattern'Access,
 Desc_For_Internal_Entity_Scoped_Pattern'Access,
 Desc_For_Internal_Entity_Not_Pattern'Access,
 Desc_For_Internal_Entity_Type_Pattern'Access,
@@ -4469,88 +4490,86 @@ Desc_For_Internal_Entity_Var_Bind'Access
          Enum_Name_For_Grammar_Rule_68 : aliased constant Text_Type :=
            "Value_Pattern_Rule";
          Enum_Name_For_Grammar_Rule_69 : aliased constant Text_Type :=
-           "Regex_Pattern_Rule";
-         Enum_Name_For_Grammar_Rule_70 : aliased constant Text_Type :=
            "Bool_Pattern_Rule";
-         Enum_Name_For_Grammar_Rule_71 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_70 : aliased constant Text_Type :=
            "Ellipsis_Pattern_Rule";
-         Enum_Name_For_Grammar_Rule_72 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_71 : aliased constant Text_Type :=
            "Integer_Pattern_Rule";
-         Enum_Name_For_Grammar_Rule_73 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_72 : aliased constant Text_Type :=
            "List_Pattern_Rule";
-         Enum_Name_For_Grammar_Rule_74 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_73 : aliased constant Text_Type :=
            "Pattern_Arg_Rule";
-         Enum_Name_For_Grammar_Rule_75 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_74 : aliased constant Text_Type :=
            "Expr_Rule";
-         Enum_Name_For_Grammar_Rule_76 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_75 : aliased constant Text_Type :=
            "Stream_Concat_Rule";
-         Enum_Name_For_Grammar_Rule_77 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_76 : aliased constant Text_Type :=
            "Logic_Rule";
-         Enum_Name_For_Grammar_Rule_78 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_77 : aliased constant Text_Type :=
            "Rel_Rule";
-         Enum_Name_For_Grammar_Rule_79 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_78 : aliased constant Text_Type :=
            "Eq_Rule";
-         Enum_Name_For_Grammar_Rule_80 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_79 : aliased constant Text_Type :=
            "Arith_1_Rule";
-         Enum_Name_For_Grammar_Rule_81 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_80 : aliased constant Text_Type :=
            "Arith_2_Rule";
-         Enum_Name_For_Grammar_Rule_82 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_81 : aliased constant Text_Type :=
            "Arith_3_Rule";
-         Enum_Name_For_Grammar_Rule_83 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_82 : aliased constant Text_Type :=
            "Isa_Or_Primary_Rule";
-         Enum_Name_For_Grammar_Rule_84 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_83 : aliased constant Text_Type :=
            "Logic_Propagate_Call_Rule";
-         Enum_Name_For_Grammar_Rule_85 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_84 : aliased constant Text_Type :=
            "Primary_Rule";
-         Enum_Name_For_Grammar_Rule_86 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_85 : aliased constant Text_Type :=
            "Match_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_87 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_86 : aliased constant Text_Type :=
            "Num_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_88 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_87 : aliased constant Text_Type :=
            "Big_Num_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_89 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_88 : aliased constant Text_Type :=
            "String_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_90 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_89 : aliased constant Text_Type :=
            "Block_String_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_91 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_90 : aliased constant Text_Type :=
            "Char_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_92 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_91 : aliased constant Text_Type :=
            "If_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_93 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_92 : aliased constant Text_Type :=
            "Raise_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_94 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_93 : aliased constant Text_Type :=
            "Try_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_95 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_94 : aliased constant Text_Type :=
            "Array_Literal_Rule";
-         Enum_Name_For_Grammar_Rule_96 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_95 : aliased constant Text_Type :=
            "Callable_Ref_Rule";
-         Enum_Name_For_Grammar_Rule_97 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_96 : aliased constant Text_Type :=
            "Null_Cond_Qual_Rule";
-         Enum_Name_For_Grammar_Rule_98 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_97 : aliased constant Text_Type :=
            "Basic_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_99 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_98 : aliased constant Text_Type :=
            "Term_Rule";
-         Enum_Name_For_Grammar_Rule_100 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_99 : aliased constant Text_Type :=
            "Basic_Name_Rule";
-         Enum_Name_For_Grammar_Rule_101 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_100 : aliased constant Text_Type :=
            "Lambda_Expr_Rule";
-         Enum_Name_For_Grammar_Rule_102 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_101 : aliased constant Text_Type :=
            "Null_Lit_Rule";
-         Enum_Name_For_Grammar_Rule_103 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_102 : aliased constant Text_Type :=
            "Argument_Rule";
-         Enum_Name_For_Grammar_Rule_104 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_103 : aliased constant Text_Type :=
            "Args_Rule";
-         Enum_Name_For_Grammar_Rule_105 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_104 : aliased constant Text_Type :=
            "Decl_Annotation_Args_Rule";
-         Enum_Name_For_Grammar_Rule_106 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_105 : aliased constant Text_Type :=
            "Decl_Annotation_Rule";
-         Enum_Name_For_Grammar_Rule_107 : aliased constant Text_Type :=
+         Enum_Name_For_Grammar_Rule_106 : aliased constant Text_Type :=
            "Query_Comprehension_Rule";
 
       Enum_Name_For_Grammar_Rule : aliased constant Text_Type :=
         "Grammar_Rule";
       Enum_Desc_For_Grammar_Rule : aliased constant Enum_Type_Descriptor := (
-         Last_Value    => 107,
+         Last_Value    => 106,
          Name          => Enum_Name_For_Grammar_Rule'Access,
          Default_Value => 0,
          Value_Names   => (
@@ -4659,8 +4678,7 @@ Desc_For_Internal_Entity_Var_Bind'Access
 103 => Enum_Name_For_Grammar_Rule_103'Access,
 104 => Enum_Name_For_Grammar_Rule_104'Access,
 105 => Enum_Name_For_Grammar_Rule_105'Access,
-106 => Enum_Name_For_Grammar_Rule_106'Access,
-107 => Enum_Name_For_Grammar_Rule_107'Access
+106 => Enum_Name_For_Grammar_Rule_106'Access
          )
       );
       
@@ -9216,7 +9234,7 @@ Type_Index_For_Renaming_Complex_Pattern => 2);
 
       Member_Name_For_Complex_Pattern_F_Pattern : aliased constant Text_Type :=
         "F_Pattern";
-      Member_Doc_For_Complex_Pattern_F_Pattern  : aliased constant Text_Type := "This field can contain one of the following nodes: :typeref:`AnyTypePattern`, :typeref:`BoolPattern`, :typeref:`IntegerPattern`, :typeref:`ListPattern`, :typeref:`NullPattern`, :typeref:`ParenPattern`, :typeref:`RegexPattern`, :typeref:`TypePattern`" & Character_Type'Val (10)
+      Member_Doc_For_Complex_Pattern_F_Pattern  : aliased constant Text_Type := "This field can contain one of the following nodes: :typeref:`AnyTypePattern`, :typeref:`BaseStringPattern`, :typeref:`BoolPattern`, :typeref:`EnumLiteralPattern`, :typeref:`IntegerPattern`, :typeref:`ListPattern`, :typeref:`NullPattern`, :typeref:`ParenPattern`, :typeref:`TypePattern`" & Character_Type'Val (10)
  & Character_Type'Val (10)
  & "This field may be null even when there are no parsing errors.";
       Member_Desc_For_Complex_Pattern_F_Pattern  : aliased constant Struct_Member_Descriptor :=
@@ -9279,6 +9297,56 @@ Type_Index_For_Renaming_Complex_Pattern => 4);
          Member_Type   => Type_Index_For_Expr,
          Null_For      => null,
          Indexes       => Indexes_For_Complex_Pattern_F_Predicate'Access,
+         Arguments     =>
+           (1 .. 0 => <>)
+        );
+
+      
+
+
+      
+
+      
+         Indexes_For_Enum_Literal_Pattern_F_Type_Ref : aliased constant Syntax_Field_Indexes :=
+           (Type_Index_For_Enum_Literal_Pattern => 1);
+
+      Member_Name_For_Enum_Literal_Pattern_F_Type_Ref : aliased constant Text_Type :=
+        "F_Type_Ref";
+      Member_Doc_For_Enum_Literal_Pattern_F_Type_Ref  : aliased constant Text_Type := "This field can contain one of the following nodes: :typeref:`FunctionTypeRef`, :typeref:`GenericTypeRef`, :typeref:`SimpleTypeRef`" & Character_Type'Val (10)
+ & Character_Type'Val (10)
+ & "When there are no parsing errors, this field is never null.";
+      Member_Desc_For_Enum_Literal_Pattern_F_Type_Ref  : aliased constant Struct_Member_Descriptor :=
+        (Last_Argument => 0,
+         Name          => Member_Name_For_Enum_Literal_Pattern_F_Type_Ref'Access,
+         Documentation => Member_Doc_For_Enum_Literal_Pattern_F_Type_Ref'Access,
+         Owner         => Type_Index_For_Enum_Literal_Pattern,
+         Member_Type   => Type_Index_For_Type_Ref,
+         Null_For      => null,
+         Indexes       => Indexes_For_Enum_Literal_Pattern_F_Type_Ref'Access,
+         Arguments     =>
+           (1 .. 0 => <>)
+        );
+
+      
+
+
+      
+
+      
+         Indexes_For_Enum_Literal_Pattern_F_Member_Ref : aliased constant Syntax_Field_Indexes :=
+           (Type_Index_For_Enum_Literal_Pattern => 2);
+
+      Member_Name_For_Enum_Literal_Pattern_F_Member_Ref : aliased constant Text_Type :=
+        "F_Member_Ref";
+      Member_Doc_For_Enum_Literal_Pattern_F_Member_Ref  : aliased constant Text_Type := "When there are no parsing errors, this field is never null.";
+      Member_Desc_For_Enum_Literal_Pattern_F_Member_Ref  : aliased constant Struct_Member_Descriptor :=
+        (Last_Argument => 0,
+         Name          => Member_Name_For_Enum_Literal_Pattern_F_Member_Ref'Access,
+         Documentation => Member_Doc_For_Enum_Literal_Pattern_F_Member_Ref'Access,
+         Owner         => Type_Index_For_Enum_Literal_Pattern,
+         Member_Type   => Type_Index_For_Ref_Id,
+         Null_For      => null,
+         Indexes       => Indexes_For_Enum_Literal_Pattern_F_Member_Ref'Access,
          Arguments     =>
            (1 .. 0 => <>)
         );
@@ -12063,15 +12131,16 @@ Type_Index_For_Not_Pattern => 1);
 
       
 
-      Member_Name_For_Regex_Pattern_P_Denoted_Value : aliased constant Text_Type :=
+      Member_Name_For_Base_String_Pattern_P_Denoted_Value : aliased constant Text_Type :=
         "P_Denoted_Value";
-      Member_Doc_For_Regex_Pattern_P_Denoted_Value  : aliased constant Text_Type := "Return the equivalent string for this regular expression." & Character_Type'Val (10)
+      Member_Doc_For_Base_String_Pattern_P_Denoted_Value  : aliased constant Text_Type := "Return the equivalent string for this pattern (denoted value for string" & Character_Type'Val (10)
+ & "patterns, and regexp notation for regexp patterns)." & Character_Type'Val (10)
 ;
-      Member_Desc_For_Regex_Pattern_P_Denoted_Value  : aliased constant Struct_Member_Descriptor :=
+      Member_Desc_For_Base_String_Pattern_P_Denoted_Value  : aliased constant Struct_Member_Descriptor :=
         (Last_Argument => 0,
-         Name          => Member_Name_For_Regex_Pattern_P_Denoted_Value'Access,
-         Documentation => Member_Doc_For_Regex_Pattern_P_Denoted_Value'Access,
-         Owner         => Type_Index_For_Regex_Pattern,
+         Name          => Member_Name_For_Base_String_Pattern_P_Denoted_Value'Access,
+         Documentation => Member_Doc_For_Base_String_Pattern_P_Denoted_Value'Access,
+         Owner         => Type_Index_For_Base_String_Pattern,
          Member_Type   => Type_Index_For_Decoded_String_Value,
          Null_For      => null,
          Indexes       => null,
@@ -12267,6 +12336,8 @@ Type_Index_For_Not_Pattern => 1);
       Member_Index_For_Complex_Pattern_F_Pattern => Member_Desc_For_Complex_Pattern_F_Pattern'Access,
       Member_Index_For_Complex_Pattern_F_Details => Member_Desc_For_Complex_Pattern_F_Details'Access,
       Member_Index_For_Complex_Pattern_F_Predicate => Member_Desc_For_Complex_Pattern_F_Predicate'Access,
+      Member_Index_For_Enum_Literal_Pattern_F_Type_Ref => Member_Desc_For_Enum_Literal_Pattern_F_Type_Ref'Access,
+      Member_Index_For_Enum_Literal_Pattern_F_Member_Ref => Member_Desc_For_Enum_Literal_Pattern_F_Member_Ref'Access,
       Member_Index_For_List_Pattern_F_Sub_Patterns => Member_Desc_For_List_Pattern_F_Sub_Patterns'Access,
       Member_Index_For_Or_Pattern_F_Left_Sub_Pattern => Member_Desc_For_Or_Pattern_F_Left_Sub_Pattern'Access,
       Member_Index_For_Or_Pattern_F_Right_Sub_Pattern => Member_Desc_For_Or_Pattern_F_Right_Sub_Pattern'Access,
@@ -12381,7 +12452,7 @@ Type_Index_For_Not_Pattern => 1);
       Member_Index_For_Is_Empty_List => Member_Desc_For_Is_Empty_List'Access,
       Member_Index_For_Null_Cond_Qualifier_P_As_Bool => Member_Desc_For_Null_Cond_Qualifier_P_As_Bool'Access,
       Member_Index_For_Op_P_Parsing_Precedence => Member_Desc_For_Op_P_Parsing_Precedence'Access,
-      Member_Index_For_Regex_Pattern_P_Denoted_Value => Member_Desc_For_Regex_Pattern_P_Denoted_Value'Access,
+      Member_Index_For_Base_String_Pattern_P_Denoted_Value => Member_Desc_For_Base_String_Pattern_P_Denoted_Value'Access,
       Member_Index_For_Type_Ref_P_Referenced_Decl => Member_Desc_For_Type_Ref_P_Referenced_Decl'Access);
 
    -----------------------------
@@ -17566,7 +17637,7 @@ Type_Index_For_Not_Pattern => 1);
          Node_Repr_Name_For_Pattern : aliased constant Text_Type :=
            "Pattern";
       Node_Desc_For_Pattern : aliased constant Struct_Type_Descriptor :=
-        (Derivations_Count => 11,
+        (Derivations_Count => 12,
          Member_Count      => 0,
          Base_Type         => Type_Index_For_Lkt_Node,
          Is_Abstract       => True,
@@ -17580,16 +17651,17 @@ Type_Index_For_Not_Pattern => 1);
          Inherited_Members => 53,
          Derivations       => (
              1 => Type_Index_For_Any_Type_Pattern,
-2 => Type_Index_For_Binding_Pattern,
-3 => Type_Index_For_Bool_Pattern,
-4 => Type_Index_For_Integer_Pattern,
-5 => Type_Index_For_List_Pattern,
-6 => Type_Index_For_Null_Pattern,
-7 => Type_Index_For_Or_Pattern,
-8 => Type_Index_For_Paren_Pattern,
-9 => Type_Index_For_Regex_Pattern,
-10 => Type_Index_For_Scoped_Pattern,
-11 => Type_Index_For_Type_Pattern
+2 => Type_Index_For_Base_String_Pattern,
+3 => Type_Index_For_Binding_Pattern,
+4 => Type_Index_For_Bool_Pattern,
+5 => Type_Index_For_Enum_Literal_Pattern,
+6 => Type_Index_For_Integer_Pattern,
+7 => Type_Index_For_List_Pattern,
+8 => Type_Index_For_Null_Pattern,
+9 => Type_Index_For_Or_Pattern,
+10 => Type_Index_For_Paren_Pattern,
+11 => Type_Index_For_Scoped_Pattern,
+12 => Type_Index_For_Type_Pattern
          ),
          Members           => (
               1 .. 0 => <>
@@ -17612,6 +17684,79 @@ Type_Index_For_Not_Pattern => 1);
          Name              => Node_Name_For_Any_Type_Pattern'Access,
          Repr_Name         => Node_Repr_Name_For_Any_Type_Pattern'Access,
          Inherited_Members => 53,
+         Derivations       => (
+             1 .. 0 => <>
+         ),
+         Members           => (
+              1 .. 0 => <>
+         ));
+      
+      Node_Name_For_Base_String_Pattern : aliased constant Text_Type :=
+        "Base_String_Pattern";
+         Node_Repr_Name_For_Base_String_Pattern : aliased constant Text_Type :=
+           "BaseStringPattern";
+      Node_Desc_For_Base_String_Pattern : aliased constant Struct_Type_Descriptor :=
+        (Derivations_Count => 2,
+         Member_Count      => 1,
+         Base_Type         => Type_Index_For_Pattern,
+         Is_Abstract       => True,
+         Is_Error_Node     => False,
+         Is_Synthetic      => False,
+         Is_Token_Node     => True,
+         Token_Node_Kind   => No_Token_Kind_Index,
+         List_Element_Type => No_Type_Index,
+         Name              => Node_Name_For_Base_String_Pattern'Access,
+         Repr_Name         => Node_Repr_Name_For_Base_String_Pattern'Access,
+         Inherited_Members => 54,
+         Derivations       => (
+             1 => Type_Index_For_Regex_Pattern,
+2 => Type_Index_For_String_Pattern
+         ),
+         Members           => (
+              1 => Member_Index_For_Base_String_Pattern_P_Denoted_Value
+         ));
+      
+      Node_Name_For_Regex_Pattern : aliased constant Text_Type :=
+        "Regex_Pattern";
+         Node_Repr_Name_For_Regex_Pattern : aliased constant Text_Type :=
+           "RegexPattern";
+      Node_Desc_For_Regex_Pattern : aliased constant Struct_Type_Descriptor :=
+        (Derivations_Count => 0,
+         Member_Count      => 0,
+         Base_Type         => Type_Index_For_Base_String_Pattern,
+         Is_Abstract       => False,
+         Is_Error_Node     => False,
+         Is_Synthetic      => False,
+         Is_Token_Node     => True,
+         Token_Node_Kind   => Token_Index_For_Lkt_P_String,
+         List_Element_Type => No_Type_Index,
+         Name              => Node_Name_For_Regex_Pattern'Access,
+         Repr_Name         => Node_Repr_Name_For_Regex_Pattern'Access,
+         Inherited_Members => 54,
+         Derivations       => (
+             1 .. 0 => <>
+         ),
+         Members           => (
+              1 .. 0 => <>
+         ));
+      
+      Node_Name_For_String_Pattern : aliased constant Text_Type :=
+        "String_Pattern";
+         Node_Repr_Name_For_String_Pattern : aliased constant Text_Type :=
+           "StringPattern";
+      Node_Desc_For_String_Pattern : aliased constant Struct_Type_Descriptor :=
+        (Derivations_Count => 0,
+         Member_Count      => 0,
+         Base_Type         => Type_Index_For_Base_String_Pattern,
+         Is_Abstract       => False,
+         Is_Error_Node     => False,
+         Is_Synthetic      => False,
+         Is_Token_Node     => True,
+         Token_Node_Kind   => Token_Index_For_Lkt_String,
+         List_Element_Type => No_Type_Index,
+         Name              => Node_Name_For_String_Pattern'Access,
+         Repr_Name         => Node_Repr_Name_For_String_Pattern'Access,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17791,6 +17936,31 @@ Type_Index_For_Not_Pattern => 1);
               1 .. 0 => <>
          ));
       
+      Node_Name_For_Enum_Literal_Pattern : aliased constant Text_Type :=
+        "Enum_Literal_Pattern";
+         Node_Repr_Name_For_Enum_Literal_Pattern : aliased constant Text_Type :=
+           "EnumLiteralPattern";
+      Node_Desc_For_Enum_Literal_Pattern : aliased constant Struct_Type_Descriptor :=
+        (Derivations_Count => 0,
+         Member_Count      => 2,
+         Base_Type         => Type_Index_For_Pattern,
+         Is_Abstract       => False,
+         Is_Error_Node     => False,
+         Is_Synthetic      => False,
+         Is_Token_Node     => False,
+         Token_Node_Kind   => No_Token_Kind_Index,
+         List_Element_Type => No_Type_Index,
+         Name              => Node_Name_For_Enum_Literal_Pattern'Access,
+         Repr_Name         => Node_Repr_Name_For_Enum_Literal_Pattern'Access,
+         Inherited_Members => 55,
+         Derivations       => (
+             1 .. 0 => <>
+         ),
+         Members           => (
+              1 => Member_Index_For_Enum_Literal_Pattern_F_Type_Ref,
+2 => Member_Index_For_Enum_Literal_Pattern_F_Member_Ref
+         ));
+      
       Node_Name_For_Integer_Pattern : aliased constant Text_Type :=
         "Integer_Pattern";
          Node_Repr_Name_For_Integer_Pattern : aliased constant Text_Type :=
@@ -17910,30 +18080,6 @@ Type_Index_For_Not_Pattern => 1);
          ),
          Members           => (
               1 => Member_Index_For_Paren_Pattern_F_Sub_Pattern
-         ));
-      
-      Node_Name_For_Regex_Pattern : aliased constant Text_Type :=
-        "Regex_Pattern";
-         Node_Repr_Name_For_Regex_Pattern : aliased constant Text_Type :=
-           "RegexPattern";
-      Node_Desc_For_Regex_Pattern : aliased constant Struct_Type_Descriptor :=
-        (Derivations_Count => 0,
-         Member_Count      => 1,
-         Base_Type         => Type_Index_For_Pattern,
-         Is_Abstract       => False,
-         Is_Error_Node     => False,
-         Is_Synthetic      => False,
-         Is_Token_Node     => True,
-         Token_Node_Kind   => Token_Index_For_Lkt_String,
-         List_Element_Type => No_Type_Index,
-         Name              => Node_Name_For_Regex_Pattern'Access,
-         Repr_Name         => Node_Repr_Name_For_Regex_Pattern'Access,
-         Inherited_Members => 54,
-         Derivations       => (
-             1 .. 0 => <>
-         ),
-         Members           => (
-              1 => Member_Index_For_Regex_Pattern_P_Denoted_Value
          ));
       
       Node_Name_For_Scoped_Pattern : aliased constant Text_Type :=
@@ -18462,6 +18608,9 @@ Type_Index_For_Op_Stream_Concat => Node_Desc_For_Op_Stream_Concat'Access,
 Type_Index_For_Op_Stream_Cons => Node_Desc_For_Op_Stream_Cons'Access,
 Type_Index_For_Pattern => Node_Desc_For_Pattern'Access,
 Type_Index_For_Any_Type_Pattern => Node_Desc_For_Any_Type_Pattern'Access,
+Type_Index_For_Base_String_Pattern => Node_Desc_For_Base_String_Pattern'Access,
+Type_Index_For_Regex_Pattern => Node_Desc_For_Regex_Pattern'Access,
+Type_Index_For_String_Pattern => Node_Desc_For_String_Pattern'Access,
 Type_Index_For_Binding_Pattern => Node_Desc_For_Binding_Pattern'Access,
 Type_Index_For_Complex_Pattern => Node_Desc_For_Complex_Pattern'Access,
 Type_Index_For_Renaming_Complex_Pattern => Node_Desc_For_Renaming_Complex_Pattern'Access,
@@ -18469,12 +18618,12 @@ Type_Index_For_Ellipsis_Pattern => Node_Desc_For_Ellipsis_Pattern'Access,
 Type_Index_For_Bool_Pattern => Node_Desc_For_Bool_Pattern'Access,
 Type_Index_For_Bool_Pattern_False => Node_Desc_For_Bool_Pattern_False'Access,
 Type_Index_For_Bool_Pattern_True => Node_Desc_For_Bool_Pattern_True'Access,
+Type_Index_For_Enum_Literal_Pattern => Node_Desc_For_Enum_Literal_Pattern'Access,
 Type_Index_For_Integer_Pattern => Node_Desc_For_Integer_Pattern'Access,
 Type_Index_For_List_Pattern => Node_Desc_For_List_Pattern'Access,
 Type_Index_For_Null_Pattern => Node_Desc_For_Null_Pattern'Access,
 Type_Index_For_Or_Pattern => Node_Desc_For_Or_Pattern'Access,
 Type_Index_For_Paren_Pattern => Node_Desc_For_Paren_Pattern'Access,
-Type_Index_For_Regex_Pattern => Node_Desc_For_Regex_Pattern'Access,
 Type_Index_For_Scoped_Pattern => Node_Desc_For_Scoped_Pattern'Access,
 Type_Index_For_Not_Pattern => Node_Desc_For_Not_Pattern'Access,
 Type_Index_For_Type_Pattern => Node_Desc_For_Type_Pattern'Access,
@@ -18684,17 +18833,19 @@ Type_Index_For_Var_Bind => Node_Desc_For_Var_Bind'Access
       Lkt_Op_Stream_Concat => Type_Index_For_Op_Stream_Concat,
       Lkt_Op_Stream_Cons => Type_Index_For_Op_Stream_Cons,
       Lkt_Any_Type_Pattern => Type_Index_For_Any_Type_Pattern,
+      Lkt_Regex_Pattern => Type_Index_For_Regex_Pattern,
+      Lkt_String_Pattern => Type_Index_For_String_Pattern,
       Lkt_Complex_Pattern => Type_Index_For_Complex_Pattern,
       Lkt_Renaming_Complex_Pattern => Type_Index_For_Renaming_Complex_Pattern,
       Lkt_Ellipsis_Pattern => Type_Index_For_Ellipsis_Pattern,
       Lkt_Bool_Pattern_False => Type_Index_For_Bool_Pattern_False,
       Lkt_Bool_Pattern_True => Type_Index_For_Bool_Pattern_True,
+      Lkt_Enum_Literal_Pattern => Type_Index_For_Enum_Literal_Pattern,
       Lkt_Integer_Pattern => Type_Index_For_Integer_Pattern,
       Lkt_List_Pattern => Type_Index_For_List_Pattern,
       Lkt_Null_Pattern => Type_Index_For_Null_Pattern,
       Lkt_Or_Pattern => Type_Index_For_Or_Pattern,
       Lkt_Paren_Pattern => Type_Index_For_Paren_Pattern,
-      Lkt_Regex_Pattern => Type_Index_For_Regex_Pattern,
       Lkt_Scoped_Pattern => Type_Index_For_Scoped_Pattern,
       Lkt_Not_Pattern => Type_Index_For_Not_Pattern,
       Lkt_Type_Pattern => Type_Index_For_Type_Pattern,
