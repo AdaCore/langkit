@@ -3533,15 +3533,25 @@ class ParenPattern: Pattern {
         self.sub_pattern.get_output_type()
 }
 
-|" Pattern that considers the value as text and matches it against the
-|" given regular expression.
-class RegexPattern: Pattern implements TokenNode {
-    |" Return the equivalent string for this regular expression.
+|" Base class for string/regexp patterns.
+@abstract
+class BaseStringPattern: Pattern implements TokenNode {
+    |" Return the equivalent string for this pattern (denoted value for string
+    |" patterns, and regexp notation for regexp patterns).
     @exported
     @external()
     fun denoted_value(): DecodedStringValue
 
     fun get_output_type(): Entity[TypeDecl] = self.string_type()
+}
+
+|" Pattern to match a specific string value.
+class StringPattern: BaseStringPattern {
+}
+
+|" Pattern that considers the value as text and matches it against the
+|" given regular expression.
+class RegexPattern: BaseStringPattern {
 }
 
 |" Pattern to match any remaining number of elements in a list pattern.

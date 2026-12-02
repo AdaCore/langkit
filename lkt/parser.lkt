@@ -342,13 +342,13 @@ grammar lkt_grammar {
         | EnumLiteralPattern(type_ref "." ref_id |> when(Id.is_not_type_name))
         | TypePattern(type_ref)
         | NullPattern("null")
-        | regex_pattern
+        | StringPattern(@String)
+        | RegexPattern(@PString)
         | bool_pattern
         | integer_pattern
         | list_pattern
         | ParenPattern("(" pattern ")")
     )
-    regex_pattern <- RegexPattern(@String)
 
     # Boolean patterns use hard-coded "true" & "false" identifiers, even though
     # booleans literals are not built-in in Langkit but just a regular enum.

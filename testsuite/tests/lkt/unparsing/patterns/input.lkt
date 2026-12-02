@@ -13,3 +13,5 @@ val _ = a is Foo(pouet: 12)
 | not [a, ...]
 | [...] | [1, 2, 3]
 | [BasicDecl, null, BasicDecl(f_field: null)]
+| "foo"
+| p"foo"

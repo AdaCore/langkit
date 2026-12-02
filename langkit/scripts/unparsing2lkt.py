@@ -298,7 +298,7 @@ def to_json(input_file: str) -> str:
         """
         Parse a string literal or regex pattern.
         """
-        if isinstance(e, (L.SingleLineStringLit, L.RegexPattern)):
+        if isinstance(e, (L.SingleLineStringLit, L.StringPattern)):
             result = e.p_denoted_value
             if result.has_error:
                 error_from_sloc(result.error_sloc, result.error_message)
@@ -412,7 +412,7 @@ def to_json(input_file: str) -> str:
 
             case L.ComplexPattern(
                 f_decl=None,
-                f_pattern=L.RegexPattern() as regex,
+                f_pattern=L.StringPattern() as regex,
                 f_details=L.PatternDetailList() as details,
                 f_predicate=None,
             ) if len(details) == 0:
@@ -800,7 +800,7 @@ def to_json(input_file: str) -> str:
                             match branch.f_pattern:
                                 case L.ComplexPattern(
                                     f_decl=None,
-                                    f_pattern=L.RegexPattern() as lit,
+                                    f_pattern=L.StringPattern() as lit,
                                     f_details=L.PatternDetailList() as details,
                                     f_predicate=None,
                                 ) if len(details) == 0:

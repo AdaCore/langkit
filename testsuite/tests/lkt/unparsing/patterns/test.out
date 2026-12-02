@@ -19,3 +19,5 @@ val _ =
     | [...]
     | [1,2,3]
     | [BasicDecl,null,BasicDecl(f_field: null)]
+    | "foo"
+    | p"foo"

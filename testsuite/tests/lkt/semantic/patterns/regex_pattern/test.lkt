@@ -1,15 +1,15 @@
 val s = "Hello"
 val i = 42
 
-val _ = s is "Hello"
-val _ = s is ""
+val _ = s is p"Hello"
+val _ = s is p""
 val _ = match s {
-    case "" => true
+    case p"" => true
 }
-val _ = from [s] match "Hello"
+val _ = from [s] match p"Hello"
 
-val _ = i is "Hello"
+val _ = i is p"Hello"
 val _ = match i {
-    case "" => true
+    case p"" => true
 }
-val _ = from [i] match "Hello"
+val _ = from [i] match p"Hello"
