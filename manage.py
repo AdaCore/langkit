@@ -531,6 +531,7 @@ def bootstrap(args: Namespace) -> None:
             "bootstrap",
             "build",
             "check_bootstrap.py",
+            "lktformat",
         },
         dirs_exist_ok=True,
     )
