@@ -681,6 +681,11 @@ public class LangkitSupport {
             return getUnitFromProvider(name, kind, null, false);
         }
 
+        /** Create a symbol from a String. */
+        public default SymbolInterface createSymbol(String text) {
+            throw new NotImplementedException();
+        }
+
         /**
          * Return this library's NONE rewriting node.
          */
