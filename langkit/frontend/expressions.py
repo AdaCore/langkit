@@ -3535,7 +3535,7 @@ class ExpressionCompiler:
         # Lower all match branches
         matched_types: list[tuple[L.BaseMatchBranch, ASTNodeType]] = []
         matchers: list[E.MatchExpr.Matcher] = []
-        for i, branch in enumerate(expr.f_branches):
+        for branch in expr.f_branches:
             # We only support PatternMatchBranch for the specific case of a
             # binding pattern, because at the grammar level, this subsumes the
             # case where this happens via a MatchBranch.
