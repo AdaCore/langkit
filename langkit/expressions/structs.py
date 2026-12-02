@@ -764,53 +764,10 @@ class IsAExpr(ComputingExpr):
 
 class MatchExpr(ComputingExpr):
     """
-    Evaluate various expressions depending on `node_or_entity`'s kind.
-
-    `matchers` must be a sequence of functions that return the expressions to
-    evaluate depending on the kind. There are two cases.
-
-    1.  Either they all must accept one optional argument whose default values
-        are the types to match. In this case, the set of types to match must
-        cover all possible kinds. For instance, given the following type tree::
-
-            Statement
-            Expr:
-                BinaryOp:
-                    PlusOp
-                    MinusOp
-                Call
-
-        Then given an ``expr`` parameter that yields an ``Expr`` value, the
-        following matchers are valid::
-
-            Match(expr,
-                  lambda e=PlusOp: X,
-                  lambda e=MinusOp: Y,
-                  lambda e=Call: Z)
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e=Call: Y)
-
-        But the following are not::
-
-            # MinusOp not handled:
-            Match(expr,
-                  lambda e=PlusOp: X,
-                  lambda e=Call: Z)
-
-            # Expr nodes can never be Statement
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e=Call: Y,
-                  lambda e=Statement: Z)
-
-    2.  Otherwise, all but one must accept such an optional argument.  The only
-        other one must accept a mandatory argument and will match the remaining
-        cases. For instance::
-
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e: Y)
+    Evaluate a controlling expression (a node or an entity), then evaluate one
+    of several sub-expressions depending on the obtained dynamic type. Each
+    sub-expression is associated to a matcher, which determines when this
+    sub-expression is evaluated.
     """
 
     class Matcher:
