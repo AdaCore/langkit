@@ -783,7 +783,8 @@ public final class ${ctx.lib_name.camel}
     /**
      * This class wraps the exceptions from the langkit native library.
      */
-    public static class LangkitException extends RuntimeException {
+    public static class LangkitException
+        extends LangkitSupport.LangkitException {
 
         // ----- Instance attributes -----
 

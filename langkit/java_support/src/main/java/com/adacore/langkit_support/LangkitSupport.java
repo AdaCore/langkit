@@ -23,6 +23,15 @@ public class LangkitSupport {
     // Exceptions
     // ==========
 
+    /** Base class for exceptions. */
+    public abstract static class LangkitException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        protected LangkitException(String message) {
+            super(message);
+        }
+    }
+
     /** Exception to raise when interface default methods are not overrode. */
     public static final
     class NotImplementedException extends RuntimeException {
@@ -36,8 +45,7 @@ public class LangkitSupport {
     }
 
     /** Exception to represent errors during project manipulation. */
-    public static final
-    class ProjectManagerException extends RuntimeException {
+    public static class ProjectManagerException extends LangkitException {
         private static final long serialVersionUID = 1L;
         public ProjectManagerException(final String message) {
             super(message);
