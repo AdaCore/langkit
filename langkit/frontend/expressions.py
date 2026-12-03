@@ -3811,6 +3811,15 @@ class ExpressionCompiler:
                 )
                 return result, entities, looked_up
 
+            case L.NullPattern():
+                if not input_expr.type.null_allowed:
+                    error(
+                        "Invalid pattern for input type"
+                        f" {input_expr.type.lkt_name}, which is not nullable",
+                        location=pattern,
+                    )
+                return E.make_is_null(None, input_expr), [], set()
+
             case L.ParenPattern():
                 return self.lower_pattern(
                     input_expr, pattern.f_sub_pattern, env

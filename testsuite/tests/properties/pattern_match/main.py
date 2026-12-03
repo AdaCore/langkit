@@ -35,6 +35,8 @@ for prop, *args in [
     ("p_match_enum", libfoolang.MyEnum.a),
     ("p_match_enum", libfoolang.MyEnum.b),
     ("p_match_enum", libfoolang.MyEnum.c),
+    ("p_match_null", None),
+    ("p_match_null", u.root),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

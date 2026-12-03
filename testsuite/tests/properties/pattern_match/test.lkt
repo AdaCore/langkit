@@ -52,6 +52,12 @@ class FooNode implements Node[FooNode] {
         case MyEnum.c => 30
         case _ => 0
     }
+
+    @exported
+    fun match_null(n: FooNode): Int = match n {
+        case null => 10
+        case _ => 0
+    }
 }
 
 class Def: FooNode {
