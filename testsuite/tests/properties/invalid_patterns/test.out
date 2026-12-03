@@ -63,6 +63,12 @@ test.lkt:11:14: error: regular expression patterns are not yet supported in Lkt
    |              ^^^^^^
 
 
+== string/test.lkt ==
+test.lkt:11:14: error: Invalid pattern for input type BodyNode: String expected
+11 |         case "foo" => 0
+   |              ^^^^^
+
+
 == true_input_type/test.lkt ==
 test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
 7 |         case true => 0

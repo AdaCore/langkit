@@ -141,6 +141,22 @@ def resolve_enum_value(enum_type: EnumType, value_name: L.RefId) -> E.Expr:
         error("no such enum value", location=value_name)
 
 
+def make_string_literal(
+    debug_info: E.ExprDebugInfo | None,
+    value: str,
+) -> E.Expr:
+    """
+    Return an expression to create a string value from a literal.
+    """
+    return E.CallExpr(
+        debug_info,
+        "Str",
+        "Create_String",
+        T.String,
+        [text_repr(value)],
+    )
+
+
 def call_parens_loc(call_expr: L.BaseCallExpr) -> Location:
     """
     Return the sloc range for the parens in the given call expresion.
@@ -3825,6 +3841,15 @@ class ExpressionCompiler:
                     input_expr, pattern.f_sub_pattern, env
                 )
 
+            case L.StringPattern():
+                pattern_matches_input_type(pattern, input_expr, T.String)
+                result = E.make_eq_expr(
+                    None,
+                    input_expr,
+                    make_string_literal(None, denoted_str(pattern)),
+                )
+                return result, [], set()
+
             case L.RegexPattern():
                 error(
                     "regular expression patterns are not yet supported in Lkt",
@@ -4092,12 +4117,8 @@ class ExpressionCompiler:
         prefix = expr.p_prefix
         value = denoted_str(expr)
         if prefix == "\x00":
-            return E.CallExpr(
-                debug_info(expr, "StringLiteral"),
-                "Str",
-                "Create_String",
-                T.String,
-                [text_repr(value)],
+            return make_string_literal(
+                debug_info(expr, "StringLiteral"), value
             )
         elif prefix == "s":
             return E.SymbolLiteralExpr(

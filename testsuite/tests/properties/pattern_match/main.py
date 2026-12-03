@@ -35,6 +35,10 @@ for prop, *args in [
     ("p_match_enum", libfoolang.MyEnum.a),
     ("p_match_enum", libfoolang.MyEnum.b),
     ("p_match_enum", libfoolang.MyEnum.c),
+    ("p_match_string", "foo"),
+    ("p_match_string", "bar"),
+    ("p_match_string", ""),
+    ("p_match_string", "unknown"),
     ("p_match_null", None),
     ("p_match_null", u.root),
 ]:

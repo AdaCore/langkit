@@ -54,6 +54,13 @@ class FooNode implements Node[FooNode] {
     }
 
     @exported
+    fun match_string(s: String): Int = match s {
+        case "foo" => 10
+        case "bar" => 20
+        case _ => 0
+    }
+
+    @exported
     fun match_null(n: FooNode): Int = match n {
         case null => 10
         case _ => 0

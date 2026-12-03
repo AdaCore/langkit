@@ -23,6 +23,14 @@ p_match_enum(<MyEnum.b: 'b'>) =
    20
 p_match_enum(<MyEnum.c: 'c'>) =
    30
+p_match_string('foo') =
+   10
+p_match_string('bar') =
+   20
+p_match_string('') =
+   0
+p_match_string('unknown') =
+   0
 p_match_null(None) =
    10
 p_match_null(<FooNodeList main.txt:2:1-7:8>) =
