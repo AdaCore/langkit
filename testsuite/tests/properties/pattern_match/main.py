@@ -1,0 +1,32 @@
+import sys
+
+import libfoolang
+
+
+print("main.py: Running...")
+
+ctx = libfoolang.AnalysisContext()
+u = ctx.get_from_buffer(
+    "main.txt",
+    b"""
+def a
+    (1 + (2 + c))
+def b
+    ((10 + (20 + a)) + 30)
+def c
+    100
+""",
+)
+if u.diagnostics:
+    for d in u.diagnostics:
+        print(d)
+    sys.exit(1)
+
+for prop, *args in [
+    ("p_match_bool", False),
+    ("p_match_bool", True),
+]:
+    print(f"{prop}({', '.join(repr(a) for a in args)}) =")
+    print("  ", getattr(u.root, prop)(*args))
+
+print("main.py: Done.")

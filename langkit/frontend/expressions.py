@@ -84,6 +84,24 @@ def expr_type_matches(
     )
 
 
+def pattern_matches_input_type(
+    location: L.LktNode,
+    expr: E.Expr,
+    t: CompiledType,
+) -> None:
+    """
+    Emit an error located at ``location`` if the type of ``expr`` (the input
+    type for a pattern) does not match ``t`` (the type that the pattern
+    expects).
+    """
+    check_source_language(
+        expr.type.matches(t),
+        f"Invalid pattern for input type {expr.type.lkt_name}: {t.lkt_name}"
+        " expected",
+        location=location,
+    )
+
+
 def reject_param_names(args: L.ArgumentList, context: str) -> None:
     """
     If the ``args`` argument list contain named associations, emit an error.
@@ -167,7 +185,7 @@ def detect_variadic_logic_properties(
     return is_variadic, logic_var_args, captured_args
 
 
-def debug_info(expr: L.Expr, label: str) -> E.ExprDebugInfo:
+def debug_info(expr: L.Expr | L.Pattern, label: str) -> E.ExprDebugInfo:
     """
     Shortcut to create the debug information for an expression.
     """
@@ -3514,6 +3532,20 @@ class ExpressionCompiler:
         assert self.prop is not None
         assert self.local_vars is not None
 
+        # If there is at least one new-style pattern, compile this match
+        # expression as pattern matching.
+        for branch in expr.f_branches:
+            if not (
+                isinstance(branch, L.MatchBranch)
+                or (
+                    isinstance(branch, L.PatternMatchBranch)
+                    and isinstance(branch.f_pattern, L.RenamingComplexPattern)
+                    and branch.f_pattern.f_pattern is None
+                    and branch.f_pattern.f_predicate is None
+                )
+            ):
+                return self.lower_pattern_match(expr, env)
+
         outer_scope = self.prop.get_scope()
 
         # Determine the bare node type that is matched: the input expression
@@ -3540,19 +3572,15 @@ class ExpressionCompiler:
             # binding pattern, because at the grammar level, this subsumes the
             # case where this happens via a MatchBranch.
             if isinstance(branch, L.PatternMatchBranch):
-                if isinstance(branch.f_pattern, L.RenamingComplexPattern) and (
-                    branch.f_pattern.f_predicate is None
-                ):
-                    syn_type = None
-                    syn_name = branch.f_pattern.f_decl.f_syn_name
-                    location = branch.f_pattern
-                else:
-                    error(
-                        "Match expressions using patterns are "
-                        "not yet supported in Lkt",
-                        location=branch,
-                    )
-            elif isinstance(branch, L.MatchBranch):
+                assert (
+                    isinstance(branch.f_pattern, L.RenamingComplexPattern)
+                    and branch.f_pattern.f_predicate is None
+                )
+                syn_type = None
+                syn_name = branch.f_pattern.f_decl.f_syn_name
+                location = branch.f_pattern
+            else:
+                assert isinstance(branch, L.MatchBranch)
                 syn_name = branch.f_decl.f_syn_name
                 syn_type = branch.f_decl.f_decl_type
                 location = branch.f_decl
@@ -3654,6 +3682,185 @@ class ExpressionCompiler:
         )
 
         return E.MatchExpr(debug_info(expr, "Match"), expr, matched, matchers)
+
+    def lower_pattern(
+        self,
+        input_expr: E.VariableExpr,
+        pattern: L.Pattern,
+        env: Scope,
+    ) -> tuple[E.Expr, list[Scope.UserEntity], set[str]]:
+        """
+        Compile a pattern down to a boolean expression that evaluates to
+        whether the pattern matches. Also return the list of entities for all
+        bindings available when the pattern matched.
+        """
+        match pattern:
+            case L.ScopedPattern():
+                inner_env = env.create_child(
+                    f"scope for pattern at {Location.from_lkt_node(pattern)}"
+                )
+                result, entities, looked_up = self.lower_pattern(
+                    input_expr, pattern.f_sub_pattern, inner_env
+                )
+                for e in entities:
+                    inner_env.add(e)
+                inner_env.looked_up.update(looked_up)
+                inner_env.report_unused()
+                return result, [], set()
+
+            case L.BoolPatternFalse():
+                pattern_matches_input_type(pattern, input_expr, T.Bool)
+                return (
+                    E.make_not_expr(debug_info(pattern, "not"), input_expr),
+                    [],
+                    set(),
+                )
+
+            case L.BoolPatternTrue():
+                pattern_matches_input_type(pattern, input_expr, T.Bool)
+                return input_expr, [], set()
+
+            case L.ComplexPattern():
+                if len(pattern.f_details) > 0 or pattern.f_predicate:
+                    error("pattern not handled yet", location=pattern)
+
+                return (
+                    self.lower_pattern(input_expr, pattern.f_pattern, env)
+                    if pattern.f_pattern
+                    else (
+                        E.BooleanLiteralExpr(debug_info=None, value=True),
+                        [],
+                        set(),
+                    )
+                )
+
+            case L.ParenPattern():
+                return self.lower_pattern(
+                    input_expr, pattern.f_sub_pattern, env
+                )
+
+            case L.RegexPattern():
+                error(
+                    "regular expression patterns are not yet supported in Lkt",
+                    location=pattern,
+                )
+
+        error("pattern not handled yet", location=pattern)
+
+    def lower_pattern_match(self, expr: L.MatchExpr, env: Scope) -> E.Expr:
+        """
+        Compile a match expression, allowing all patterns in matchers.
+        """
+        self.abort_if_static_required(expr)
+        assert self.prop is not None
+        assert self.local_vars is not None
+
+        @dataclasses.dataclass(frozen=True)
+        class Matcher:
+            """
+            Description of a single matcher in the match expression.
+            """
+
+            guard: E.Expr
+            """
+            Boolean expression that determines whether this matcher is
+            activated.
+            """
+
+            env: Scope
+            """
+            Lkt scope of bindings available in the sub-expression.
+            """
+
+            expr: E.Expr
+            """
+            Sub-expression to evaluate when this matcher is activated.
+            """
+
+            inner_scope: LocalVars.Scope
+            """
+            Code generation scope for this matcher.
+            """
+
+            def to_binding_scope_expr(self) -> E.Expr:
+                return E.BindingScope(
+                    debug_info=None,
+                    expr=self.expr,
+                    bindings=[],
+                    scope=self.inner_scope,
+                )
+
+        outer_scope = self.prop.get_scope()
+
+        # The match expression starts evaluating its controlling expression
+        prefix_expr = E.SavedExpr(
+            debug_info=None,
+            result_var_name="Match_Prefix",
+            expr=self.lower_expr(expr.f_match_expr, env),
+        )
+
+        # Compile each matcher separately
+        matchers: list[Matcher] = []
+        others_found = False
+        for branch in expr.f_branches:
+            if not isinstance(branch, L.PatternMatchBranch):
+                error(
+                    "mixing old-style and new-style matchers is not allowed",
+                    location=branch,
+                )
+
+            # Each matcher evaluates in its own lexical environment
+            inner_env = env.create_child(
+                "scope for match branch at"
+                f" {Location.from_lkt_node(branch).gnu_style_repr()}"
+            )
+            with outer_scope.new_child() as inner_scope:
+                # Compile the matcher into a boolean expression to
+                # determine whether the matcher is active (i.e. its guard).
+                guard, entities, looked_up = self.lower_pattern(
+                    prefix_expr.result_var.ref_expr,
+                    branch.f_pattern,
+                    inner_env,
+                )
+                for e in entities:
+                    inner_env.add(e)
+                inner_env.looked_up.update(looked_up)
+
+                # Compile the sub-expression to evaluate when this matcher is
+                # active.
+                sub_expr = self.lower_expr(branch.f_expr, inner_env)
+                inner_env.report_unused()
+
+                # Add it to the list of matchers unless it is known dead code
+                # (i.e. no default matcher appeared before).
+                if not others_found:
+                    matchers.append(
+                        Matcher(guard, inner_env, sub_expr, inner_scope)
+                    )
+                    others_found = (
+                        isinstance(guard, E.BooleanLiteralExpr) and guard.value
+                    )
+
+        if not others_found:
+            error("default matcher missing", location=expr)
+
+        # Fold all matchers in a tree of IfExpr
+        matchers_expr = matchers.pop().to_binding_scope_expr()
+        for m in reversed(matchers):
+            matchers_expr = E.IfExpr(
+                debug_info=None,
+                cond=m.guard,
+                then=m.to_binding_scope_expr(),
+                else_then=matchers_expr,
+            )
+
+        # The final expression should first evaluate the match control
+        # expression, then evaluate the matchers.
+        return E.SequenceExpr(
+            debug_info=None,
+            pre_expr=prefix_expr,
+            post_expr=matchers_expr,
+        )
 
     def lower_new(
         self,
