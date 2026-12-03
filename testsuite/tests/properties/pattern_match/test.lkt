@@ -13,6 +13,20 @@ grammar foo_grammar {
 @abstract
 class FooNode implements Node[FooNode] {
 
+    # Check that pattern bindings can be used in predicates
+    @exported
+    fun match_binding_1(b: Bool): Int = match b {
+        case bb when bb and not b => 10
+        case bb when bb => 20
+        case _ => 30
+    }
+
+    # Check that pattern bindings can be used in match sub-expressions
+    @exported
+    fun match_binding_2(b: Bool): Int = match b {
+        case (bb) => if bb then 10 else 20
+    }
+
     @exported
     fun match_bool(b: Bool): Int = match b {
         case false => 5

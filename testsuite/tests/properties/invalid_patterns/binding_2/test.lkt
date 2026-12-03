@@ -1,0 +1,15 @@
+from common import BodyNode, FooNode
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun prop(): Int = {
+        val b = 1;
+
+        match true {
+            case b1@false when b1 => 0
+            case b2 when b1 => 1
+            case _ => 3
+        }
+    }
+}

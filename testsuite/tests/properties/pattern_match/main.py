@@ -23,6 +23,10 @@ if u.diagnostics:
     sys.exit(1)
 
 for prop, *args in [
+    ("p_match_binding_1", False),
+    ("p_match_binding_1", True),
+    ("p_match_binding_2", False),
+    ("p_match_binding_2", True),
     ("p_match_bool", False),
     ("p_match_bool", True),
 ]:

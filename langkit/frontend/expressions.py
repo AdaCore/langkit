@@ -3721,18 +3721,58 @@ class ExpressionCompiler:
                 return input_expr, [], set()
 
             case L.ComplexPattern():
-                if len(pattern.f_details) > 0 or pattern.f_predicate:
+                entities = []
+                looked_up = set()
+                if pattern.f_decl:
+                    decl = pattern.f_decl
+                    entities.append(
+                        Scope.UserValue(decl.f_syn_name.text, decl, input_expr)
+                    )
+
+                if len(pattern.f_details) > 0:
                     error("pattern not handled yet", location=pattern)
 
-                return (
-                    self.lower_pattern(input_expr, pattern.f_pattern, env)
-                    if pattern.f_pattern
-                    else (
-                        E.BooleanLiteralExpr(debug_info=None, value=True),
-                        [],
-                        set(),
+                # If there is a sub-pattern, lower it
+                opt_guard: E.Expr | None = None
+                if pattern.f_pattern:
+                    opt_guard, extra_entities, extra_looked_up = (
+                        self.lower_pattern(input_expr, pattern.f_pattern, env)
                     )
+                    entities += extra_entities
+                    looked_up.update(extra_looked_up)
+
+                # If there is a predicate, lower it
+                if pattern.f_predicate:
+                    pred = pattern.f_predicate
+                    pred_env = env.create_child(
+                        "scope for predicate at"
+                        f" {Location.from_lkt_node(pred).gnu_style_repr()}"
+                    )
+                    for e in entities:
+                        pred_env.add(e)
+                    pred_expr = self.lower_expr(pred, pred_env)
+                    expr_type_matches(pred, pred_expr, T.Bool)
+                    opt_guard = (
+                        pred_expr
+                        if opt_guard is None
+                        else E.IfExpr(
+                            debug_info=None,
+                            cond=opt_guard,
+                            then=pred_expr,
+                            else_then=E.BooleanLiteralExpr(None, False),
+                        )
+                    )
+                    looked_up.update(pred_env.looked_up)
+
+                # Make sure we return a guard expression for this pattern: if
+                # we had none so far, consider that this pattern always
+                # matches.
+                result = (
+                    E.BooleanLiteralExpr(debug_info=None, value=True)
+                    if opt_guard is None
+                    else opt_guard
                 )
+                return result, entities, looked_up
 
             case L.ParenPattern():
                 return self.lower_pattern(

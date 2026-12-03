@@ -1,4 +1,12 @@
 main.py: Running...
+p_match_binding_1(False) =
+   30
+p_match_binding_1(True) =
+   20
+p_match_binding_2(False) =
+   20
+p_match_binding_2(True) =
+   10
 p_match_bool(False) =
    5
 p_match_bool(True) =
