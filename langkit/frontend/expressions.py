@@ -2462,6 +2462,7 @@ class ExpressionCompiler:
             expr.f_dest_type,
             env,
             upcast_allowed=True,
+            warn_same_type=True,
         )
         return E.CastExpr(
             debug_info(expr, "Cast"),
@@ -3251,7 +3252,11 @@ class ExpressionCompiler:
             subexpr,
             [
                 self.resolve_cast_type(
-                    subexpr.type, t, env, upcast_allowed=False
+                    subexpr.type,
+                    t,
+                    env,
+                    upcast_allowed=False,
+                    warn_same_type=True,
                 )
                 for t in self.flatten_pattern(expr.f_pattern)
             ],
@@ -3277,6 +3282,7 @@ class ExpressionCompiler:
             expr.f_keep_type,
             env,
             upcast_allowed=False,
+            warn_same_type=True,
         )
         with self.local_vars.current_scope.new_child() as inner_scope:
             element_var = self.local_vars.create(
@@ -3838,6 +3844,41 @@ class ExpressionCompiler:
                 )
                 return result, entities, looked_up
 
+            case L.TypePattern():
+                # Accept bare node type patterns only for bare node or entity
+                # inputs.
+                type_ref = self.resolver.resolve_type(pattern.f_type_name, env)
+                if isinstance(type_ref, ASTNodeType):
+                    if not isinstance(
+                        input_expr.type, (ASTNodeType, EntityType)
+                    ):
+                        error(
+                            "Invalid pattern for input type"
+                            f" {input_expr.type.lkt_name}",
+                            location=pattern.f_type_name,
+                        )
+                    type_ref = self.resolve_cast_type(
+                        input_expr.type,
+                        pattern.f_type_name,
+                        env,
+                        upcast_allowed=True,
+                        # This pattern will not match null nodes/entities, so
+                        # having pattern 'Foo' when the input expr yields 'Foo'
+                        # is not redundant.
+                        warn_same_type=False,
+                    )
+                    return E.IsAExpr(None, input_expr, [type_ref]), [], set()
+
+                # For other input types, only accept the same type
+                elif type_ref != input_expr.type:
+                    error(
+                        "Invalid pattern for input type"
+                        f" {input_expr.type.lkt_name}",
+                        location=pattern.f_type_name,
+                    )
+
+                return E.BooleanLiteralExpr(debug_info=None, value=True)
+
             case L.NullPattern():
                 if not input_expr.type.null_allowed:
                     error(
@@ -4211,7 +4252,9 @@ class ExpressionCompiler:
         input_type: CompiledType,
         type_ref: L.TypeRef,
         env: Scope,
+        *,
         upcast_allowed: bool,
+        warn_same_type: bool,
     ) -> ASTNodeType:
         resolved_type = self.resolver.resolve_type(type_ref, env)
         input_is_entity = isinstance(input_type, EntityType)
@@ -4234,7 +4277,7 @@ class ExpressionCompiler:
             case _:
                 error(bad_type_msg, location=type_ref)
 
-        if node_type == input_node:
+        if warn_same_type and node_type == input_node:
             emit_error(
                 "Given type is the same as the input type",
                 location=type_ref,

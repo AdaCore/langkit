@@ -87,4 +87,34 @@ test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
   |              ^^^^
 
 
+== type_1/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type BodyNode
+11 |         case _@Int => 0
+   |                ^^^
+
+
+== type_2/test.lkt ==
+test.lkt:11:16: error: BodyNode parent type or subtype expected
+11 |         case _@ExampleNode => 0
+   |                ^^^^^^^^^^^
+
+
+== type_3/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type BodyNode
+11 |         case _@Entity[FooNode] => 0
+   |                ^^^^^^^^^^^^^^^
+
+
+== type_4/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type Entity[BodyNode]
+11 |         case _@Entity[FooNode] => 0
+   |                ^^^^^^^^^^^^^^^
+
+
+== type_5/test.lkt ==
+test.lkt:11:14: error: Invalid pattern for input type Bool
+11 |         case BodyNode => 0
+   |              ^^^^^^^^
+
+
 lkt_compile: Done

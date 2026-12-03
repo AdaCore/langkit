@@ -22,6 +22,10 @@ if u.diagnostics:
         print(d)
     sys.exit(1)
 
+def_node = u.root[0]
+expr_node = def_node.f_expr
+other_node = u.root
+
 for prop, *args in [
     ("p_match_binding_1", False),
     ("p_match_binding_1", True),
@@ -47,6 +51,14 @@ for prop, *args in [
     ("p_match_or", 1),
     ("p_match_or", 20),
     ("p_match_or", 5),
+    ("p_match_type_node", None),
+    ("p_match_type_node", def_node),
+    ("p_match_type_node", expr_node),
+    ("p_match_type_node", other_node),
+    ("p_match_type_entity", None),
+    ("p_match_type_entity", def_node),
+    ("p_match_type_entity", expr_node),
+    ("p_match_type_entity", other_node),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

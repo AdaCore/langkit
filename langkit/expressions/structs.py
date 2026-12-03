@@ -738,12 +738,19 @@ class IsAExpr(ComputingExpr):
         target = ("{}.Node" if self.expr.type.is_entity_type else "{}").format(
             self.expr.render_expr()
         )
-        result_expr = (
-            "{target} /= null \nand then {target}.Kind in {nodes}".format(
+        result_expr = f"{target} /= null"
+
+        # As an attempt to avoid GNAT warrnings, omit the kind check if it is
+        # statically known to be true.
+        types = TypeSet(self.types)
+        if T.root_node not in types:
+            result_expr += "\nand then {target}.Kind in {nodes}".format(
                 target=target,
-                nodes=" | ".join(a.ada_kind_range_name for a in self.types),
+                nodes=" | ".join(
+                    t.ada_kind_range_name for t in types.minimal_matched_types
+                ),
             )
-        )
+
         return "{}\n{}".format(
             self.expr.render_pre(),
             assign_var(self.result_var.ref_expr, result_expr),

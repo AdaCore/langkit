@@ -47,5 +47,21 @@ p_match_or(20) =
    2
 p_match_or(5) =
    0
+p_match_type_node(None) =
+   0
+p_match_type_node(<Def main.txt:2:1-3:18>) =
+   1
+p_match_type_node(<Plus main.txt:3:6-3:17>) =
+   2
+p_match_type_node(<FooNodeList main.txt:2:1-7:8>) =
+   3
+p_match_type_entity(None) =
+   0
+p_match_type_entity(<Def main.txt:2:1-3:18>) =
+   1
+p_match_type_entity(<Plus main.txt:3:6-3:17>) =
+   2
+p_match_type_entity(<FooNodeList main.txt:2:1-7:8>) =
+   3
 main.py: Done.
 Done
