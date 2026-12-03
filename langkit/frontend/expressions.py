@@ -3739,6 +3739,10 @@ class ExpressionCompiler:
                     inner_env.add(e)
                 inner_env.looked_up.update(looked_up)
                 inner_env.report_unused()
+                if isinstance(pattern, L.NotPattern):
+                    result = E.make_not_expr(
+                        debug_info(pattern, "not"), result
+                    )
                 return result, [], set()
 
             case L.BoolPatternFalse():

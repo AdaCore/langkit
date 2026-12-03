@@ -65,6 +65,12 @@ class FooNode implements Node[FooNode] {
         case null => 10
         case _ => 0
     }
+
+    @exported
+    fun match_not(i: Int): Int = match i {
+        case not 0 => 10
+        case _ => 0
+    }
 }
 
 class Def: FooNode {

@@ -10,6 +10,12 @@ test.lkt:11:26: error: no entity called 'b1' in scope for predicate at test.lkt:
    |                          ^^
 
 
+== binding_3/test.lkt ==
+test.lkt:7:40: error: no entity called 'b' in scope for predicate at test.lkt:7:40
+7 |         case (not b@false when b) when b => 0
+  |                                        ^
+
+
 == default_missing/test.lkt ==
 test.lkt:6:23: error: default matcher missing
 6 |     fun prop(): Int = match true {

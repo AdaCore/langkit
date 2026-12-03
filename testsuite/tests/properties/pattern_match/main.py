@@ -41,6 +41,8 @@ for prop, *args in [
     ("p_match_string", "unknown"),
     ("p_match_null", None),
     ("p_match_null", u.root),
+    ("p_match_not", 0),
+    ("p_match_not", 1),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))
