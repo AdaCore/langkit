@@ -71,6 +71,13 @@ class FooNode implements Node[FooNode] {
         case not 0 => 10
         case _ => 0
     }
+
+    @exported
+    fun match_or(i: Int): Int = match i {
+        case 1 | 10 | 100 => 1
+        case 2 | 20 | 200 => 2
+        case _ => 0
+    }
 }
 
 class Def: FooNode {

@@ -102,6 +102,13 @@ def pattern_matches_input_type(
     )
 
 
+def is_static_bool(expr: E.Expr, value: bool) -> bool:
+    """
+    Return whether ``expr`` is the literal boolean for ``value``.
+    """
+    return isinstance(expr, E.BooleanLiteralExpr) and expr.value == value
+
+
 def reject_param_names(args: L.ArgumentList, context: str) -> None:
     """
     If the ``args`` argument list contain named associations, emit an error.
@@ -3840,6 +3847,37 @@ class ExpressionCompiler:
                     )
                 return E.make_is_null(None, input_expr), [], set()
 
+            case L.OrPattern():
+                # The parse tree guarantees that OrPattern children are
+                # ScopedPattern, so no bindings can survive the recursion.
+                left_guard, entities, looked_up = self.lower_pattern(
+                    input_expr, pattern.f_left_sub_pattern, env
+                )
+                assert not entities
+                assert not looked_up
+
+                right_guard, entities, looked_up = self.lower_pattern(
+                    input_expr, pattern.f_right_sub_pattern, env
+                )
+                assert not entities
+                assert not looked_up
+
+                # If one of the guards is the default guard, return it, so that
+                # the caller knows this "or" matches all inputs.
+                if is_static_bool(left_guard, True):
+                    result = left_guard
+                elif is_static_bool(right_guard, True):
+                    result = right_guard
+                else:
+                    result = E.IfExpr(
+                        debug_info=None,
+                        cond=left_guard,
+                        then=E.BooleanLiteralExpr(None, True),
+                        else_then=right_guard,
+                    )
+
+                return result, [], set()
+
             case L.ParenPattern():
                 return self.lower_pattern(
                     input_expr, pattern.f_sub_pattern, env
@@ -3952,9 +3990,7 @@ class ExpressionCompiler:
                     matchers.append(
                         Matcher(guard, inner_env, sub_expr, inner_scope)
                     )
-                    others_found = (
-                        isinstance(guard, E.BooleanLiteralExpr) and guard.value
-                    )
+                    others_found = is_static_bool(guard, True)
 
         if not others_found:
             error("default matcher missing", location=expr)
