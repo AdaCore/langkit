@@ -690,6 +690,44 @@ class DynVarResolver(E.DynamicVariable.Resolver):
         return None
 
 
+@dataclasses.dataclass(frozen=True)
+class CompiledPattern:
+    """Holder for the result of the compilation of one pattern."""
+
+    guard: E.Expr
+    """
+    Guard expression, i.e. boolean expression that returns whether the pattern
+    matches an input.
+    """
+
+    entities: list[Scope.UserEntity] = dataclasses.field(default_factory=list)
+    """
+    List of entities for all bindings available when the pattern matched an
+    input.
+    """
+
+    looked_up: set[str] = dataclasses.field(default_factory=set)
+    """
+    Set of bindings defined in the pattern that are used as part of the pattern
+    matching process. Keeping track of them is necessary to avoid "unused
+    bindings" warnings when adding entities to other scopes.
+    """
+
+    def add_looked_up(self, env: Scope) -> None:
+        """
+        Propagate ``self``'s looked up entities to ``env``.
+        """
+        env.looked_up.update(self.looked_up)
+
+    def add_to_scope(self, env: Scope) -> None:
+        """
+        Add ``self``'s entities to ``env`` and propagated looked up ones.
+        """
+        for e in self.entities:
+            env.add(e)
+        self.add_looked_up(env)
+
+
 class ExpressionCompiler:
     """
     Translator for Lkt expressions to the expression IR.
@@ -3734,7 +3772,7 @@ class ExpressionCompiler:
         input_expr: E.VariableExpr,
         pattern: L.Pattern,
         env: Scope,
-    ) -> tuple[E.Expr, list[Scope.UserEntity], set[str]]:
+    ) -> CompiledPattern:
         """
         Compile a pattern down to a boolean expression that evaluates to
         whether the pattern matches. Also return the list of entities for all
@@ -3745,39 +3783,38 @@ class ExpressionCompiler:
                 inner_env = env.create_child(
                     f"scope for pattern at {Location.from_lkt_node(pattern)}"
                 )
-                result, entities, looked_up = self.lower_pattern(
+                sub_pattern = self.lower_pattern(
                     input_expr, pattern.f_sub_pattern, inner_env
                 )
-                for e in entities:
-                    inner_env.add(e)
-                inner_env.looked_up.update(looked_up)
+                sub_pattern.add_to_scope(inner_env)
                 inner_env.report_unused()
-                if isinstance(pattern, L.NotPattern):
-                    result = E.make_not_expr(
-                        debug_info(pattern, "not"), result
+                return CompiledPattern(
+                    E.make_not_expr(
+                        debug_info(pattern, "not"), sub_pattern.guard
                     )
-                return result, [], set()
+                    if isinstance(pattern, L.NotPattern)
+                    else sub_pattern.guard
+                )
 
             case L.BoolPatternFalse():
                 pattern_matches_input_type(pattern, input_expr, T.Bool)
-                return (
-                    E.make_not_expr(debug_info(pattern, "not"), input_expr),
-                    [],
-                    set(),
+                return CompiledPattern(
+                    E.make_not_expr(debug_info(pattern, "not"), input_expr)
                 )
 
             case L.BoolPatternTrue():
                 pattern_matches_input_type(pattern, input_expr, T.Bool)
-                return input_expr, [], set()
+                return CompiledPattern(input_expr)
 
             case L.IntegerPattern():
                 pattern_matches_input_type(pattern, input_expr, T.Int)
-                result = E.make_eq_expr(
-                    None,
-                    input_expr,
-                    E.IntegerLiteralExpr(None, int(pattern.text)),
+                return CompiledPattern(
+                    E.make_eq_expr(
+                        None,
+                        input_expr,
+                        E.IntegerLiteralExpr(None, int(pattern.text)),
+                    )
                 )
-                return result, [], set()
 
             case L.EnumLiteralPattern():
                 enum_type = check_enum_type(
@@ -3788,10 +3825,12 @@ class ExpressionCompiler:
                     enum_type, pattern.f_member_ref
                 )
                 pattern_matches_input_type(pattern, input_expr, enum_type)
-                return E.make_eq_expr(None, input_expr, enum_value), [], set()
+                return CompiledPattern(
+                    E.make_eq_expr(None, input_expr, enum_value)
+                )
 
             case L.ComplexPattern():
-                entities = []
+                entities: list[Scope.UserEntity] = []
                 looked_up = set()
                 if pattern.f_decl:
                     decl = pattern.f_decl
@@ -3805,11 +3844,12 @@ class ExpressionCompiler:
                 # If there is a sub-pattern, lower it
                 opt_guard: E.Expr | None = None
                 if pattern.f_pattern:
-                    opt_guard, extra_entities, extra_looked_up = (
-                        self.lower_pattern(input_expr, pattern.f_pattern, env)
+                    sub_pattern = self.lower_pattern(
+                        input_expr, pattern.f_pattern, env
                     )
-                    entities += extra_entities
-                    looked_up.update(extra_looked_up)
+                    opt_guard = sub_pattern.guard
+                    entities += sub_pattern.entities
+                    looked_up.update(sub_pattern.looked_up)
 
                 # If there is a predicate, lower it
                 if pattern.f_predicate:
@@ -3842,7 +3882,7 @@ class ExpressionCompiler:
                     if opt_guard is None
                     else opt_guard
                 )
-                return result, entities, looked_up
+                return CompiledPattern(result, entities, looked_up)
 
             case L.TypePattern():
                 # Accept bare node type patterns only for bare node or entity
@@ -3867,7 +3907,7 @@ class ExpressionCompiler:
                         # is not redundant.
                         warn_same_type=False,
                     )
-                    return E.IsAExpr(None, input_expr, [type_ref]), [], set()
+                    result = E.IsAExpr(None, input_expr, [type_ref])
 
                 # For other input types, only accept the same type
                 elif type_ref != input_expr.type:
@@ -3877,7 +3917,10 @@ class ExpressionCompiler:
                         location=pattern.f_type_name,
                     )
 
-                return E.BooleanLiteralExpr(debug_info=None, value=True)
+                else:
+                    result = E.BooleanLiteralExpr(debug_info=None, value=True)
+
+                return CompiledPattern(result)
 
             case L.NullPattern():
                 if not input_expr.type.null_allowed:
@@ -3886,38 +3929,38 @@ class ExpressionCompiler:
                         f" {input_expr.type.lkt_name}, which is not nullable",
                         location=pattern,
                     )
-                return E.make_is_null(None, input_expr), [], set()
+                return CompiledPattern(E.make_is_null(None, input_expr))
 
             case L.OrPattern():
                 # The parse tree guarantees that OrPattern children are
                 # ScopedPattern, so no bindings can survive the recursion.
-                left_guard, entities, looked_up = self.lower_pattern(
+                left_pattern = self.lower_pattern(
                     input_expr, pattern.f_left_sub_pattern, env
                 )
-                assert not entities
-                assert not looked_up
+                assert not left_pattern.entities
+                assert not left_pattern.looked_up
 
-                right_guard, entities, looked_up = self.lower_pattern(
+                right_pattern = self.lower_pattern(
                     input_expr, pattern.f_right_sub_pattern, env
                 )
-                assert not entities
-                assert not looked_up
+                assert not right_pattern.entities
+                assert not right_pattern.looked_up
 
                 # If one of the guards is the default guard, return it, so that
                 # the caller knows this "or" matches all inputs.
-                if is_static_bool(left_guard, True):
-                    result = left_guard
-                elif is_static_bool(right_guard, True):
-                    result = right_guard
+                if is_static_bool(left_pattern.guard, True):
+                    result = left_pattern.guard
+                elif is_static_bool(right_pattern.guard, True):
+                    result = right_pattern.guard
                 else:
                     result = E.IfExpr(
                         debug_info=None,
-                        cond=left_guard,
+                        cond=left_pattern.guard,
                         then=E.BooleanLiteralExpr(None, True),
-                        else_then=right_guard,
+                        else_then=right_pattern.guard,
                     )
 
-                return result, [], set()
+                return CompiledPattern(result)
 
             case L.ParenPattern():
                 return self.lower_pattern(
@@ -3926,12 +3969,13 @@ class ExpressionCompiler:
 
             case L.StringPattern():
                 pattern_matches_input_type(pattern, input_expr, T.String)
-                result = E.make_eq_expr(
-                    None,
-                    input_expr,
-                    make_string_literal(None, denoted_str(pattern)),
+                return CompiledPattern(
+                    E.make_eq_expr(
+                        None,
+                        input_expr,
+                        make_string_literal(None, denoted_str(pattern)),
+                    )
                 )
-                return result, [], set()
 
             case L.RegexPattern():
                 error(
@@ -4011,14 +4055,12 @@ class ExpressionCompiler:
             with outer_scope.new_child() as inner_scope:
                 # Compile the matcher into a boolean expression to
                 # determine whether the matcher is active (i.e. its guard).
-                guard, entities, looked_up = self.lower_pattern(
+                pattern = self.lower_pattern(
                     prefix_expr.result_var.ref_expr,
                     branch.f_pattern,
                     inner_env,
                 )
-                for e in entities:
-                    inner_env.add(e)
-                inner_env.looked_up.update(looked_up)
+                pattern.add_to_scope(inner_env)
 
                 # Compile the sub-expression to evaluate when this matcher is
                 # active.
@@ -4029,9 +4071,11 @@ class ExpressionCompiler:
                 # (i.e. no default matcher appeared before).
                 if not others_found:
                     matchers.append(
-                        Matcher(guard, inner_env, sub_expr, inner_scope)
+                        Matcher(
+                            pattern.guard, inner_env, sub_expr, inner_scope
+                        )
                     )
-                    others_found = is_static_bool(guard, True)
+                    others_found = is_static_bool(pattern.guard, True)
 
         if not others_found:
             error("default matcher missing", location=expr)
