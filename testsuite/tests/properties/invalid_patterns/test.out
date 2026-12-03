@@ -15,6 +15,24 @@ test.lkt:6:23: error: default matcher missing
 6 |     fun prop(): Int = match true {
 
 
+== enum_invalid_type_1/test.lkt ==
+test.lkt:7:14: error: enum type expected
+7 |         case Bool.my_value => 0
+  |              ^^^^
+
+
+== enum_invalid_type_2/test.lkt ==
+test.lkt:15:14: error: Invalid pattern for input type MyEnum1: MyEnum2 expected
+15 |         case MyEnum2.a => 0
+   |              ^^^^^^^^^
+
+
+== enum_invalid_value/test.lkt ==
+test.lkt:11:21: error: no such enum value
+11 |         case MyEnum.my_value => 0
+   |                     ^^^^^^^^
+
+
 == false_input_type/test.lkt ==
 test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
 7 |         case false => 0

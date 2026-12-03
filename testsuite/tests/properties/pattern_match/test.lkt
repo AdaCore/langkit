@@ -10,6 +10,10 @@ grammar foo_grammar {
     plus <- pick("(" Plus(expr "+" expr) ")")
 }
 
+enum MyEnum {
+    case a, b, c
+}
+
 @abstract
 class FooNode implements Node[FooNode] {
 
@@ -38,6 +42,14 @@ class FooNode implements Node[FooNode] {
     fun match_int(i: Int): Int = match i {
         case 5 => 50
         case 10 => 100
+        case _ => 0
+    }
+
+    @exported
+    fun match_enum(e: MyEnum): Int = match e {
+        case MyEnum.a => 10
+        case MyEnum.b => 20
+        case MyEnum.c => 30
         case _ => 0
     }
 }

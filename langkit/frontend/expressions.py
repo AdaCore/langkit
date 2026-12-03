@@ -118,6 +118,29 @@ def reject_param_names(args: L.ArgumentList, context: str) -> None:
             )
 
 
+def check_enum_type(location: L.LktNode, t: CompiledType) -> EnumType:
+    """
+    Emit an error located at ``location`` if ``t`` is not an enum type.
+    """
+    if isinstance(t, EnumType):
+        return t
+    error("enum type expected", location=location)
+
+
+def resolve_enum_value(enum_type: EnumType, value_name: L.RefId) -> E.Expr:
+    """
+    Fetch the enumeration value for ``enum_type`` corresponding to the given
+    name and return the corresponding expression. Emit an error located at
+    ``value_name`` if there is no such value.
+    """
+    try:
+        return enum_type.resolve_value(
+            debug_info(value_name, "enum value"), value_name.text
+        )
+    except KeyError:
+        error("no such enum value", location=value_name)
+
+
 def call_parens_loc(call_expr: L.BaseCallExpr) -> Location:
     """
     Return the sloc range for the parens in the given call expresion.
@@ -2672,17 +2695,11 @@ class ExpressionCompiler:
                         location=expr.f_suffix,
                     )
 
-                    # The suffix refers to the declaration of an enum
-                    # value: the prefix must designate the corresponding
-                    # enum type.
-                    if not isinstance(entity.t, EnumType):
-                        error("enum type expected", location=expr.f_prefix)
-                    try:
-                        return entity.t.resolve_value(
-                            debug_info(expr, "enum value"), expr.f_suffix.text
-                        )
-                    except KeyError:
-                        error("no such enum value", location=expr.f_suffix)
+                    # The suffix refers to the declaration of an enum value:
+                    # the prefix must designate the corresponding enum type.
+                    return resolve_enum_value(
+                        check_enum_type(expr.f_prefix, entity.t), expr.f_suffix
+                    )
 
         # Otherwise, the prefix is a regular expression, so this dotted
         # expression is an access to a member.
@@ -3728,6 +3745,17 @@ class ExpressionCompiler:
                     E.IntegerLiteralExpr(None, int(pattern.text)),
                 )
                 return result, [], set()
+
+            case L.EnumLiteralPattern():
+                enum_type = check_enum_type(
+                    pattern.f_type_ref,
+                    self.resolver.resolve_type(pattern.f_type_ref, env),
+                )
+                enum_value = resolve_enum_value(
+                    enum_type, pattern.f_member_ref
+                )
+                pattern_matches_input_type(pattern, input_expr, enum_type)
+                return E.make_eq_expr(None, input_expr, enum_value), [], set()
 
             case L.ComplexPattern():
                 entities = []
