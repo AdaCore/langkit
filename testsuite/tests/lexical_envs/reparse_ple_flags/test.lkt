@@ -1,0 +1,41 @@
+# Check that roots populated through dependencies during reparse are not
+# populated twice, and that explicit requests survive dependency removal.
+
+from lexer_example import foo_lexer
+
+@with_lexer(foo_lexer)
+grammar foo_grammar {
+    @main_rule main_rule <- pick(list+(scope) @Termination)
+    scope <- Scope(id ?pick("+" id) "{" "}")
+    id <- Id(@Identifier)
+}
+
+@abstract
+class FooNode implements Node[FooNode] {
+}
+
+class Id: FooNode implements TokenNode {
+    @external()
+    fun populate_second_root(): Bool
+
+    @exported
+    fun resolve(): Entity[FooNode] = node.node_env.get_first(node.symbol)
+
+    @exported
+    fun lookup(name: Symbol): Entity[FooNode] =
+        node.node_env.get_first(name)
+}
+
+@ple_unit_root
+class Scope: FooNode {
+    @parse_field name: Id
+    @parse_field @nullable dependency: Id
+
+    env_spec {
+        # Add each scope to the root environment. Adding the same scope twice
+        # raises an error, exposing repeated population of a root.
+        add_to_env_kv(node.name.symbol, node)
+        add_env()
+        do(node.dependency.do((d) => d.populate_second_root()))
+    }
+}

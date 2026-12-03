@@ -1,0 +1,10 @@
+Initial parsing:
+<Id test.txt:1:1-1:2> resolves to <Scope test.txt:1:1-1:5>
+
+After adding the dependency:
+<Id test.txt:1:10-1:11> resolves to <Scope test.txt:1:10-1:14>
+
+After removing the dependency:
+Lookup 'b' from <Id test.txt:1:1-1:2> resolves to <Scope test.txt:1:6-1:10>
+
+Done

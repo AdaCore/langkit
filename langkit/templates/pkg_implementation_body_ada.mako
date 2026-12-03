@@ -1053,6 +1053,14 @@ package body ${ada_lib_name}.Implementation is
       Saved_In_Populate_Lexical_Env : constant Boolean :=
         Context.In_Populate_Lexical_Env;
 
+      Actual_PLE_Root_Index : constant Positive :=
+        (if Unit.PLE_Roots_Starting_Token.Is_Empty
+         then 1
+         else PLE_Root_Index);
+      --  Index in Env_Populated_Roots for the AST node that PLE processes.
+      --  If Unit.Ast_Root is a list of PLE roots, use PLE_Root_Index.
+      --  Otherwise, PLE processes Unit.Ast_Root itself (use entry 1).
+
       Has_Errors : Boolean := False;
       --  Whether at least one Property_Error occurred during this PLE pass
 
@@ -1060,20 +1068,29 @@ package body ${ada_lib_name}.Implementation is
       --  TODO??? Handle env invalidation when reparsing a unit and when a
       --  previous call raised a Property_Error.
 
-      --  If we have already run PLE on this root, there is nothing to do.
-      --  Otherwise, keep track of the fact that PLE was requested for it,
-      --  possibly extending the vector if needed.
+      --  Record the requested root index for future reparses before checking
+      --  whether the root's population flag is set.
 
-      if Unit.Env_Populated_Roots.Last_Index >= PLE_Root_Index
-         and then Unit.Env_Populated_Roots.Get (PLE_Root_Index)
+      for Dummy in Unit.Env_Requested_Roots.Last_Index + 1 .. PLE_Root_Index
+      loop
+         Unit.Env_Requested_Roots.Append (False);
+      end loop;
+      Unit.Env_Requested_Roots.Set (PLE_Root_Index, True);
+
+      --  Run PLE only once per root in the current tree. Set the flag before
+      --  running PLE so recursive requests for this root return immediately.
+
+      if Unit.Env_Populated_Roots.Last_Index >= Actual_PLE_Root_Index
+         and then Unit.Env_Populated_Roots.Get (Actual_PLE_Root_Index)
       then
          return;
       end if;
-      for Dummy in Unit.Env_Populated_Roots.Last_Index + 1 .. PLE_Root_Index
+      for Dummy in
+         Unit.Env_Populated_Roots.Last_Index + 1 .. Actual_PLE_Root_Index
       loop
          Unit.Env_Populated_Roots.Append (False);
       end loop;
-      Unit.Env_Populated_Roots.Set (PLE_Root_Index, True);
+      Unit.Env_Populated_Roots.Set (Actual_PLE_Root_Index, True);
 
       --  Create context for the PLE run: all exit points must call the Cleanup
       --  procedure above first to clean this context.
@@ -1490,6 +1507,7 @@ package body ${ada_lib_name}.Implementation is
       Reset_Envs_Caches (Unit, For_Destruction => True);
 
       Unit.PLE_Roots_Starting_Token.Destroy;
+      Unit.Env_Requested_Roots.Destroy;
       Unit.Env_Populated_Roots.Destroy;
 
       Unit.Exiled_Entries.Destroy;
@@ -5796,8 +5814,8 @@ package body ${ada_lib_name}.Implementation is
 
          Saved_In_Populate_Lexical_Env : constant Boolean :=
            Context.In_Populate_Lexical_Env;
-         Saved_Env_Populated_Roots     : constant Boolean_Vectors.Vector :=
-           Unit.Env_Populated_Roots;
+         Saved_Env_Requested_Roots     : constant Boolean_Vectors.Vector :=
+           Unit.Env_Requested_Roots;
       begin
          Context.In_Populate_Lexical_Env := True;
          if Main_Trace.Active then
@@ -5810,10 +5828,11 @@ package body ${ada_lib_name}.Implementation is
          --  Exclude them from the corresponding lists of exiled entries.
          Extract_Foreign_Nodes (Unit, Foreign_Nodes);
 
-         --  Temporarily reset Env_Populated_Roots so that Populate_Lexical_Env
-         --  accepts to do its work on reparsed trees.
+         --  Clear population flags for the new AST. Use a temporary request
+         --  vector while rebuilding environments.
 
-         Unit.Env_Populated_Roots := Boolean_Vectors.Empty_Vector;
+         Unit.Env_Populated_Roots.Clear;
+         Unit.Env_Requested_Roots := Boolean_Vectors.Empty_Vector;
 
          --  Now that Unit has been reparsed, we can destroy all its
          --  destroyables, which refer to the old tree (i.e. dangling
@@ -5839,13 +5858,13 @@ package body ${ada_lib_name}.Implementation is
 
          declare
             function At_Least_One_Root_Populated return Boolean
-            is (for some B of Saved_Env_Populated_Roots => B);
+            is (for some B of Saved_Env_Requested_Roots => B);
          begin
             % if ctx.ple_unit_root:
                if not Unit.PLE_Roots_Starting_Token.Is_Empty then
                   for I in 1 .. Children_Count (Unit.Ast_Root) loop
-                     if Saved_Env_Populated_Roots.Last_Index >= I
-                        and then Saved_Env_Populated_Roots.Get (I)
+                     if Saved_Env_Requested_Roots.Last_Index >= I
+                        and then Saved_Env_Requested_Roots.Get (I)
                      then
                         Populate_Lexical_Env (Unit, I);
                      end if;
@@ -5860,10 +5879,10 @@ package body ${ada_lib_name}.Implementation is
             % endif
          end;
 
-         --  Restore the unit's original Env_Populated_Roots flags
+         --  Restore the unit's original Env_Requested_Roots flags
 
-         Unit.Env_Populated_Roots.Destroy;
-         Unit.Env_Populated_Roots := Saved_Env_Populated_Roots;
+         Unit.Env_Requested_Roots.Destroy;
+         Unit.Env_Requested_Roots := Saved_Env_Requested_Roots;
 
          Context.In_Populate_Lexical_Env := Saved_In_Populate_Lexical_Env;
          if Main_Trace.Is_Active then

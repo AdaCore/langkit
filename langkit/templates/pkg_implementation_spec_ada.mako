@@ -2120,14 +2120,16 @@ private package ${ada_lib_name}.Implementation is
       --  look for the PLE root corresponding to some token, and thus to some
       --  node in this unit (see the ``Lookup_PLE_Root`` function).
 
+      Env_Requested_Roots : Boolean_Vectors.Vector;
+      --  Flags selecting roots for automatic population after a reparse.
+      --  Indexes beyond the current root count remain recorded for future
+      --  reparses. Missing entries mean False.
+
       Env_Populated_Roots : Boolean_Vectors.Vector;
-      --  For each PLE root in this unit, indicates whether
-      --  Populate_Lexical_Env was called on it.
-      --
-      --  Note that this vector may contain less or more elements than the
-      --  number of PLE roots in this unit: this allows not to run PLE twice on
-      --  each root, and to keep track on which roots PLE should be run after a
-      --  reparse. "Missing" elements in this vector are considered False.
+      --  Flags preventing recursive or repeated population of roots in the
+      --  current AST. For a list of PLE roots, each flag corresponds to a child
+      --  index. Otherwise, flag 1 represents the whole AST. Missing flags mean
+      --  False.
 
       Exiled_Entries : Exiled_Entry_Vectors.Vector;
       --  Lexical env population for this unit may have added AST nodes it owns
