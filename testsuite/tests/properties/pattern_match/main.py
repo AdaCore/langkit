@@ -29,6 +29,9 @@ for prop, *args in [
     ("p_match_binding_2", True),
     ("p_match_bool", False),
     ("p_match_bool", True),
+    ("p_match_int", 5),
+    ("p_match_int", 10),
+    ("p_match_int", 20),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

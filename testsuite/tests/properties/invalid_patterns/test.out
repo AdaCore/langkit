@@ -21,6 +21,12 @@ test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
   |              ^^^^^
 
 
+== int_input_type/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: Int expected
+7 |         case 42 => 0
+  |              ^^
+
+
 == old_mix/test.lkt ==
 test.lkt:8:9: error: mixing old-style and new-style matchers is not allowed
 8 |         case n: Bool => 1

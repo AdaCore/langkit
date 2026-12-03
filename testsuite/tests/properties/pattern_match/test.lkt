@@ -33,6 +33,13 @@ class FooNode implements Node[FooNode] {
         case true => 10
         case _ => 20
     }
+
+    @exported
+    fun match_int(i: Int): Int = match i {
+        case 5 => 50
+        case 10 => 100
+        case _ => 0
+    }
 }
 
 class Def: FooNode {

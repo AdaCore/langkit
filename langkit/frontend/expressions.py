@@ -3720,6 +3720,15 @@ class ExpressionCompiler:
                 pattern_matches_input_type(pattern, input_expr, T.Bool)
                 return input_expr, [], set()
 
+            case L.IntegerPattern():
+                pattern_matches_input_type(pattern, input_expr, T.Int)
+                result = E.make_eq_expr(
+                    None,
+                    input_expr,
+                    E.IntegerLiteralExpr(None, int(pattern.text)),
+                )
+                return result, [], set()
+
             case L.ComplexPattern():
                 entities = []
                 looked_up = set()
