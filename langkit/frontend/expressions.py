@@ -45,6 +45,16 @@ import langkit.names as names
 from langkit.utils import TypeSet
 
 
+CallArgs = tuple[
+    list[tuple[L.Argument, E.Expr]],
+    dict[str, tuple[L.Argument, E.Expr]],
+]
+"""
+Call arguments lowered to the expression IR and grouped into positional +
+keyword arguments.
+"""
+
+
 def extract_var_name(id: L.Id) -> tuple[str, names.Name]:
     """
     Turn the lower cased name ``n`` into a valid Ada identifier (for code
@@ -175,6 +185,170 @@ def call_parens_loc(call_expr: L.BaseCallExpr) -> Location:
     return Location.from_lkt_tokens(
         call_expr, args.token_start.previous, args.token_end
     )
+
+
+def make_member_access(
+    member_ref: L.DotExpr | L.CallExpr,
+    prefix: E.Expr,
+    suffix: L.RefId,
+    member: AbstractNodeData,
+    args: CallArgs | None,
+    env: Scope,
+    implicit_deref: bool,
+    is_super: bool,
+) -> E.Expr:
+    """
+    Return an expression to compute the access to a type member.
+
+    :param member_ref: Node that represents the member access at the syntax
+        level, used to generate the debug information associated to the
+        expression.
+    :param prefix: Expression that computes the value of which to access a
+        member.
+    :param member: Member to access in the given prefix.
+    :param args: Arguments if the accessed member requires an argument list.
+        Must be ``None`` otherwise.
+    :param env: Lexical environment for the member access. Used to resolve
+        dynamic variables.
+    :param implicit_deref: Whether accessing the member requires entity
+        unwrapping.
+    :param is_super: Whether the member to reference is actually the
+        inheritted member.
+    """
+
+    if isinstance(member_ref, L.CallExpr):
+        call_parens = call_parens_loc(member_ref)
+
+    # If this is a property call, and this is not a "super" call, actually
+    # call the root property, as it will be turned into a dispatcher.
+    actual_member = member
+    if isinstance(actual_member, PropertyDef):
+        if not is_super:
+            actual_member = actual_member.root
+
+        # Reject the call syntax for 1) lazy fields and 2) properties with
+        # the "property" annotation, and mandate it for all the other
+        # properties.
+        if actual_member.lazy_field:
+            if args is not None:
+                error("cannot call a lazy field", location=call_parens)
+
+        elif actual_member.has_property_syntax:
+            if args is not None:
+                error(
+                    "argument list forbidden with @property",
+                    location=call_parens,
+                )
+
+        elif args is None:
+            error(
+                "call syntax is mandatory for properties",
+                location=suffix,
+            )
+    elif args is not None:
+        # Reject the call syntax for anything that is not a property
+        error("cannot call a field", location=call_parens)
+
+    # Try to associate passed arguments with each natural argument in the
+    # `member` property. If invalid count or invalid argument names are
+    # detected, raise the appropriate user diagnostic.
+    #
+    # On success, return a list with all actuals and arg keyword/position
+    # to pass in the same order as natural arguments in the spec. None
+    # values are left for arguments that must be passed default values.
+    resolved_args: list[E.Expr | None] = []
+    if args:
+        pos_args, kw_args = args
+        for arg_spec in member.natural_arguments:
+            actual_expr: E.Expr | None
+
+            # Look for a keyword argument corresponding to `arg_spec`
+            arg_name = arg_spec.name.lower
+            try:
+                param, actual_expr = kw_args.pop(arg_name)
+            except KeyError:
+                # There is no keyword argument passed for this argument, so
+                # pick the first remaining one from positional arguments
+                # or, if there is no positional argument left, fallback to
+                # the default argument.
+                if pos_args:
+                    param, actual_expr = pos_args.pop(0)
+                else:
+                    check_source_language(
+                        arg_spec.default_value is not None,
+                        f"Missing actual for argument {arg_name}",
+                        location=member_ref,
+                    )
+                    # Don't pass the argument explicitly: let Ada pass the
+                    # default one instead.
+                    actual_expr = None
+
+            if actual_expr is None:
+                resolved_args.append(None)
+            else:
+                assert param is not None
+                resolved_args.append(
+                    E.maybe_cast(
+                        param.f_value,
+                        actual_expr,
+                        arg_spec.type,
+                    )
+                )
+
+        # At this point, we managed to find an actual for all arguments, so
+        # all remaining passed arguments are unexpected.
+        if pos_args:
+            param, _ = pos_args[0]
+            error("Unexpected argument", location=param)
+        for param, _ in kw_args.values():
+            error("Unexpected keyword argument", location=param)
+
+    dbg_info = debug_info(member_ref, member.qualname)
+
+    # If this field overrides expression construction, delegate it to the
+    # corresponding callback.
+    if member.access_constructor:
+        # This hooks is useful for builtin members only, and builtin
+        # members cannot be overriden, so "is_super" should neven be true
+        # here.
+        assert not is_super
+
+        return member.access_constructor(
+            dbg_info, prefix, actual_member, resolved_args
+        )
+    else:
+        # Check that the callee's dynamic variables are bound here
+        dynvar_args = []
+        if isinstance(member, PropertyDef):
+            dynvar_resolver = DynVarResolver(env)
+            for dv_arg in member.dynamic_var_args:
+                if dv_arg.default_value:
+                    dv_value_opt = dynvar_resolver.resolve_or_none(
+                        dv_arg.dynvar
+                    )
+                    dv_value = (
+                        dv_arg.default_value
+                        if dv_value_opt is None
+                        else dv_value_opt
+                    )
+                else:
+                    dv_value = dynvar_resolver.resolve(
+                        dv_arg.dynvar,
+                        suffix,
+                        f"In call to {member.qualname}, ",
+                    )
+                dynvar_args.append(dv_value)
+
+        return E.EvalMemberExpr(
+            dbg_info,
+            receiver_expr=prefix,
+            node_data=member,
+            arguments=resolved_args,
+            dynvar_args=dynvar_args,
+            actual_node_data=actual_member,
+            implicit_deref=implicit_deref,
+            is_super=is_super,
+        )
 
 
 def construct_logic_ctx(resolver: E.DynamicVariable.Resolver) -> E.Expr | None:
@@ -999,10 +1173,7 @@ class ExpressionCompiler:
         self,
         expr: L.CallExpr,
         env: Scope,
-    ) -> tuple[
-        list[tuple[L.Argument, E.Expr]],
-        dict[str, tuple[L.Argument, E.Expr]],
-    ]:
+    ) -> CallArgs:
         """
         Collect call positional and keyword arguments and lower them to the
         expression IR.
@@ -1309,7 +1480,6 @@ class ExpressionCompiler:
             return self.lower_field_access(
                 call_expr,
                 method_prefix,
-                null_cond,
                 syn_method_name,
                 self.lower_call_args(call_expr, env),
                 env,
@@ -1780,7 +1950,6 @@ class ExpressionCompiler:
             result = self.lower_field_access(
                 expr=call_expr,
                 prefix=method_prefix,
-                null_cond=False,
                 suffix=syn_method_name,
                 args=self.lower_call_args(call_expr, env),
                 env=env,
@@ -2804,7 +2973,6 @@ class ExpressionCompiler:
             return self.lower_field_access(
                 expr,
                 prefix,
-                null_cond,
                 syn_suffix,
                 args=None,
                 env=env,
@@ -3000,31 +3168,31 @@ class ExpressionCompiler:
 
         return E.make_eq_expr(debug_info, lhs, rhs)
 
-    def lower_field_access(
+    def resolve_member(
         self,
-        expr: L.DotExpr | L.CallExpr,
         prefix: E.Expr,
-        null_cond: bool,
         suffix: L.RefId,
-        args: (
-            tuple[
-                list[tuple[L.Argument, E.Expr]],
-                dict[str, tuple[L.Argument, E.Expr]],
-            ]
-            | None
-        ),
-        env: Scope,
         is_super: bool,
-    ) -> E.Expr:
-        assert self.prop
+    ) -> tuple[AbstractNodeData, bool]:
+        """
+        Resolve the reference to a type member.
 
-        if isinstance(expr, L.CallExpr):
-            call_parens = call_parens_loc(expr)
+        :param prefix: Prefix expression, i.e. the expression that computes the
+            value whose member is to be accessed.
+        :param suffix: Identifier that designates the member.
+        :param is_super: Whether the member to reference is actually the
+            inheritted member.
+        :return: A tuple that contains the referenced member, as well as a
+            boolean to describe if the prefix is an entity type and the member
+            belongs to the corresponding bare node (i.e. whether accessing the
+            member requires entity unwrapping).
+        """
+        assert self.prop
 
         # Look up the accessed field: by name for regular field accesses, or
         # the base property if this is a "super" call.
         implicit_deref = False
-        node_data: AbstractNodeData
+        member: AbstractNodeData
         if is_super:
             # Super calls are necessarily done on "node" or "self". If the
             # entity is a prefix, we necessarily have an implicit dereference.
@@ -3057,170 +3225,63 @@ class ExpressionCompiler:
                     location=suffix,
                 )
             prop.called_by_super = True
-            node_data = prop
+            member = prop
         else:
             # Try the most common case: accessing a member that belongs to the
             # prefix type.
-            member = prefix.type.get_abstract_node_data_dict().get(
+            candidate_member = prefix.type.get_abstract_node_data_dict().get(
                 suffix.text, None
             )
 
             # If not found, maybe the receiver is an entity, in which case we
             # want to do implicit dereference.
-            if member is None and isinstance(prefix.type, EntityType):
+            if candidate_member is None and isinstance(
+                prefix.type, EntityType
+            ):
                 implicit_deref = True
-                member = (
+                candidate_member = (
                     prefix.type.element_type.get_abstract_node_data_dict().get(
                         suffix.text, None
                     )
                 )
 
             # If still not found, we have a problem
-            if member is None:
+            if candidate_member is None:
                 error(
                     f"Type {prefix.type.lkt_name} has no '{suffix.text}' field"
                     " or property",
                     location=suffix,
                 )
-            node_data = member
+            member = candidate_member
 
         check_source_language(
-            not node_data.is_internal,
-            "{node_data.qualname} is for internal use only",
+            not member.is_internal,
+            f"{member.qualname} is for internal use only",
             location=suffix,
         )
 
-        actual_node_data = node_data
+        return member, implicit_deref
 
-        # If this is a property call, and this is not a "super" call, actually
-        # call the root property, as it will be turned into a dispatcher.
-        if isinstance(actual_node_data, PropertyDef):
-            if not is_super:
-                actual_node_data = actual_node_data.root
-
-            # Reject the call syntax for 1) lazy fields and 2) properties with
-            # the "property" annotation, and mandate it for all the other
-            # properties.
-            if actual_node_data.lazy_field:
-                if args is not None:
-                    error("cannot call a lazy field", location=call_parens)
-
-            elif actual_node_data.has_property_syntax:
-                if args is not None:
-                    error(
-                        "argument list forbidden with @property",
-                        location=call_parens,
-                    )
-
-            elif args is None:
-                error(
-                    "call syntax is mandatory for properties",
-                    location=suffix,
-                )
-        elif args is not None:
-            # Reject the call syntax for anything that is not a property
-            error("cannot call a field", location=call_parens)
-
-        # Try to associate passed arguments with each natural argument in the
-        # `node_data` property. If invalid count or invalid argument names
-        # are detected, raise the appropriate user diagnostic.
-        #
-        # On success, return a list with all actuals and arg keyword/position
-        # to pass in the same order as natural arguments in the spec. None
-        # values are left for arguments that must be passed default values.
-        resolved_args: list[E.Expr | None] = []
-        if args:
-            pos_args, kw_args = args
-            for arg_spec in node_data.natural_arguments:
-                actual_expr: E.Expr | None
-
-                # Look for a keyword argument corresponding to `arg_spec`
-                arg_name = arg_spec.name.lower
-                try:
-                    param, actual_expr = kw_args.pop(arg_name)
-                except KeyError:
-                    # There is no keyword argument passed for this argument, so
-                    # pick the first remaining one from positional arguments
-                    # or, if there is no positional argument left, fallback to
-                    # the default argument.
-                    if pos_args:
-                        param, actual_expr = pos_args.pop(0)
-                    else:
-                        check_source_language(
-                            arg_spec.default_value is not None,
-                            f"Missing actual for argument {arg_name}",
-                            location=expr,
-                        )
-                        # Don't pass the argument explicitly: let Ada pass the
-                        # default one instead.
-                        actual_expr = None
-
-                if actual_expr is None:
-                    resolved_args.append(None)
-                else:
-                    assert param is not None
-                    resolved_args.append(
-                        E.maybe_cast(
-                            param.f_value,
-                            actual_expr,
-                            arg_spec.type,
-                        )
-                    )
-
-            # At this point, we managed to find an actual for all arguments, so
-            # all remaining passed arguments are unexpected.
-            if pos_args:
-                param, _ = pos_args[0]
-                error("Unexpected argument", location=param)
-            for param, _ in kw_args.values():
-                error("Unexpected keyword argument", location=param)
-
-        dbg_info = debug_info(expr, node_data.qualname)
-
-        # If this field overrides expression construction, delegate it to the
-        # corresponding callback.
-        if node_data.access_constructor:
-            # This hooks is useful for builtin members only, and builtin
-            # members cannot be overriden, so "is_super" should neven be true
-            # here.
-            assert not is_super
-
-            return node_data.access_constructor(
-                dbg_info, prefix, actual_node_data, resolved_args
-            )
-        else:
-            # Check that the callee's dynamic variables are bound here
-            dynvar_args = []
-            if isinstance(node_data, PropertyDef):
-                dynvar_resolver = DynVarResolver(env)
-                for dv_arg in node_data.dynamic_var_args:
-                    if dv_arg.default_value:
-                        dv_value_opt = dynvar_resolver.resolve_or_none(
-                            dv_arg.dynvar
-                        )
-                        dv_value = (
-                            dv_arg.default_value
-                            if dv_value_opt is None
-                            else dv_value_opt
-                        )
-                    else:
-                        dv_value = dynvar_resolver.resolve(
-                            dv_arg.dynvar,
-                            suffix,
-                            f"In call to {node_data.qualname}, ",
-                        )
-                    dynvar_args.append(dv_value)
-
-            return E.EvalMemberExpr(
-                dbg_info,
-                receiver_expr=prefix,
-                node_data=node_data,
-                arguments=resolved_args,
-                dynvar_args=dynvar_args,
-                actual_node_data=actual_node_data,
-                implicit_deref=implicit_deref,
-                is_super=is_super,
-            )
+    def lower_field_access(
+        self,
+        expr: L.DotExpr | L.CallExpr,
+        prefix: E.Expr,
+        suffix: L.RefId,
+        args: CallArgs | None,
+        env: Scope,
+        is_super: bool,
+    ) -> E.Expr:
+        member, implicit_deref = self.resolve_member(prefix, suffix, is_super)
+        return make_member_access(
+            expr,
+            prefix,
+            suffix,
+            member,
+            args,
+            env,
+            implicit_deref,
+            is_super,
+        )
 
     def lower_if_expr(self, expr: L.IfExpr, env: Scope) -> E.Expr:
         self.abort_if_static_required(expr)
