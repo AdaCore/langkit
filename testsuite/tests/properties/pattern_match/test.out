@@ -63,5 +63,13 @@ p_match_type_entity(<Plus main.txt:3:6-3:17>) =
    2
 p_match_type_entity(<FooNodeList main.txt:2:1-7:8>) =
    3
+p_match_type_refined_node(<Def main.txt:2:1-3:18>) =
+   <Name main.txt:2:5-2:6>
+p_match_type_refined_node(<FooNodeList main.txt:2:1-7:8>) =
+   None
+p_match_type_refined_entity(<Def main.txt:2:1-3:18>) =
+   <Name main.txt:2:5-2:6>
+p_match_type_refined_entity(<FooNodeList main.txt:2:1-7:8>) =
+   None
 main.py: Done.
 Done

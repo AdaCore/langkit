@@ -59,6 +59,10 @@ for prop, *args in [
     ("p_match_type_entity", def_node),
     ("p_match_type_entity", expr_node),
     ("p_match_type_entity", other_node),
+    ("p_match_type_refined_node", def_node),
+    ("p_match_type_refined_node", other_node),
+    ("p_match_type_refined_entity", def_node),
+    ("p_match_type_refined_entity", other_node),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

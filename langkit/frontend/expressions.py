@@ -713,6 +713,12 @@ class CompiledPattern:
     bindings" warnings when adding entities to other scopes.
     """
 
+    refined_expr: E.VariableExpr | None = None
+    """
+    When this pattern matches a type that is different than the input type,
+    holds the expression that evaluates to this type.
+    """
+
     def add_looked_up(self, env: Scope) -> None:
         """
         Propagate ``self``'s looked up entities to ``env``.
@@ -3788,6 +3794,10 @@ class ExpressionCompiler:
                 )
                 sub_pattern.add_to_scope(inner_env)
                 inner_env.report_unused()
+                # The two contexts in which a ScopePattern can appear ("or"
+                # patterns and "not" patterns) will not propagate different
+                # input values up tree, so do not propagate
+                # refined_expr.
                 return CompiledPattern(
                     E.make_not_expr(
                         debug_info(pattern, "not"), sub_pattern.guard
@@ -3832,11 +3842,6 @@ class ExpressionCompiler:
             case L.ComplexPattern():
                 entities: list[Scope.UserEntity] = []
                 looked_up = set()
-                if pattern.f_decl:
-                    decl = pattern.f_decl
-                    entities.append(
-                        Scope.UserValue(decl.f_syn_name.text, decl, input_expr)
-                    )
 
                 if len(pattern.f_details) > 0:
                     error("pattern not handled yet", location=pattern)
@@ -3850,6 +3855,23 @@ class ExpressionCompiler:
                     opt_guard = sub_pattern.guard
                     entities += sub_pattern.entities
                     looked_up.update(sub_pattern.looked_up)
+
+                    # If the sub-pattern matches a more specific type, use it
+                    # the expression that yields it to create the binding.
+                    input_expr = sub_pattern.refined_expr or input_expr
+
+                # If this pattern creates a binding, register it. Put it first
+                # in entities so that, in case of conflict with homonym
+                # bindings in the sub-pattern, pattern.f_decl is considered to
+                # be the legitimate one (user friendlier).
+                if pattern.f_decl:
+                    decl = pattern.f_decl
+                    entities.insert(
+                        0,
+                        Scope.UserValue(
+                            decl.f_syn_name.text, decl, input_expr
+                        ),
+                    )
 
                 # If there is a predicate, lower it
                 if pattern.f_predicate:
@@ -3888,6 +3910,8 @@ class ExpressionCompiler:
                 # Accept bare node type patterns only for bare node or entity
                 # inputs.
                 type_ref = self.resolver.resolve_type(pattern.f_type_name, env)
+                refined_expr: E.VariableExpr | None = None
+                unwrap_entity = False
                 if isinstance(type_ref, ASTNodeType):
                     if not isinstance(
                         input_expr.type, (ASTNodeType, EntityType)
@@ -3897,6 +3921,12 @@ class ExpressionCompiler:
                             f" {input_expr.type.lkt_name}",
                             location=pattern.f_type_name,
                         )
+
+                    unwrap_entity = isinstance(input_expr.type, EntityType)
+
+                    def not_null_guard(e: E.Expr) -> E.Expr:
+                        return E.make_not_expr(None, E.make_is_null(None, e))
+
                     type_ref = self.resolve_cast_type(
                         input_expr.type,
                         pattern.f_type_name,
@@ -3907,7 +3937,33 @@ class ExpressionCompiler:
                         # is not redundant.
                         warn_same_type=False,
                     )
-                    result = E.IsAExpr(None, input_expr, [type_ref])
+                    refined_type = (
+                        type_ref.entity if unwrap_entity else type_ref
+                    )
+                    if refined_type == input_expr.type:
+                        # This pattern does not refine the input type
+                        result = (
+                            not_null_guard(input_expr)
+                            if input_expr.type.null_allowed
+                            else E.BooleanLiteralExpr(
+                                debug_info=None, value=True
+                            )
+                        )
+                    else:
+                        # This pattern refines the input type: make it
+                        # initialize a variable that has the refined type so
+                        # that other patterns can use it.
+                        saved_expr = E.SavedExpr(
+                            debug_info=None,
+                            result_var_name="Refined",
+                            expr=E.CastExpr(None, input_expr, type_ref),
+                        )
+                        refined_expr = saved_expr.result_var_expr
+                        # This pattern matches the input expression if the cast
+                        # succeeds, i.e. if it computes a non-null node/entity.
+                        result = E.SequenceExpr(
+                            None, saved_expr, not_null_guard(refined_expr)
+                        )
 
                 # For other input types, only accept the same type
                 elif type_ref != input_expr.type:
@@ -3920,7 +3976,7 @@ class ExpressionCompiler:
                 else:
                     result = E.BooleanLiteralExpr(debug_info=None, value=True)
 
-                return CompiledPattern(result)
+                return CompiledPattern(result, refined_expr=refined_expr)
 
             case L.NullPattern():
                 if not input_expr.type.null_allowed:

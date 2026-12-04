@@ -94,6 +94,30 @@ class FooNode implements Node[FooNode] {
         case FooNode => 3
         case _ => 0
     }
+
+    # Check that type patterns refine the type of bindings. Below: the "d"
+    # binding should be a Def thanks to the "Def" type pattern
+    # associated to it.
+    @exported
+    fun match_type_refined_node(n: Entity[FooNode]): Entity[Name] = {
+        val result = match n.node {
+            case d@Def => d.name
+            case _ => null[Name]
+        };
+
+        result.as_bare_entity
+    }
+
+    # Likewise for entities inputs with a bare node type pattern. In this case,
+    # "d" should be an Entity[Def] even though the type pattern desigantes the
+    # bare node (Def). If "d" was a Def, we would have a typing error as
+    # "d.name" would be a bare Name whereas an Entity[Name] is expected.
+    @exported
+    fun match_type_refined_entity(n: Entity[FooNode]): Entity[Name] =
+        match n {
+            case d@Def => d.name
+            case _ => null[Entity[Name]]
+        }
 }
 
 class Def: FooNode {
