@@ -1037,8 +1037,9 @@ class ExpressionCompiler:
         call_name = call_expr.f_name
         assert isinstance(call_name, L.DotExpr)
 
-        method_name = call_name.f_suffix.text
-        method_loc = Location.from_lkt_node(call_name.f_suffix)
+        syn_method_name = call_name.f_suffix
+        method_name = syn_method_name.text
+        method_loc = Location.from_lkt_node(syn_method_name)
         null_cond = call_name.f_null_cond.p_as_bool
 
         def add_lambda_arg_to_scope(
@@ -1309,7 +1310,7 @@ class ExpressionCompiler:
                 call_expr,
                 method_prefix,
                 null_cond,
-                method_name,
+                syn_method_name,
                 self.lower_call_args(call_expr, env),
                 env,
                 is_super=False,
@@ -1780,7 +1781,7 @@ class ExpressionCompiler:
                 expr=call_expr,
                 prefix=method_prefix,
                 null_cond=False,
-                suffix=method_name,
+                suffix=syn_method_name,
                 args=self.lower_call_args(call_expr, env),
                 env=env,
                 is_super=True,
@@ -2781,7 +2782,8 @@ class ExpressionCompiler:
             with_check=null_cond,
             env=env,
         )
-        suffix = expr.f_suffix.text
+        syn_suffix = expr.f_suffix
+        suffix = syn_suffix.text
 
         # Make sure this is not an attempt to access a builtin method
         try:
@@ -2803,7 +2805,7 @@ class ExpressionCompiler:
                 expr,
                 prefix,
                 null_cond,
-                suffix,
+                syn_suffix,
                 args=None,
                 env=env,
                 is_super=False,
@@ -3003,7 +3005,7 @@ class ExpressionCompiler:
         expr: L.DotExpr | L.CallExpr,
         prefix: E.Expr,
         null_cond: bool,
-        suffix: str,
+        suffix: L.RefId,
         args: (
             tuple[
                 list[tuple[L.Argument, E.Expr]],
@@ -3016,11 +3018,7 @@ class ExpressionCompiler:
     ) -> E.Expr:
         assert self.prop
 
-        if isinstance(expr, L.DotExpr):
-            syn_suffix = expr.f_suffix
-        else:
-            assert isinstance(expr.f_name, L.DotExpr)
-            syn_suffix = expr.f_name.f_suffix
+        if isinstance(expr, L.CallExpr):
             call_parens = call_parens_loc(expr)
 
         # Look up the accessed field: by name for regular field accesses, or
@@ -3044,19 +3042,19 @@ class ExpressionCompiler:
             if not valid_prefix:
                 error(
                     ".super() is allowed on Self or Entity only",
-                    location=syn_suffix,
+                    location=suffix,
                 )
 
             prop = self.prop.base
             if prop is None:
                 error(
                     "There is no overridden property to call",
-                    location=syn_suffix,
+                    location=suffix,
                 )
             if prop.abstract:
                 error(
                     "Cannot call abstract overridden property",
-                    location=syn_suffix,
+                    location=suffix,
                 )
             prop.called_by_super = True
             node_data = prop
@@ -3064,7 +3062,7 @@ class ExpressionCompiler:
             # Try the most common case: accessing a member that belongs to the
             # prefix type.
             member = prefix.type.get_abstract_node_data_dict().get(
-                suffix, None
+                suffix.text, None
             )
 
             # If not found, maybe the receiver is an entity, in which case we
@@ -3073,23 +3071,23 @@ class ExpressionCompiler:
                 implicit_deref = True
                 member = (
                     prefix.type.element_type.get_abstract_node_data_dict().get(
-                        suffix, None
+                        suffix.text, None
                     )
                 )
 
             # If still not found, we have a problem
             if member is None:
                 error(
-                    f"Type {prefix.type.lkt_name} has no '{suffix}' field or"
-                    " property",
-                    location=syn_suffix,
+                    f"Type {prefix.type.lkt_name} has no '{suffix.text}' field"
+                    " or property",
+                    location=suffix,
                 )
             node_data = member
 
         check_source_language(
             not node_data.is_internal,
             "{node_data.qualname} is for internal use only",
-            location=syn_suffix,
+            location=suffix,
         )
 
         actual_node_data = node_data
@@ -3117,7 +3115,7 @@ class ExpressionCompiler:
             elif args is None:
                 error(
                     "call syntax is mandatory for properties",
-                    location=syn_suffix,
+                    location=suffix,
                 )
         elif args is not None:
             # Reject the call syntax for anything that is not a property
@@ -3208,7 +3206,7 @@ class ExpressionCompiler:
                     else:
                         dv_value = dynvar_resolver.resolve(
                             dv_arg.dynvar,
-                            syn_suffix,
+                            suffix,
                             f"In call to {node_data.qualname}, ",
                         )
                     dynvar_args.append(dv_value)
