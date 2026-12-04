@@ -120,6 +120,8 @@ jobject StringWrapper_wrap(JNIEnv *, ${string_type});
 ${string_type} StringWrapper_unwrap(JNIEnv *, jobject);
 void StringWrapper_release(${string_type});
 
+jclass String_class_ref = NULL;
+
 ${text_type} Text_new_value();
 jobject Text_wrap(JNIEnv *, ${text_type});
 ${text_type} Text_unwrap(JNIEnv *, jobject);
@@ -404,6 +406,11 @@ ${api.jni_func_sig("initialize", "void")}(
         SymbolException_class_ref,
         "<init>",
         "(Ljava/lang/String;)V"
+    );
+
+    String_class_ref = (*env)->NewGlobalRef(
+        env,
+        (*env)->FindClass(env, "java/lang/String")
     );
 
     Text_class_ref = (jclass) (*env)->NewGlobalRef(

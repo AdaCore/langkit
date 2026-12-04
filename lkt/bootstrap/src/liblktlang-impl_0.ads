@@ -2779,6 +2779,27 @@ function Dispatcher_Decl_P_Full_Name
 
 
 
+function Decl_P_Full_Names
+   
+  (Node : Bare_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+   return String_Type_Array_Access
+
+   
+   ;
+--  Return an array of all full names declared by this node.
+
+
+
+
+      
+
+
+
+
 function Dispatcher_Decl_P_Defined_Scope
    
   (Node : Bare_Decl
@@ -10935,6 +10956,27 @@ function Op_P_Is_Order_Op
    
    ;
 
+
+
+
+
+      
+
+
+
+
+function Op_P_Parsing_Precedence
+   
+  (Node : Bare_Op
+  )
+
+   return Integer
+
+   
+   ;
+--  Return the precedence for parsing this binary operation encoded as an
+--  integer. Lower precedence is encoded with low numbers (0 is the lowest
+--  priority).
 
 
 

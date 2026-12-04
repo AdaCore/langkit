@@ -1086,6 +1086,9 @@ trait ReferenceInterface {
 |" Interface representing a declaration containing at least one defined name.
 @generic_interface(node_only=true)
 trait DeclarationInterface {
+    |" Return the full name defined by the declaration.
+    fun full_names(): Array[String]
+
     |" Return the list of names defined by this definition.
     fun defining_names(): Array[DefiningNameInterface]
 }

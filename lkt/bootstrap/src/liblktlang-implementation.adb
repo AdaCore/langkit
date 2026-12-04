@@ -6355,8 +6355,7 @@ end Reraise_Memoized_Error;
          if Node = null then
             return "null";
          end if;
-         return To_Text (Basename (Node.Unit))
-           & ":" & To_Text (Image (Start_Sloc (Sloc_Range (Node))));
+         return Node_Sloc_Image (Node, Start_Only => True);
       else
          return Short_Text_Image (Node);
       end if;
@@ -6918,17 +6917,36 @@ end Reraise_Memoized_Error;
 
    end Short_Text_Image;
 
+   -----------------------------
+   -- Default_Node_Sloc_Image --
+   -----------------------------
+
+   function Default_Node_Sloc_Image
+     (Self       : Bare_Lkt_Node;
+      Start_Only : Boolean := False) return Text_Type is
+   begin
+      return
+        To_Text
+          (Ada.Directories.Simple_Name (Get_Filename (Unit (Self))),
+           Mode => Backslash_Replace)
+        & ":"
+        & To_Text
+            (if Start_Only
+             then Image (Start_Sloc (Sloc_Range (Self)))
+             else Image (Sloc_Range (Self)));
+   end Default_Node_Sloc_Image;
+
    ----------------------
    --- Node_Sloc_Image --
    ----------------------
 
-   function Node_Sloc_Image (Self : Bare_Lkt_Node) return Text_Type
+   function Node_Sloc_Image
+     (Self       : Bare_Lkt_Node;
+      Start_Only : Boolean := False) return Text_Type
    is
       
    begin
-         return To_Text
-                  (Ada.Directories.Simple_Name (Get_Filename (Unit (Self))))
-                & ":" & To_Text (Image (Sloc_Range (Self)));
+         return Default_Node_Sloc_Image (Self, Start_Only);
    end Node_Sloc_Image;
 
    --------------------
@@ -10241,11 +10259,8 @@ end case;
 
    function Full_Sloc_Image (Node : Bare_Lkt_Node) return String_Type
    is
-      Res      : constant Text_Type :=
-        To_Text
-          (Ada.Directories.Simple_Name
-             (Get_Filename (Unit (Node))))
-           & ":" & To_Text (Image (Start_Sloc (Sloc_Range (Node)))) & ": ";
+      Res : constant Text_Type :=
+        Node_Sloc_Image (Node, Start_Only => True) & ": ";
    begin
       return Create_String (Res);
    end Full_Sloc_Image;
@@ -19076,7 +19091,7 @@ end case;
             Append
               (Result.Diagnostics,
                No_Source_Location_Range,
-               "Cannot read " & To_Text (Name));
+               "Cannot read " & To_Text (Name, Mode => Backslash_Replace));
             Rotate_TDH;
             return;
          end;

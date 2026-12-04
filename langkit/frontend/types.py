@@ -2681,7 +2681,7 @@ class LktTypesLoader:
                     )
                 )
 
-            # Finally register the method in its owning generic interfac
+            # Finally register the method in its owning generic interface
             gen_iface.add_method(method_name, args, return_type, method_doc)
 
     def set_implemented_method(

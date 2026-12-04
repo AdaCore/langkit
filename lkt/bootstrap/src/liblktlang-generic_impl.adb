@@ -10,9 +10,9 @@ package body Liblktlang.Generic_Impl is
 
    package Builtin_Files is
          Buffer_0   : constant Character
-         with Import, External_Name => "lkt_builtin_file_9c68fb3da67dc931de32db27e3ecce11";
+         with Import, External_Name => "lkt_builtin_file_6c03d5a317704750b537f1bbb5ee711a";
          Contents_0 : constant Memory_Buffer :=
-           (Buffer_0'Address, 57210);
+           (Buffer_0'Address, 92698);
    end Builtin_Files;
 
    ---------

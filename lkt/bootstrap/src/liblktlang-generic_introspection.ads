@@ -51,235 +51,236 @@ private package Liblktlang.Generic_Introspection is
       Type_Index_For_Ref_Result_Array : constant Type_Index := 22;
       Type_Index_For_Solver_Diagnostic_Array : constant Type_Index := 23;
       Type_Index_For_Analysis_Unit_Array : constant Type_Index := 24;
-      Type_Index_For_Complete_Item : constant Type_Index := 25;
-      Type_Index_For_Decoded_Char_Value : constant Type_Index := 26;
-      Type_Index_For_Decoded_String_Value : constant Type_Index := 27;
-      Type_Index_For_Logic_Context : constant Type_Index := 28;
-      Type_Index_For_Ref_Result : constant Type_Index := 29;
-      Type_Index_For_Solver_Diagnostic : constant Type_Index := 30;
-      Type_Index_For_Solver_Result : constant Type_Index := 31;
-      Type_Index_For_Lkt_Node : constant Type_Index := 32;
-      Type_Index_For_Argument : constant Type_Index := 33;
-      Type_Index_For_Base_Import : constant Type_Index := 34;
-      Type_Index_For_Import : constant Type_Index := 35;
-      Type_Index_For_Import_All_From : constant Type_Index := 36;
-      Type_Index_For_Import_From : constant Type_Index := 37;
-      Type_Index_For_Base_Lexer_Case_Rule_Alt : constant Type_Index := 38;
-      Type_Index_For_Error_Lexer_Case_Rule_Alt : constant Type_Index := 39;
-      Type_Index_For_Lexer_Case_Rule_Cond_Alt : constant Type_Index := 40;
-      Type_Index_For_Lexer_Case_Rule_Default_Alt : constant Type_Index := 41;
-      Type_Index_For_Base_Match_Branch : constant Type_Index := 42;
-      Type_Index_For_Match_Branch : constant Type_Index := 43;
-      Type_Index_For_Pattern_Match_Branch : constant Type_Index := 44;
-      Type_Index_For_Block_Expr_Clause : constant Type_Index := 45;
-      Type_Index_For_Block_String_Line : constant Type_Index := 46;
-      Type_Index_For_Decl : constant Type_Index := 47;
-      Type_Index_For_Base_Grammar_Rule_Decl : constant Type_Index := 48;
-      Type_Index_For_Grammar_Rule_Decl : constant Type_Index := 49;
-      Type_Index_For_Synthetic_Lexer_Decl : constant Type_Index := 50;
-      Type_Index_For_Base_Val_Decl : constant Type_Index := 51;
-      Type_Index_For_Node_Decl : constant Type_Index := 52;
-      Type_Index_For_Self_Decl : constant Type_Index := 53;
-      Type_Index_For_User_Val_Decl : constant Type_Index := 54;
-      Type_Index_For_Binding_Val_Decl : constant Type_Index := 55;
-      Type_Index_For_Enum_Lit_Decl : constant Type_Index := 56;
-      Type_Index_For_Explicitly_Typed_Decl : constant Type_Index := 57;
-      Type_Index_For_Component_Decl : constant Type_Index := 58;
-      Type_Index_For_Field_Decl : constant Type_Index := 59;
-      Type_Index_For_Fun_Param_Decl : constant Type_Index := 60;
-      Type_Index_For_Lambda_Param_Decl : constant Type_Index := 61;
-      Type_Index_For_Dyn_Var_Decl : constant Type_Index := 62;
-      Type_Index_For_Match_Val_Decl : constant Type_Index := 63;
-      Type_Index_For_Val_Decl : constant Type_Index := 64;
-      Type_Index_For_Fun_Decl : constant Type_Index := 65;
-      Type_Index_For_Env_Spec_Decl : constant Type_Index := 66;
-      Type_Index_For_Error_Decl : constant Type_Index := 67;
-      Type_Index_For_Generic_Decl : constant Type_Index := 68;
-      Type_Index_For_Grammar_Decl : constant Type_Index := 69;
-      Type_Index_For_Langkit_Root : constant Type_Index := 70;
-      Type_Index_For_Lexer_Decl : constant Type_Index := 71;
-      Type_Index_For_Lexer_Family_Decl : constant Type_Index := 72;
-      Type_Index_For_Synth_Fun_Decl : constant Type_Index := 73;
-      Type_Index_For_Synth_Param_Decl : constant Type_Index := 74;
-      Type_Index_For_Type_Decl : constant Type_Index := 75;
-      Type_Index_For_Any_Type_Decl : constant Type_Index := 76;
-      Type_Index_For_Base_Generic_Param_Type_Decl : constant Type_Index := 77;
-      Type_Index_For_Generic_Class_Param_Type_Decl : constant Type_Index := 78;
-      Type_Index_For_Generic_Param_Type_Decl : constant Type_Index := 79;
-      Type_Index_For_Enum_Class_Alt_Decl : constant Type_Index := 80;
-      Type_Index_For_Function_Type : constant Type_Index := 81;
-      Type_Index_For_Named_Type_Decl : constant Type_Index := 82;
-      Type_Index_For_Basic_Class_Decl : constant Type_Index := 83;
-      Type_Index_For_Class_Decl : constant Type_Index := 84;
-      Type_Index_For_Enum_Class_Decl : constant Type_Index := 85;
-      Type_Index_For_Enum_Type_Decl : constant Type_Index := 86;
-      Type_Index_For_Struct_Decl : constant Type_Index := 87;
-      Type_Index_For_Trait_Decl : constant Type_Index := 88;
-      Type_Index_For_Decl_Annotation : constant Type_Index := 89;
-      Type_Index_For_Decl_Annotation_Args : constant Type_Index := 90;
-      Type_Index_For_Dyn_Env_Wrapper : constant Type_Index := 91;
-      Type_Index_For_Elsif_Branch : constant Type_Index := 92;
-      Type_Index_For_Enum_Class_Case : constant Type_Index := 93;
-      Type_Index_For_Excludes_Null : constant Type_Index := 94;
-      Type_Index_For_Excludes_Null_Absent : constant Type_Index := 95;
-      Type_Index_For_Excludes_Null_Present : constant Type_Index := 96;
-      Type_Index_For_Expr : constant Type_Index := 97;
-      Type_Index_For_Any_Of : constant Type_Index := 98;
-      Type_Index_For_Array_Literal : constant Type_Index := 99;
-      Type_Index_For_Base_Call_Expr : constant Type_Index := 100;
-      Type_Index_For_Call_Expr : constant Type_Index := 101;
-      Type_Index_For_Logic_Call_Expr : constant Type_Index := 102;
-      Type_Index_For_Logic_Predicate : constant Type_Index := 103;
-      Type_Index_For_Logic_Propagate_Call : constant Type_Index := 104;
-      Type_Index_For_Bin_Op : constant Type_Index := 105;
-      Type_Index_For_Block_Expr : constant Type_Index := 106;
-      Type_Index_For_Cast_Expr : constant Type_Index := 107;
-      Type_Index_For_Dot_Expr : constant Type_Index := 108;
-      Type_Index_For_Error_On_Null : constant Type_Index := 109;
-      Type_Index_For_Generic_Instantiation : constant Type_Index := 110;
-      Type_Index_For_Grammar_Expr : constant Type_Index := 111;
-      Type_Index_For_Error_Grammar_Expr : constant Type_Index := 112;
-      Type_Index_For_Grammar_Cut : constant Type_Index := 113;
-      Type_Index_For_Grammar_Discard : constant Type_Index := 114;
-      Type_Index_For_Grammar_Dont_Skip : constant Type_Index := 115;
-      Type_Index_For_Grammar_List : constant Type_Index := 116;
-      Type_Index_For_Grammar_Null : constant Type_Index := 117;
-      Type_Index_For_Grammar_Opt : constant Type_Index := 118;
-      Type_Index_For_Grammar_Opt_Error : constant Type_Index := 119;
-      Type_Index_For_Grammar_Opt_Error_Group : constant Type_Index := 120;
-      Type_Index_For_Grammar_Opt_Group : constant Type_Index := 121;
-      Type_Index_For_Grammar_Or_Expr : constant Type_Index := 122;
-      Type_Index_For_Grammar_Pick : constant Type_Index := 123;
-      Type_Index_For_Grammar_Implicit_Pick : constant Type_Index := 124;
-      Type_Index_For_Grammar_Predicate : constant Type_Index := 125;
-      Type_Index_For_Grammar_Rule_Ref : constant Type_Index := 126;
-      Type_Index_For_Grammar_Skip : constant Type_Index := 127;
-      Type_Index_For_Grammar_Stop_Cut : constant Type_Index := 128;
-      Type_Index_For_Parse_Node_Expr : constant Type_Index := 129;
-      Type_Index_For_Token_Lit : constant Type_Index := 130;
-      Type_Index_For_Token_No_Case_Lit : constant Type_Index := 131;
-      Type_Index_For_Token_Pattern_Concat : constant Type_Index := 132;
-      Type_Index_For_Token_Pattern_Lit : constant Type_Index := 133;
-      Type_Index_For_Token_Ref : constant Type_Index := 134;
-      Type_Index_For_Id : constant Type_Index := 135;
-      Type_Index_For_Def_Id : constant Type_Index := 136;
-      Type_Index_For_Imported_Id : constant Type_Index := 137;
-      Type_Index_For_Module_Id : constant Type_Index := 138;
-      Type_Index_For_Ref_Id : constant Type_Index := 139;
-      Type_Index_For_If_Expr : constant Type_Index := 140;
-      Type_Index_For_Isa : constant Type_Index := 141;
-      Type_Index_For_Keep_Expr : constant Type_Index := 142;
-      Type_Index_For_Lambda_Expr : constant Type_Index := 143;
-      Type_Index_For_Lit : constant Type_Index := 144;
-      Type_Index_For_Big_Num_Lit : constant Type_Index := 145;
-      Type_Index_For_Char_Lit : constant Type_Index := 146;
-      Type_Index_For_Null_Lit : constant Type_Index := 147;
-      Type_Index_For_Num_Lit : constant Type_Index := 148;
-      Type_Index_For_String_Lit : constant Type_Index := 149;
-      Type_Index_For_Block_String_Lit : constant Type_Index := 150;
-      Type_Index_For_Module_Doc_String_Lit : constant Type_Index := 151;
-      Type_Index_For_Single_Line_String_Lit : constant Type_Index := 152;
-      Type_Index_For_Pattern_Single_Line_String_Lit : constant Type_Index := 153;
-      Type_Index_For_Logic_Assign : constant Type_Index := 154;
-      Type_Index_For_Logic_Expr : constant Type_Index := 155;
-      Type_Index_For_Logic_Propagate : constant Type_Index := 156;
-      Type_Index_For_Logic_Unify : constant Type_Index := 157;
-      Type_Index_For_Match_Expr : constant Type_Index := 158;
-      Type_Index_For_Not_Expr : constant Type_Index := 159;
-      Type_Index_For_Paren_Expr : constant Type_Index := 160;
-      Type_Index_For_Query : constant Type_Index := 161;
-      Type_Index_For_Raise_Expr : constant Type_Index := 162;
-      Type_Index_For_Subscript_Expr : constant Type_Index := 163;
-      Type_Index_For_Try_Expr : constant Type_Index := 164;
-      Type_Index_For_Un_Op : constant Type_Index := 165;
-      Type_Index_For_Full_Decl : constant Type_Index := 166;
-      Type_Index_For_Grammar_List_Sep : constant Type_Index := 167;
-      Type_Index_For_Imported_Name : constant Type_Index := 168;
-      Type_Index_For_Lexer_Case_Rule : constant Type_Index := 169;
-      Type_Index_For_Lexer_Case_Rule_Send : constant Type_Index := 170;
-      Type_Index_For_List_Kind : constant Type_Index := 171;
-      Type_Index_For_List_Kind_One : constant Type_Index := 172;
-      Type_Index_For_List_Kind_Zero : constant Type_Index := 173;
-      Type_Index_For_Lkt_Node_Base_List : constant Type_Index := 174;
-      Type_Index_For_Argument_List : constant Type_Index := 175;
-      Type_Index_For_Base_Import_List : constant Type_Index := 176;
-      Type_Index_For_Base_Lexer_Case_Rule_Alt_List : constant Type_Index := 177;
-      Type_Index_For_Base_Match_Branch_List : constant Type_Index := 178;
-      Type_Index_For_Block_String_Line_List : constant Type_Index := 179;
-      Type_Index_For_Call_Expr_List : constant Type_Index := 180;
-      Type_Index_For_Decl_Annotation_List : constant Type_Index := 181;
-      Type_Index_For_Elsif_Branch_List : constant Type_Index := 182;
-      Type_Index_For_Enum_Class_Alt_Decl_List : constant Type_Index := 183;
-      Type_Index_For_Enum_Class_Case_List : constant Type_Index := 184;
-      Type_Index_For_Enum_Lit_Decl_List : constant Type_Index := 185;
-      Type_Index_For_Expr_List : constant Type_Index := 186;
-      Type_Index_For_Any_Of_List : constant Type_Index := 187;
-      Type_Index_For_Full_Decl_List : constant Type_Index := 188;
-      Type_Index_For_Decl_Block : constant Type_Index := 189;
-      Type_Index_For_Generic_Param_Decl_List : constant Type_Index := 190;
-      Type_Index_For_Fun_Param_Decl_List : constant Type_Index := 191;
-      Type_Index_For_Grammar_Expr_List : constant Type_Index := 192;
-      Type_Index_For_Grammar_Expr_List_List : constant Type_Index := 193;
-      Type_Index_For_Imported_Name_List : constant Type_Index := 194;
-      Type_Index_For_Lambda_Param_Decl_List : constant Type_Index := 195;
-      Type_Index_For_Lkt_Node_List : constant Type_Index := 196;
-      Type_Index_For_Module_Doc_String_Line_List : constant Type_Index := 197;
-      Type_Index_For_Pattern_Detail_List : constant Type_Index := 198;
-      Type_Index_For_Pattern_List : constant Type_Index := 199;
-      Type_Index_For_Ref_Id_List : constant Type_Index := 200;
-      Type_Index_For_Type_Ref_List : constant Type_Index := 201;
-      Type_Index_For_Synthetic_Type_Ref_List : constant Type_Index := 202;
-      Type_Index_For_Module_Doc_String_Line : constant Type_Index := 203;
-      Type_Index_For_Null_Cond_Qualifier : constant Type_Index := 204;
-      Type_Index_For_Null_Cond_Qualifier_Absent : constant Type_Index := 205;
-      Type_Index_For_Null_Cond_Qualifier_Present : constant Type_Index := 206;
-      Type_Index_For_Op : constant Type_Index := 207;
-      Type_Index_For_Op_Amp : constant Type_Index := 208;
-      Type_Index_For_Op_And : constant Type_Index := 209;
-      Type_Index_For_Op_Div : constant Type_Index := 210;
-      Type_Index_For_Op_Eq : constant Type_Index := 211;
-      Type_Index_For_Op_Gt : constant Type_Index := 212;
-      Type_Index_For_Op_Gte : constant Type_Index := 213;
-      Type_Index_For_Op_Logic_And : constant Type_Index := 214;
-      Type_Index_For_Op_Logic_Or : constant Type_Index := 215;
-      Type_Index_For_Op_Lt : constant Type_Index := 216;
-      Type_Index_For_Op_Lte : constant Type_Index := 217;
-      Type_Index_For_Op_Minus : constant Type_Index := 218;
-      Type_Index_For_Op_Mult : constant Type_Index := 219;
-      Type_Index_For_Op_Ne : constant Type_Index := 220;
-      Type_Index_For_Op_Or : constant Type_Index := 221;
-      Type_Index_For_Op_Or_Int : constant Type_Index := 222;
-      Type_Index_For_Op_Plus : constant Type_Index := 223;
-      Type_Index_For_Op_Stream_Concat : constant Type_Index := 224;
-      Type_Index_For_Op_Stream_Cons : constant Type_Index := 225;
-      Type_Index_For_Pattern : constant Type_Index := 226;
-      Type_Index_For_Any_Type_Pattern : constant Type_Index := 227;
-      Type_Index_For_Binding_Pattern : constant Type_Index := 228;
-      Type_Index_For_Complex_Pattern : constant Type_Index := 229;
-      Type_Index_For_Renaming_Complex_Pattern : constant Type_Index := 230;
-      Type_Index_For_Ellipsis_Pattern : constant Type_Index := 231;
-      Type_Index_For_Bool_Pattern : constant Type_Index := 232;
-      Type_Index_For_Bool_Pattern_False : constant Type_Index := 233;
-      Type_Index_For_Bool_Pattern_True : constant Type_Index := 234;
-      Type_Index_For_Integer_Pattern : constant Type_Index := 235;
-      Type_Index_For_List_Pattern : constant Type_Index := 236;
-      Type_Index_For_Null_Pattern : constant Type_Index := 237;
-      Type_Index_For_Or_Pattern : constant Type_Index := 238;
-      Type_Index_For_Paren_Pattern : constant Type_Index := 239;
-      Type_Index_For_Regex_Pattern : constant Type_Index := 240;
-      Type_Index_For_Scoped_Pattern : constant Type_Index := 241;
-      Type_Index_For_Not_Pattern : constant Type_Index := 242;
-      Type_Index_For_Type_Pattern : constant Type_Index := 243;
-      Type_Index_For_Pattern_Detail : constant Type_Index := 244;
-      Type_Index_For_Destructuring_Pattern_Detail : constant Type_Index := 245;
-      Type_Index_For_Field_Pattern_Detail : constant Type_Index := 246;
-      Type_Index_For_Property_Pattern_Detail : constant Type_Index := 247;
-      Type_Index_For_Type_Ref : constant Type_Index := 248;
-      Type_Index_For_Default_List_Type_Ref : constant Type_Index := 249;
-      Type_Index_For_Function_Type_Ref : constant Type_Index := 250;
-      Type_Index_For_Generic_Type_Ref : constant Type_Index := 251;
-      Type_Index_For_Simple_Type_Ref : constant Type_Index := 252;
-      Type_Index_For_Var_Bind : constant Type_Index := 253;
+      Type_Index_For_String_Array : constant Type_Index := 25;
+      Type_Index_For_Complete_Item : constant Type_Index := 26;
+      Type_Index_For_Decoded_Char_Value : constant Type_Index := 27;
+      Type_Index_For_Decoded_String_Value : constant Type_Index := 28;
+      Type_Index_For_Logic_Context : constant Type_Index := 29;
+      Type_Index_For_Ref_Result : constant Type_Index := 30;
+      Type_Index_For_Solver_Diagnostic : constant Type_Index := 31;
+      Type_Index_For_Solver_Result : constant Type_Index := 32;
+      Type_Index_For_Lkt_Node : constant Type_Index := 33;
+      Type_Index_For_Argument : constant Type_Index := 34;
+      Type_Index_For_Base_Import : constant Type_Index := 35;
+      Type_Index_For_Import : constant Type_Index := 36;
+      Type_Index_For_Import_All_From : constant Type_Index := 37;
+      Type_Index_For_Import_From : constant Type_Index := 38;
+      Type_Index_For_Base_Lexer_Case_Rule_Alt : constant Type_Index := 39;
+      Type_Index_For_Error_Lexer_Case_Rule_Alt : constant Type_Index := 40;
+      Type_Index_For_Lexer_Case_Rule_Cond_Alt : constant Type_Index := 41;
+      Type_Index_For_Lexer_Case_Rule_Default_Alt : constant Type_Index := 42;
+      Type_Index_For_Base_Match_Branch : constant Type_Index := 43;
+      Type_Index_For_Match_Branch : constant Type_Index := 44;
+      Type_Index_For_Pattern_Match_Branch : constant Type_Index := 45;
+      Type_Index_For_Block_Expr_Clause : constant Type_Index := 46;
+      Type_Index_For_Block_String_Line : constant Type_Index := 47;
+      Type_Index_For_Decl : constant Type_Index := 48;
+      Type_Index_For_Base_Grammar_Rule_Decl : constant Type_Index := 49;
+      Type_Index_For_Grammar_Rule_Decl : constant Type_Index := 50;
+      Type_Index_For_Synthetic_Lexer_Decl : constant Type_Index := 51;
+      Type_Index_For_Base_Val_Decl : constant Type_Index := 52;
+      Type_Index_For_Node_Decl : constant Type_Index := 53;
+      Type_Index_For_Self_Decl : constant Type_Index := 54;
+      Type_Index_For_User_Val_Decl : constant Type_Index := 55;
+      Type_Index_For_Binding_Val_Decl : constant Type_Index := 56;
+      Type_Index_For_Enum_Lit_Decl : constant Type_Index := 57;
+      Type_Index_For_Explicitly_Typed_Decl : constant Type_Index := 58;
+      Type_Index_For_Component_Decl : constant Type_Index := 59;
+      Type_Index_For_Field_Decl : constant Type_Index := 60;
+      Type_Index_For_Fun_Param_Decl : constant Type_Index := 61;
+      Type_Index_For_Lambda_Param_Decl : constant Type_Index := 62;
+      Type_Index_For_Dyn_Var_Decl : constant Type_Index := 63;
+      Type_Index_For_Match_Val_Decl : constant Type_Index := 64;
+      Type_Index_For_Val_Decl : constant Type_Index := 65;
+      Type_Index_For_Fun_Decl : constant Type_Index := 66;
+      Type_Index_For_Env_Spec_Decl : constant Type_Index := 67;
+      Type_Index_For_Error_Decl : constant Type_Index := 68;
+      Type_Index_For_Generic_Decl : constant Type_Index := 69;
+      Type_Index_For_Grammar_Decl : constant Type_Index := 70;
+      Type_Index_For_Langkit_Root : constant Type_Index := 71;
+      Type_Index_For_Lexer_Decl : constant Type_Index := 72;
+      Type_Index_For_Lexer_Family_Decl : constant Type_Index := 73;
+      Type_Index_For_Synth_Fun_Decl : constant Type_Index := 74;
+      Type_Index_For_Synth_Param_Decl : constant Type_Index := 75;
+      Type_Index_For_Type_Decl : constant Type_Index := 76;
+      Type_Index_For_Any_Type_Decl : constant Type_Index := 77;
+      Type_Index_For_Base_Generic_Param_Type_Decl : constant Type_Index := 78;
+      Type_Index_For_Generic_Class_Param_Type_Decl : constant Type_Index := 79;
+      Type_Index_For_Generic_Param_Type_Decl : constant Type_Index := 80;
+      Type_Index_For_Enum_Class_Alt_Decl : constant Type_Index := 81;
+      Type_Index_For_Function_Type : constant Type_Index := 82;
+      Type_Index_For_Named_Type_Decl : constant Type_Index := 83;
+      Type_Index_For_Basic_Class_Decl : constant Type_Index := 84;
+      Type_Index_For_Class_Decl : constant Type_Index := 85;
+      Type_Index_For_Enum_Class_Decl : constant Type_Index := 86;
+      Type_Index_For_Enum_Type_Decl : constant Type_Index := 87;
+      Type_Index_For_Struct_Decl : constant Type_Index := 88;
+      Type_Index_For_Trait_Decl : constant Type_Index := 89;
+      Type_Index_For_Decl_Annotation : constant Type_Index := 90;
+      Type_Index_For_Decl_Annotation_Args : constant Type_Index := 91;
+      Type_Index_For_Dyn_Env_Wrapper : constant Type_Index := 92;
+      Type_Index_For_Elsif_Branch : constant Type_Index := 93;
+      Type_Index_For_Enum_Class_Case : constant Type_Index := 94;
+      Type_Index_For_Excludes_Null : constant Type_Index := 95;
+      Type_Index_For_Excludes_Null_Absent : constant Type_Index := 96;
+      Type_Index_For_Excludes_Null_Present : constant Type_Index := 97;
+      Type_Index_For_Expr : constant Type_Index := 98;
+      Type_Index_For_Any_Of : constant Type_Index := 99;
+      Type_Index_For_Array_Literal : constant Type_Index := 100;
+      Type_Index_For_Base_Call_Expr : constant Type_Index := 101;
+      Type_Index_For_Call_Expr : constant Type_Index := 102;
+      Type_Index_For_Logic_Call_Expr : constant Type_Index := 103;
+      Type_Index_For_Logic_Predicate : constant Type_Index := 104;
+      Type_Index_For_Logic_Propagate_Call : constant Type_Index := 105;
+      Type_Index_For_Bin_Op : constant Type_Index := 106;
+      Type_Index_For_Block_Expr : constant Type_Index := 107;
+      Type_Index_For_Cast_Expr : constant Type_Index := 108;
+      Type_Index_For_Dot_Expr : constant Type_Index := 109;
+      Type_Index_For_Error_On_Null : constant Type_Index := 110;
+      Type_Index_For_Generic_Instantiation : constant Type_Index := 111;
+      Type_Index_For_Grammar_Expr : constant Type_Index := 112;
+      Type_Index_For_Error_Grammar_Expr : constant Type_Index := 113;
+      Type_Index_For_Grammar_Cut : constant Type_Index := 114;
+      Type_Index_For_Grammar_Discard : constant Type_Index := 115;
+      Type_Index_For_Grammar_Dont_Skip : constant Type_Index := 116;
+      Type_Index_For_Grammar_List : constant Type_Index := 117;
+      Type_Index_For_Grammar_Null : constant Type_Index := 118;
+      Type_Index_For_Grammar_Opt : constant Type_Index := 119;
+      Type_Index_For_Grammar_Opt_Error : constant Type_Index := 120;
+      Type_Index_For_Grammar_Opt_Error_Group : constant Type_Index := 121;
+      Type_Index_For_Grammar_Opt_Group : constant Type_Index := 122;
+      Type_Index_For_Grammar_Or_Expr : constant Type_Index := 123;
+      Type_Index_For_Grammar_Pick : constant Type_Index := 124;
+      Type_Index_For_Grammar_Implicit_Pick : constant Type_Index := 125;
+      Type_Index_For_Grammar_Predicate : constant Type_Index := 126;
+      Type_Index_For_Grammar_Rule_Ref : constant Type_Index := 127;
+      Type_Index_For_Grammar_Skip : constant Type_Index := 128;
+      Type_Index_For_Grammar_Stop_Cut : constant Type_Index := 129;
+      Type_Index_For_Parse_Node_Expr : constant Type_Index := 130;
+      Type_Index_For_Token_Lit : constant Type_Index := 131;
+      Type_Index_For_Token_No_Case_Lit : constant Type_Index := 132;
+      Type_Index_For_Token_Pattern_Concat : constant Type_Index := 133;
+      Type_Index_For_Token_Pattern_Lit : constant Type_Index := 134;
+      Type_Index_For_Token_Ref : constant Type_Index := 135;
+      Type_Index_For_Id : constant Type_Index := 136;
+      Type_Index_For_Def_Id : constant Type_Index := 137;
+      Type_Index_For_Imported_Id : constant Type_Index := 138;
+      Type_Index_For_Module_Id : constant Type_Index := 139;
+      Type_Index_For_Ref_Id : constant Type_Index := 140;
+      Type_Index_For_If_Expr : constant Type_Index := 141;
+      Type_Index_For_Isa : constant Type_Index := 142;
+      Type_Index_For_Keep_Expr : constant Type_Index := 143;
+      Type_Index_For_Lambda_Expr : constant Type_Index := 144;
+      Type_Index_For_Lit : constant Type_Index := 145;
+      Type_Index_For_Big_Num_Lit : constant Type_Index := 146;
+      Type_Index_For_Char_Lit : constant Type_Index := 147;
+      Type_Index_For_Null_Lit : constant Type_Index := 148;
+      Type_Index_For_Num_Lit : constant Type_Index := 149;
+      Type_Index_For_String_Lit : constant Type_Index := 150;
+      Type_Index_For_Block_String_Lit : constant Type_Index := 151;
+      Type_Index_For_Module_Doc_String_Lit : constant Type_Index := 152;
+      Type_Index_For_Single_Line_String_Lit : constant Type_Index := 153;
+      Type_Index_For_Pattern_Single_Line_String_Lit : constant Type_Index := 154;
+      Type_Index_For_Logic_Assign : constant Type_Index := 155;
+      Type_Index_For_Logic_Expr : constant Type_Index := 156;
+      Type_Index_For_Logic_Propagate : constant Type_Index := 157;
+      Type_Index_For_Logic_Unify : constant Type_Index := 158;
+      Type_Index_For_Match_Expr : constant Type_Index := 159;
+      Type_Index_For_Not_Expr : constant Type_Index := 160;
+      Type_Index_For_Paren_Expr : constant Type_Index := 161;
+      Type_Index_For_Query : constant Type_Index := 162;
+      Type_Index_For_Raise_Expr : constant Type_Index := 163;
+      Type_Index_For_Subscript_Expr : constant Type_Index := 164;
+      Type_Index_For_Try_Expr : constant Type_Index := 165;
+      Type_Index_For_Un_Op : constant Type_Index := 166;
+      Type_Index_For_Full_Decl : constant Type_Index := 167;
+      Type_Index_For_Grammar_List_Sep : constant Type_Index := 168;
+      Type_Index_For_Imported_Name : constant Type_Index := 169;
+      Type_Index_For_Lexer_Case_Rule : constant Type_Index := 170;
+      Type_Index_For_Lexer_Case_Rule_Send : constant Type_Index := 171;
+      Type_Index_For_List_Kind : constant Type_Index := 172;
+      Type_Index_For_List_Kind_One : constant Type_Index := 173;
+      Type_Index_For_List_Kind_Zero : constant Type_Index := 174;
+      Type_Index_For_Lkt_Node_Base_List : constant Type_Index := 175;
+      Type_Index_For_Argument_List : constant Type_Index := 176;
+      Type_Index_For_Base_Import_List : constant Type_Index := 177;
+      Type_Index_For_Base_Lexer_Case_Rule_Alt_List : constant Type_Index := 178;
+      Type_Index_For_Base_Match_Branch_List : constant Type_Index := 179;
+      Type_Index_For_Block_String_Line_List : constant Type_Index := 180;
+      Type_Index_For_Call_Expr_List : constant Type_Index := 181;
+      Type_Index_For_Decl_Annotation_List : constant Type_Index := 182;
+      Type_Index_For_Elsif_Branch_List : constant Type_Index := 183;
+      Type_Index_For_Enum_Class_Alt_Decl_List : constant Type_Index := 184;
+      Type_Index_For_Enum_Class_Case_List : constant Type_Index := 185;
+      Type_Index_For_Enum_Lit_Decl_List : constant Type_Index := 186;
+      Type_Index_For_Expr_List : constant Type_Index := 187;
+      Type_Index_For_Any_Of_List : constant Type_Index := 188;
+      Type_Index_For_Full_Decl_List : constant Type_Index := 189;
+      Type_Index_For_Decl_Block : constant Type_Index := 190;
+      Type_Index_For_Generic_Param_Decl_List : constant Type_Index := 191;
+      Type_Index_For_Fun_Param_Decl_List : constant Type_Index := 192;
+      Type_Index_For_Grammar_Expr_List : constant Type_Index := 193;
+      Type_Index_For_Grammar_Expr_List_List : constant Type_Index := 194;
+      Type_Index_For_Imported_Name_List : constant Type_Index := 195;
+      Type_Index_For_Lambda_Param_Decl_List : constant Type_Index := 196;
+      Type_Index_For_Lkt_Node_List : constant Type_Index := 197;
+      Type_Index_For_Module_Doc_String_Line_List : constant Type_Index := 198;
+      Type_Index_For_Pattern_Detail_List : constant Type_Index := 199;
+      Type_Index_For_Pattern_List : constant Type_Index := 200;
+      Type_Index_For_Ref_Id_List : constant Type_Index := 201;
+      Type_Index_For_Type_Ref_List : constant Type_Index := 202;
+      Type_Index_For_Synthetic_Type_Ref_List : constant Type_Index := 203;
+      Type_Index_For_Module_Doc_String_Line : constant Type_Index := 204;
+      Type_Index_For_Null_Cond_Qualifier : constant Type_Index := 205;
+      Type_Index_For_Null_Cond_Qualifier_Absent : constant Type_Index := 206;
+      Type_Index_For_Null_Cond_Qualifier_Present : constant Type_Index := 207;
+      Type_Index_For_Op : constant Type_Index := 208;
+      Type_Index_For_Op_Amp : constant Type_Index := 209;
+      Type_Index_For_Op_And : constant Type_Index := 210;
+      Type_Index_For_Op_Div : constant Type_Index := 211;
+      Type_Index_For_Op_Eq : constant Type_Index := 212;
+      Type_Index_For_Op_Gt : constant Type_Index := 213;
+      Type_Index_For_Op_Gte : constant Type_Index := 214;
+      Type_Index_For_Op_Logic_And : constant Type_Index := 215;
+      Type_Index_For_Op_Logic_Or : constant Type_Index := 216;
+      Type_Index_For_Op_Lt : constant Type_Index := 217;
+      Type_Index_For_Op_Lte : constant Type_Index := 218;
+      Type_Index_For_Op_Minus : constant Type_Index := 219;
+      Type_Index_For_Op_Mult : constant Type_Index := 220;
+      Type_Index_For_Op_Ne : constant Type_Index := 221;
+      Type_Index_For_Op_Or : constant Type_Index := 222;
+      Type_Index_For_Op_Or_Int : constant Type_Index := 223;
+      Type_Index_For_Op_Plus : constant Type_Index := 224;
+      Type_Index_For_Op_Stream_Concat : constant Type_Index := 225;
+      Type_Index_For_Op_Stream_Cons : constant Type_Index := 226;
+      Type_Index_For_Pattern : constant Type_Index := 227;
+      Type_Index_For_Any_Type_Pattern : constant Type_Index := 228;
+      Type_Index_For_Binding_Pattern : constant Type_Index := 229;
+      Type_Index_For_Complex_Pattern : constant Type_Index := 230;
+      Type_Index_For_Renaming_Complex_Pattern : constant Type_Index := 231;
+      Type_Index_For_Ellipsis_Pattern : constant Type_Index := 232;
+      Type_Index_For_Bool_Pattern : constant Type_Index := 233;
+      Type_Index_For_Bool_Pattern_False : constant Type_Index := 234;
+      Type_Index_For_Bool_Pattern_True : constant Type_Index := 235;
+      Type_Index_For_Integer_Pattern : constant Type_Index := 236;
+      Type_Index_For_List_Pattern : constant Type_Index := 237;
+      Type_Index_For_Null_Pattern : constant Type_Index := 238;
+      Type_Index_For_Or_Pattern : constant Type_Index := 239;
+      Type_Index_For_Paren_Pattern : constant Type_Index := 240;
+      Type_Index_For_Regex_Pattern : constant Type_Index := 241;
+      Type_Index_For_Scoped_Pattern : constant Type_Index := 242;
+      Type_Index_For_Not_Pattern : constant Type_Index := 243;
+      Type_Index_For_Type_Pattern : constant Type_Index := 244;
+      Type_Index_For_Pattern_Detail : constant Type_Index := 245;
+      Type_Index_For_Destructuring_Pattern_Detail : constant Type_Index := 246;
+      Type_Index_For_Field_Pattern_Detail : constant Type_Index := 247;
+      Type_Index_For_Property_Pattern_Detail : constant Type_Index := 248;
+      Type_Index_For_Type_Ref : constant Type_Index := 249;
+      Type_Index_For_Default_List_Type_Ref : constant Type_Index := 250;
+      Type_Index_For_Function_Type_Ref : constant Type_Index := 251;
+      Type_Index_For_Generic_Type_Ref : constant Type_Index := 252;
+      Type_Index_For_Simple_Type_Ref : constant Type_Index := 253;
+      Type_Index_For_Var_Bind : constant Type_Index := 254;
 
    ----------------------------
    -- Member index constants --
@@ -533,35 +534,37 @@ private package Liblktlang.Generic_Introspection is
       Member_Index_For_Decl_P_Return_Type_Is_Instantiated : constant Struct_Member_Index := 246;
       Member_Index_For_Decl_P_Name : constant Struct_Member_Index := 247;
       Member_Index_For_Decl_P_Full_Name : constant Struct_Member_Index := 248;
-      Member_Index_For_Fun_Decl_P_Is_Dynamic_Combiner : constant Struct_Member_Index := 249;
-      Member_Index_For_Fun_Decl_P_Find_All_Overrides : constant Struct_Member_Index := 250;
-      Member_Index_For_Type_Decl_P_Def_Id : constant Struct_Member_Index := 251;
-      Member_Index_For_Type_Decl_P_Base_Type : constant Struct_Member_Index := 252;
-      Member_Index_For_Excludes_Null_P_As_Bool : constant Struct_Member_Index := 253;
-      Member_Index_For_Expr_P_Get_Type : constant Struct_Member_Index := 254;
-      Member_Index_For_Expr_P_Get_Generic_Type : constant Struct_Member_Index := 255;
-      Member_Index_For_Expr_P_Get_Expected_Type : constant Struct_Member_Index := 256;
-      Member_Index_For_Expr_P_Referenced_Decl : constant Struct_Member_Index := 257;
-      Member_Index_For_Token_Lit_P_Denoted_Value : constant Struct_Member_Index := 258;
-      Member_Index_For_Token_Pattern_Lit_P_Denoted_Value : constant Struct_Member_Index := 259;
-      Member_Index_For_Id_P_Custom_Image : constant Struct_Member_Index := 260;
-      Member_Index_For_Def_Id_P_Name : constant Struct_Member_Index := 261;
-      Member_Index_For_Def_Id_P_Get_Implementatinons : constant Struct_Member_Index := 262;
-      Member_Index_For_Def_Id_P_Decl_Detail : constant Struct_Member_Index := 263;
-      Member_Index_For_Def_Id_P_Completion_Item_Kind : constant Struct_Member_Index := 264;
-      Member_Index_For_Def_Id_P_Doc : constant Struct_Member_Index := 265;
-      Member_Index_For_Def_Id_P_Find_All_References : constant Struct_Member_Index := 266;
-      Member_Index_For_Ref_Id_P_Referenced_Defining_Name : constant Struct_Member_Index := 267;
-      Member_Index_For_Char_Lit_P_Denoted_Value : constant Struct_Member_Index := 268;
-      Member_Index_For_String_Lit_P_Denoted_Value : constant Struct_Member_Index := 269;
-      Member_Index_For_String_Lit_P_Is_Prefixed_String : constant Struct_Member_Index := 270;
-      Member_Index_For_String_Lit_P_Prefix : constant Struct_Member_Index := 271;
-      Member_Index_For_String_Lit_P_Is_Regexp_Literal : constant Struct_Member_Index := 272;
-      Member_Index_For_Full_Decl_P_Has_Annotation : constant Struct_Member_Index := 273;
-      Member_Index_For_Is_Empty_List : constant Struct_Member_Index := 274;
-      Member_Index_For_Null_Cond_Qualifier_P_As_Bool : constant Struct_Member_Index := 275;
-      Member_Index_For_Regex_Pattern_P_Denoted_Value : constant Struct_Member_Index := 276;
-      Member_Index_For_Type_Ref_P_Referenced_Decl : constant Struct_Member_Index := 277;
+      Member_Index_For_Decl_P_Full_Names : constant Struct_Member_Index := 249;
+      Member_Index_For_Fun_Decl_P_Is_Dynamic_Combiner : constant Struct_Member_Index := 250;
+      Member_Index_For_Fun_Decl_P_Find_All_Overrides : constant Struct_Member_Index := 251;
+      Member_Index_For_Type_Decl_P_Def_Id : constant Struct_Member_Index := 252;
+      Member_Index_For_Type_Decl_P_Base_Type : constant Struct_Member_Index := 253;
+      Member_Index_For_Excludes_Null_P_As_Bool : constant Struct_Member_Index := 254;
+      Member_Index_For_Expr_P_Get_Type : constant Struct_Member_Index := 255;
+      Member_Index_For_Expr_P_Get_Generic_Type : constant Struct_Member_Index := 256;
+      Member_Index_For_Expr_P_Get_Expected_Type : constant Struct_Member_Index := 257;
+      Member_Index_For_Expr_P_Referenced_Decl : constant Struct_Member_Index := 258;
+      Member_Index_For_Token_Lit_P_Denoted_Value : constant Struct_Member_Index := 259;
+      Member_Index_For_Token_Pattern_Lit_P_Denoted_Value : constant Struct_Member_Index := 260;
+      Member_Index_For_Id_P_Custom_Image : constant Struct_Member_Index := 261;
+      Member_Index_For_Def_Id_P_Name : constant Struct_Member_Index := 262;
+      Member_Index_For_Def_Id_P_Get_Implementatinons : constant Struct_Member_Index := 263;
+      Member_Index_For_Def_Id_P_Decl_Detail : constant Struct_Member_Index := 264;
+      Member_Index_For_Def_Id_P_Completion_Item_Kind : constant Struct_Member_Index := 265;
+      Member_Index_For_Def_Id_P_Doc : constant Struct_Member_Index := 266;
+      Member_Index_For_Def_Id_P_Find_All_References : constant Struct_Member_Index := 267;
+      Member_Index_For_Ref_Id_P_Referenced_Defining_Name : constant Struct_Member_Index := 268;
+      Member_Index_For_Char_Lit_P_Denoted_Value : constant Struct_Member_Index := 269;
+      Member_Index_For_String_Lit_P_Denoted_Value : constant Struct_Member_Index := 270;
+      Member_Index_For_String_Lit_P_Is_Prefixed_String : constant Struct_Member_Index := 271;
+      Member_Index_For_String_Lit_P_Prefix : constant Struct_Member_Index := 272;
+      Member_Index_For_String_Lit_P_Is_Regexp_Literal : constant Struct_Member_Index := 273;
+      Member_Index_For_Full_Decl_P_Has_Annotation : constant Struct_Member_Index := 274;
+      Member_Index_For_Is_Empty_List : constant Struct_Member_Index := 275;
+      Member_Index_For_Null_Cond_Qualifier_P_As_Bool : constant Struct_Member_Index := 276;
+      Member_Index_For_Op_P_Parsing_Precedence : constant Struct_Member_Index := 277;
+      Member_Index_For_Regex_Pattern_P_Denoted_Value : constant Struct_Member_Index := 278;
+      Member_Index_For_Type_Ref_P_Referenced_Decl : constant Struct_Member_Index := 279;
 
    --------------------------------
    -- Token kind index constants --
@@ -2046,6 +2049,14 @@ private package Liblktlang.Generic_Introspection is
         (Category      => Array_Category,
          Debug_Name    => Debug_Name_For_Internal_Unit_Array'Access,
          Documentation => Type_Doc_For_Internal_Unit_Array'Access);
+      
+      Debug_Name_For_String_Type_Array : aliased constant String :=
+        "String.array";
+      Type_Doc_For_String_Type_Array        : aliased constant Text_Type := "";
+      Desc_For_String_Type_Array       : aliased constant Type_Descriptor :=
+        (Category      => Array_Category,
+         Debug_Name    => Debug_Name_For_String_Type_Array'Access,
+         Documentation => Type_Doc_For_String_Type_Array'Access);
       
       Debug_Name_For_Internal_Complete_Item : aliased constant String :=
         "CompleteItem";
@@ -3953,6 +3964,7 @@ Desc_For_Internal_Logic_Context_Array'Access,
 Desc_For_Internal_Ref_Result_Array'Access,
 Desc_For_Internal_Solver_Diagnostic_Array'Access,
 Desc_For_Internal_Unit_Array'Access,
+Desc_For_String_Type_Array'Access,
 Desc_For_Internal_Complete_Item'Access,
 Desc_For_Internal_Decoded_Char_Value'Access,
 Desc_For_Internal_Decoded_String_Value'Access,
@@ -4782,7 +4794,8 @@ Type_Index_For_Fun_Decl_Array => (Element_Type => Type_Index_For_Fun_Decl),
 Type_Index_For_Logic_Context_Array => (Element_Type => Type_Index_For_Logic_Context),
 Type_Index_For_Ref_Result_Array => (Element_Type => Type_Index_For_Ref_Result),
 Type_Index_For_Solver_Diagnostic_Array => (Element_Type => Type_Index_For_Solver_Diagnostic),
-Type_Index_For_Analysis_Unit_Array => (Element_Type => Type_Index_For_Analysis_Unit)
+Type_Index_For_Analysis_Unit_Array => (Element_Type => Type_Index_For_Analysis_Unit),
+Type_Index_For_String_Array => (Element_Type => Type_Index_For_String)
    );
 
    -------------------------------------
@@ -4949,6 +4962,26 @@ Type_Index_For_Analysis_Unit_Array => (Element_Type => Type_Index_For_Analysis_U
 
       function Create_Array
         (Values : Internal_Value_Array) return Internal_Acc_Analysis_Unit_Array;
+      
+
+      type Internal_Stored_String_Array is access all Analysis.Text_Type_Array;
+      procedure Free is new Ada.Unchecked_Deallocation
+        (Analysis.Text_Type_Array, Internal_Stored_String_Array);
+
+      type Internal_Rec_String_Array is new Base_Internal_Array_Value with record
+         Value : Internal_Stored_String_Array;
+      end record;
+      type Internal_Acc_String_Array is access all Internal_Rec_String_Array;
+
+      overriding function "=" (Left, Right : Internal_Rec_String_Array) return Boolean;
+      overriding procedure Destroy (Value : in out Internal_Rec_String_Array);
+      overriding function Type_Of (Value : Internal_Rec_String_Array) return Type_Index;
+      overriding function Array_Length (Value : Internal_Rec_String_Array) return Natural;
+      overriding function Array_Item
+        (Value : Internal_Rec_String_Array; Index : Positive) return Internal_Value_Access;
+
+      function Create_Array
+        (Values : Internal_Value_Array) return Internal_Acc_String_Array;
 
    function Create_Array
      (Array_Type : Type_Index;
@@ -11325,6 +11358,29 @@ Type_Index_For_Not_Pattern => 1);
 
       
 
+      Member_Name_For_Decl_P_Full_Names : aliased constant Text_Type :=
+        "P_Full_Names";
+      Member_Doc_For_Decl_P_Full_Names  : aliased constant Text_Type := "Return an array of all full names declared by this node." & Character_Type'Val (10)
+;
+      Member_Desc_For_Decl_P_Full_Names  : aliased constant Struct_Member_Descriptor :=
+        (Last_Argument => 0,
+         Name          => Member_Name_For_Decl_P_Full_Names'Access,
+         Documentation => Member_Doc_For_Decl_P_Full_Names'Access,
+         Owner         => Type_Index_For_Decl,
+         Member_Type   => Type_Index_For_String_Array,
+         Null_For      => null,
+         Indexes       => null,
+         Arguments     =>
+           (1 .. 0 => <>)
+        );
+
+      
+
+
+      
+
+      
+
       Member_Name_For_Fun_Decl_P_Is_Dynamic_Combiner : aliased constant Text_Type :=
         "P_Is_Dynamic_Combiner";
       Member_Doc_For_Fun_Decl_P_Is_Dynamic_Combiner  : aliased constant Text_Type := "When this property is called by a LogicCallExpr, return whether it" & Character_Type'Val (10)
@@ -11982,6 +12038,31 @@ Type_Index_For_Not_Pattern => 1);
 
       
 
+      Member_Name_For_Op_P_Parsing_Precedence : aliased constant Text_Type :=
+        "P_Parsing_Precedence";
+      Member_Doc_For_Op_P_Parsing_Precedence  : aliased constant Text_Type := "Return the precedence for parsing this binary operation encoded as an" & Character_Type'Val (10)
+ & "integer. Lower precedence is encoded with low numbers (0 is the lowest" & Character_Type'Val (10)
+ & "priority)." & Character_Type'Val (10)
+;
+      Member_Desc_For_Op_P_Parsing_Precedence  : aliased constant Struct_Member_Descriptor :=
+        (Last_Argument => 0,
+         Name          => Member_Name_For_Op_P_Parsing_Precedence'Access,
+         Documentation => Member_Doc_For_Op_P_Parsing_Precedence'Access,
+         Owner         => Type_Index_For_Op,
+         Member_Type   => Type_Index_For_Int,
+         Null_For      => null,
+         Indexes       => null,
+         Arguments     =>
+           (1 .. 0 => <>)
+        );
+
+      
+
+
+      
+
+      
+
       Member_Name_For_Regex_Pattern_P_Denoted_Value : aliased constant Text_Type :=
         "P_Denoted_Value";
       Member_Doc_For_Regex_Pattern_P_Denoted_Value  : aliased constant Text_Type := "Return the equivalent string for this regular expression." & Character_Type'Val (10)
@@ -12271,6 +12352,7 @@ Type_Index_For_Not_Pattern => 1);
       Member_Index_For_Decl_P_Return_Type_Is_Instantiated => Member_Desc_For_Decl_P_Return_Type_Is_Instantiated'Access,
       Member_Index_For_Decl_P_Name => Member_Desc_For_Decl_P_Name'Access,
       Member_Index_For_Decl_P_Full_Name => Member_Desc_For_Decl_P_Full_Name'Access,
+      Member_Index_For_Decl_P_Full_Names => Member_Desc_For_Decl_P_Full_Names'Access,
       Member_Index_For_Fun_Decl_P_Is_Dynamic_Combiner => Member_Desc_For_Fun_Decl_P_Is_Dynamic_Combiner'Access,
       Member_Index_For_Fun_Decl_P_Find_All_Overrides => Member_Desc_For_Fun_Decl_P_Find_All_Overrides'Access,
       Member_Index_For_Type_Decl_P_Def_Id => Member_Desc_For_Type_Decl_P_Def_Id'Access,
@@ -12298,6 +12380,7 @@ Type_Index_For_Not_Pattern => 1);
       Member_Index_For_Full_Decl_P_Has_Annotation => Member_Desc_For_Full_Decl_P_Has_Annotation'Access,
       Member_Index_For_Is_Empty_List => Member_Desc_For_Is_Empty_List'Access,
       Member_Index_For_Null_Cond_Qualifier_P_As_Bool => Member_Desc_For_Null_Cond_Qualifier_P_As_Bool'Access,
+      Member_Index_For_Op_P_Parsing_Precedence => Member_Desc_For_Op_P_Parsing_Precedence'Access,
       Member_Index_For_Regex_Pattern_P_Denoted_Value => Member_Desc_For_Regex_Pattern_P_Denoted_Value'Access,
       Member_Index_For_Type_Ref_P_Referenced_Decl => Member_Desc_For_Type_Ref_P_Referenced_Decl'Access);
 
@@ -12929,7 +13012,7 @@ Type_Index_For_Not_Pattern => 1);
            "Decl";
       Node_Desc_For_Decl : aliased constant Struct_Type_Descriptor :=
         (Derivations_Count => 12,
-         Member_Count      => 13,
+         Member_Count      => 14,
          Base_Type         => Type_Index_For_Lkt_Node,
          Is_Abstract       => True,
          Is_Error_Node     => False,
@@ -12939,7 +13022,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 => Type_Index_For_Base_Grammar_Rule_Decl,
 2 => Type_Index_For_Base_Val_Decl,
@@ -12967,7 +13050,8 @@ Type_Index_For_Not_Pattern => 1);
 10 => Member_Index_For_Decl_P_Is_Generic,
 11 => Member_Index_For_Decl_P_Return_Type_Is_Instantiated,
 12 => Member_Index_For_Decl_P_Name,
-13 => Member_Index_For_Decl_P_Full_Name
+13 => Member_Index_For_Decl_P_Full_Name,
+14 => Member_Index_For_Decl_P_Full_Names
          ));
       
       Node_Name_For_Base_Grammar_Rule_Decl : aliased constant Text_Type :=
@@ -12986,7 +13070,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Base_Grammar_Rule_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Base_Grammar_Rule_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 => Type_Index_For_Grammar_Rule_Decl,
 2 => Type_Index_For_Synthetic_Lexer_Decl
@@ -13011,7 +13095,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Grammar_Rule_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Grammar_Rule_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13036,7 +13120,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Synthetic_Lexer_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Synthetic_Lexer_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13061,7 +13145,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Base_Val_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Base_Val_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 => Type_Index_For_Node_Decl,
 2 => Type_Index_For_Self_Decl,
@@ -13087,7 +13171,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Node_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Node_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13111,7 +13195,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Self_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Self_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13135,7 +13219,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_User_Val_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_User_Val_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 => Type_Index_For_Binding_Val_Decl,
 2 => Type_Index_For_Enum_Lit_Decl,
@@ -13162,7 +13246,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Binding_Val_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Binding_Val_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13186,7 +13270,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Enum_Lit_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Enum_Lit_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13210,7 +13294,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Explicitly_Typed_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Explicitly_Typed_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 => Type_Index_For_Component_Decl,
 2 => Type_Index_For_Dyn_Var_Decl,
@@ -13237,7 +13321,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Component_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Component_Decl'Access,
-         Inherited_Members => 68,
+         Inherited_Members => 69,
          Derivations       => (
              1 => Type_Index_For_Field_Decl,
 2 => Type_Index_For_Fun_Param_Decl,
@@ -13263,7 +13347,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Field_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Field_Decl'Access,
-         Inherited_Members => 69,
+         Inherited_Members => 70,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13290,7 +13374,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Fun_Param_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Fun_Param_Decl'Access,
-         Inherited_Members => 69,
+         Inherited_Members => 70,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13317,7 +13401,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Lambda_Param_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Lambda_Param_Decl'Access,
-         Inherited_Members => 68,
+         Inherited_Members => 69,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13343,7 +13427,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Dyn_Var_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Dyn_Var_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13368,7 +13452,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Match_Val_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Match_Val_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13393,7 +13477,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Val_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Val_Decl'Access,
-         Inherited_Members => 68,
+         Inherited_Members => 69,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13419,7 +13503,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Fun_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Fun_Decl'Access,
-         Inherited_Members => 72,
+         Inherited_Members => 73,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13449,7 +13533,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Env_Spec_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Env_Spec_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13474,7 +13558,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Error_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Error_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13498,7 +13582,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Generic_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Generic_Decl'Access,
-         Inherited_Members => 68,
+         Inherited_Members => 69,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13524,7 +13608,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Grammar_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Grammar_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13549,7 +13633,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Langkit_Root'Access,
          Repr_Name         => Node_Repr_Name_For_Langkit_Root'Access,
-         Inherited_Members => 69,
+         Inherited_Members => 70,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13576,7 +13660,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Lexer_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Lexer_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13601,7 +13685,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Lexer_Family_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Lexer_Family_Decl'Access,
-         Inherited_Members => 67,
+         Inherited_Members => 68,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13626,7 +13710,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Synth_Fun_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Synth_Fun_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13650,7 +13734,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Synth_Param_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Synth_Param_Decl'Access,
-         Inherited_Members => 66,
+         Inherited_Members => 67,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13674,7 +13758,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Type_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 => Type_Index_For_Any_Type_Decl,
 2 => Type_Index_For_Base_Generic_Param_Type_Decl,
@@ -13705,7 +13789,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Any_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Any_Type_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13731,7 +13815,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Base_Generic_Param_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Base_Generic_Param_Type_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 => Type_Index_For_Generic_Class_Param_Type_Decl,
 2 => Type_Index_For_Generic_Param_Type_Decl
@@ -13756,7 +13840,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Generic_Class_Param_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Generic_Class_Param_Type_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13781,7 +13865,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Generic_Param_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Generic_Param_Type_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13806,7 +13890,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Enum_Class_Alt_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Enum_Class_Alt_Decl'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13832,7 +13916,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Function_Type'Access,
          Repr_Name         => Node_Repr_Name_For_Function_Type'Access,
-         Inherited_Members => 70,
+         Inherited_Members => 71,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13858,7 +13942,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Named_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Named_Type_Decl'Access,
-         Inherited_Members => 71,
+         Inherited_Members => 72,
          Derivations       => (
              1 => Type_Index_For_Basic_Class_Decl,
 2 => Type_Index_For_Enum_Type_Decl,
@@ -13885,7 +13969,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Basic_Class_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Basic_Class_Decl'Access,
-         Inherited_Members => 71,
+         Inherited_Members => 72,
          Derivations       => (
              1 => Type_Index_For_Class_Decl,
 2 => Type_Index_For_Enum_Class_Decl
@@ -13912,7 +13996,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Class_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Class_Decl'Access,
-         Inherited_Members => 71,
+         Inherited_Members => 72,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13936,7 +14020,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Enum_Class_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Enum_Class_Decl'Access,
-         Inherited_Members => 72,
+         Inherited_Members => 73,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13961,7 +14045,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Enum_Type_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Enum_Type_Decl'Access,
-         Inherited_Members => 72,
+         Inherited_Members => 73,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -13989,7 +14073,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Struct_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Struct_Decl'Access,
-         Inherited_Members => 71,
+         Inherited_Members => 72,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -14016,7 +14100,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Trait_Decl'Access,
          Repr_Name         => Node_Repr_Name_For_Trait_Decl'Access,
-         Inherited_Members => 71,
+         Inherited_Members => 72,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17010,7 +17094,7 @@ Type_Index_For_Not_Pattern => 1);
            "Op";
       Node_Desc_For_Op : aliased constant Struct_Type_Descriptor :=
         (Derivations_Count => 18,
-         Member_Count      => 0,
+         Member_Count      => 1,
          Base_Type         => Type_Index_For_Lkt_Node,
          Is_Abstract       => True,
          Is_Error_Node     => False,
@@ -17020,7 +17104,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op'Access,
          Repr_Name         => Node_Repr_Name_For_Op'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 => Type_Index_For_Op_Amp,
 2 => Type_Index_For_Op_And,
@@ -17042,7 +17126,7 @@ Type_Index_For_Not_Pattern => 1);
 18 => Type_Index_For_Op_Stream_Cons
          ),
          Members           => (
-              1 .. 0 => <>
+              1 => Member_Index_For_Op_P_Parsing_Precedence
          ));
       
       Node_Name_For_Op_Amp : aliased constant Text_Type :=
@@ -17061,7 +17145,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Amp'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Amp'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17085,7 +17169,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_And'Access,
          Repr_Name         => Node_Repr_Name_For_Op_And'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17109,7 +17193,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Div'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Div'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17133,7 +17217,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Eq'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Eq'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17157,7 +17241,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Gt'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Gt'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17181,7 +17265,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Gte'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Gte'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17205,7 +17289,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Logic_And'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Logic_And'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17229,7 +17313,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Logic_Or'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Logic_Or'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17253,7 +17337,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Lt'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Lt'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17277,7 +17361,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Lte'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Lte'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17301,7 +17385,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Minus'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Minus'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17325,7 +17409,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Mult'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Mult'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17349,7 +17433,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Ne'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Ne'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17373,7 +17457,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Or'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Or'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17397,7 +17481,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Or_Int'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Or_Int'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17421,7 +17505,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Plus'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Plus'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17445,7 +17529,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Stream_Concat'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Stream_Concat'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),
@@ -17469,7 +17553,7 @@ Type_Index_For_Not_Pattern => 1);
          List_Element_Type => No_Type_Index,
          Name              => Node_Name_For_Op_Stream_Cons'Access,
          Repr_Name         => Node_Repr_Name_For_Op_Stream_Cons'Access,
-         Inherited_Members => 53,
+         Inherited_Members => 54,
          Derivations       => (
              1 .. 0 => <>
          ),

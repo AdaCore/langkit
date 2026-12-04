@@ -4661,6 +4661,25 @@ class Decl(LktNode):
 
 
         return result
+    
+    @property
+    def p_full_names(
+        self
+    ) -> List[str]:
+        """
+        Return an array of all full names declared by this node.
+        """
+        
+
+        
+
+
+        
+        c_result = self._eval_field(_TextTypeArrayConverter.c_type(), _decl_p_full_names)
+        result = _TextTypeArrayConverter.wrap(c_result, False)
+
+
+        return result
 
     _field_names = LktNode._field_names + (
     )
@@ -12267,6 +12286,27 @@ class Op(LktNode):
 
     
 
+    
+    @property
+    def p_parsing_precedence(
+        self
+    ) -> int:
+        """
+        Return the precedence for parsing this binary operation encoded as an
+        integer. Lower precedence is encoded with low numbers (0 is the lowest
+        priority).
+        """
+        
+
+        
+
+
+        
+        c_result = self._eval_field(ctypes.c_int(), _op_p_parsing_precedence)
+        result = c_result.value
+
+
+        return result
 
     _field_names = LktNode._field_names + (
     )
@@ -15085,6 +15125,48 @@ class _AnalysisUnitArrayConverter(_BaseArray):
 
 
 
+
+class _TextTypeArrayConverter(_BaseArray):
+    """
+    Wrapper class for arrays of StringType.
+
+    This class is not meant to be directly instantiated: it is only used to
+    convert values that various methods take/return.
+    """
+
+    __slots__ = _BaseArray.__slots__
+    items_refcounted = True
+
+    @staticmethod
+    def wrap_item(item):
+        return _String.wrap(item)
+
+    @staticmethod
+    def unwrap_item(item, context=None):
+        c_holder = _String.unwrap(item)
+        c_value = c_holder.c_value
+        return (c_holder, c_value)
+
+    c_element_type = _String.c_type
+
+    class c_struct(ctypes.Structure):
+        _fields_ = [('n', ctypes.c_int),
+                    ('ref_count', ctypes.c_int),
+                    ('items', _String.c_type * 1)]
+
+    c_type = ctypes.POINTER(c_struct)
+
+    create = staticmethod(_import_func(
+        'lkt_string_type_array_create', [ctypes.c_int], c_type))
+    inc_ref = staticmethod(_import_func(
+        'lkt_string_type_array_inc_ref', [c_type], None))
+    dec_ref = staticmethod(_import_func(
+        'lkt_string_type_array_dec_ref', [c_type], None))
+
+
+
+
+
 _IteratedType = TypeVar("_IteratedType")
 
 class _BaseIterator(Generic[_IteratedType]):
@@ -15882,6 +15964,12 @@ _decl_p_full_name = _import_func(
     'lkt_decl_p_full_name',
     [ctypes.POINTER(_Entity_c_type),
      ctypes.POINTER(_String.c_type)],
+    ctypes.c_int
+)
+_decl_p_full_names = _import_func(
+    'lkt_decl_p_full_names',
+    [ctypes.POINTER(_Entity_c_type),
+     ctypes.POINTER(_TextTypeArrayConverter.c_type)],
     ctypes.c_int
 )
 _base_grammar_rule_decl_f_expr = _import_func(
@@ -16808,6 +16896,12 @@ _null_cond_qualifier_p_as_bool = _import_func(
     'lkt_null_cond_qualifier_p_as_bool',
     [ctypes.POINTER(_Entity_c_type),
      ctypes.POINTER(ctypes.c_uint8)],
+    ctypes.c_int
+)
+_op_p_parsing_precedence = _import_func(
+    'lkt_op_p_parsing_precedence',
+    [ctypes.POINTER(_Entity_c_type),
+     ctypes.POINTER(ctypes.c_int)],
     ctypes.c_int
 )
 _binding_pattern_f_decl = _import_func(

@@ -1294,6 +1294,8 @@ class JavaAPISettings(AbstractAPISettings):
         add "LangkitSupport." as a prefix.
         """
         match t:
+            case ct.ArrayType() as at:
+                return f"{cls.support_type_name(at.element_type, prefix)}[]"
             case CompiledType():
                 prefix_str = (
                     "LangkitSupport."

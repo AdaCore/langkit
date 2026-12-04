@@ -2430,6 +2430,10 @@ typedef struct lkt_internal_solver_diagnostic_array_record *lkt_internal_solver_
 
 typedef struct lkt_analysis_unit_array_record *lkt_analysis_unit_array;
 
+        
+
+typedef struct lkt_string_type_array_record *lkt_string_type_array;
+
 
 /*
  * Iterator types incomplete declarations
@@ -3238,64 +3242,68 @@ typedef enum {
         = 247,
       lkt_member_ref_decl_p_full_name
         = 248,
-      lkt_member_ref_fun_decl_p_is_dynamic_combiner
+      lkt_member_ref_decl_p_full_names
         = 249,
-      lkt_member_ref_fun_decl_p_find_all_overrides
+      lkt_member_ref_fun_decl_p_is_dynamic_combiner
         = 250,
-      lkt_member_ref_type_decl_p_def_id
+      lkt_member_ref_fun_decl_p_find_all_overrides
         = 251,
-      lkt_member_ref_type_decl_p_base_type
+      lkt_member_ref_type_decl_p_def_id
         = 252,
-      lkt_member_ref_excludes_null_p_as_bool
+      lkt_member_ref_type_decl_p_base_type
         = 253,
-      lkt_member_ref_expr_p_get_type
+      lkt_member_ref_excludes_null_p_as_bool
         = 254,
-      lkt_member_ref_expr_p_get_generic_type
+      lkt_member_ref_expr_p_get_type
         = 255,
-      lkt_member_ref_expr_p_get_expected_type
+      lkt_member_ref_expr_p_get_generic_type
         = 256,
-      lkt_member_ref_expr_p_referenced_decl
+      lkt_member_ref_expr_p_get_expected_type
         = 257,
-      lkt_member_ref_token_lit_p_denoted_value
+      lkt_member_ref_expr_p_referenced_decl
         = 258,
-      lkt_member_ref_token_pattern_lit_p_denoted_value
+      lkt_member_ref_token_lit_p_denoted_value
         = 259,
-      lkt_member_ref_id_p_custom_image
+      lkt_member_ref_token_pattern_lit_p_denoted_value
         = 260,
-      lkt_member_ref_def_id_p_name
+      lkt_member_ref_id_p_custom_image
         = 261,
-      lkt_member_ref_def_id_p_get_implementatinons
+      lkt_member_ref_def_id_p_name
         = 262,
-      lkt_member_ref_def_id_p_decl_detail
+      lkt_member_ref_def_id_p_get_implementatinons
         = 263,
-      lkt_member_ref_def_id_p_completion_item_kind
+      lkt_member_ref_def_id_p_decl_detail
         = 264,
-      lkt_member_ref_def_id_p_doc
+      lkt_member_ref_def_id_p_completion_item_kind
         = 265,
-      lkt_member_ref_def_id_p_find_all_references
+      lkt_member_ref_def_id_p_doc
         = 266,
-      lkt_member_ref_ref_id_p_referenced_defining_name
+      lkt_member_ref_def_id_p_find_all_references
         = 267,
-      lkt_member_ref_char_lit_p_denoted_value
+      lkt_member_ref_ref_id_p_referenced_defining_name
         = 268,
-      lkt_member_ref_string_lit_p_denoted_value
+      lkt_member_ref_char_lit_p_denoted_value
         = 269,
-      lkt_member_ref_string_lit_p_is_prefixed_string
+      lkt_member_ref_string_lit_p_denoted_value
         = 270,
-      lkt_member_ref_string_lit_p_prefix
+      lkt_member_ref_string_lit_p_is_prefixed_string
         = 271,
-      lkt_member_ref_string_lit_p_is_regexp_literal
+      lkt_member_ref_string_lit_p_prefix
         = 272,
-      lkt_member_ref_full_decl_p_has_annotation
+      lkt_member_ref_string_lit_p_is_regexp_literal
         = 273,
-      lkt_member_ref_is_empty_list
+      lkt_member_ref_full_decl_p_has_annotation
         = 274,
-      lkt_member_ref_null_cond_qualifier_p_as_bool
+      lkt_member_ref_is_empty_list
         = 275,
-      lkt_member_ref_regex_pattern_p_denoted_value
+      lkt_member_ref_null_cond_qualifier_p_as_bool
         = 276,
-      lkt_member_ref_type_ref_p_referenced_decl
+      lkt_member_ref_op_p_parsing_precedence
         = 277,
+      lkt_member_ref_regex_pattern_p_denoted_value
+        = 278,
+      lkt_member_ref_type_ref_p_referenced_decl
+        = 279,
 } lkt_introspection_member_ref;
 
 /*
@@ -3503,6 +3511,33 @@ lkt_analysis_unit_array_inc_ref(lkt_analysis_unit_array a);
    to 0.  */
 extern void
 lkt_analysis_unit_array_dec_ref(lkt_analysis_unit_array a);
+
+
+        
+
+
+
+/*
+
+ */
+struct lkt_string_type_array_record {
+   int n;
+   int ref_count;
+   lkt_string_type items[];
+};
+
+/* Create a length-sized array.  */
+extern lkt_string_type_array
+lkt_string_type_array_create(int length);
+
+/* Increment the ref-count for "a".  */
+extern void
+lkt_string_type_array_inc_ref(lkt_string_type_array a);
+
+/* Decrement the ref-count for "a". This deallocates it if the ref-count drops
+   to 0.  */
+extern void
+lkt_string_type_array_dec_ref(lkt_string_type_array a);
 
 
 
@@ -5335,6 +5370,21 @@ extern int lkt_decl_p_full_name(
 
 
     lkt_string_type *value_p
+);
+
+
+        
+
+
+
+/*
+ * Return an array of all full names declared by this node.
+ */
+extern int lkt_decl_p_full_names(
+    lkt_node *node,
+
+
+    lkt_string_type_array *value_p
 );
 
 
@@ -8166,6 +8216,23 @@ extern int lkt_null_cond_qualifier_p_as_bool(
 
 
     lkt_bool *value_p
+);
+
+
+        
+
+
+
+/*
+ * Return the precedence for parsing this binary operation encoded as an
+ * integer. Lower precedence is encoded with low numbers (0 is the lowest
+ * priority).
+ */
+extern int lkt_op_p_parsing_precedence(
+    lkt_node *node,
+
+
+    int *value_p
 );
 
 

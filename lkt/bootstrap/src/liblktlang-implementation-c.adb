@@ -6264,6 +6264,58 @@ package body Liblktlang.Implementation.C is
    
    
 
+   function lkt_decl_p_full_names
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_string_type_array) return int
+
+   is
+      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
+   begin
+      Clear_Last_Exception;
+
+
+      if Unwrapped_Node.Kind in Lkt_Decl then
+
+         declare
+            
+
+            Result : String_Type_Array_Access;
+         begin
+            Result := Liblktlang.Impl_0.Decl_P_Full_Names
+              (Unwrapped_Node,
+               E_Info => Node.Info);
+
+            Value_P.all :=
+                   Result
+            ;
+
+            return 1;
+         exception
+            when Exc : Liblktlang_Support.Errors.Property_Error =>
+               Set_Last_Exception (Exc);
+               return 0;
+         end;
+
+      else
+         return 0;
+      end if;
+
+   exception
+      when Exc : others =>
+         Set_Last_Exception (Exc);
+         return 0;
+   end lkt_decl_p_full_names;
+
+
+           
+
+   
+
+   
+   
+
    function lkt_base_grammar_rule_decl_f_expr
      (Node : lkt_node_Ptr;
 
@@ -14115,6 +14167,57 @@ package body Liblktlang.Implementation.C is
    
    
 
+   function lkt_op_p_parsing_precedence
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access int) return int
+
+   is
+      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
+   begin
+      Clear_Last_Exception;
+
+
+      if Unwrapped_Node.Kind in Lkt_Op then
+
+         declare
+            
+
+            Result : Integer;
+         begin
+            Result := Liblktlang.Impl_0.Op_P_Parsing_Precedence
+              (Unwrapped_Node);
+
+            Value_P.all :=
+                   int (Result)
+            ;
+
+            return 1;
+         exception
+            when Exc : Liblktlang_Support.Errors.Property_Error =>
+               Set_Last_Exception (Exc);
+               return 0;
+         end;
+
+      else
+         return 0;
+      end if;
+
+   exception
+      when Exc : others =>
+         Set_Last_Exception (Exc);
+         return 0;
+   end lkt_op_p_parsing_precedence;
+
+
+           
+
+   
+
+   
+   
+
    function lkt_binding_pattern_f_decl
      (Node : lkt_node_Ptr;
 
@@ -15664,6 +15767,43 @@ begin
    Clear_Last_Exception;
    declare
       A_Var : Internal_Unit_Array_Access := A;
+   begin
+      Dec_Ref (A_Var);
+   end;
+exception
+   when Exc : others =>
+      Set_Last_Exception (Exc);
+end;
+
+
+         
+
+
+
+function lkt_string_type_array_create (Length : int) return String_Type_Array_Access is
+begin
+   Clear_Last_Exception;
+   return Create_String_Type_Array (Natural (Length));
+exception
+   when Exc : others =>
+      Set_Last_Exception (Exc);
+      return null;
+end lkt_string_type_array_create;
+
+procedure lkt_string_type_array_inc_ref (A : String_Type_Array_Access) is
+begin
+   Clear_Last_Exception;
+   Inc_Ref (A);
+exception
+   when Exc : others =>
+      Set_Last_Exception (Exc);
+end;
+
+procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access) is
+begin
+   Clear_Last_Exception;
+   declare
+      A_Var : String_Type_Array_Access := A;
    begin
       Dec_Ref (A_Var);
    end;

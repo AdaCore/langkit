@@ -972,6 +972,87 @@ package body Liblktlang.Generic_Introspection is
          end return;
       end Create_Array;
 
+      
+
+      ---------
+      -- "=" --
+      ---------
+
+      overriding function "=" (Left, Right : Internal_Rec_String_Array) return Boolean is
+      begin
+         return Left.Value.all = Right.Value.all;
+      end "=";
+
+      -------------
+      -- Destroy --
+      -------------
+
+      overriding procedure Destroy (Value : in out Internal_Rec_String_Array) is
+      begin
+         Free (Value.Value);
+      end Destroy;
+
+      -------------
+      -- Type_Of --
+      -------------
+
+      overriding function Type_Of (Value : Internal_Rec_String_Array) return Type_Index is
+      begin
+         return Type_Index_For_String_Array;
+      end Type_Of;
+
+      ------------------
+      -- Array_Length --
+      ------------------
+
+      overriding function Array_Length (Value : Internal_Rec_String_Array) return Natural is
+      begin
+         return Value.Value.all'Length;
+      end Array_Length;
+
+      ----------------
+      -- Array_Item --
+      ----------------
+
+      overriding function Array_Item
+        (Value : Internal_Rec_String_Array; Index : Positive) return Internal_Value_Access
+      is
+         
+
+         Item : Unbounded_Text_Type renames Value.Value.all (Index);
+
+            Result : Internal_Acc_String :=  new Internal_Rec_String;
+      begin
+            Result.Value := To_Unbounded_Text (To_Text (Item));
+         return Internal_Value_Access (Result);
+      end Array_Item;
+
+      ------------------
+      -- Create_Array --
+      ------------------
+
+      function Create_Array
+        (Values : Internal_Value_Array) return Internal_Acc_String_Array
+      is
+         Result_Index : Natural := 0;
+      begin
+         return Result : constant Internal_Acc_String_Array := new Internal_Rec_String_Array do
+            Result.Value := new Analysis.Text_Type_Array (1 .. Values'Length);
+            for I in Values'Range loop
+               Result_Index := Result_Index + 1;
+               declare
+                  
+                  Result_Item : Unbounded_Text_Type renames
+                    Result.Value (Result_Index);
+                  Value       : Internal_Rec_String renames
+                    Internal_Acc_String (Values (I)).all;
+               begin
+                     Result_Item := Value.Value;
+               end;
+            end loop;
+         end return;
+      end Create_Array;
+
 
    ------------------
    -- Create_Array --
@@ -1034,6 +1115,13 @@ package body Liblktlang.Generic_Introspection is
             when Type_Index_For_Analysis_Unit_Array =>
                declare
                   Result : constant Internal_Acc_Analysis_Unit_Array :=
+                    Create_Array (Values);
+               begin
+                  return Internal_Value_Access (Result);
+               end;
+            when Type_Index_For_String_Array =>
+               declare
+                  Result : constant Internal_Acc_String_Array :=
                     Create_Array (Values);
                begin
                   return Internal_Value_Access (Result);
@@ -3114,6 +3202,21 @@ declare
 R : Internal_Acc_String :=  new Internal_Rec_String;
 begin
 R.Value := To_Unbounded_Text (N_Bare_Decl.P_Full_Name);
+Result := Internal_Value_Access (R);
+exception
+when Exc : others =>
+if Implementation.Properties_May_Raise (Exc) then
+Result := Internal_Value_Access (R);
+Result.Destroy;
+Free (Result);
+end if;
+raise;
+end;
+when Member_Index_For_Decl_P_Full_Names =>
+declare
+R : Internal_Acc_String_Array :=  new Internal_Rec_String_Array;
+begin
+R.Value := new Analysis.Text_Type_Array'(N_Bare_Decl.P_Full_Names);
 Result := Internal_Value_Access (R);
 exception
 when Exc : others =>
@@ -6113,6 +6216,29 @@ declare
 R : Internal_Acc_Bool :=  new Internal_Rec_Bool;
 begin
 R.Value := N_Bare_Null_Cond_Qualifier.P_As_Bool;
+Result := Internal_Value_Access (R);
+exception
+when Exc : others =>
+if Implementation.Properties_May_Raise (Exc) then
+Result := Internal_Value_Access (R);
+Result.Destroy;
+Free (Result);
+end if;
+raise;
+end;
+when others => null;
+end case;
+end;
+when Lkt_Op =>
+declare
+N_Bare_Op : constant Analysis.Op := N.As_Op;
+begin
+case Member is
+when Member_Index_For_Op_P_Parsing_Precedence =>
+declare
+R : Internal_Acc_Int :=  new Internal_Rec_Int;
+begin
+R.Value := N_Bare_Op.P_Parsing_Precedence;
 Result := Internal_Value_Access (R);
 exception
 when Exc : others =>

@@ -3238,6 +3238,13 @@ package Liblktlang.Analysis is
    ;
 
 
+            
+   type Text_Type_Array is
+      array (Positive range <>) of
+         Unbounded_Text_Type
+   ;
+
+
 
    --------------------
    -- Token Iterator --
@@ -3718,6 +3725,12 @@ package Liblktlang.Analysis is
      (Node : Decl'Class) return Text_Type;
    --  Return the full name of this decl, as it should be seen by users/shown
    --  in diagnostics.
+   --  @belongs-to Decl
+
+         
+   function P_Full_Names
+     (Node : Decl'Class) return Text_Type_Array;
+   --  Return an array of all full names declared by this node.
    --  @belongs-to Decl
 
 
@@ -6841,6 +6854,14 @@ package Liblktlang.Analysis is
 
 
 
+         
+   function P_Parsing_Precedence
+     (Node : Op'Class) return Integer;
+   --  Return the precedence for parsing this binary operation encoded as an
+   --  integer. Lower precedence is encoded with low numbers (0 is the lowest
+   --  priority).
+   --  @belongs-to Op
+
 
 
 
@@ -9667,6 +9688,8 @@ private
 
    type Solver_Result is new Boxed_Solver_Result.Reference;
 
+
+            
 
             
 

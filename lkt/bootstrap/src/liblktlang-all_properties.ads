@@ -1113,6 +1113,15 @@ private package Liblktlang.All_Properties is
 
             return String_Type
          renames Liblktlang.Impl_0.Dispatcher_Decl_P_Full_Name;
+         function Decl_P_Full_Names
+           
+  (Node : Bare_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return String_Type_Array_Access
+         renames Liblktlang.Impl_0.Decl_P_Full_Names;
          function Dispatcher_Decl_P_Defined_Scope
            
   (Node : Bare_Decl
@@ -4123,6 +4132,13 @@ private package Liblktlang.All_Properties is
 
             return Boolean
          renames Liblktlang.Impl_0.Op_P_Is_Order_Op;
+         function Op_P_Parsing_Precedence
+           
+  (Node : Bare_Op
+  )
+
+            return Integer
+         renames Liblktlang.Impl_0.Op_P_Parsing_Precedence;
          function Pattern_P_Get_Input_Type
            
   (Node : Bare_Pattern

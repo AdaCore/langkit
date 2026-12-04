@@ -1249,6 +1249,29 @@ procedure lkt_analysis_unit_array_dec_ref (A : Internal_Unit_Array_Access)
         External_name => "lkt_analysis_unit_array_dec_ref";
 
 
+         
+
+
+
+subtype lkt_string_type_array is String_Type_Array_Access;
+type lkt_string_type_array_Ptr is access String_Type_Array_Access;
+
+function lkt_string_type_array_create (Length : int) return String_Type_Array_Access
+   with Export        => True,
+        Convention    => C,
+        External_name => "lkt_string_type_array_create";
+
+procedure lkt_string_type_array_inc_ref (A : String_Type_Array_Access)
+   with Export        => True,
+        Convention    => C,
+        External_name => "lkt_string_type_array_inc_ref";
+
+procedure lkt_string_type_array_dec_ref (A : String_Type_Array_Access)
+   with Export        => True,
+        Convention    => C,
+        External_name => "lkt_string_type_array_dec_ref";
+
+
 
    --------------------
    -- Iterator types --
@@ -2877,6 +2900,23 @@ procedure lkt_analysis_unit_array_dec_ref (A : Internal_Unit_Array_Access)
            External_name => "lkt_decl_p_full_name";
    --  Return the full name of this decl, as it should be seen by users/shown
    --  in diagnostics.
+
+           
+   
+
+   
+   
+
+   function lkt_decl_p_full_names
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_string_type_array) return int
+
+      with Export        => True,
+           Convention    => C,
+           External_name => "lkt_decl_p_full_names";
+   --  Return an array of all full names declared by this node.
 
            
    
@@ -6135,6 +6175,25 @@ procedure lkt_analysis_unit_array_dec_ref (A : Internal_Unit_Array_Access)
            Convention    => C,
            External_name => "lkt_null_cond_qualifier_p_as_bool";
    --  Return whether this node is present
+
+           
+   
+
+   
+   
+
+   function lkt_op_p_parsing_precedence
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access int) return int
+
+      with Export        => True,
+           Convention    => C,
+           External_name => "lkt_op_p_parsing_precedence";
+   --  Return the precedence for parsing this binary operation encoded as an
+   --  integer. Lower precedence is encoded with low numbers (0 is the lowest
+   --  priority).
 
            
    
