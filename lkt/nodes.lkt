@@ -3563,6 +3563,10 @@ class AnyTypePattern: Pattern {
 |" Base class for a detail in a ComplexPattern.
 @abstract
 class PatternDetail: LktNode {
+    @abstract
+    @parse_field
+    expected_value: Pattern
+
     |" Base property for constructing equations that will resolve names and
     |" types in this pattern detail.
     @abstract
@@ -3663,7 +3667,9 @@ class PropertyPatternDetail: PatternDetail {
 |" Pattern detail denoting the destructuring of a field as a shorthand.
 class DestructuringPatternDetail: PatternDetail {
     @parse_field
-    decl: BindingValDecl
+    expected_value: Pattern
+
+    value_type_var: LogicVar
 
     |" Strip all wrapping patterns that don't modify the matched type and
     |" return the resulting pattern.
@@ -3702,13 +3708,13 @@ class DestructuringPatternDetail: PatternDetail {
         self.wrap_type_in_entity(self.referenced_decl())
 
     fun xref_detail_equation(): Equation = {
-        # Set decl's type to the corresponding member of the parent type. If
+        # Set value_type_var to the corresponding member of the parent type: if
         # there is no such member, emit a diagnostic.
         val decl = self.referenced_decl();
         bind error_location = node;
-        self.decl.syn_name.actual_type_var <- decl?.get_type()
+        self.value_type_var <- decl?.get_type()
         %and Decl.extra_component%(
-            self.decl.syn_name.actual_type_var,
+            self.value_type_var,
             self.pattern_designated_type()
         )
     }

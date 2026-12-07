@@ -225,15 +225,27 @@ LangkitRoot[1:1-12:16]
 |  |  |  |  |  |f_details:
 |  |  |  |  |  |  PatternDetailList[6:18-6:26]
 |  |  |  |  |  |  |  DestructuringPatternDetail[6:18-6:21]
-|  |  |  |  |  |  |  |f_decl:
-|  |  |  |  |  |  |  |  BindingValDecl[6:18-6:21]
-|  |  |  |  |  |  |  |  |f_syn_name:
-|  |  |  |  |  |  |  |  |  DefId[6:18-6:21]: bar
+|  |  |  |  |  |  |  |f_expected_value:
+|  |  |  |  |  |  |  |  RenamingComplexPattern[6:18-6:21]
+|  |  |  |  |  |  |  |  |f_decl:
+|  |  |  |  |  |  |  |  |  BindingValDecl[6:18-6:21]
+|  |  |  |  |  |  |  |  |  |f_syn_name:
+|  |  |  |  |  |  |  |  |  |  DefId[6:18-6:21]: bar
+|  |  |  |  |  |  |  |  |f_pattern: <null>
+|  |  |  |  |  |  |  |  |f_details:
+|  |  |  |  |  |  |  |  |  PatternDetailList[6:21-6:21]: <empty list>
+|  |  |  |  |  |  |  |  |f_predicate: <null>
 |  |  |  |  |  |  |  DestructuringPatternDetail[6:23-6:26]
-|  |  |  |  |  |  |  |f_decl:
-|  |  |  |  |  |  |  |  BindingValDecl[6:23-6:26]
-|  |  |  |  |  |  |  |  |f_syn_name:
-|  |  |  |  |  |  |  |  |  DefId[6:23-6:26]: baz
+|  |  |  |  |  |  |  |f_expected_value:
+|  |  |  |  |  |  |  |  RenamingComplexPattern[6:23-6:26]
+|  |  |  |  |  |  |  |  |f_decl:
+|  |  |  |  |  |  |  |  |  BindingValDecl[6:23-6:26]
+|  |  |  |  |  |  |  |  |  |f_syn_name:
+|  |  |  |  |  |  |  |  |  |  DefId[6:23-6:26]: baz
+|  |  |  |  |  |  |  |  |f_pattern: <null>
+|  |  |  |  |  |  |  |  |f_details:
+|  |  |  |  |  |  |  |  |  PatternDetailList[6:26-6:26]: <empty list>
+|  |  |  |  |  |  |  |  |f_predicate: <null>
 |  |  |  |  |  |f_predicate: <null>
 |  |  FullDecl[7:1-7:39]
 |  |  |f_doc: <null>

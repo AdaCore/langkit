@@ -1293,6 +1293,50 @@ Decl <ValDecl "_" destructuring.lkt:50:1-50:37>
            has_type None
            references <FieldDecl "t" destructuring.lkt:3:5-3:14>
 
+Decl <ValDecl "_" destructuring.lkt:53:1-53:21>
+     has_type <EnumTypeDecl prelude: "Bool">
+
+   Expr <Isa destructuring.lkt:53:9-53:21>
+        has_type <EnumTypeDecl prelude: "Bool">
+
+      Id   <RefId "s" destructuring.lkt:53:9-53:10>
+           has_type <StructDecl "S" destructuring.lkt:1:1-4:2>
+           references <ValDecl "s" destructuring.lkt:20:1-20:16>
+
+      Id   <RefId "S" destructuring.lkt:53:14-53:15>
+           has_type None
+           references <StructDecl "S" destructuring.lkt:1:1-4:2>
+
+      Decl <BindingValDecl "_" destructuring.lkt:53:19-53:20>
+           has_type <StructDecl prelude: "String">
+
+Decl <ValDecl "_" destructuring.lkt:54:1-54:37>
+     has_type <EnumTypeDecl prelude: "Bool">
+
+   Expr <Isa destructuring.lkt:54:9-54:37>
+        has_type <EnumTypeDecl prelude: "Bool">
+
+      Id   <RefId "s" destructuring.lkt:54:9-54:10>
+           has_type <StructDecl "S" destructuring.lkt:1:1-4:2>
+           references <ValDecl "s" destructuring.lkt:20:1-20:16>
+
+      Id   <RefId "S" destructuring.lkt:54:14-54:15>
+           has_type None
+           references <StructDecl "S" destructuring.lkt:1:1-4:2>
+
+      Decl <BindingValDecl "a" destructuring.lkt:54:16-54:17>
+           has_type <StructDecl prelude: "Int">
+
+      Expr <BinOp destructuring.lkt:54:23-54:29>
+           has_type <EnumTypeDecl prelude: "Bool">
+
+         Id   <RefId "a" destructuring.lkt:54:23-54:24>
+              has_type <StructDecl prelude: "Int">
+              references <BindingValDecl "a" destructuring.lkt:54:16-54:17>
+
+         Expr <NumLit destructuring.lkt:54:28-54:29>
+              has_type <StructDecl prelude: "Int">
+
 Resolving properties.lkt
 ========================
 Decl <FieldDecl "i" properties.lkt:2:5-2:11>

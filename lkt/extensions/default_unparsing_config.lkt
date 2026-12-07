@@ -89,7 +89,7 @@ class PropertyPatternDetail {
 }
 
 class DestructuringPatternDetail {
-    val node = [recurse(f_decl)]
+    val node = [recurse(f_expected_value)]
 }
 
 class BaseCallExpr {
