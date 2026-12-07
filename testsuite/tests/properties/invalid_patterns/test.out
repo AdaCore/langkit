@@ -22,6 +22,9 @@ test.lkt:7:48: error: no entity called 'b' in scope for match branch at test.lkt
   |                                                ^
 
 
+== default_in_or/test.lkt ==
+Code generation was successful
+
 == default_missing/test.lkt ==
 test.lkt:6:23: error: default matcher missing
 6 |     fun prop(): Int = match true {

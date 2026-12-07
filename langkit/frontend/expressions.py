@@ -112,13 +112,6 @@ def pattern_matches_input_type(
     )
 
 
-def is_static_bool(expr: E.Expr, value: bool) -> bool:
-    """
-    Return whether ``expr`` is the literal boolean for ``value``.
-    """
-    return isinstance(expr, E.BooleanLiteralExpr) and expr.value == value
-
-
 def reject_param_names(args: L.ArgumentList, context: str) -> None:
     """
     If the ``args`` argument list contain named associations, emit an error.
@@ -872,6 +865,12 @@ class CompiledPattern:
     """
     Guard expression, i.e. boolean expression that returns whether the pattern
     matches an input.
+    """
+
+    guard_always_true: bool = False
+    """
+    Whether the guard expression is known to always return true, i.e. the
+    pattern matches all possible inputs.
     """
 
     entities: list[Scope.UserEntity] = dataclasses.field(default_factory=list)
@@ -3857,12 +3856,16 @@ class ExpressionCompiler:
                 # patterns and "not" patterns) will not propagate different
                 # input values up tree, so do not propagate
                 # refined_expr.
-                return CompiledPattern(
-                    E.make_not_expr(
-                        debug_info(pattern, "not"), sub_pattern.guard
+                return (
+                    CompiledPattern(
+                        E.make_not_expr(
+                            debug_info(pattern, "not"), sub_pattern.guard
+                        ),
                     )
                     if isinstance(pattern, L.NotPattern)
-                    else sub_pattern.guard
+                    else CompiledPattern(
+                        sub_pattern.guard, sub_pattern.guard_always_true
+                    )
                 )
 
             case L.BoolPatternFalse():
@@ -3907,11 +3910,13 @@ class ExpressionCompiler:
 
                 # If there is a sub-pattern, lower it
                 opt_guard: E.Expr | None = None
+                guard_always_true = True
                 if pattern.f_pattern:
                     sub_pattern = self.lower_pattern(
                         input_expr, pattern.f_pattern, env
                     )
                     opt_guard = sub_pattern.guard
+                    guard_always_true = sub_pattern.guard_always_true
                     entities += sub_pattern.entities
                     looked_up.update(sub_pattern.looked_up)
 
@@ -3953,6 +3958,7 @@ class ExpressionCompiler:
                             else_then=E.BooleanLiteralExpr(None, False),
                         )
                     )
+                    guard_always_true = False
                     looked_up.update(pred_env.looked_up)
 
                 # Make sure we return a guard expression for this pattern: if
@@ -3963,7 +3969,9 @@ class ExpressionCompiler:
                     if opt_guard is None
                     else opt_guard
                 )
-                return CompiledPattern(result, entities, looked_up)
+                return CompiledPattern(
+                    result, guard_always_true, entities, looked_up
+                )
 
             case L.TypePattern():
                 # Accept bare node type patterns only for bare node or entity
@@ -3981,6 +3989,8 @@ class ExpressionCompiler:
                             location=pattern.f_type_name,
                         )
 
+                    # This pattern will not match null nodes
+                    guard_always_true = False
                     unwrap_entity = isinstance(input_expr.type, EntityType)
 
                     def not_null_guard(e: E.Expr) -> E.Expr:
@@ -4001,13 +4011,7 @@ class ExpressionCompiler:
                     )
                     if refined_type == input_expr.type:
                         # This pattern does not refine the input type
-                        result = (
-                            not_null_guard(input_expr)
-                            if input_expr.type.null_allowed
-                            else E.BooleanLiteralExpr(
-                                debug_info=None, value=True
-                            )
-                        )
+                        result = not_null_guard(input_expr)
                     else:
                         # This pattern refines the input type: make it
                         # initialize a variable that has the refined type so
@@ -4034,8 +4038,11 @@ class ExpressionCompiler:
 
                 else:
                     result = E.BooleanLiteralExpr(debug_info=None, value=True)
+                    guard_always_true = True
 
-                return CompiledPattern(result, refined_expr=refined_expr)
+                return CompiledPattern(
+                    result, guard_always_true, refined_expr=refined_expr
+                )
 
             case L.NullPattern():
                 if not input_expr.type.null_allowed:
@@ -4063,10 +4070,12 @@ class ExpressionCompiler:
 
                 # If one of the guards is the default guard, return it, so that
                 # the caller knows this "or" matches all inputs.
-                if is_static_bool(left_pattern.guard, True):
+                if left_pattern.guard_always_true:
                     result = left_pattern.guard
-                elif is_static_bool(right_pattern.guard, True):
+                    guard_always_true = True
+                elif right_pattern.guard_always_true:
                     result = right_pattern.guard
+                    guard_always_true = True
                 else:
                     result = E.IfExpr(
                         debug_info=None,
@@ -4074,8 +4083,9 @@ class ExpressionCompiler:
                         then=E.BooleanLiteralExpr(None, True),
                         else_then=right_pattern.guard,
                     )
+                    guard_always_true = False
 
-                return CompiledPattern(result)
+                return CompiledPattern(result, guard_always_true)
 
             case L.ParenPattern():
                 return self.lower_pattern(
@@ -4190,7 +4200,7 @@ class ExpressionCompiler:
                             pattern.guard, inner_env, sub_expr, inner_scope
                         )
                     )
-                    others_found = is_static_bool(pattern.guard, True)
+                    others_found = pattern.guard_always_true
 
         if not others_found:
             error("default matcher missing", location=expr)
