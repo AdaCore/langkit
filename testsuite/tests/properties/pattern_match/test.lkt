@@ -14,6 +14,11 @@ enum MyEnum {
     case a, b, c
 }
 
+struct MyStruct {
+    x: Int
+    y: Int
+}
+
 @abstract
 class FooNode implements Node[FooNode] {
 
@@ -118,6 +123,40 @@ class FooNode implements Node[FooNode] {
             case d@Def => d.name
             case _ => null[Entity[Name]]
         }
+
+    @exported
+    fun match_details_node(n: Entity[FooNode]): Int = match n {
+        case Def(name: n@Name) when n.symbol == s"a" => 1
+        case Def(expr: Plus(lhs: _, rhs: Lit(text: "30"))) => 2
+        case _ => 0
+    }
+
+    @exported
+    fun match_details_entity(n: Entity[FooNode]): Entity[Name] = match n {
+        case Def(name: n@Name) => n
+        case _ => null[Entity[Name]]
+    }
+
+    @exported
+    fun match_details_call(n: Entity[FooNode], x: Int, y: Int): Int = match n {
+        case Def(expr: Expr(add(x, y): 3)) => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_details_multi(n: Entity[FooNode], x: Int, y: Int): Int =
+        match n {
+            case Def(expr: Expr(identity(x): 1, identity(y): 2)) => 1
+            case _ => 0
+        }
+
+    @exported
+    fun match_details_destruct(s: MyStruct): Int = match s {
+        case MyStruct(1, 2) => -1
+        case MyStruct(x, 100) => x + 10
+        case MyStruct(200, y) => y + 20
+        case MyStruct(x, y) => x + y + 100
+    }
 }
 
 class Def: FooNode {
@@ -127,6 +166,8 @@ class Def: FooNode {
 
 @abstract
 class Expr: FooNode {
+    fun identity(x: Int): Int = x
+    fun add(x: Int, y: Int): Int = x + y
 }
 
 @abstract

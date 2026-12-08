@@ -22,8 +22,10 @@ if u.diagnostics:
         print(d)
     sys.exit(1)
 
-def_node = u.root[0]
-expr_node = def_node.f_expr
+def_a_node = u.root[0]
+def_b_node = u.root[1]
+def_c_node = u.root[2]
+expr_node = def_a_node.f_expr
 other_node = u.root
 
 for prop, *args in [
@@ -52,17 +54,33 @@ for prop, *args in [
     ("p_match_or", 20),
     ("p_match_or", 5),
     ("p_match_type_node", None),
-    ("p_match_type_node", def_node),
+    ("p_match_type_node", def_a_node),
     ("p_match_type_node", expr_node),
     ("p_match_type_node", other_node),
     ("p_match_type_entity", None),
-    ("p_match_type_entity", def_node),
+    ("p_match_type_entity", def_a_node),
     ("p_match_type_entity", expr_node),
     ("p_match_type_entity", other_node),
-    ("p_match_type_refined_node", def_node),
+    ("p_match_type_refined_node", def_a_node),
     ("p_match_type_refined_node", other_node),
-    ("p_match_type_refined_entity", def_node),
+    ("p_match_type_refined_entity", def_a_node),
     ("p_match_type_refined_entity", other_node),
+    ("p_match_details_node", def_a_node),
+    ("p_match_details_node", def_b_node),
+    ("p_match_details_node", def_c_node),
+    ("p_match_details_entity", def_a_node),
+    ("p_match_details_entity", other_node),
+    ("p_match_details_call", def_a_node, 1, 0),
+    ("p_match_details_call", def_a_node, 1, 2),
+    ("p_match_details_call", other_node, 1, 2),
+    ("p_match_details_multi", def_a_node, 1, 0),
+    ("p_match_details_multi", def_a_node, 0, 2),
+    ("p_match_details_multi", def_a_node, 1, 2),
+    ("p_match_details_destruct", libfoolang.MyStruct(1, 2)),
+    ("p_match_details_destruct", libfoolang.MyStruct(3, 100)),
+    ("p_match_details_destruct", libfoolang.MyStruct(200, 4)),
+    ("p_match_details_destruct", libfoolang.MyStruct(200, 100)),
+    ("p_match_details_destruct", libfoolang.MyStruct(5, 60)),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

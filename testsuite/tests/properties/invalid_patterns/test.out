@@ -30,6 +30,65 @@ test.lkt:6:23: error: default matcher missing
 6 |     fun prop(): Int = match true {
 
 
+== detail_bad_count_1/test.lkt ==
+test.lkt:12:16: error: S has 2 fields, but got 1 destructuring pattern details
+12 |         case S(x) => 0
+   |                ^
+
+
+== detail_bad_count_2/test.lkt ==
+test.lkt:12:22: error: S has 2 fields, but got 3 destructuring pattern details
+12 |         case S(x, y, z) => 0
+   |                      ^
+
+
+== detail_bad_name/test.lkt ==
+test.lkt:7:19: error: Type Bool has no 'foo' field or property
+7 |         case Bool(foo: _) => 0
+  |                   ^^^
+
+
+== detail_bad_sub_pattern/test.lkt ==
+test.lkt:7:32: error: Invalid pattern for input type BodyNode: Bool expected
+7 |         case ExampleNode(body: true) => 0
+  |                                ^^^^
+
+
+== detail_call_lazy/test.lkt ==
+test.lkt:9:27: error: cannot call a lazy field
+9 |         case ExampleNode(f(): 0) => 0
+  |                           ^^
+
+
+== detail_destr_not_struct/test.lkt ==
+test.lkt:7:19: error: destructuring is legal on struct types only, but got Bool
+7 |         case Bool(foo) => 0
+  |                   ^^^
+
+
+== detail_missing_actual/test.lkt ==
+test.lkt:9:26: error: Missing argument for parameter y
+9 |         case ExampleNode(helper(1): 1) => 0
+  |                          ^^^^^^
+
+
+== detail_mix/test.lkt ==
+test.lkt:12:19: error: illegal mix of positional and named pattern details
+12 |         case S(x, y: y) => 0
+   |                   ^^^^
+
+
+== detail_non_struct/test.lkt ==
+test.lkt:7:26: error: destructuring is legal on struct types only, but got ExampleNode
+7 |         case ExampleNode(body) => 0
+  |                          ^^^^
+
+
+== detail_not_default/test.lkt ==
+test.lkt:11:23: error: default matcher missing
+11 |     fun prop(): Int = match S(x=1, y=2) {
+
+
 == enum_invalid_type_1/test.lkt ==
 test.lkt:7:14: error: enum type expected
 7 |         case Bool.my_value => 0

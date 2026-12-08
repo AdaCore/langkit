@@ -3,6 +3,7 @@ from __future__ import annotations
 import dataclasses
 import enum
 import itertools
+from typing import NoReturn
 
 import funcy
 
@@ -15,12 +16,14 @@ from langkit.compiled_types import (
     AbstractNodeData,
     ArrayType,
     BaseStructType,
+    BuiltinField,
     CompiledType,
     EntityType,
     EnumType,
     SetType,
     StructType,
     T,
+    UserField,
 )
 from langkit.diagnostics import (
     Location,
@@ -181,9 +184,8 @@ def call_parens_loc(call_expr: L.BaseCallExpr) -> Location:
 
 
 def make_member_access(
-    member_ref: L.DotExpr | L.CallExpr,
+    member_ref: L.DotExpr | L.CallExpr | L.PatternDetail,
     prefix: E.Expr,
-    suffix: L.RefId,
     member: AbstractNodeData,
     args: CallArgs | None,
     env: Scope,
@@ -209,8 +211,25 @@ def make_member_access(
         inheritted member.
     """
 
-    if isinstance(member_ref, L.CallExpr):
-        call_parens = call_parens_loc(member_ref)
+    # Quick syntaxic analysis to get relevant diagnostic locations
+    suffix: L.LktNode
+    match member_ref:
+        case L.DotExpr():
+            suffix = member_ref.f_suffix
+        case L.CallExpr():
+            suffix = (
+                member_ref.f_name.f_suffix
+                if isinstance(member_ref.f_name, L.DotExpr)
+                else member_ref.f_name
+            )
+            call_parens = call_parens_loc(member_ref)
+        case L.FieldPatternDetail():
+            suffix = member_ref.f_id
+        case L.PropertyPatternDetail():
+            suffix = member_ref.f_call.f_name
+            call_parens = call_parens_loc(member_ref.f_call)
+        case L.DestructuringPatternDetail():
+            suffix = member_ref
 
     # If this is a property call, and this is not a "super" call, actually
     # call the root property, as it will be turned into a dispatcher.
@@ -398,9 +417,12 @@ def detect_variadic_logic_properties(
     return is_variadic, logic_var_args, captured_args
 
 
-def debug_info(expr: L.Expr | L.Pattern, label: str) -> E.ExprDebugInfo:
+def debug_info(
+    expr: L.Expr | L.Pattern | L.PatternDetail,
+    label: str,
+) -> E.ExprDebugInfo:
     """
-    Shortcut to create the debug information for an expression.
+    Shortcut to create the debug information for an expression/a pattern.
     """
     return E.ExprDebugInfo(label, Location.from_lkt_node(expr))
 
@@ -890,6 +912,12 @@ class CompiledPattern:
     """
     When this pattern matches a type that is different than the input type,
     holds the expression that evaluates to this type.
+    """
+
+    unwrap_entity: bool = False
+    """
+    Whether this pattern has an entity input, but matches a bare node. Nota
+    that in this case, ``refined_expr`` still yields an entity value.
     """
 
     def add_looked_up(self, env: Scope) -> None:
@@ -3263,7 +3291,7 @@ class ExpressionCompiler:
 
     def lower_field_access(
         self,
-        expr: L.DotExpr | L.CallExpr,
+        expr: L.DotExpr | L.CallExpr | L.PatternDetail,
         prefix: E.Expr,
         suffix: L.RefId,
         args: CallArgs | None,
@@ -3274,7 +3302,6 @@ class ExpressionCompiler:
         return make_member_access(
             expr,
             prefix,
-            suffix,
             member,
             args,
             env,
@@ -3831,6 +3858,150 @@ class ExpressionCompiler:
 
         return E.MatchExpr(debug_info(expr, "Match"), expr, matched, matchers)
 
+    def lower_pattern_details(
+        self,
+        input_expr: E.VariableExpr,
+        unwrap_entity: bool,
+        details: L.PatternDetailList,
+        env: Scope,
+        entities: list[Scope.UserEntity],
+        looked_up: set[str],
+        guard_parts: list[E.Expr],
+    ) -> bool:
+        """
+        Compile a list of pattern details (i.e. sub-patterns matching type
+        members, part of a complex pattern).
+
+        :pararm input_expr: Expression that yields the value that owns the
+            members to match.
+        :param unwrap_entity: Whether the value is actually an entity and the
+            members belong to the corresponding bare node.
+        :param details: List of pattern details to compile.
+        :param env: Lexical environment to compile pattern details.
+        :pararm entities: List of entities that the pattern details contribute
+            to: bindings created in details are appended to this lislt.
+        :param looked_up: Set of bindings defined in the details that are also
+            used in them (see ``CompiledPattern.looked_up``).
+        :param guard_parts: List of guard expressions that the pattern details
+            contribute to: each sub-pattern can append a new boolean expression
+            to this list; the parent pattern will match only if all sub-guard
+            expressions evaluate to True.
+        :return: Whether the compiled pattern details match all possible inputs
+            (equivalent to ``CompiledPattern.guard_always_true``).
+        """
+        guard_always_true = True
+
+        details_count = len(details)
+        if details_count == 0:
+            return guard_always_true
+
+        # Get the collection of members that pattern details can match against
+        # (for members matched by name).
+        type_for_details = input_expr.type
+        if unwrap_entity:
+            assert isinstance(type_for_details, EntityType)
+            type_for_details = type_for_details.element_type
+        members = type_for_details.get_abstract_node_data_dict()
+
+        # If the matched type is a struct, it is also possible to match members
+        # by field position (destructuring).
+        if isinstance(type_for_details, StructType):
+            positional_members = [
+                m
+                for m in members.values()
+                if (
+                    isinstance(m, (BuiltinField, UserField))
+                    and not m.is_internal
+                )
+            ]
+            positional_members_count = len(positional_members)
+
+            def error_bad_destruct_count(loc: L.LktNode) -> NoReturn:
+                error(
+                    f"{type_for_details.lkt_name} has"
+                    f" {positional_members_count} fields, but got"
+                    f" {details_count} destructuring pattern details",
+                    location=loc,
+                )
+
+        # Compile each pattern detail
+        has_positional = False
+        has_named = False
+        for detail in details:
+            member_name: L.RefId
+            args: CallArgs | None = None
+            sub_pattern: L.Pattern
+            match detail:
+                case L.FieldPatternDetail():
+                    has_named = True
+                    member_name = detail.f_id
+                    sub_pattern = detail.f_expected_value
+
+                case L.PropertyPatternDetail():
+                    has_named = True
+                    call = detail.f_call
+                    assert isinstance(call.f_name, L.RefId)
+                    member_name = call.f_name
+                    args = self.lower_call_args(call, env)
+                    sub_pattern = detail.f_expected_value
+
+                case L.DestructuringPatternDetail():
+                    has_positional = True
+                    sub_pattern = detail.f_expected_value
+
+            # Check that the kind of detail we have is valid in the current
+            # context.
+            if has_positional and has_named:
+                error(
+                    "illegal mix of positional and named pattern details",
+                    location=detail,
+                )
+            if has_positional and not isinstance(type_for_details, StructType):
+                error(
+                    "destructuring is legal on struct types only, but got"
+                    f" {type_for_details.lkt_name}",
+                    location=detail,
+                )
+
+            # Look up the member that this pattern matches
+            m: AbstractNodeData
+            implicit_deref = False
+            if has_positional:
+                if not positional_members:
+                    error_bad_destruct_count(detail)
+                m = positional_members.pop(0)
+            else:
+                m, implicit_deref = self.resolve_member(
+                    input_expr, member_name, is_super=False
+                )
+
+            # Do the pattern detail compilation itself
+            member_expr = E.SavedExpr(
+                debug_info=None,
+                result_var_name="Member",
+                expr=make_member_access(
+                    member_ref=detail,
+                    prefix=input_expr,
+                    member=m,
+                    args=args,
+                    env=env,
+                    implicit_deref=implicit_deref,
+                    is_super=False,
+                ),
+            )
+            sub_p = self.lower_pattern(
+                member_expr.result_var_expr, sub_pattern, env
+            )
+            guard_parts.append(E.SequenceExpr(None, member_expr, sub_p.guard))
+            guard_always_true = guard_always_true and sub_p.guard_always_true
+            entities += sub_p.entities
+            looked_up.update(sub_p.looked_up)
+
+        if has_positional and positional_members:
+            error_bad_destruct_count(details)
+
+        return guard_always_true
+
     def lower_pattern(
         self,
         input_expr: E.VariableExpr,
@@ -3855,7 +4026,7 @@ class ExpressionCompiler:
                 # The two contexts in which a ScopePattern can appear ("or"
                 # patterns and "not" patterns) will not propagate different
                 # input values up tree, so do not propagate
-                # refined_expr.
+                # refined_expr/unwrap_entity.
                 return (
                     CompiledPattern(
                         E.make_not_expr(
@@ -3905,17 +4076,15 @@ class ExpressionCompiler:
                 entities: list[Scope.UserEntity] = []
                 looked_up = set()
 
-                if len(pattern.f_details) > 0:
-                    error("pattern not handled yet", location=pattern)
-
                 # If there is a sub-pattern, lower it
-                opt_guard: E.Expr | None = None
+                guard_parts: list[E.Expr] = []
                 guard_always_true = True
+                unwrap_entity = False
                 if pattern.f_pattern:
                     sub_pattern = self.lower_pattern(
                         input_expr, pattern.f_pattern, env
                     )
-                    opt_guard = sub_pattern.guard
+                    guard_parts.append(sub_pattern.guard)
                     guard_always_true = sub_pattern.guard_always_true
                     entities += sub_pattern.entities
                     looked_up.update(sub_pattern.looked_up)
@@ -3923,6 +4092,7 @@ class ExpressionCompiler:
                     # If the sub-pattern matches a more specific type, use it
                     # the expression that yields it to create the binding.
                     input_expr = sub_pattern.refined_expr or input_expr
+                    unwrap_entity = sub_pattern.unwrap_entity
 
                 # If this pattern creates a binding, register it. Put it first
                 # in entities so that, in case of conflict with homonym
@@ -3937,6 +4107,21 @@ class ExpressionCompiler:
                         ),
                     )
 
+                # If there are details, compile the corresponding sub-patterns
+                # to sub-guards.
+                guard_always_true = (
+                    self.lower_pattern_details(
+                        input_expr,
+                        unwrap_entity,
+                        pattern.f_details,
+                        env,
+                        entities,
+                        looked_up,
+                        guard_parts,
+                    )
+                    and guard_always_true
+                )
+
                 # If there is a predicate, lower it
                 if pattern.f_predicate:
                     pred = pattern.f_predicate
@@ -3948,29 +4133,35 @@ class ExpressionCompiler:
                         pred_env.add(e)
                     pred_expr = self.lower_expr(pred, pred_env)
                     expr_type_matches(pred, pred_expr, T.Bool)
-                    opt_guard = (
-                        pred_expr
-                        if opt_guard is None
-                        else E.IfExpr(
-                            debug_info=None,
-                            cond=opt_guard,
-                            then=pred_expr,
-                            else_then=E.BooleanLiteralExpr(None, False),
-                        )
-                    )
+                    guard_parts.append(pred_expr)
                     guard_always_true = False
                     looked_up.update(pred_env.looked_up)
 
-                # Make sure we return a guard expression for this pattern: if
-                # we had none so far, consider that this pattern always
-                # matches.
-                result = (
-                    E.BooleanLiteralExpr(debug_info=None, value=True)
-                    if opt_guard is None
-                    else opt_guard
-                )
+                # Turn the list of guard sub-expressions into a single
+                # (conjuction) guard expression: the pattern matches iff *all*
+                # pattern details match.
+                result: E.Expr | None = None
+                for sub_guard in reversed(guard_parts):
+                    result = (
+                        sub_guard
+                        if result is None
+                        else E.IfExpr(
+                            debug_info=None,
+                            cond=sub_guard,
+                            then=result,
+                            else_then=E.BooleanLiteralExpr(None, False),
+                        )
+                    )
+
                 return CompiledPattern(
-                    result, guard_always_true, entities, looked_up
+                    (
+                        E.BooleanLiteralExpr(debug_info=None, value=True)
+                        if result is None
+                        else result
+                    ),
+                    guard_always_true,
+                    entities,
+                    looked_up,
                 )
 
             case L.TypePattern():
@@ -4041,7 +4232,10 @@ class ExpressionCompiler:
                     guard_always_true = True
 
                 return CompiledPattern(
-                    result, guard_always_true, refined_expr=refined_expr
+                    result,
+                    guard_always_true,
+                    refined_expr=refined_expr,
+                    unwrap_entity=unwrap_entity,
                 )
 
             case L.NullPattern():
@@ -4205,8 +4399,17 @@ class ExpressionCompiler:
         if not others_found:
             error("default matcher missing", location=expr)
 
-        # Fold all matchers in a tree of IfExpr
-        matchers_expr = matchers.pop().to_binding_scope_expr()
+        # Fold all matchers in a tree of IfExpr. For the last matchers
+        # (supposed to be the default one), make sure the guard expression gets
+        # evaluated even though we know it is going to be true so that
+        # necessary side effects (bindings) happen before the sub-expression
+        # evaluation starts.
+        last_matcher = matchers.pop()
+        matchers_expr: E.Expr = E.SequenceExpr(
+            debug_info=None,
+            pre_expr=last_matcher.guard,
+            post_expr=last_matcher.to_binding_scope_expr(),
+        )
         for m in reversed(matchers):
             matchers_expr = E.IfExpr(
                 debug_info=None,

@@ -1,0 +1,14 @@
+from common import BodyNode, FooNode
+
+struct S {
+    x: Int
+    y: Int
+}
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun prop(): Int = match S(x=1, y=2) {
+        case S(x, y: y) => 0
+    }
+}

@@ -1,0 +1,12 @@
+from common import BodyNode, FooNode
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun helper(x: Int, y: Int): Int = x + y
+
+    fun prop(): Int = match node {
+        case ExampleNode(helper(1): 1) => 0
+        case _ => 1
+    }
+}
