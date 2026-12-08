@@ -365,7 +365,7 @@ grammar lkt_grammar {
     pattern_arg <- or(
         | FieldPatternDetail(ref_id ":" / pattern)
         | PropertyPatternDetail(CallExpr(ref_id "(" / args ")") ":" / pattern)
-        | DestructuringPatternDetail(pattern_binding)
+        | DestructuringPatternDetail(pattern)
     )
     expr <- or(
         | BinOp(stream_concat Op.StreamConcat(":::") expr)
