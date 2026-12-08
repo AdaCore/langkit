@@ -29,15 +29,15 @@ test.lkt:4:29: error: Expected type Bool, got Int
 
 
 == missing_arg_1/test.lkt ==
-test.lkt:5:37: error: Missing actual for argument a
+test.lkt:5:42: error: Missing argument for parameter a
 5 |     @exported fun calling(): Bool = node.p()
-  |                                     ^^^^^^^^
+  |                                          ^
 
 
 == missing_arg_2/test.lkt ==
-test.lkt:5:37: error: Missing actual for argument a
+test.lkt:5:42: error: Missing argument for parameter a
 5 |     @exported fun calling(): Bool = node.p(b=true)
-  |                                     ^^^^^^^^^^^^^^
+  |                                          ^
 
 
 == too_many_args_1/test.lkt ==

@@ -276,8 +276,8 @@ def make_member_access(
                 else:
                     check_source_language(
                         arg_spec.default_value is not None,
-                        f"Missing actual for argument {arg_name}",
-                        location=member_ref,
+                        f"Missing argument for parameter {arg_name}",
+                        location=suffix,
                     )
                     # Don't pass the argument explicitly: let Ada pass the
                     # default one instead.
