@@ -4302,6 +4302,11 @@ class ExpressionCompiler:
                     location=pattern,
                 )
 
+            case L.AnyTypePattern():
+                return CompiledPattern(
+                    E.BooleanLiteralExpr(None, True), guard_always_true=True
+                )
+
         error("pattern not handled yet", location=pattern)
 
     def lower_pattern_match(self, expr: L.MatchExpr, env: Scope) -> E.Expr:

@@ -81,6 +81,9 @@ for prop, *args in [
     ("p_match_details_destruct", libfoolang.MyStruct(200, 4)),
     ("p_match_details_destruct", libfoolang.MyStruct(200, 100)),
     ("p_match_details_destruct", libfoolang.MyStruct(5, 60)),
+    ("p_match_any_type", def_a_node, 1),
+    ("p_match_any_type", def_a_node, 0),
+    ("p_match_any_type", other_node, 0),
 ]:
     print(f"{prop}({', '.join(repr(a) for a in args)}) =")
     print("  ", getattr(u.root, prop)(*args))

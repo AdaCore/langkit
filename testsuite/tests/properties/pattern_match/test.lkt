@@ -157,6 +157,12 @@ class FooNode implements Node[FooNode] {
         case MyStruct(200, y) => y + 20
         case MyStruct(x, y) => x + y + 100
     }
+
+    @exported
+    fun match_any_type(n: Entity[FooNode], x: Int): Int = match n {
+        case Def(expr: *(identity(x): 0)) => 1
+        case _ => 0
+    }
 }
 
 class Def: FooNode {
