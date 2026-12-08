@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import dataclasses
 import enum
-import itertools
 from typing import NoReturn
 
 import funcy
@@ -3370,16 +3369,21 @@ class ExpressionCompiler:
             )
         return result
 
-    def flatten_pattern(self, ptn: L.LktNode) -> list[L.TypeRef]:
+    def flatten_pattern(self, ptn: L.LktNode) -> list[L.TypeRef] | None:
         """
         Flatten a pattern formed of TypePatterns & OrPatterns into a list of
-        types. Error out if any other patterns are used.
+        types. Return ``None`` if any other patterns are used.
         """
+        result = []
         match ptn:
             case L.OrPattern():
-                return list(
-                    itertools.chain(*map(self.flatten_pattern, ptn.children))
-                )
+                for child in ptn.children:
+                    subresult = self.flatten_pattern(child)
+                    if subresult is None:
+                        return None
+                    else:
+                        result += subresult
+                return result
             case L.ComplexPattern() if isinstance(
                 ptn.f_pattern, L.TypePattern
             ) and not ptn.f_details.children and not ptn.f_predicate:
@@ -3387,10 +3391,7 @@ class ExpressionCompiler:
             case L.ScopedPattern() if not isinstance(ptn, L.NotPattern):
                 return self.flatten_pattern(ptn.f_sub_pattern)
             case _:
-                error(
-                    "Only conjunctions of type patterns supported for now",
-                    location=ptn,
-                )
+                return None
 
         # NOTE: The following raise is useless, but is there because mypy is
         # not clever enough to know that the previous match is covering all
@@ -3399,22 +3400,54 @@ class ExpressionCompiler:
 
     def lower_is_a(self, expr: L.Isa, env: Scope) -> E.Expr:
         self.abort_if_static_required(expr)
+        assert self.prop is not None
 
+        outer_scope = self.prop.get_scope()
         subexpr = self.lower_expr(expr.f_expr, env)
-        return E.IsAExpr(
-            debug_info(expr, "IsA"),
-            subexpr,
-            [
-                self.resolve_cast_type(
-                    subexpr.type,
-                    t,
-                    env,
-                    upcast_allowed=False,
-                    warn_same_type=True,
+
+        # Optimization: if the pattern is equivalent to a flat list of types,
+        # generate the more efficient "IsAExpr" expression. Fallback to general
+        # patterns otherwise.
+        types = self.flatten_pattern(expr.f_pattern)
+        if types is None:
+            prefix_expr = E.SavedExpr(None, "Isa_Prefix", subexpr)
+            inner_env = env.create_child(
+                f"scope for IsA pattern at"
+                f" {Location.from_lkt_node(expr).gnu_style_repr()}"
+            )
+            with outer_scope.new_child() as inner_scope:
+                pattern = self.lower_pattern(
+                    prefix_expr.result_var.ref_expr, expr.f_pattern, inner_env
                 )
-                for t in self.flatten_pattern(expr.f_pattern)
-            ],
-        )
+                pattern.add_to_scope(inner_env)
+                inner_env.report_unused()
+                if pattern.guard_always_true:
+                    emit_error(
+                        "this pattern matches all possible input values",
+                        location=expr.f_pattern,
+                        severity=Severity.warning,
+                    )
+                return E.SequenceExpr(
+                    None,
+                    prefix_expr,
+                    E.BindingScope(None, pattern.guard, [], inner_scope),
+                )
+
+        else:
+            return E.IsAExpr(
+                debug_info(expr, "IsA"),
+                subexpr,
+                [
+                    self.resolve_cast_type(
+                        subexpr.type,
+                        t,
+                        env,
+                        upcast_allowed=False,
+                        warn_same_type=True,
+                    )
+                    for t in types
+                ],
+            )
 
     def lower_keep(
         self,
