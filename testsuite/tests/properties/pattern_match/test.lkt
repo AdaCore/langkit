@@ -163,6 +163,41 @@ class FooNode implements Node[FooNode] {
         case Def(expr: *(identity(x): 0)) => 1
         case _ => 0
     }
+
+    @exported
+    fun match_list_empty(a: Array[Int]): Int = match a {
+        case [] => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_empty_ellipsis(a: Array[Int]): Int = match a {
+        case [...] => 1
+    }
+
+    @exported
+    fun match_list_one(a: Array[Int]): Int = match a {
+        case [x] => x
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_one_ellipsis(a: Array[Int]): Int = match a {
+        case [x, ...] => x
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_many(a: Array[Int]): Int = match a {
+        case [0, 1, 2] => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_many_ellipsis(a: Array[Int]): Int = match a {
+        case [0, 1, 2, ...] => 1
+        case _ => 0
+    }
 }
 
 class Def: FooNode {

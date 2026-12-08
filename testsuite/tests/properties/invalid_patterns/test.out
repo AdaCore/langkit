@@ -119,6 +119,41 @@ test.lkt:7:14: error: Invalid pattern for input type BodyNode: Int expected
   |              ^^
 
 
+== list_bad_elt/test.lkt ==
+test.lkt:7:15: error: Invalid pattern for input type Int: Bool expected
+7 |         case [true] => 0
+  |               ^^^^
+
+
+== list_ellipsis_bind/test.lkt ==
+test.lkt:7:15: error: ellipsis binding not supported
+7 |         case [a@...] => 0
+  |               ^^^^^
+
+
+== list_empty_not_default/test.lkt ==
+test.lkt:6:23: error: default matcher missing
+6 |     fun prop(): Int = match [0] {
+
+
+== list_multi_ellipsis/test.lkt ==
+test.lkt:7:23: error: at most one ellipsis per list pattern allowed
+7 |         case [x, ..., ...] => 0
+  |                       ^^^
+
+
+== list_non_array/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: array expected
+7 |         case [] => 0
+  |              ^^
+
+
+== list_non_trail_ellipsis/test.lkt ==
+test.lkt:7:23: error: ellipsis must come last in list patterns
+7 |         case [x, ..., y] => 0
+  |                       ^
+
+
 == null/test.lkt ==
 test.lkt:7:14: error: Invalid pattern for input type Equation, which is not nullable
 7 |         case null => 0

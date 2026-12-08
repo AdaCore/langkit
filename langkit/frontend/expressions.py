@@ -363,6 +363,31 @@ def make_member_access(
         )
 
 
+def bool_all_expr(clauses: list[E.Expr]) -> E.Expr:
+    """
+    Turn a list of boolean expressions into a single (conjuction) boolean
+    expression.
+    """
+    result: E.Expr | None = None
+    for c in reversed(clauses):
+        result = (
+            c
+            if result is None
+            else E.IfExpr(
+                debug_info=None,
+                cond=c,
+                then=result,
+                else_then=E.BooleanLiteralExpr(None, False),
+            )
+        )
+
+    return (
+        E.BooleanLiteralExpr(debug_info=None, value=True)
+        if result is None
+        else result
+    )
+
+
 def construct_logic_ctx(resolver: E.DynamicVariable.Resolver) -> E.Expr | None:
     """
     Common logic to construct the logic context expression for a logic atom
@@ -4072,12 +4097,119 @@ class ExpressionCompiler:
                     E.make_eq_expr(None, input_expr, enum_value)
                 )
 
-            case L.ComplexPattern():
+            case L.ListPattern():
+                input_type = input_expr.type
+                if not isinstance(input_type, ArrayType):
+                    error(
+                        f"Invalid pattern for input type {input_type.lkt_name}"
+                        ": array expected",
+                        location=pattern,
+                    )
+
+                # Wrap the input value in a qualified expression to avoid
+                # parsing issues (e.g. if the input expression is "A + B").
+                input_expr_template = f"{input_type.name}'({{}})"
+
                 entities: list[Scope.UserEntity] = []
+                looked_up = set()
+                guard_parts: list[E.Expr] = []
+                guard_always_true = True
+                ellipsis_found = False
+                for i, syn_sub_pattern in enumerate(pattern.f_sub_patterns):
+                    if isinstance(syn_sub_pattern, L.EllipsisPattern):
+                        if ellipsis_found:
+                            error(
+                                "at most one ellipsis per list pattern"
+                                " allowed",
+                                location=syn_sub_pattern,
+                            )
+                        if syn_sub_pattern.f_decl:
+                            error(
+                                "ellipsis binding not supported",
+                                location=syn_sub_pattern,
+                            )
+                        ellipsis_found = True
+                    elif ellipsis_found:
+                        error(
+                            "ellipsis must come last in list patterns",
+                            location=syn_sub_pattern,
+                        )
+                    else:
+                        # Generate a direct access to the array element:
+                        #
+                        # * The guard we are generating already checks that the
+                        #   input array is big enough.
+                        #
+                        # * The corresponding binding can only be used as part
+                        #   of the pattern matching, so there is no need to
+                        #   create a new ownership share for it.
+                        element_expr = E.BasicExpr(
+                            debug_info=None,
+                            result_var_name="Item",
+                            template=f"{input_expr_template}.Items ({i + 1})",
+                            type=input_type.element_type,
+                            operands=[input_expr],
+                            requires_incref=False,
+                        )
+                        sub_pattern = self.lower_pattern(
+                            element_expr.result_var.ref_expr,
+                            syn_sub_pattern,
+                            env,
+                        )
+                        entities += sub_pattern.entities
+                        looked_up.update(sub_pattern.looked_up)
+                        guard_parts.append(
+                            E.SequenceExpr(
+                                None, element_expr, sub_pattern.guard
+                            )
+                        )
+
+                # If we have no ellipsis or at least one sub-pattern, then we
+                # have a constraint on the size of the input array: emit it
+                # first.
+                if len(guard_parts) == 0 and ellipsis_found:
+                    guard_always_true = True
+                else:
+                    guard_always_true = False
+                    array_length_expr = E.BasicExpr(
+                        debug_info=None,
+                        result_var_name="Length",
+                        template=f"{input_expr_template}.N",
+                        type=T.Int,
+                        operands=[input_expr],
+                    )
+                    expected_length_expr = E.IntegerLiteralExpr(
+                        None, len(guard_parts)
+                    )
+                    guard_parts.insert(
+                        0,
+                        (
+                            E.OrderingTestExpr(
+                                None,
+                                E.OrderingTestKind.greater_or_equal,
+                                array_length_expr,
+                                expected_length_expr,
+                            )
+                            if ellipsis_found
+                            else E.make_eq_expr(
+                                None, array_length_expr, expected_length_expr
+                            )
+                        ),
+                    )
+
+                return CompiledPattern(
+                    bool_all_expr(guard_parts),
+                    guard_always_true,
+                    entities,
+                    looked_up,
+                )
+
+            case L.ComplexPattern():
+                entities = []
                 looked_up = set()
 
                 # If there is a sub-pattern, lower it
-                guard_parts: list[E.Expr] = []
+                guard_parts = []
                 guard_always_true = True
                 unwrap_entity = False
                 if pattern.f_pattern:
@@ -4137,28 +4269,8 @@ class ExpressionCompiler:
                     guard_always_true = False
                     looked_up.update(pred_env.looked_up)
 
-                # Turn the list of guard sub-expressions into a single
-                # (conjuction) guard expression: the pattern matches iff *all*
-                # pattern details match.
-                result: E.Expr | None = None
-                for sub_guard in reversed(guard_parts):
-                    result = (
-                        sub_guard
-                        if result is None
-                        else E.IfExpr(
-                            debug_info=None,
-                            cond=sub_guard,
-                            then=result,
-                            else_then=E.BooleanLiteralExpr(None, False),
-                        )
-                    )
-
                 return CompiledPattern(
-                    (
-                        E.BooleanLiteralExpr(debug_info=None, value=True)
-                        if result is None
-                        else result
-                    ),
+                    bool_all_expr(guard_parts),
                     guard_always_true,
                     entities,
                     looked_up,
@@ -4301,6 +4413,11 @@ class ExpressionCompiler:
                     "regular expression patterns are not yet supported in Lkt",
                     location=pattern,
                 )
+
+            case L.EllipsisPattern():
+                # The parser guarantees that ellipsis patterns always appear as
+                # direct sub-pattens of list patterns.
+                raise AssertionError("unexpected standalone ellipsis pattern")
 
             case L.AnyTypePattern():
                 return CompiledPattern(
