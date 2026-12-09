@@ -250,7 +250,6 @@ package Liblktlang.Common is
          Pattern_Binding_Rule,
          Complex_Pattern_Rule,
          Value_Pattern_Rule,
-         Regex_Pattern_Rule,
          Bool_Pattern_Rule,
          Ellipsis_Pattern_Rule,
          Integer_Pattern_Rule,
@@ -290,7 +289,7 @@ package Liblktlang.Common is
          Decl_Annotation_Rule,
          Query_Comprehension_Rule)
       with Convention => C;
-      --  Gramar rule to use for parsing.
+      --  Grammar rule to use for parsing.
 
       function Trace_Image (Self : Grammar_Rule) return String
       is (Self'Image);
@@ -491,17 +490,19 @@ package Liblktlang.Common is
       Lkt_Op_Stream_Concat,
       Lkt_Op_Stream_Cons,
       Lkt_Any_Type_Pattern,
+      Lkt_Regex_Pattern,
+      Lkt_String_Pattern,
       Lkt_Complex_Pattern,
       Lkt_Renaming_Complex_Pattern,
       Lkt_Ellipsis_Pattern,
       Lkt_Bool_Pattern_False,
       Lkt_Bool_Pattern_True,
+      Lkt_Enum_Literal_Pattern,
       Lkt_Integer_Pattern,
       Lkt_List_Pattern,
       Lkt_Null_Pattern,
       Lkt_Or_Pattern,
       Lkt_Paren_Pattern,
-      Lkt_Regex_Pattern,
       Lkt_Scoped_Pattern,
       Lkt_Not_Pattern,
       Lkt_Type_Pattern,
@@ -686,28 +687,30 @@ package Liblktlang.Common is
       Lkt_Op_Stream_Concat => 168,
       Lkt_Op_Stream_Cons => 169,
       Lkt_Any_Type_Pattern => 170,
-      Lkt_Complex_Pattern => 171,
-      Lkt_Renaming_Complex_Pattern => 172,
-      Lkt_Ellipsis_Pattern => 173,
-      Lkt_Bool_Pattern_False => 174,
-      Lkt_Bool_Pattern_True => 175,
-      Lkt_Integer_Pattern => 176,
-      Lkt_List_Pattern => 177,
-      Lkt_Null_Pattern => 178,
-      Lkt_Or_Pattern => 179,
-      Lkt_Paren_Pattern => 180,
-      Lkt_Regex_Pattern => 181,
-      Lkt_Scoped_Pattern => 182,
-      Lkt_Not_Pattern => 183,
-      Lkt_Type_Pattern => 184,
-      Lkt_Destructuring_Pattern_Detail => 185,
-      Lkt_Field_Pattern_Detail => 186,
-      Lkt_Property_Pattern_Detail => 187,
-      Lkt_Default_List_Type_Ref => 188,
-      Lkt_Function_Type_Ref => 189,
-      Lkt_Generic_Type_Ref => 190,
-      Lkt_Simple_Type_Ref => 191,
-      Lkt_Var_Bind => 192);
+      Lkt_Regex_Pattern => 171,
+      Lkt_String_Pattern => 172,
+      Lkt_Complex_Pattern => 173,
+      Lkt_Renaming_Complex_Pattern => 174,
+      Lkt_Ellipsis_Pattern => 175,
+      Lkt_Bool_Pattern_False => 176,
+      Lkt_Bool_Pattern_True => 177,
+      Lkt_Enum_Literal_Pattern => 178,
+      Lkt_Integer_Pattern => 179,
+      Lkt_List_Pattern => 180,
+      Lkt_Null_Pattern => 181,
+      Lkt_Or_Pattern => 182,
+      Lkt_Paren_Pattern => 183,
+      Lkt_Scoped_Pattern => 184,
+      Lkt_Not_Pattern => 185,
+      Lkt_Type_Pattern => 186,
+      Lkt_Destructuring_Pattern_Detail => 187,
+      Lkt_Field_Pattern_Detail => 188,
+      Lkt_Property_Pattern_Detail => 189,
+      Lkt_Default_List_Type_Ref => 190,
+      Lkt_Function_Type_Ref => 191,
+      Lkt_Generic_Type_Ref => 192,
+      Lkt_Simple_Type_Ref => 193,
+      Lkt_Var_Bind => 194);
 
       subtype Lkt_Lkt_Node is Lkt_Node_Kind_Type
             range Lkt_Argument .. Lkt_Var_Bind;
@@ -1297,6 +1300,15 @@ package Liblktlang.Common is
       subtype Lkt_Any_Type_Pattern_Range is Lkt_Node_Kind_Type
             range Lkt_Any_Type_Pattern .. Lkt_Any_Type_Pattern;
       --  @exclude
+      subtype Lkt_Base_String_Pattern is Lkt_Node_Kind_Type
+            range Lkt_Regex_Pattern .. Lkt_String_Pattern;
+      --  @exclude
+      subtype Lkt_Regex_Pattern_Range is Lkt_Node_Kind_Type
+            range Lkt_Regex_Pattern .. Lkt_Regex_Pattern;
+      --  @exclude
+      subtype Lkt_String_Pattern_Range is Lkt_Node_Kind_Type
+            range Lkt_String_Pattern .. Lkt_String_Pattern;
+      --  @exclude
       subtype Lkt_Binding_Pattern is Lkt_Node_Kind_Type
             range Lkt_Complex_Pattern .. Lkt_Ellipsis_Pattern;
       --  @exclude
@@ -1318,6 +1330,9 @@ package Liblktlang.Common is
       subtype Lkt_Bool_Pattern_True_Range is Lkt_Node_Kind_Type
             range Lkt_Bool_Pattern_True .. Lkt_Bool_Pattern_True;
       --  @exclude
+      subtype Lkt_Enum_Literal_Pattern_Range is Lkt_Node_Kind_Type
+            range Lkt_Enum_Literal_Pattern .. Lkt_Enum_Literal_Pattern;
+      --  @exclude
       subtype Lkt_Integer_Pattern_Range is Lkt_Node_Kind_Type
             range Lkt_Integer_Pattern .. Lkt_Integer_Pattern;
       --  @exclude
@@ -1332,9 +1347,6 @@ package Liblktlang.Common is
       --  @exclude
       subtype Lkt_Paren_Pattern_Range is Lkt_Node_Kind_Type
             range Lkt_Paren_Pattern .. Lkt_Paren_Pattern;
-      --  @exclude
-      subtype Lkt_Regex_Pattern_Range is Lkt_Node_Kind_Type
-            range Lkt_Regex_Pattern .. Lkt_Regex_Pattern;
       --  @exclude
       subtype Lkt_Scoped_Pattern_Range is Lkt_Node_Kind_Type
             range Lkt_Scoped_Pattern .. Lkt_Not_Pattern;

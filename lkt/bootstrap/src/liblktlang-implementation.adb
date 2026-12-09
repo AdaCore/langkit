@@ -175,6 +175,7 @@ package body Liblktlang.Implementation is
                when Precomputed_Sym_As => "as",
                when Precomputed_Sym_As_Bool => "as_bool",
                when Precomputed_Sym_Astlist => "ASTList",
+               when Precomputed_Sym_Auto_Storage => "auto_storage",
                when Precomputed_Sym_Basictrait => "BasicTrait",
                when Precomputed_Sym_Bigint => "BigInt",
                when Precomputed_Sym_Bool => "Bool",
@@ -206,11 +207,11 @@ package body Liblktlang.Implementation is
                when Precomputed_Sym_List_Elements => "list_elements",
                when Precomputed_Sym_Logicvar => "LogicVar",
                when Precomputed_Sym_Metadata => "Metadata",
-               when Precomputed_Sym_Metadata_51 => "metadata",
+               when Precomputed_Sym_Metadata_52 => "metadata",
                when Precomputed_Sym_Newline => "newline",
                when Precomputed_Sym_No_Case => "no_case",
                when Precomputed_Sym_Node => "Node",
-               when Precomputed_Sym_Node_54 => "node",
+               when Precomputed_Sym_Node_55 => "node",
                when Precomputed_Sym_Nodebuilder => "NodeBuilder",
                when Precomputed_Sym_Null_Field => "null_field",
                when Precomputed_Sym_Nullable => "nullable",
@@ -868,16 +869,6 @@ package body Liblktlang.Implementation is
       PLE_Root_Index := U.PLE_Root_Index;
    end Get_Unit_And_PLE_Root;
 
-   ----------
-   -- Hash --
-   ----------
-
-   function Hash (Context : Internal_Context) return Hash_Type is
-      function H is new Hash_Access (Analysis_Context_Type, Internal_Context);
-   begin
-      return H (Context);
-   end Hash;
-
    ---------------------
    -- Has_With_Trivia --
    ---------------------
@@ -1019,16 +1010,6 @@ package body Liblktlang.Implementation is
       return Unit.Context;
    end Context;
 
-   ----------
-   -- Hash --
-   ----------
-
-   function Hash (Unit : Internal_Unit) return Hash_Type is
-      function H is new Hash_Access (Analysis_Unit_Type, Internal_Unit);
-   begin
-      return H (Unit);
-   end Hash;
-
    -------------
    -- Reparse --
    -------------
@@ -1102,6 +1083,14 @@ package body Liblktlang.Implementation is
       Saved_In_Populate_Lexical_Env : constant Boolean :=
         Context.In_Populate_Lexical_Env;
 
+      Actual_PLE_Root_Index : constant Positive :=
+        (if Unit.PLE_Roots_Starting_Token.Is_Empty
+         then 1
+         else PLE_Root_Index);
+      --  Index in Env_Populated_Roots for the AST node that PLE processes.
+      --  If Unit.Ast_Root is a list of PLE roots, use PLE_Root_Index.
+      --  Otherwise, PLE processes Unit.Ast_Root itself (use entry 1).
+
       Has_Errors : Boolean := False;
       --  Whether at least one Property_Error occurred during this PLE pass
 
@@ -1109,20 +1098,29 @@ package body Liblktlang.Implementation is
       --  TODO??? Handle env invalidation when reparsing a unit and when a
       --  previous call raised a Property_Error.
 
-      --  If we have already run PLE on this root, there is nothing to do.
-      --  Otherwise, keep track of the fact that PLE was requested for it,
-      --  possibly extending the vector if needed.
+      --  Record the requested root index for future reparses before checking
+      --  whether the root's population flag is set.
 
-      if Unit.Env_Populated_Roots.Last_Index >= PLE_Root_Index
-         and then Unit.Env_Populated_Roots.Get (PLE_Root_Index)
+      for Dummy in Unit.Env_Requested_Roots.Last_Index + 1 .. PLE_Root_Index
+      loop
+         Unit.Env_Requested_Roots.Append (False);
+      end loop;
+      Unit.Env_Requested_Roots.Set (PLE_Root_Index, True);
+
+      --  Run PLE only once per root in the current tree. Set the flag before
+      --  running PLE so recursive requests for this root return immediately.
+
+      if Unit.Env_Populated_Roots.Last_Index >= Actual_PLE_Root_Index
+         and then Unit.Env_Populated_Roots.Get (Actual_PLE_Root_Index)
       then
          return;
       end if;
-      for Dummy in Unit.Env_Populated_Roots.Last_Index + 1 .. PLE_Root_Index
+      for Dummy in
+         Unit.Env_Populated_Roots.Last_Index + 1 .. Actual_PLE_Root_Index
       loop
          Unit.Env_Populated_Roots.Append (False);
       end loop;
-      Unit.Env_Populated_Roots.Set (PLE_Root_Index, True);
+      Unit.Env_Populated_Roots.Set (Actual_PLE_Root_Index, True);
 
       --  Create context for the PLE run: all exit points must call the Cleanup
       --  procedure above first to clean this context.
@@ -1525,6 +1523,7 @@ package body Liblktlang.Implementation is
       Reset_Envs_Caches (Unit, For_Destruction => True);
 
       Unit.PLE_Roots_Starting_Token.Destroy;
+      Unit.Env_Requested_Roots.Destroy;
       Unit.Env_Populated_Roots.Destroy;
 
       Unit.Exiled_Entries.Destroy;
@@ -2377,6 +2376,8 @@ package body Liblktlang.Implementation is
          return Result;
       end Hash;
 
+
+      
 
       
 
@@ -4855,6 +4856,8 @@ begin
          when Mmz_Error =>
             Free_Memoized_Error (V.Exc_Id, V.Exc_Msg);
 
+            when Mmz_Internal_Entity_Array_Access =>
+               Dec_Ref (V.As_Internal_Entity_Array_Access);
             when Mmz_Internal_Env_Assoc_Array_Access =>
                Dec_Ref (V.As_Internal_Env_Assoc_Array_Access);
             when Mmz_Internal_Param_Match_Array_Access =>
@@ -6452,6 +6455,26 @@ end Reraise_Memoized_Error;
         (Root_Node_Record, Bare_Lkt_Node);
    begin
       return H (Node);
+   end Hash;
+
+   ----------
+   -- Hash --
+   ----------
+
+   function Hash (Unit : Internal_Unit) return Hash_Type is
+      function H is new Hash_Access (Analysis_Unit_Type, Internal_Unit);
+   begin
+      return H (Unit);
+   end Hash;
+
+   ----------
+   -- Hash --
+   ----------
+
+   function Hash (Context : Internal_Context) return Hash_Type is
+      function H is new Hash_Access (Analysis_Context_Type, Internal_Context);
+   begin
+      return H (Context);
    end Hash;
 
       function Hash (B : Boolean) return Hash_Type is (Boolean'Pos (B));
@@ -8928,6 +8951,26 @@ end;
 when others => null;
 end case;
 end;
+when Lkt_Enum_Literal_Pattern_Range =>
+declare
+N_Bare_Enum_Literal_Pattern : constant Bare_Enum_Literal_Pattern := Node;
+begin
+case Index is
+
+                        when 1 =>
+                            Result := N_Bare_Enum_Literal_Pattern.Enum_Literal_Pattern_F_Type_Ref;
+                            return;
+                    
+
+                        when 2 =>
+                            Result := N_Bare_Enum_Literal_Pattern.Enum_Literal_Pattern_F_Member_Ref;
+                            return;
+                    
+
+                        when others => null;
+                    end case;
+                
+end;
 when Lkt_List_Pattern_Range =>
 declare
 N_Bare_List_Pattern : constant Bare_List_Pattern := Node;
@@ -10174,6 +10217,33 @@ declare
 N_Bare_Try_Expr : constant Bare_Try_Expr := N_Bare_Expr;
 begin
 Assign (N_Bare_Try_Expr,        N_Bare_Try_Expr.Try_Expr_F_Expected_Expr_Type_Var,        "expected_expr_type_var");
+end;
+when others => null;
+end case;
+end;
+when Lkt_Pattern =>
+declare
+N_Bare_Pattern : constant Bare_Pattern := Node;
+begin
+Assign (N_Bare_Pattern,        N_Bare_Pattern.Pattern_F_Input_Type_Var,        "input_type_var");
+case Lkt_Pattern (K) is
+when Lkt_Enum_Literal_Pattern_Range =>
+declare
+N_Bare_Enum_Literal_Pattern : constant Bare_Enum_Literal_Pattern := N_Bare_Pattern;
+begin
+Assign (N_Bare_Enum_Literal_Pattern,        N_Bare_Enum_Literal_Pattern.Enum_Literal_Pattern_F_Type_Var,        "type_var");
+end;
+when Lkt_List_Pattern_Range =>
+declare
+N_Bare_List_Pattern : constant Bare_List_Pattern := N_Bare_Pattern;
+begin
+Assign (N_Bare_List_Pattern,        N_Bare_List_Pattern.List_Pattern_F_First_Elem_Output_Type_Var,        "first_elem_output_type_var");
+end;
+when Lkt_Or_Pattern_Range =>
+declare
+N_Bare_Or_Pattern : constant Bare_Or_Pattern := N_Bare_Pattern;
+begin
+Assign (N_Bare_Or_Pattern,        N_Bare_Or_Pattern.Or_Pattern_F_Left_Output_Type_Var,        "left_output_type_var");
 end;
 when others => null;
 end case;
@@ -17500,6 +17570,16 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Pattern
+        (Self : Bare_Pattern
+        ) is
+      begin
+
+         
+      Self.Pattern_F_Input_Type_Var := Null_Var_Record;
+
+      end Initialize_Fields_For_Pattern;
 
 
 
@@ -17514,6 +17594,92 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Any_Type_Pattern
+        (Self : Bare_Any_Type_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Any_Type_Pattern;
+
+
+
+   
+
+
+      
+
+   --
+   --  Primitives for Bare_Base_String_Pattern
+   --
+
+   
+
+      
+      procedure Initialize_Fields_For_Base_String_Pattern
+        (Self : Bare_Base_String_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Base_String_Pattern;
+
+
+
+   
+
+
+      
+
+   --
+   --  Primitives for Bare_Regex_Pattern
+   --
+
+   
+
+      
+      procedure Initialize_Fields_For_Regex_Pattern
+        (Self : Bare_Regex_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Base_String_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Regex_Pattern;
+
+
+
+   
+
+
+      
+
+   --
+   --  Primitives for Bare_String_Pattern
+   --
+
+   
+
+      
+      procedure Initialize_Fields_For_String_Pattern
+        (Self : Bare_String_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Base_String_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_String_Pattern;
 
 
 
@@ -17534,6 +17700,8 @@ end case;
          ; Binding_Pattern_F_Decl : Bare_Binding_Val_Decl
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.Binding_Pattern_F_Decl := Binding_Pattern_F_Decl;
          
@@ -17688,6 +17856,17 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern
+        (Self : Bare_Bool_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Bool_Pattern;
 
 
 
@@ -17702,6 +17881,17 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern_False
+        (Self : Bare_Bool_Pattern_False
+        ) is
+      begin
+            Initialize_Fields_For_Bool_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Bool_Pattern_False;
 
 
 
@@ -17716,6 +17906,71 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern_True
+        (Self : Bare_Bool_Pattern_True
+        ) is
+      begin
+            Initialize_Fields_For_Bool_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Bool_Pattern_True;
+
+
+
+   
+
+
+      
+
+   --
+   --  Primitives for Bare_Enum_Literal_Pattern
+   --
+
+   
+
+      
+      procedure Initialize_Fields_For_Enum_Literal_Pattern
+        (Self : Bare_Enum_Literal_Pattern
+         ; Enum_Literal_Pattern_F_Type_Ref : Bare_Type_Ref
+         ; Enum_Literal_Pattern_F_Member_Ref : Bare_Ref_Id
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+            Self.Enum_Literal_Pattern_F_Type_Ref := Enum_Literal_Pattern_F_Type_Ref;
+            Self.Enum_Literal_Pattern_F_Member_Ref := Enum_Literal_Pattern_F_Member_Ref;
+         
+      Self.Enum_Literal_Pattern_F_Type_Var := Null_Var_Record;
+
+      end Initialize_Fields_For_Enum_Literal_Pattern;
+
+      
+   function Enum_Literal_Pattern_F_Type_Ref
+     (Node : Bare_Enum_Literal_Pattern) return Bare_Type_Ref
+   is
+      
+
+   begin
+         
+         return Node.Enum_Literal_Pattern_F_Type_Ref;
+      
+   end;
+
+      
+   function Enum_Literal_Pattern_F_Member_Ref
+     (Node : Bare_Enum_Literal_Pattern) return Bare_Ref_Id
+   is
+      
+
+   begin
+         
+         return Node.Enum_Literal_Pattern_F_Member_Ref;
+      
+   end;
 
 
 
@@ -17730,6 +17985,17 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Integer_Pattern
+        (Self : Bare_Integer_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Integer_Pattern;
 
 
 
@@ -17750,9 +18016,12 @@ end case;
          ; List_Pattern_F_Sub_Patterns : Bare_Pattern_List
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.List_Pattern_F_Sub_Patterns := List_Pattern_F_Sub_Patterns;
          
+      Self.List_Pattern_F_First_Elem_Output_Type_Var := Null_Var_Record;
 
       end Initialize_Fields_For_List_Pattern;
 
@@ -17781,6 +18050,17 @@ end case;
 
    
 
+      
+      procedure Initialize_Fields_For_Null_Pattern
+        (Self : Bare_Null_Pattern
+        ) is
+      begin
+            Initialize_Fields_For_Pattern
+              (Self);
+
+         
+
+      end Initialize_Fields_For_Null_Pattern;
 
 
 
@@ -17802,10 +18082,13 @@ end case;
          ; Or_Pattern_F_Right_Sub_Pattern : Bare_Scoped_Pattern
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.Or_Pattern_F_Left_Sub_Pattern := Or_Pattern_F_Left_Sub_Pattern;
             Self.Or_Pattern_F_Right_Sub_Pattern := Or_Pattern_F_Right_Sub_Pattern;
          
+      Self.Or_Pattern_F_Left_Output_Type_Var := Null_Var_Record;
 
       end Initialize_Fields_For_Or_Pattern;
 
@@ -17852,6 +18135,8 @@ end case;
          ; Paren_Pattern_F_Sub_Pattern : Bare_Pattern
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.Paren_Pattern_F_Sub_Pattern := Paren_Pattern_F_Sub_Pattern;
          
@@ -17878,20 +18163,6 @@ end case;
       
 
    --
-   --  Primitives for Bare_Regex_Pattern
-   --
-
-   
-
-
-
-
-   
-
-
-      
-
-   --
    --  Primitives for Bare_Scoped_Pattern
    --
 
@@ -17903,6 +18174,8 @@ end case;
          ; Scoped_Pattern_F_Sub_Pattern : Bare_Pattern
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.Scoped_Pattern_F_Sub_Pattern := Scoped_Pattern_F_Sub_Pattern;
          
@@ -17966,6 +18239,8 @@ end case;
          ; Type_Pattern_F_Type_Name : Bare_Type_Ref
         ) is
       begin
+            Initialize_Fields_For_Pattern
+              (Self);
 
             Self.Type_Pattern_F_Type_Name := Type_Pattern_F_Type_Name;
          
@@ -18610,17 +18885,19 @@ Lkt_Op_Plus => To_Unbounded_String ("OpPlus"),
 Lkt_Op_Stream_Concat => To_Unbounded_String ("OpStreamConcat"), 
 Lkt_Op_Stream_Cons => To_Unbounded_String ("OpStreamCons"), 
 Lkt_Any_Type_Pattern => To_Unbounded_String ("AnyTypePattern"), 
+Lkt_Regex_Pattern => To_Unbounded_String ("RegexPattern"), 
+Lkt_String_Pattern => To_Unbounded_String ("StringPattern"), 
 Lkt_Complex_Pattern => To_Unbounded_String ("ComplexPattern"), 
 Lkt_Renaming_Complex_Pattern => To_Unbounded_String ("RenamingComplexPattern"), 
 Lkt_Ellipsis_Pattern => To_Unbounded_String ("EllipsisPattern"), 
 Lkt_Bool_Pattern_False => To_Unbounded_String ("BoolPatternFalse"), 
 Lkt_Bool_Pattern_True => To_Unbounded_String ("BoolPatternTrue"), 
+Lkt_Enum_Literal_Pattern => To_Unbounded_String ("EnumLiteralPattern"), 
 Lkt_Integer_Pattern => To_Unbounded_String ("IntegerPattern"), 
 Lkt_List_Pattern => To_Unbounded_String ("ListPattern"), 
 Lkt_Null_Pattern => To_Unbounded_String ("NullPattern"), 
 Lkt_Or_Pattern => To_Unbounded_String ("OrPattern"), 
 Lkt_Paren_Pattern => To_Unbounded_String ("ParenPattern"), 
-Lkt_Regex_Pattern => To_Unbounded_String ("RegexPattern"), 
 Lkt_Scoped_Pattern => To_Unbounded_String ("ScopedPattern"), 
 Lkt_Not_Pattern => To_Unbounded_String ("NotPattern"), 
 Lkt_Type_Pattern => To_Unbounded_String ("TypePattern"), 
@@ -18770,6 +19047,33 @@ declare
 N_Bare_Try_Expr : constant Bare_Try_Expr := N_Bare_Expr;
 begin
 Reset_Logic_Var (N_Bare_Try_Expr.Try_Expr_F_Expected_Expr_Type_Var);
+end;
+when others => null;
+end case;
+end;
+when Lkt_Pattern =>
+declare
+N_Bare_Pattern : constant Bare_Pattern := Node;
+begin
+Reset_Logic_Var (N_Bare_Pattern.Pattern_F_Input_Type_Var);
+case Lkt_Pattern (K) is
+when Lkt_Enum_Literal_Pattern_Range =>
+declare
+N_Bare_Enum_Literal_Pattern : constant Bare_Enum_Literal_Pattern := N_Bare_Pattern;
+begin
+Reset_Logic_Var (N_Bare_Enum_Literal_Pattern.Enum_Literal_Pattern_F_Type_Var);
+end;
+when Lkt_List_Pattern_Range =>
+declare
+N_Bare_List_Pattern : constant Bare_List_Pattern := N_Bare_Pattern;
+begin
+Reset_Logic_Var (N_Bare_List_Pattern.List_Pattern_F_First_Elem_Output_Type_Var);
+end;
+when Lkt_Or_Pattern_Range =>
+declare
+N_Bare_Or_Pattern : constant Bare_Or_Pattern := N_Bare_Pattern;
+begin
+Reset_Logic_Var (N_Bare_Or_Pattern.Or_Pattern_F_Left_Output_Type_Var);
 end;
 when others => null;
 end case;
@@ -19241,8 +19545,8 @@ end case;
 
          Saved_In_Populate_Lexical_Env : constant Boolean :=
            Context.In_Populate_Lexical_Env;
-         Saved_Env_Populated_Roots     : constant Boolean_Vectors.Vector :=
-           Unit.Env_Populated_Roots;
+         Saved_Env_Requested_Roots     : constant Boolean_Vectors.Vector :=
+           Unit.Env_Requested_Roots;
       begin
          Context.In_Populate_Lexical_Env := True;
          if Main_Trace.Active then
@@ -19255,10 +19559,11 @@ end case;
          --  Exclude them from the corresponding lists of exiled entries.
          Extract_Foreign_Nodes (Unit, Foreign_Nodes);
 
-         --  Temporarily reset Env_Populated_Roots so that Populate_Lexical_Env
-         --  accepts to do its work on reparsed trees.
+         --  Clear population flags for the new AST. Use a temporary request
+         --  vector while rebuilding environments.
 
-         Unit.Env_Populated_Roots := Boolean_Vectors.Empty_Vector;
+         Unit.Env_Populated_Roots.Clear;
+         Unit.Env_Requested_Roots := Boolean_Vectors.Empty_Vector;
 
          --  Now that Unit has been reparsed, we can destroy all its
          --  destroyables, which refer to the old tree (i.e. dangling
@@ -19284,17 +19589,17 @@ end case;
 
          declare
             function At_Least_One_Root_Populated return Boolean
-            is (for some B of Saved_Env_Populated_Roots => B);
+            is (for some B of Saved_Env_Requested_Roots => B);
          begin
                if At_Least_One_Root_Populated then
                   Populate_Lexical_Env (Unit);
                end if;
          end;
 
-         --  Restore the unit's original Env_Populated_Roots flags
+         --  Restore the unit's original Env_Requested_Roots flags
 
-         Unit.Env_Populated_Roots.Destroy;
-         Unit.Env_Populated_Roots := Saved_Env_Populated_Roots;
+         Unit.Env_Requested_Roots.Destroy;
+         Unit.Env_Requested_Roots := Saved_Env_Requested_Roots;
 
          Context.In_Populate_Lexical_Env := Saved_In_Populate_Lexical_Env;
          if Main_Trace.Is_Active then

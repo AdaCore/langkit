@@ -1959,6 +1959,20 @@ package body Liblktlang.Rewriting is
          end;
 
 
+         function Create_Enum_Literal_Pattern
+           (Handle : Rewriting_Handle
+               ; F_Type_Ref : Node_Rewriting_Handle
+               ; F_Member_Ref : Node_Rewriting_Handle
+            ) return Node_Rewriting_Handle is
+         begin
+            return Create_Regular_Node
+              (Handle,
+               Lkt_Enum_Literal_Pattern,
+                 (1 => F_Type_Ref,
+                  2 => F_Member_Ref));
+         end;
+
+
          function Create_List_Pattern
            (Handle : Rewriting_Handle
                ; F_Sub_Patterns : Node_Rewriting_Handle

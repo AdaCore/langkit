@@ -771,17 +771,19 @@ package body Liblktlang.Implementation.C is
       Lkt_Op_Stream_Concat => new Text_Type'(To_Text ("OpStreamConcat")),
       Lkt_Op_Stream_Cons => new Text_Type'(To_Text ("OpStreamCons")),
       Lkt_Any_Type_Pattern => new Text_Type'(To_Text ("AnyTypePattern")),
+      Lkt_Regex_Pattern => new Text_Type'(To_Text ("RegexPattern")),
+      Lkt_String_Pattern => new Text_Type'(To_Text ("StringPattern")),
       Lkt_Complex_Pattern => new Text_Type'(To_Text ("ComplexPattern")),
       Lkt_Renaming_Complex_Pattern => new Text_Type'(To_Text ("RenamingComplexPattern")),
       Lkt_Ellipsis_Pattern => new Text_Type'(To_Text ("EllipsisPattern")),
       Lkt_Bool_Pattern_False => new Text_Type'(To_Text ("BoolPatternFalse")),
       Lkt_Bool_Pattern_True => new Text_Type'(To_Text ("BoolPatternTrue")),
+      Lkt_Enum_Literal_Pattern => new Text_Type'(To_Text ("EnumLiteralPattern")),
       Lkt_Integer_Pattern => new Text_Type'(To_Text ("IntegerPattern")),
       Lkt_List_Pattern => new Text_Type'(To_Text ("ListPattern")),
       Lkt_Null_Pattern => new Text_Type'(To_Text ("NullPattern")),
       Lkt_Or_Pattern => new Text_Type'(To_Text ("OrPattern")),
       Lkt_Paren_Pattern => new Text_Type'(To_Text ("ParenPattern")),
-      Lkt_Regex_Pattern => new Text_Type'(To_Text ("RegexPattern")),
       Lkt_Scoped_Pattern => new Text_Type'(To_Text ("ScopedPattern")),
       Lkt_Not_Pattern => new Text_Type'(To_Text ("NotPattern")),
       Lkt_Type_Pattern => new Text_Type'(To_Text ("TypePattern")),
@@ -14218,6 +14220,57 @@ package body Liblktlang.Implementation.C is
    
    
 
+   function lkt_base_string_pattern_p_denoted_value
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_internal_decoded_string_value) return int
+
+   is
+      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
+   begin
+      Clear_Last_Exception;
+
+
+      if Unwrapped_Node.Kind in Lkt_Base_String_Pattern then
+
+         declare
+            
+
+            Result : Internal_Decoded_String_Value;
+         begin
+            Result := Liblktlang.Implementation.Extensions.Base_String_Pattern_P_Denoted_Value
+              (Unwrapped_Node);
+
+            Value_P.all :=
+                   Result
+            ;
+
+            return 1;
+         exception
+            when Exc : Liblktlang_Support.Errors.Property_Error =>
+               Set_Last_Exception (Exc);
+               return 0;
+         end;
+
+      else
+         return 0;
+      end if;
+
+   exception
+      when Exc : others =>
+         Set_Last_Exception (Exc);
+         return 0;
+   end lkt_base_string_pattern_p_denoted_value;
+
+
+           
+
+   
+
+   
+   
+
    function lkt_binding_pattern_f_decl
      (Node : lkt_node_Ptr;
 
@@ -14422,6 +14475,108 @@ package body Liblktlang.Implementation.C is
    
    
 
+   function lkt_enum_literal_pattern_f_type_ref
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_node) return int
+
+   is
+      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
+   begin
+      Clear_Last_Exception;
+
+
+      if Unwrapped_Node.Kind in Lkt_Enum_Literal_Pattern_Range then
+
+         declare
+            
+
+            Result : Bare_Type_Ref;
+         begin
+            Result := Enum_Literal_Pattern_F_Type_Ref
+              (Unwrapped_Node);
+
+            Value_P.all :=
+                   (Result, Node.Info)
+            ;
+
+            return 1;
+         exception
+            when Exc : Liblktlang_Support.Errors.Property_Error =>
+               Set_Last_Exception (Exc);
+               return 0;
+         end;
+
+      else
+         return 0;
+      end if;
+
+   exception
+      when Exc : others =>
+         Set_Last_Exception (Exc);
+         return 0;
+   end lkt_enum_literal_pattern_f_type_ref;
+
+
+           
+
+   
+
+   
+   
+
+   function lkt_enum_literal_pattern_f_member_ref
+     (Node : lkt_node_Ptr;
+
+
+      Value_P : access lkt_node) return int
+
+   is
+      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
+   begin
+      Clear_Last_Exception;
+
+
+      if Unwrapped_Node.Kind in Lkt_Enum_Literal_Pattern_Range then
+
+         declare
+            
+
+            Result : Bare_Ref_Id;
+         begin
+            Result := Enum_Literal_Pattern_F_Member_Ref
+              (Unwrapped_Node);
+
+            Value_P.all :=
+                   (Result, Node.Info)
+            ;
+
+            return 1;
+         exception
+            when Exc : Liblktlang_Support.Errors.Property_Error =>
+               Set_Last_Exception (Exc);
+               return 0;
+         end;
+
+      else
+         return 0;
+      end if;
+
+   exception
+      when Exc : others =>
+         Set_Last_Exception (Exc);
+         return 0;
+   end lkt_enum_literal_pattern_f_member_ref;
+
+
+           
+
+   
+
+   
+   
+
    function lkt_list_pattern_f_sub_patterns
      (Node : lkt_node_Ptr;
 
@@ -14617,57 +14772,6 @@ package body Liblktlang.Implementation.C is
          Set_Last_Exception (Exc);
          return 0;
    end lkt_paren_pattern_f_sub_pattern;
-
-
-           
-
-   
-
-   
-   
-
-   function lkt_regex_pattern_p_denoted_value
-     (Node : lkt_node_Ptr;
-
-
-      Value_P : access lkt_internal_decoded_string_value) return int
-
-   is
-      Unwrapped_Node : constant Bare_Lkt_Node := Node.Node;
-   begin
-      Clear_Last_Exception;
-
-
-      if Unwrapped_Node.Kind in Lkt_Regex_Pattern_Range then
-
-         declare
-            
-
-            Result : Internal_Decoded_String_Value;
-         begin
-            Result := Liblktlang.Implementation.Extensions.Regex_Pattern_P_Denoted_Value
-              (Unwrapped_Node);
-
-            Value_P.all :=
-                   Result
-            ;
-
-            return 1;
-         exception
-            when Exc : Liblktlang_Support.Errors.Property_Error =>
-               Set_Last_Exception (Exc);
-               return 0;
-         end;
-
-      else
-         return 0;
-      end if;
-
-   exception
-      when Exc : others =>
-         Set_Last_Exception (Exc);
-         return 0;
-   end lkt_regex_pattern_p_denoted_value;
 
 
            

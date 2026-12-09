@@ -48,5 +48,5 @@ s = ERROR: 1:11: empty line must not end with a space
 
 == regex_pattern.lkt ==
 
-"foo" = 'foo'
+p"foo" = 'foo'
 Done

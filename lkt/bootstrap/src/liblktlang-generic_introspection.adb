@@ -6252,6 +6252,29 @@ end;
 when others => null;
 end case;
 end;
+when Lkt_Base_String_Pattern =>
+declare
+N_Bare_Base_String_Pattern : constant Analysis.Base_String_Pattern := N.As_Base_String_Pattern;
+begin
+case Member is
+when Member_Index_For_Base_String_Pattern_P_Denoted_Value =>
+declare
+R : Internal_Acc_Decoded_String_Value :=  new Internal_Rec_Decoded_String_Value;
+begin
+R.Value := N_Bare_Base_String_Pattern.P_Denoted_Value;
+Result := Internal_Value_Access (R);
+exception
+when Exc : others =>
+if Implementation.Properties_May_Raise (Exc) then
+Result := Internal_Value_Access (R);
+Result.Destroy;
+Free (Result);
+end if;
+raise;
+end;
+when others => null;
+end case;
+end;
 when Lkt_Binding_Pattern =>
 declare
 N_Bare_Binding_Pattern : constant Analysis.Binding_Pattern := N.As_Binding_Pattern;
@@ -6331,6 +6354,44 @@ end;
 when others => null;
 end case;
 end;
+when Lkt_Enum_Literal_Pattern_Range =>
+declare
+N_Bare_Enum_Literal_Pattern : constant Analysis.Enum_Literal_Pattern := N.As_Enum_Literal_Pattern;
+begin
+case Member is
+when Member_Index_For_Enum_Literal_Pattern_F_Type_Ref =>
+declare
+R : Internal_Acc_Node :=  new Internal_Rec_Node;
+begin
+Set_Node (R, N_Bare_Enum_Literal_Pattern.F_Type_Ref);
+Result := Internal_Value_Access (R);
+exception
+when Exc : others =>
+if Implementation.Properties_May_Raise (Exc) then
+Result := Internal_Value_Access (R);
+Result.Destroy;
+Free (Result);
+end if;
+raise;
+end;
+when Member_Index_For_Enum_Literal_Pattern_F_Member_Ref =>
+declare
+R : Internal_Acc_Node :=  new Internal_Rec_Node;
+begin
+Set_Node (R, N_Bare_Enum_Literal_Pattern.F_Member_Ref);
+Result := Internal_Value_Access (R);
+exception
+when Exc : others =>
+if Implementation.Properties_May_Raise (Exc) then
+Result := Internal_Value_Access (R);
+Result.Destroy;
+Free (Result);
+end if;
+raise;
+end;
+when others => null;
+end case;
+end;
 when Lkt_List_Pattern_Range =>
 declare
 N_Bare_List_Pattern : constant Analysis.List_Pattern := N.As_List_Pattern;
@@ -6402,29 +6463,6 @@ declare
 R : Internal_Acc_Node :=  new Internal_Rec_Node;
 begin
 Set_Node (R, N_Bare_Paren_Pattern.F_Sub_Pattern);
-Result := Internal_Value_Access (R);
-exception
-when Exc : others =>
-if Implementation.Properties_May_Raise (Exc) then
-Result := Internal_Value_Access (R);
-Result.Destroy;
-Free (Result);
-end if;
-raise;
-end;
-when others => null;
-end case;
-end;
-when Lkt_Regex_Pattern_Range =>
-declare
-N_Bare_Regex_Pattern : constant Analysis.Regex_Pattern := N.As_Regex_Pattern;
-begin
-case Member is
-when Member_Index_For_Regex_Pattern_P_Denoted_Value =>
-declare
-R : Internal_Acc_Decoded_String_Value :=  new Internal_Rec_Decoded_String_Value;
-begin
-R.Value := N_Bare_Regex_Pattern.P_Denoted_Value;
 Result := Internal_Value_Access (R);
 exception
 when Exc : others =>

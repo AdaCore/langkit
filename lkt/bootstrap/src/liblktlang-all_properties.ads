@@ -877,6 +877,20 @@ private package Liblktlang.All_Properties is
 
             return Boolean
          renames Liblktlang.Impl_0.Decl_P_Is_Type_Decl;
+         function Decl_P_Is_Enum_Type_Decl
+           
+  (Node : Bare_Decl
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Decl_P_Is_Enum_Type_Decl;
+         function Decl_P_Is_Enum_Lit_Decl
+           
+  (Node : Bare_Decl
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Decl_P_Is_Enum_Lit_Decl;
          function Decl_P_Is_Defined
            
   (Node : Bare_Decl
@@ -970,6 +984,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Decl_P_Get_Suffix_Type;
+         function Decl_P_Is_Parse_Field
+           
+  (Node : Bare_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Decl_P_Is_Parse_Field;
          function Decl_P_Type_Var_Suffix_Ref
            
   (Node : Bare_Decl
@@ -2001,6 +2024,24 @@ private package Liblktlang.All_Properties is
 
             return Boolean
          renames Liblktlang.Impl_0.Type_Decl_P_Is_Int_Type;
+         function Type_Decl_P_Is_Node_Type
+           
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Type_Decl_P_Is_Node_Type;
+         function Type_Decl_P_Is_Entity_Type
+           
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Type_Decl_P_Is_Entity_Type;
          function Type_Decl_P_Is_Int_Or_Node
            
   (Node : Bare_Type_Decl
@@ -2019,6 +2060,16 @@ private package Liblktlang.All_Properties is
 
             return Boolean
          renames Liblktlang.Impl_0.Type_Decl_P_Is_Stream;
+         function Type_Decl_P_Have_Common_Ancestor
+           
+  (Node : Bare_Type_Decl
+      ; Other : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Type_Decl_P_Have_Common_Ancestor;
          function Type_Decl_P_Get_Instantiation_Type
            
   (Node : Bare_Type_Decl
@@ -2079,16 +2130,18 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Type_Decl_P_Common_Ancestor_Helper;
-         function Type_Decl_P_Imprecise_Common_Ancestor_List
+         function Type_Decl_P_Common_Ancestor_List
            
   (Node : Bare_Type_Decl
       ; Other_Types : Internal_Entity_Array_Access
+      ; Imprecise : Boolean
+         := False
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
 
             return Internal_Entity
-         renames Liblktlang.Impl_0.Type_Decl_P_Imprecise_Common_Ancestor_List;
+         renames Liblktlang.Impl_0.Type_Decl_P_Common_Ancestor_List;
          function Type_Decl_P_Commutative_Matching_Type
            
   (Node : Bare_Type_Decl
@@ -2202,6 +2255,26 @@ private package Liblktlang.All_Properties is
 
             return Boolean
          renames Liblktlang.Impl_0.Type_Decl_P_Is_Valid_Call;
+         function Type_Decl_P_Is_Valid_Pattern_Input
+           
+  (Node : Bare_Type_Decl
+      ; Output_Type : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Type_Decl_P_Is_Valid_Pattern_Input;
+         function Type_Decl_P_Is_List_Pattern_Homogeneous
+           
+  (Node : Bare_Type_Decl
+      ; Sub_Pattern_Type : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Type_Decl_P_Is_List_Pattern_Homogeneous;
          function Type_Decl_P_Get_Return_Type
            
   (Node : Bare_Type_Decl
@@ -2239,6 +2312,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Type_Decl_P_Make_Stream_Type;
+         function Type_Decl_P_Make_Entity_Type
+           
+  (Node : Bare_Type_Decl
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Type_Decl_P_Make_Entity_Type;
          function Type_Decl_P_Make_Stream_Of_Common_Ancestor
            
   (Node : Bare_Type_Decl
@@ -4139,6 +4221,33 @@ private package Liblktlang.All_Properties is
 
             return Integer
          renames Liblktlang.Impl_0.Op_P_Parsing_Precedence;
+         function Pattern_P_Xref_Entry_Point
+           
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Pattern_P_Xref_Entry_Point;
+         function Pattern_P_Xref_Equation
+           
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Pattern_P_Xref_Equation;
+         function Pattern_P_Is_Top_Level
+           
+  (Node : Bare_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Boolean
+         renames Liblktlang.Impl_0.Pattern_P_Is_Top_Level;
          function Pattern_P_Get_Input_Type
            
   (Node : Bare_Pattern
@@ -4157,15 +4266,6 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Dispatcher_Pattern_P_Get_Output_Type;
-         function Pattern_P_Xref_Equation
-           
-  (Node : Bare_Pattern
-   ; E_Info : Internal_Entity_Info :=
-      No_Entity_Info
-  )
-
-            return Logic_Equation
-         renames Liblktlang.Impl_0.Pattern_P_Xref_Equation;
          function Pattern_P_Get_Output_Type
            
   (Node : Bare_Pattern
@@ -4175,15 +4275,22 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Pattern_P_Get_Output_Type;
-         function Complex_Pattern_P_Xref_Entry_Point
+         function Base_String_Pattern_P_Denoted_Value
            
-  (Node : Bare_Complex_Pattern
+  (Node : Bare_Base_String_Pattern
+  )
+
+            return Internal_Decoded_String_Value
+         renames Liblktlang.Implementation.Extensions.Base_String_Pattern_P_Denoted_Value;
+         function Base_String_Pattern_P_Get_Output_Type
+           
+  (Node : Bare_Base_String_Pattern
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
 
-            return Boolean
-         renames Liblktlang.Impl_0.Complex_Pattern_P_Xref_Entry_Point;
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Base_String_Pattern_P_Get_Output_Type;
          function Complex_Pattern_P_Xref_Equation
            
   (Node : Bare_Complex_Pattern
@@ -4211,6 +4318,87 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Bool_Pattern_P_Get_Output_Type;
+         function Enum_Literal_Pattern_P_Xref_Equation
+           
+  (Node : Bare_Enum_Literal_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Enum_Literal_Pattern_P_Xref_Equation;
+         function Enum_Literal_Pattern_P_Get_Output_Type
+           
+  (Node : Bare_Enum_Literal_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Enum_Literal_Pattern_P_Get_Output_Type;
+         function Integer_Pattern_P_Get_Output_Type
+           
+  (Node : Bare_Integer_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Integer_Pattern_P_Get_Output_Type;
+         function List_Pattern_P_Xref_Equation
+           
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.List_Pattern_P_Xref_Equation;
+         function List_Pattern_P_Get_Output_Type
+           
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.List_Pattern_P_Get_Output_Type;
+         function List_Pattern_P_Non_Ellipsis_Sub_Patterns
+           
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity_Array_Access
+         renames Liblktlang.Impl_0.List_Pattern_P_Non_Ellipsis_Sub_Patterns;
+         function List_Pattern_P_Get_Elem_Input_Type
+           
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.List_Pattern_P_Get_Elem_Input_Type;
+         function List_Pattern_P_Get_Elem_Output_Type
+           
+  (Node : Bare_List_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.List_Pattern_P_Get_Elem_Output_Type;
+         function Or_Pattern_P_Xref_Equation
+           
+  (Node : Bare_Or_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Or_Pattern_P_Xref_Equation;
          function Or_Pattern_P_Get_Output_Type
            
   (Node : Bare_Or_Pattern
@@ -4220,6 +4408,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Or_Pattern_P_Get_Output_Type;
+         function Paren_Pattern_P_Xref_Equation
+           
+  (Node : Bare_Paren_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Paren_Pattern_P_Xref_Equation;
          function Paren_Pattern_P_Get_Output_Type
            
   (Node : Bare_Paren_Pattern
@@ -4229,22 +4426,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Paren_Pattern_P_Get_Output_Type;
-         function Regex_Pattern_P_Denoted_Value
+         function Scoped_Pattern_P_Xref_Equation
            
-  (Node : Bare_Regex_Pattern
-  )
-
-            return Internal_Decoded_String_Value
-         renames Liblktlang.Implementation.Extensions.Regex_Pattern_P_Denoted_Value;
-         function Regex_Pattern_P_Get_Output_Type
-           
-  (Node : Bare_Regex_Pattern
+  (Node : Bare_Scoped_Pattern
    ; E_Info : Internal_Entity_Info :=
       No_Entity_Info
   )
 
-            return Internal_Entity
-         renames Liblktlang.Impl_0.Regex_Pattern_P_Get_Output_Type;
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Scoped_Pattern_P_Xref_Equation;
          function Scoped_Pattern_P_Get_Output_Type
            
   (Node : Bare_Scoped_Pattern
@@ -4254,6 +4444,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Scoped_Pattern_P_Get_Output_Type;
+         function Not_Pattern_P_Xref_Equation
+           
+  (Node : Bare_Not_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Logic_Equation
+         renames Liblktlang.Impl_0.Not_Pattern_P_Xref_Equation;
          function Not_Pattern_P_Get_Output_Type
            
   (Node : Bare_Not_Pattern
@@ -4272,6 +4471,24 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Type_Pattern_P_Get_Output_Type;
+         function Type_Pattern_P_Instantiated_Referenced_Type
+           
+  (Node : Bare_Type_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Type_Pattern_P_Instantiated_Referenced_Type;
+         function Type_Pattern_P_Referenced_Type
+           
+  (Node : Bare_Type_Pattern
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Type_Pattern_P_Referenced_Type;
          function Dispatcher_Pattern_Detail_P_Xref_Detail_Equation
            
   (Node : Bare_Pattern_Detail
@@ -4281,6 +4498,15 @@ private package Liblktlang.All_Properties is
 
             return Logic_Equation
          renames Liblktlang.Impl_0.Dispatcher_Pattern_Detail_P_Xref_Detail_Equation;
+         function Dispatcher_Pattern_Detail_P_Get_Type
+           
+  (Node : Bare_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Dispatcher_Pattern_Detail_P_Get_Type;
          function Pattern_Detail_P_Parent_Pattern
            
   (Node : Bare_Pattern_Detail
@@ -4290,6 +4516,35 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Pattern_Detail_P_Parent_Pattern;
+         function Pattern_Detail_P_Wrap_Type_In_Entity
+           
+  (Node : Bare_Pattern_Detail
+      ; Decl : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Pattern_Detail_P_Wrap_Type_In_Entity;
+         function Destructuring_Pattern_Detail_P_Strip_Pattern
+           
+  (Node : Bare_Destructuring_Pattern_Detail
+      ; Pattern : Internal_Entity
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Destructuring_Pattern_Detail_P_Strip_Pattern;
+         function Destructuring_Pattern_Detail_P_Pattern_Designated_Type
+           
+  (Node : Bare_Destructuring_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Destructuring_Pattern_Detail_P_Pattern_Designated_Type;
          function Destructuring_Pattern_Detail_P_Referenced_Decl
            
   (Node : Bare_Destructuring_Pattern_Detail
@@ -4299,6 +4554,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Destructuring_Pattern_Detail_P_Referenced_Decl;
+         function Destructuring_Pattern_Detail_P_Get_Type
+           
+  (Node : Bare_Destructuring_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Destructuring_Pattern_Detail_P_Get_Type;
          function Destructuring_Pattern_Detail_P_Xref_Detail_Equation
            
   (Node : Bare_Destructuring_Pattern_Detail
@@ -4317,6 +4581,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Field_Pattern_Detail_P_Referenced_Decl;
+         function Field_Pattern_Detail_P_Get_Type
+           
+  (Node : Bare_Field_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Field_Pattern_Detail_P_Get_Type;
          function Field_Pattern_Detail_P_Xref_Detail_Equation
            
   (Node : Bare_Field_Pattern_Detail
@@ -4344,6 +4617,15 @@ private package Liblktlang.All_Properties is
 
             return Internal_Entity
          renames Liblktlang.Impl_0.Property_Pattern_Detail_P_Referenced_Decl;
+         function Property_Pattern_Detail_P_Get_Type
+           
+  (Node : Bare_Property_Pattern_Detail
+   ; E_Info : Internal_Entity_Info :=
+      No_Entity_Info
+  )
+
+            return Internal_Entity
+         renames Liblktlang.Impl_0.Property_Pattern_Detail_P_Get_Type;
          function Property_Pattern_Detail_P_Xref_Detail_Equation
            
   (Node : Bare_Property_Pattern_Detail

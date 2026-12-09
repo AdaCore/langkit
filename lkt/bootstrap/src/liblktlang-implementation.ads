@@ -97,6 +97,7 @@ private package Liblktlang.Implementation is
                Precomputed_Sym_As, --  as
                Precomputed_Sym_As_Bool, --  as_bool
                Precomputed_Sym_Astlist, --  ASTList
+               Precomputed_Sym_Auto_Storage, --  auto_storage
                Precomputed_Sym_Basictrait, --  BasicTrait
                Precomputed_Sym_Bigint, --  BigInt
                Precomputed_Sym_Bool, --  Bool
@@ -128,11 +129,11 @@ private package Liblktlang.Implementation is
                Precomputed_Sym_List_Elements, --  list_elements
                Precomputed_Sym_Logicvar, --  LogicVar
                Precomputed_Sym_Metadata, --  Metadata
-               Precomputed_Sym_Metadata_51, --  metadata
+               Precomputed_Sym_Metadata_52, --  metadata
                Precomputed_Sym_Newline, --  newline
                Precomputed_Sym_No_Case, --  no_case
                Precomputed_Sym_Node, --  Node
-               Precomputed_Sym_Node_54, --  node
+               Precomputed_Sym_Node_55, --  node
                Precomputed_Sym_Nodebuilder, --  NodeBuilder
                Precomputed_Sym_Null_Field, --  null_field
                Precomputed_Sym_Nullable, --  nullable
@@ -981,6 +982,18 @@ private package Liblktlang.Implementation is
             with Dynamic_Predicate =>
                Is_Null (Bare_Any_Type_Pattern)
                or else Kind (Bare_Any_Type_Pattern) in Lkt_Any_Type_Pattern_Range;
+         subtype Bare_Base_String_Pattern is Bare_Lkt_Node
+            with Dynamic_Predicate =>
+               Is_Null (Bare_Base_String_Pattern)
+               or else Kind (Bare_Base_String_Pattern) in Lkt_Base_String_Pattern;
+         subtype Bare_Regex_Pattern is Bare_Lkt_Node
+            with Dynamic_Predicate =>
+               Is_Null (Bare_Regex_Pattern)
+               or else Kind (Bare_Regex_Pattern) in Lkt_Regex_Pattern_Range;
+         subtype Bare_String_Pattern is Bare_Lkt_Node
+            with Dynamic_Predicate =>
+               Is_Null (Bare_String_Pattern)
+               or else Kind (Bare_String_Pattern) in Lkt_String_Pattern_Range;
          subtype Bare_Binding_Pattern is Bare_Lkt_Node
             with Dynamic_Predicate =>
                Is_Null (Bare_Binding_Pattern)
@@ -1009,6 +1022,10 @@ private package Liblktlang.Implementation is
             with Dynamic_Predicate =>
                Is_Null (Bare_Bool_Pattern_True)
                or else Kind (Bare_Bool_Pattern_True) in Lkt_Bool_Pattern_True_Range;
+         subtype Bare_Enum_Literal_Pattern is Bare_Lkt_Node
+            with Dynamic_Predicate =>
+               Is_Null (Bare_Enum_Literal_Pattern)
+               or else Kind (Bare_Enum_Literal_Pattern) in Lkt_Enum_Literal_Pattern_Range;
          subtype Bare_Integer_Pattern is Bare_Lkt_Node
             with Dynamic_Predicate =>
                Is_Null (Bare_Integer_Pattern)
@@ -1029,10 +1046,6 @@ private package Liblktlang.Implementation is
             with Dynamic_Predicate =>
                Is_Null (Bare_Paren_Pattern)
                or else Kind (Bare_Paren_Pattern) in Lkt_Paren_Pattern_Range;
-         subtype Bare_Regex_Pattern is Bare_Lkt_Node
-            with Dynamic_Predicate =>
-               Is_Null (Bare_Regex_Pattern)
-               or else Kind (Bare_Regex_Pattern) in Lkt_Regex_Pattern_Range;
          subtype Bare_Scoped_Pattern is Bare_Lkt_Node
             with Dynamic_Predicate =>
                Is_Null (Bare_Scoped_Pattern)
@@ -1190,11 +1203,6 @@ private package Liblktlang.Implementation is
       range 0 .. Long_Long_Integer'Last;
 
    
-      type Internal_Metadata;
-      
-
-   
-
       
 
       type Internal_Metadata is record
@@ -1202,11 +1210,15 @@ private package Liblktlang.Implementation is
             Dummy : Character;
       end record
         with Convention => C;
-
+      
 
 
 
    
+
+
+   
+
 
 
       function Trace_Image (R : Internal_Metadata) return String;
@@ -1223,11 +1235,6 @@ private package Liblktlang.Implementation is
    function Hash (Self : Internal_Metadata) return Hash_Type;
 
    
-      type Internal_Inner_Env_Assoc;
-      
-
-   
-
       
 
       type Internal_Inner_Env_Assoc is record
@@ -1246,11 +1253,15 @@ private package Liblktlang.Implementation is
                
       end record
         with Convention => C;
-
+      
 
 
 
    
+
+
+   
+
 
 
       function Trace_Image (R : Internal_Inner_Env_Assoc) return String;
@@ -1287,6 +1298,9 @@ private package Liblktlang.Implementation is
    
    type Internal_Inner_Env_Assoc_Array_Record;
    type Internal_Inner_Env_Assoc_Array_Access is access all Internal_Inner_Env_Assoc_Array_Record;
+
+   function Equivalent (L, R : Internal_Inner_Env_Assoc_Array_Access) return Boolean;
+
 
       
    type Internal_Internal_Inner_Env_Assoc_Iterator;
@@ -1338,10 +1352,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Inner_Env_Assoc_Array_Access);
    procedure Dec_Ref (T : in out Internal_Inner_Env_Assoc_Array_Access);
 
-   function Equivalent (L, R : Internal_Inner_Env_Assoc_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Inner_Env_Assoc_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -1550,6 +1561,9 @@ private package Liblktlang.Implementation is
    --  AST_Envs.Create_Dynamic_Lexical_Env.
 
 
+   function Hash (Context : Internal_Context) return Hash_Type;
+   function Hash (Unit : Internal_Unit) return Hash_Type;
+
 
       function Hash (B : Boolean) return Hash_Type;
 
@@ -1740,116 +1754,6 @@ private package Liblktlang.Implementation is
    --  Constructors for synthetizing node builders may rely on other types, so
    --  they are declared later.
 
-   -----------------------------------------------
-   -- Structure types (incomplete declarations) --
-   -----------------------------------------------
-
-         
-
-         
-
-         
-      type Internal_Complete_Item;
-      --  Completion item for language servers.
-
-         
-      type Internal_Decoded_Char_Value;
-      --  Result for ``CharLit.p_denoted_value``.
-      --
-      --  If that property is successful, set ``has_error`` to false and
-      --  ``value`` to the decoded character value. Otherwise, set
-      --  ``has_error`` to true and ``error_sloc`` and ``error_message`` to
-      --  give information about the decoding failure.
-
-         
-      type Internal_Decoded_String_Value;
-      --  Result for ``StringLit.p_denoted_value``.
-      --
-      --  If that property is successful, set ``has_error`` to false and
-      --  ``value`` to the decoded string value. Otherwise, set ``has_error``
-      --  to true and ``error_sloc`` and ``error_message`` to give information
-      --  about the decoding failure.
-
-         
-      type Internal_Designated_Env;
-      --  Designate an environment for an env spec action.
-      --
-      --  The designated environment can be either, depending on the ``Kind``
-      --  field:
-      --
-      --  * If ``Kind`` is ``None``, no environment is designated.
-      --
-      --  * If ``Kind`` is ``Current_Env``, designate the current environment
-      --    at this point during PLE.
-      --
-      --  * If ``Kind`` is ``Named_Env``, designate the environment which has
-      --    precedence for the ``Env_Name`` environment name. If ``Env_Name``
-      --    is null, this designates to environment.
-      --
-      --  * If ``Kind`` is ``Direct_Env``, the direct value for the designated
-      --    environment. That environment must be a primary one and cannot be
-      --    foreign to the node currently processed by PLE. If it is the empty
-      --    environment, do nothing.
-
-         
-      type Internal_Env_Assoc;
-      
-
-         
-      type Internal_Logic_Context;
-      --  Describes an interpretation of a reference. Can be attached to logic
-      --  atoms (e.g. Binds) to indicate under which interpretation this
-      --  particular atom was produced, which can in turn be used to produce
-      --  informative diagnostics for resolution failures.
-
-         
-      type Internal_Resolved_Param;
-      --  Represent all the information of a parameter. Note that ``name`` can
-      --  (and will) be null for parameters of function types.
-
-         
-      type Internal_Param_Match;
-      --  Helper data structure to implement parameter matching.
-
-         
-      type Internal_Ref_Result;
-      --  Reference result struct.
-
-         
-      type Internal_Solver_Diagnostic;
-      --  A raw diagnostic produced by a solver resolution failure. This
-      --  contains as much information as possible to allow formatters down the
-      --  chain to filter/choose which diagnostics to show among a set of
-      --  diagnostics produced for a single equation.
-      --
-      --  * ``Message_Template`` is a string explaining the error, which may
-      --    contain holes represented by the ``{}`` characters. Literal opening
-      --    braces are encoded as ``{{``.
-      --
-      --  * ``Args`` is an array of nodes, which are to be plugged in the holes
-      --    of the template in the same order (i.e. the first argument goes
-      --    into the first hole of the template, etc.).
-      --
-      --  * ``Location`` is a node which indicates the location of the error.
-      --
-      --  * ``Contexts`` is the array of contexts that were deemed relevant for
-      --    this error.
-      --
-      --  * ``Round`` is the solver round during which this diagnostic was
-      --    emitted.
-
-         
-      type Internal_Solver_Result;
-      --  A pair returned by the ``Solve_With_Diagnostic`` primitive,
-      --  consisting of:
-      --
-      --  * A ``Success`` field indicating whether resolution was successful or
-      --    not.
-      --
-      --  * A ``Diagnostics`` field containing an array of diagnostics which
-      --    may be non-empty if ``Success`` is ``False``.
-
-
    -------------------------------------------
    -- Array types (incomplete declarations) --
    -------------------------------------------
@@ -1858,69 +1762,123 @@ private package Liblktlang.Implementation is
    type Bare_Lkt_Node_Array_Record;
    type Bare_Lkt_Node_Array_Access is access all Bare_Lkt_Node_Array_Record;
 
+   function Equivalent (L, R : Bare_Lkt_Node_Array_Access) return Boolean;
+
+
          
    type Bare_Type_Ref_Node_Builder_Array_Record;
    type Bare_Type_Ref_Node_Builder_Array_Access is access all Bare_Type_Ref_Node_Builder_Array_Record;
+
+   function Equivalent (L, R : Bare_Type_Ref_Node_Builder_Array_Access) return Boolean;
+
+      function Hash (R : Bare_Type_Ref_Node_Builder_Array_Access) return Hash_Type;
 
          
    type Integer_Array_Record;
    type Integer_Array_Access is access all Integer_Array_Record;
 
+   function Equivalent (L, R : Integer_Array_Access) return Boolean;
+
+
          
    type Internal_Complete_Item_Array_Record;
    type Internal_Complete_Item_Array_Access is access all Internal_Complete_Item_Array_Record;
+
+   function Equivalent (L, R : Internal_Complete_Item_Array_Access) return Boolean;
+
 
          
    type Internal_Entity_Array_Record;
    type Internal_Entity_Array_Access is access all Internal_Entity_Array_Record;
 
+   function Equivalent (L, R : Internal_Entity_Array_Access) return Boolean;
+
+      function Hash (R : Internal_Entity_Array_Access) return Hash_Type;
+
          
    type Internal_Env_Assoc_Array_Record;
    type Internal_Env_Assoc_Array_Access is access all Internal_Env_Assoc_Array_Record;
+
+   function Equivalent (L, R : Internal_Env_Assoc_Array_Access) return Boolean;
+
 
          
    type Internal_Logic_Context_Array_Record;
    type Internal_Logic_Context_Array_Access is access all Internal_Logic_Context_Array_Record;
 
+   function Equivalent (L, R : Internal_Logic_Context_Array_Access) return Boolean;
+
+
          
    type Internal_Param_Match_Array_Record;
    type Internal_Param_Match_Array_Access is access all Internal_Param_Match_Array_Record;
+
+   function Equivalent (L, R : Internal_Param_Match_Array_Access) return Boolean;
+
 
          
    type Internal_Ref_Result_Array_Record;
    type Internal_Ref_Result_Array_Access is access all Internal_Ref_Result_Array_Record;
 
+   function Equivalent (L, R : Internal_Ref_Result_Array_Access) return Boolean;
+
+
          
    type Internal_Resolved_Param_Array_Record;
    type Internal_Resolved_Param_Array_Access is access all Internal_Resolved_Param_Array_Record;
+
+   function Equivalent (L, R : Internal_Resolved_Param_Array_Access) return Boolean;
+
+      function Hash (R : Internal_Resolved_Param_Array_Access) return Hash_Type;
 
          
    type Internal_Solver_Diagnostic_Array_Record;
    type Internal_Solver_Diagnostic_Array_Access is access all Internal_Solver_Diagnostic_Array_Record;
 
+   function Equivalent (L, R : Internal_Solver_Diagnostic_Array_Access) return Boolean;
+
+
          
    type Internal_Unit_Array_Record;
    type Internal_Unit_Array_Access is access all Internal_Unit_Array_Record;
+
+   function Equivalent (L, R : Internal_Unit_Array_Access) return Boolean;
+
 
          
    type Lexical_Env_Array_Record;
    type Lexical_Env_Array_Access is access all Lexical_Env_Array_Record;
 
+   function Equivalent (L, R : Lexical_Env_Array_Access) return Boolean;
+
+
          
    type Logic_Equation_Array_Record;
    type Logic_Equation_Array_Access is access all Logic_Equation_Array_Record;
+
+   function Equivalent (L, R : Logic_Equation_Array_Access) return Boolean;
+
 
          
    type Logic_Var_Array_Record;
    type Logic_Var_Array_Access is access all Logic_Var_Array_Record;
 
+   function Equivalent (L, R : Logic_Var_Array_Access) return Boolean;
+
+
          
    type String_Type_Array_Record;
    type String_Type_Array_Access is access all String_Type_Array_Record;
 
+   function Equivalent (L, R : String_Type_Array_Access) return Boolean;
+
+
          
    type Symbol_Type_Array_Record;
    type Symbol_Type_Array_Access is access all Symbol_Type_Array_Record;
+
+   function Equivalent (L, R : Symbol_Type_Array_Access) return Boolean;
+
 
 
    ----------------------------------------------
@@ -1943,6 +1901,361 @@ private package Liblktlang.Implementation is
          
    type Internal_Entity_Set_Record;
    type Internal_Entity_Set_Access is access all Internal_Entity_Set_Record;
+
+
+   -----------------------------------------------
+   -- Structure types (incomplete declarations) --
+   -----------------------------------------------
+
+         
+
+
+   
+      function Hash (R : Internal_Entity_Info) return Hash_Type;
+
+
+         
+
+
+   
+      function Hash (R : Internal_Entity) return Hash_Type;
+
+
+         
+      
+
+      type Internal_Complete_Item is record
+
+               Declaration : aliased Internal_Entity;
+               
+               
+      end record
+        with Convention => C;
+      --  Completion item for language servers.
+
+      No_Complete_Item : constant Internal_Complete_Item;
+
+      function Equivalent (L, R : Internal_Complete_Item) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Decoded_Char_Value is record
+
+               Value : aliased Character_Type;
+               
+               
+               Has_Error : aliased Boolean;
+               
+               
+               Error_Sloc : aliased Source_Location;
+               
+               
+               Error_Message : aliased String_Type;
+               
+               
+      end record
+        with Convention => C;
+      --  Result for ``CharLit.p_denoted_value``.
+      --
+      --  If that property is successful, set ``has_error`` to false and
+      --  ``value`` to the decoded character value. Otherwise, set
+      --  ``has_error`` to true and ``error_sloc`` and ``error_message`` to
+      --  give information about the decoding failure.
+
+      No_Decoded_Char_Value : constant Internal_Decoded_Char_Value;
+
+      function Equivalent (L, R : Internal_Decoded_Char_Value) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Decoded_String_Value is record
+
+               Value : aliased String_Type;
+               
+               
+               Has_Error : aliased Boolean;
+               
+               
+               Error_Sloc : aliased Source_Location;
+               
+               
+               Error_Message : aliased String_Type;
+               
+               
+      end record
+        with Convention => C;
+      --  Result for ``StringLit.p_denoted_value``.
+      --
+      --  If that property is successful, set ``has_error`` to false and
+      --  ``value`` to the decoded string value. Otherwise, set ``has_error``
+      --  to true and ``error_sloc`` and ``error_message`` to give information
+      --  about the decoding failure.
+
+      No_Decoded_String_Value : constant Internal_Decoded_String_Value;
+
+      function Equivalent (L, R : Internal_Decoded_String_Value) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Designated_Env is record
+
+               Kind : aliased Designated_Env_Kind;
+               
+               
+               Env_Name : aliased Symbol_Type;
+               
+               
+               Direct_Env : aliased Lexical_Env;
+               
+               
+      end record
+        with Convention => C;
+      --  Designate an environment for an env spec action.
+      --
+      --  The designated environment can be either, depending on the ``Kind``
+      --  field:
+      --
+      --  * If ``Kind`` is ``None``, no environment is designated.
+      --
+      --  * If ``Kind`` is ``Current_Env``, designate the current environment
+      --    at this point during PLE.
+      --
+      --  * If ``Kind`` is ``Named_Env``, designate the environment which has
+      --    precedence for the ``Env_Name`` environment name. If ``Env_Name``
+      --    is null, this designates to environment.
+      --
+      --  * If ``Kind`` is ``Direct_Env``, the direct value for the designated
+      --    environment. That environment must be a primary one and cannot be
+      --    foreign to the node currently processed by PLE. If it is the empty
+      --    environment, do nothing.
+
+      No_Designated_Env : constant Internal_Designated_Env;
+
+      function Equivalent (L, R : Internal_Designated_Env) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Env_Assoc is record
+
+               Key : aliased Symbol_Type;
+               
+               
+               Value : aliased Bare_Lkt_Node;
+               
+               
+               Dest_Env : aliased Internal_Designated_Env;
+               
+               
+               Metadata : aliased Internal_Metadata;
+               
+               
+      end record
+        with Convention => C;
+      
+
+      No_Env_Assoc : constant Internal_Env_Assoc;
+
+      function Equivalent (L, R : Internal_Env_Assoc) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Logic_Context is record
+
+               Ref_Node : aliased Internal_Entity;
+               
+               
+               Decl_Node : aliased Internal_Entity;
+               
+               
+      end record
+        with Convention => C;
+      --  Describes an interpretation of a reference. Can be attached to logic
+      --  atoms (e.g. Binds) to indicate under which interpretation this
+      --  particular atom was produced, which can in turn be used to produce
+      --  informative diagnostics for resolution failures.
+
+      No_Logic_Context : constant Internal_Logic_Context;
+
+      function Equivalent (L, R : Internal_Logic_Context) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Resolved_Param is record
+
+               Name : aliased Symbol_Type;
+               
+               
+               Param_Type : aliased Internal_Entity;
+               
+               
+               Has_Default_Value : aliased Boolean;
+               
+               
+               Accept_Logical_Var : aliased Boolean;
+               
+               
+               Decl : aliased Internal_Entity;
+               
+               
+      end record
+        with Convention => C;
+      --  Represent all the information of a parameter. Note that ``name`` can
+      --  (and will) be null for parameters of function types.
+
+      No_Resolved_Param : constant Internal_Resolved_Param;
+
+      function Equivalent (L, R : Internal_Resolved_Param) return Boolean;
+
+   
+      function Hash (R : Internal_Resolved_Param) return Hash_Type;
+
+
+         
+      
+
+      type Internal_Param_Match is record
+
+               Has_Matched : aliased Boolean;
+               
+               
+               Arg : aliased Internal_Entity;
+               
+               
+               Param : aliased Internal_Resolved_Param;
+               
+               
+      end record
+        with Convention => C;
+      --  Helper data structure to implement parameter matching.
+
+      No_Param_Match : constant Internal_Param_Match;
+
+      function Equivalent (L, R : Internal_Param_Match) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Ref_Result is record
+
+               Ref : aliased Internal_Entity;
+               
+               
+      end record
+        with Convention => C;
+      --  Reference result struct.
+
+      No_Ref_Result : constant Internal_Ref_Result;
+
+      function Equivalent (L, R : Internal_Ref_Result) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Solver_Diagnostic is record
+
+               Message_Template : aliased String_Type;
+               
+               
+               Args : aliased Internal_Entity_Array_Access;
+               
+               
+               Location : aliased Bare_Lkt_Node;
+               
+               
+               Contexts : aliased Internal_Logic_Context_Array_Access;
+               
+               
+               Round : aliased Integer;
+               
+               
+      end record
+        with Convention => C;
+      --  A raw diagnostic produced by a solver resolution failure. This
+      --  contains as much information as possible to allow formatters down the
+      --  chain to filter/choose which diagnostics to show among a set of
+      --  diagnostics produced for a single equation.
+      --
+      --  * ``Message_Template`` is a string explaining the error, which may
+      --    contain holes represented by the ``{}`` characters. Literal opening
+      --    braces are encoded as ``{{``.
+      --
+      --  * ``Args`` is an array of nodes, which are to be plugged in the holes
+      --    of the template in the same order (i.e. the first argument goes
+      --    into the first hole of the template, etc.).
+      --
+      --  * ``Location`` is a node which indicates the location of the error.
+      --
+      --  * ``Contexts`` is the array of contexts that were deemed relevant for
+      --    this error.
+      --
+      --  * ``Round`` is the solver round during which this diagnostic was
+      --    emitted.
+
+      No_Solver_Diagnostic : constant Internal_Solver_Diagnostic;
+
+      function Equivalent (L, R : Internal_Solver_Diagnostic) return Boolean;
+
+   
+
+
+         
+      
+
+      type Internal_Solver_Result is record
+
+               Success : aliased Boolean;
+               
+               
+               Diagnostics : aliased Internal_Solver_Diagnostic_Array_Access;
+               
+               
+      end record
+        with Convention => C;
+      --  A pair returned by the ``Solve_With_Diagnostic`` primitive,
+      --  consisting of:
+      --
+      --  * A ``Success`` field indicating whether resolution was successful or
+      --    not.
+      --
+      --  * A ``Diagnostics`` field containing an array of diagnostics which
+      --    may be non-empty if ``Success`` is ``False``.
+
+      No_Solver_Result : constant Internal_Solver_Result;
+
+      function Equivalent (L, R : Internal_Solver_Result) return Boolean;
+
+   
+
 
 
    ---------------------------
@@ -2003,6 +2316,23 @@ private package Liblktlang.Implementation is
       function Trace_Image (T : Source_Location) return String renames Image;
       function Trace_Image (Self : Ref_Categories) return String;
 
+   ---------------------
+   --  Set containers --
+   ---------------------
+
+      package Bare_Lkt_Node_Hashed_Sets
+        is new Ada.Containers.Hashed_Sets
+          (Element_Type        => Bare_Lkt_Node,
+           "="                 => "=",
+           Equivalent_Elements => "=",
+           Hash                => Hash);
+      package Internal_Entity_Hashed_Sets
+        is new Ada.Containers.Hashed_Sets
+          (Element_Type        => Internal_Entity,
+           "="                 => Equivalent,
+           Equivalent_Elements => Equivalent,
+           Hash                => Hash);
+
    -----------------------------------------
    -- Structure types (full declarations) --
    -----------------------------------------
@@ -2011,49 +2341,21 @@ private package Liblktlang.Implementation is
 
 
 
-
-
-   
-      function Hash (R : Internal_Entity_Info) return Hash_Type;
-
-
       function Trace_Image (R : Internal_Entity_Info) return String;
 
 
          
 
 
-
       function Create_Internal_Entity
         (Node : Bare_Lkt_Node; Info : Internal_Entity_Info)
          return Internal_Entity;
-
-
-   
-      function Hash (R : Internal_Entity) return Hash_Type;
-
 
       function Trace_Image (R : Internal_Entity) return String;
 
 
          
 
-      
-
-      type Internal_Complete_Item is record
-
-               Declaration : aliased Internal_Entity;
-               
-               
-      end record
-        with Convention => C;
-      No_Complete_Item : constant Internal_Complete_Item;
-
-
-
-      function Equivalent (L, R : Internal_Complete_Item) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Complete_Item) return String;
@@ -2061,33 +2363,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Decoded_Char_Value is record
-
-               Value : aliased Character_Type;
-               
-               
-               Has_Error : aliased Boolean;
-               
-               
-               Error_Sloc : aliased Source_Location;
-               
-               
-               Error_Message : aliased String_Type;
-               
-               
-      end record
-        with Convention => C;
-      No_Decoded_Char_Value : constant Internal_Decoded_Char_Value;
-
       procedure Inc_Ref (R : Internal_Decoded_Char_Value);
       procedure Dec_Ref (R : in out Internal_Decoded_Char_Value);
-
-
-      function Equivalent (L, R : Internal_Decoded_Char_Value) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Decoded_Char_Value) return String;
@@ -2095,33 +2372,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Decoded_String_Value is record
-
-               Value : aliased String_Type;
-               
-               
-               Has_Error : aliased Boolean;
-               
-               
-               Error_Sloc : aliased Source_Location;
-               
-               
-               Error_Message : aliased String_Type;
-               
-               
-      end record
-        with Convention => C;
-      No_Decoded_String_Value : constant Internal_Decoded_String_Value;
-
       procedure Inc_Ref (R : Internal_Decoded_String_Value);
       procedure Dec_Ref (R : in out Internal_Decoded_String_Value);
-
-
-      function Equivalent (L, R : Internal_Decoded_String_Value) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Decoded_String_Value) return String;
@@ -2129,30 +2381,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Designated_Env is record
-
-               Kind : aliased Designated_Env_Kind;
-               
-               
-               Env_Name : aliased Symbol_Type;
-               
-               
-               Direct_Env : aliased Lexical_Env;
-               
-               
-      end record
-        with Convention => C;
-      No_Designated_Env : constant Internal_Designated_Env;
-
       procedure Inc_Ref (R : Internal_Designated_Env);
       procedure Dec_Ref (R : in out Internal_Designated_Env);
-
-
-      function Equivalent (L, R : Internal_Designated_Env) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Designated_Env) return String;
@@ -2160,33 +2390,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Env_Assoc is record
-
-               Key : aliased Symbol_Type;
-               
-               
-               Value : aliased Bare_Lkt_Node;
-               
-               
-               Dest_Env : aliased Internal_Designated_Env;
-               
-               
-               Metadata : aliased Internal_Metadata;
-               
-               
-      end record
-        with Convention => C;
-      No_Env_Assoc : constant Internal_Env_Assoc;
-
       procedure Inc_Ref (R : Internal_Env_Assoc);
       procedure Dec_Ref (R : in out Internal_Env_Assoc);
-
-
-      function Equivalent (L, R : Internal_Env_Assoc) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Env_Assoc) return String;
@@ -2194,25 +2399,6 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Logic_Context is record
-
-               Ref_Node : aliased Internal_Entity;
-               
-               
-               Decl_Node : aliased Internal_Entity;
-               
-               
-      end record
-        with Convention => C;
-      No_Logic_Context : constant Internal_Logic_Context;
-
-
-
-      function Equivalent (L, R : Internal_Logic_Context) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Logic_Context) return String;
@@ -2220,35 +2406,6 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Resolved_Param is record
-
-               Name : aliased Symbol_Type;
-               
-               
-               Param_Type : aliased Internal_Entity;
-               
-               
-               Has_Default_Value : aliased Boolean;
-               
-               
-               Accept_Logical_Var : aliased Boolean;
-               
-               
-               Decl : aliased Internal_Entity;
-               
-               
-      end record
-        with Convention => C;
-      No_Resolved_Param : constant Internal_Resolved_Param;
-
-
-
-      function Equivalent (L, R : Internal_Resolved_Param) return Boolean;
-
-   
-      function Hash (R : Internal_Resolved_Param) return Hash_Type;
 
 
       function Trace_Image (R : Internal_Resolved_Param) return String;
@@ -2256,28 +2413,6 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Param_Match is record
-
-               Has_Matched : aliased Boolean;
-               
-               
-               Arg : aliased Internal_Entity;
-               
-               
-               Param : aliased Internal_Resolved_Param;
-               
-               
-      end record
-        with Convention => C;
-      No_Param_Match : constant Internal_Param_Match;
-
-
-
-      function Equivalent (L, R : Internal_Param_Match) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Param_Match) return String;
@@ -2285,22 +2420,6 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Ref_Result is record
-
-               Ref : aliased Internal_Entity;
-               
-               
-      end record
-        with Convention => C;
-      No_Ref_Result : constant Internal_Ref_Result;
-
-
-
-      function Equivalent (L, R : Internal_Ref_Result) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Ref_Result) return String;
@@ -2308,36 +2427,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Solver_Diagnostic is record
-
-               Message_Template : aliased String_Type;
-               
-               
-               Args : aliased Internal_Entity_Array_Access;
-               
-               
-               Location : aliased Bare_Lkt_Node;
-               
-               
-               Contexts : aliased Internal_Logic_Context_Array_Access;
-               
-               
-               Round : aliased Integer;
-               
-               
-      end record
-        with Convention => C;
-      No_Solver_Diagnostic : constant Internal_Solver_Diagnostic;
-
       procedure Inc_Ref (R : Internal_Solver_Diagnostic);
       procedure Dec_Ref (R : in out Internal_Solver_Diagnostic);
-
-
-      function Equivalent (L, R : Internal_Solver_Diagnostic) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Solver_Diagnostic) return String;
@@ -2345,27 +2436,8 @@ private package Liblktlang.Implementation is
 
          
 
-      
-
-      type Internal_Solver_Result is record
-
-               Success : aliased Boolean;
-               
-               
-               Diagnostics : aliased Internal_Solver_Diagnostic_Array_Access;
-               
-               
-      end record
-        with Convention => C;
-      No_Solver_Result : constant Internal_Solver_Result;
-
       procedure Inc_Ref (R : Internal_Solver_Result);
       procedure Dec_Ref (R : in out Internal_Solver_Result);
-
-
-      function Equivalent (L, R : Internal_Solver_Result) return Boolean;
-
-   
 
 
       function Trace_Image (R : Internal_Solver_Result) return String;
@@ -2426,10 +2498,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Bare_Lkt_Node_Array_Access);
    procedure Dec_Ref (T : in out Bare_Lkt_Node_Array_Access);
 
-   function Equivalent (L, R : Bare_Lkt_Node_Array_Access) return Boolean;
-
       function Trace_Image (A : Bare_Lkt_Node_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2484,12 +2553,8 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Bare_Type_Ref_Node_Builder_Array_Access);
    procedure Dec_Ref (T : in out Bare_Type_Ref_Node_Builder_Array_Access);
 
-   function Equivalent (L, R : Bare_Type_Ref_Node_Builder_Array_Access) return Boolean;
-
       function Trace_Image (A : Bare_Type_Ref_Node_Builder_Array_Access) return String;
 
-
-      function Hash (R : Bare_Type_Ref_Node_Builder_Array_Access) return Hash_Type;
 
   procedure Free is new Ada.Unchecked_Deallocation
     (Bare_Type_Ref_Node_Builder_Array_Record, Bare_Type_Ref_Node_Builder_Array_Access);
@@ -2543,10 +2608,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Integer_Array_Access);
    procedure Dec_Ref (T : in out Integer_Array_Access);
 
-   function Equivalent (L, R : Integer_Array_Access) return Boolean;
-
       function Trace_Image (A : Integer_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2602,10 +2664,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Complete_Item_Array_Access);
    procedure Dec_Ref (T : in out Internal_Complete_Item_Array_Access);
 
-   function Equivalent (L, R : Internal_Complete_Item_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Complete_Item_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2665,18 +2724,16 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Entity_Array_Access);
    procedure Dec_Ref (T : in out Internal_Entity_Array_Access);
 
-   function Equivalent (L, R : Internal_Entity_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Entity_Array_Access) return String;
 
-
-      function Hash (R : Internal_Entity_Array_Access) return Hash_Type;
 
   procedure Free is new Ada.Unchecked_Deallocation
     (Internal_Entity_Array_Record, Internal_Entity_Array_Access);
 
       package Internal_Entity_Vectors is new Liblktlang_Support.Vectors (Internal_Entity);
 
+
+         
 
          
 
@@ -2745,10 +2802,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Env_Assoc_Array_Access);
    procedure Dec_Ref (T : in out Internal_Env_Assoc_Array_Access);
 
-   function Equivalent (L, R : Internal_Env_Assoc_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Env_Assoc_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2804,10 +2858,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Logic_Context_Array_Access);
    procedure Dec_Ref (T : in out Internal_Logic_Context_Array_Access);
 
-   function Equivalent (L, R : Internal_Logic_Context_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Logic_Context_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2862,10 +2913,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Param_Match_Array_Access);
    procedure Dec_Ref (T : in out Internal_Param_Match_Array_Access);
 
-   function Equivalent (L, R : Internal_Param_Match_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Param_Match_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2921,10 +2969,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Ref_Result_Array_Access);
    procedure Dec_Ref (T : in out Internal_Ref_Result_Array_Access);
 
-   function Equivalent (L, R : Internal_Ref_Result_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Ref_Result_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -2980,12 +3025,8 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Resolved_Param_Array_Access);
    procedure Dec_Ref (T : in out Internal_Resolved_Param_Array_Access);
 
-   function Equivalent (L, R : Internal_Resolved_Param_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Resolved_Param_Array_Access) return String;
 
-
-      function Hash (R : Internal_Resolved_Param_Array_Access) return Hash_Type;
 
   procedure Free is new Ada.Unchecked_Deallocation
     (Internal_Resolved_Param_Array_Record, Internal_Resolved_Param_Array_Access);
@@ -3040,10 +3081,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Solver_Diagnostic_Array_Access);
    procedure Dec_Ref (T : in out Internal_Solver_Diagnostic_Array_Access);
 
-   function Equivalent (L, R : Internal_Solver_Diagnostic_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Solver_Diagnostic_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3098,10 +3136,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Internal_Unit_Array_Access);
    procedure Dec_Ref (T : in out Internal_Unit_Array_Access);
 
-   function Equivalent (L, R : Internal_Unit_Array_Access) return Boolean;
-
       function Trace_Image (A : Internal_Unit_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3157,10 +3192,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Lexical_Env_Array_Access);
    procedure Dec_Ref (T : in out Lexical_Env_Array_Access);
 
-   function Equivalent (L, R : Lexical_Env_Array_Access) return Boolean;
-
       function Trace_Image (A : Lexical_Env_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3216,10 +3248,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Logic_Equation_Array_Access);
    procedure Dec_Ref (T : in out Logic_Equation_Array_Access);
 
-   function Equivalent (L, R : Logic_Equation_Array_Access) return Boolean;
-
       function Trace_Image (A : Logic_Equation_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3275,10 +3304,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Logic_Var_Array_Access);
    procedure Dec_Ref (T : in out Logic_Var_Array_Access);
 
-   function Equivalent (L, R : Logic_Var_Array_Access) return Boolean;
-
       function Trace_Image (A : Logic_Var_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3339,10 +3365,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : String_Type_Array_Access);
    procedure Dec_Ref (T : in out String_Type_Array_Access);
 
-   function Equivalent (L, R : String_Type_Array_Access) return Boolean;
-
       function Trace_Image (A : String_Type_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3398,10 +3421,7 @@ private package Liblktlang.Implementation is
    procedure Inc_Ref (T : Symbol_Type_Array_Access);
    procedure Dec_Ref (T : in out Symbol_Type_Array_Access);
 
-   function Equivalent (L, R : Symbol_Type_Array_Access) return Boolean;
-
       function Trace_Image (A : Symbol_Type_Array_Access) return String;
-
 
 
   procedure Free is new Ada.Unchecked_Deallocation
@@ -3513,12 +3533,6 @@ private package Liblktlang.Implementation is
          
 
    
-
-   package Internal_Entity_Hashed_Sets is new Ada.Containers.Hashed_Sets
-     (Element_Type        => Internal_Entity,
-      "="                 => Equivalent,
-      Equivalent_Elements => Equivalent,
-      Hash                => Hash);
 
    subtype Internal_Internal_Entity_Set is Internal_Entity_Hashed_Sets.Set;
 
@@ -3658,11 +3672,6 @@ private package Liblktlang.Implementation is
    --
    --     Key (Cur) = Element (Cur).Env.Node
 
-   package Node_Sets is new Ada.Containers.Hashed_Sets
-     (Element_Type        => Bare_Lkt_Node,
-      Hash                => Hash,
-      Equivalent_Elements => "=");
-
    type Named_Env_Descriptor is record
       Name : Symbol_Type;
       --  Name corresponding to this descriptor. Useful during debugging.
@@ -3699,7 +3708,7 @@ private package Liblktlang.Implementation is
       --  This set allows efficient env parent link updates when
       --  Env_With_Precedence changes.
 
-      Nodes_With_Foreign_Env : Node_Sets.Set;
+      Nodes_With_Foreign_Env : Bare_Lkt_Node_Hashed_Sets.Set;
       --  Set of nodes whose env (Self_Env) must be Env_With_Precedence.
       --
       --  This set allows efficient Self_Env updates when Env_With_Precedence
@@ -3956,17 +3965,19 @@ Lkt_Op_Plus => 0,
 Lkt_Op_Stream_Concat => 0, 
 Lkt_Op_Stream_Cons => 0, 
 Lkt_Any_Type_Pattern => 0, 
+Lkt_Regex_Pattern => 0, 
+Lkt_String_Pattern => 0, 
 Lkt_Complex_Pattern => 4, 
 Lkt_Renaming_Complex_Pattern => 4, 
 Lkt_Ellipsis_Pattern => 1, 
 Lkt_Bool_Pattern_False => 0, 
 Lkt_Bool_Pattern_True => 0, 
+Lkt_Enum_Literal_Pattern => 2, 
 Lkt_Integer_Pattern => 0, 
 Lkt_List_Pattern => 1, 
 Lkt_Null_Pattern => 0, 
 Lkt_Or_Pattern => 2, 
 Lkt_Paren_Pattern => 1, 
-Lkt_Regex_Pattern => 0, 
 Lkt_Scoped_Pattern => 1, 
 Lkt_Not_Pattern => 1, 
 Lkt_Type_Pattern => 1, 
@@ -6901,6 +6912,8 @@ Lkt_Var_Bind => 2);
          
 
 
+            Pattern_F_Input_Type_Var : aliased Logic_Var_Record :=
+               Null_Var_Record;
 
          
 
@@ -6917,6 +6930,44 @@ Lkt_Var_Bind => 2);
 
 
             null;
+      
+                  when Lkt_Base_String_Pattern =>
+                     
+         
+
+
+
+         
+
+
+            case Kind is
+                  when Lkt_Regex_Pattern_Range =>
+                     
+         
+
+
+
+         
+
+
+
+            null;
+      
+                  when Lkt_String_Pattern_Range =>
+                     
+         
+
+
+
+         
+
+
+
+            null;
+      
+               when others => null;
+            end case;
+
       
                   when Lkt_Binding_Pattern =>
                      
@@ -7016,6 +7067,23 @@ Lkt_Var_Bind => 2);
             end case;
 
       
+                  when Lkt_Enum_Literal_Pattern_Range =>
+                     
+         
+
+
+            Enum_Literal_Pattern_F_Type_Ref : aliased Bare_Type_Ref :=
+               No_Bare_Lkt_Node;
+            Enum_Literal_Pattern_F_Member_Ref : aliased Bare_Ref_Id :=
+               No_Bare_Lkt_Node;
+            Enum_Literal_Pattern_F_Type_Var : aliased Logic_Var_Record :=
+               Null_Var_Record;
+
+         
+
+
+
+      
                   when Lkt_Integer_Pattern_Range =>
                      
          
@@ -7035,6 +7103,8 @@ Lkt_Var_Bind => 2);
 
             List_Pattern_F_Sub_Patterns : aliased Bare_Pattern_List :=
                No_Bare_Lkt_Node;
+            List_Pattern_F_First_Elem_Output_Type_Var : aliased Logic_Var_Record :=
+               Null_Var_Record;
 
          
 
@@ -7062,6 +7132,8 @@ Lkt_Var_Bind => 2);
                No_Bare_Lkt_Node;
             Or_Pattern_F_Right_Sub_Pattern : aliased Bare_Scoped_Pattern :=
                No_Bare_Lkt_Node;
+            Or_Pattern_F_Left_Output_Type_Var : aliased Logic_Var_Record :=
+               Null_Var_Record;
 
          
 
@@ -7080,18 +7152,6 @@ Lkt_Var_Bind => 2);
 
 
 
-      
-                  when Lkt_Regex_Pattern_Range =>
-                     
-         
-
-
-
-         
-
-
-
-            null;
       
                   when Lkt_Scoped_Pattern_Range =>
                      
@@ -11233,6 +11293,10 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Pattern
+        (Self : Bare_Pattern
+        );
 
 
 
@@ -11244,6 +11308,55 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Any_Type_Pattern
+        (Self : Bare_Any_Type_Pattern
+        );
+
+
+
+   
+
+
+
+      
+
+   
+
+      
+      procedure Initialize_Fields_For_Base_String_Pattern
+        (Self : Bare_Base_String_Pattern
+        );
+
+
+
+   
+
+
+
+      
+
+   
+
+      
+      procedure Initialize_Fields_For_Regex_Pattern
+        (Self : Bare_Regex_Pattern
+        );
+
+
+
+   
+
+
+
+      
+
+   
+
+      
+      procedure Initialize_Fields_For_String_Pattern
+        (Self : Bare_String_Pattern
+        );
 
 
 
@@ -11341,6 +11454,10 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern
+        (Self : Bare_Bool_Pattern
+        );
 
 
 
@@ -11352,6 +11469,10 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern_False
+        (Self : Bare_Bool_Pattern_False
+        );
 
 
 
@@ -11363,6 +11484,10 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Bool_Pattern_True
+        (Self : Bare_Bool_Pattern_True
+        );
 
 
 
@@ -11374,6 +11499,35 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Enum_Literal_Pattern
+        (Self : Bare_Enum_Literal_Pattern
+         ; Enum_Literal_Pattern_F_Type_Ref : Bare_Type_Ref
+         ; Enum_Literal_Pattern_F_Member_Ref : Bare_Ref_Id
+        );
+
+      
+   function Enum_Literal_Pattern_F_Type_Ref
+     (Node : Bare_Enum_Literal_Pattern) return Bare_Type_Ref;
+
+      
+   function Enum_Literal_Pattern_F_Member_Ref
+     (Node : Bare_Enum_Literal_Pattern) return Bare_Ref_Id;
+
+
+
+   
+
+
+
+      
+
+   
+
+      
+      procedure Initialize_Fields_For_Integer_Pattern
+        (Self : Bare_Integer_Pattern
+        );
 
 
 
@@ -11405,6 +11559,10 @@ function Is_Empty_List
 
    
 
+      
+      procedure Initialize_Fields_For_Null_Pattern
+        (Self : Bare_Null_Pattern
+        );
 
 
 
@@ -11450,17 +11608,6 @@ function Is_Empty_List
       
    function Paren_Pattern_F_Sub_Pattern
      (Node : Bare_Paren_Pattern) return Bare_Pattern;
-
-
-
-   
-
-
-
-      
-
-   
-
 
 
 
@@ -11784,6 +11931,9 @@ type Mmz_Property is (
      ,  Mmz_Bare_Expr_Expr_P_Get_Generic_Type
      ,  Mmz_Bare_Expr_Expr_P_Match_Params
      ,  Mmz_Bare_Lexer_Decl_Lexer_Decl_P_Builtin_Decls
+     ,  Mmz_Bare_List_Pattern_List_Pattern_P_Get_Elem_Input_Type
+     ,  Mmz_Bare_List_Pattern_List_Pattern_P_Get_Elem_Output_Type
+     ,  Mmz_Bare_List_Pattern_List_Pattern_P_Non_Ellipsis_Sub_Patterns
      ,  Mmz_Bare_Lkt_Node_Lkt_Node_P_Any_Type
      ,  Mmz_Bare_Lkt_Node_Lkt_Node_P_Function_Type_Helper
      ,  Mmz_Bare_Lkt_Node_Lkt_Node_P_Get_Builtin_Type
@@ -11794,15 +11944,19 @@ type Mmz_Property is (
      ,  Mmz_Bare_Module_Id_Module_Id_P_Referenced_Decl
      ,  Mmz_Bare_Pattern_Pattern_P_Get_Output_Type
      ,  Mmz_Bare_Pattern_Pattern_P_Get_Input_Type
+     ,  Mmz_Bare_Pattern_Detail_Dispatcher_Pattern_Detail_P_Get_Type
      ,  Mmz_Bare_Ref_Id_Ref_Id_P_First_Var_In_Env
      ,  Mmz_Bare_Ref_Id_Ref_Id_P_Referenced_Decl
      ,  Mmz_Bare_Struct_Decl_Struct_Decl_P_Update_Func_Env
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Make_Array_Type
+     ,  Mmz_Bare_Type_Decl_Type_Decl_P_Make_Entity_Type
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Make_Stream_Of_Common_Ancestor
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Make_Stream_Type
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Node_Builder_Scope
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Node_Decl
      ,  Mmz_Bare_Type_Decl_Type_Decl_P_Self_Decl
+     ,  Mmz_Bare_Type_Pattern_Type_Pattern_P_Instantiated_Referenced_Type
+     ,  Mmz_Bare_Type_Pattern_Type_Pattern_P_Referenced_Type
      ,  Mmz_Bare_Type_Ref_Type_Ref_P_Referenced_Decl
 );
 type Mmz_Key_Kind is (
@@ -11822,6 +11976,7 @@ type Mmz_Value_Kind is (
       , Mmz_Bare_Lkt_Node
       , Mmz_Boolean
       , Mmz_Internal_Entity
+      , Mmz_Internal_Entity_Array_Access
       , Mmz_Internal_Env_Assoc_Array_Access
       , Mmz_Internal_Param_Match_Array_Access
       , Mmz_Internal_Resolved_Param_Array_Access
@@ -11874,6 +12029,8 @@ type Mmz_Value (Kind : Mmz_Value_Kind := Mmz_Evaluating) is record
             As_Boolean : Boolean;
          when Mmz_Internal_Entity =>
             As_Internal_Entity : Internal_Entity;
+         when Mmz_Internal_Entity_Array_Access =>
+            As_Internal_Entity_Array_Access : Internal_Entity_Array_Access;
          when Mmz_Internal_Env_Assoc_Array_Access =>
             As_Internal_Env_Assoc_Array_Access : Internal_Env_Assoc_Array_Access;
          when Mmz_Internal_Param_Match_Array_Access =>
@@ -12368,14 +12525,16 @@ with No_Return;
       --  look for the PLE root corresponding to some token, and thus to some
       --  node in this unit (see the ``Lookup_PLE_Root`` function).
 
+      Env_Requested_Roots : Boolean_Vectors.Vector;
+      --  Flags selecting roots for automatic population after a reparse.
+      --  Indexes beyond the current root count remain recorded for future
+      --  reparses. Missing entries mean False.
+
       Env_Populated_Roots : Boolean_Vectors.Vector;
-      --  For each PLE root in this unit, indicates whether
-      --  Populate_Lexical_Env was called on it.
-      --
-      --  Note that this vector may contain less or more elements than the
-      --  number of PLE roots in this unit: this allows not to run PLE twice on
-      --  each root, and to keep track on which roots PLE should be run after a
-      --  reparse. "Missing" elements in this vector are considered False.
+      --  Flags preventing recursive or repeated population of roots in the
+      --  current AST. For a list of PLE roots, each flag corresponds to a child
+      --  index. Otherwise, flag 1 represents the whole AST. Missing flags mean
+      --  False.
 
       Exiled_Entries : Exiled_Entry_Vectors.Vector;
       --  Lexical env population for this unit may have added AST nodes it owns
@@ -12567,9 +12726,6 @@ with No_Return;
       PLE_Root_Index : out Positive);
    --  Caching wrapper around Context.Unit_Provider.Get_Unit_And_PLE_Root
 
-   function Hash (Context : Internal_Context) return Hash_Type;
-   --  Implementation for Analysis.Hash
-
    function Has_With_Trivia (Context : Internal_Context) return Boolean;
    --  Implementation for Analysis.Has_With_Trivia
 
@@ -12602,9 +12758,6 @@ with No_Return;
 
    function Context (Unit : Internal_Unit) return Internal_Context;
    --  Implementation for Analysis.Context
-
-   function Hash (Unit : Internal_Unit) return Hash_Type;
-   --  Implementation for Analysis.Hash
 
    procedure Reparse (Unit : Internal_Unit; Charset : String);
    --  Implementation for Analysis.Reparse

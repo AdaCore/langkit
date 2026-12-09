@@ -447,6 +447,7 @@ package Liblktlang.Prelude is
        & "|"" ASTNodeType. At some point we might want to make it generic, like list and" & Character'Val (10)
        & "|"" array types." & Character'Val (10)
        & "@builtin" & Character'Val (10)
+       & "@auto_storage" & Character'Val (10)
        & "struct LogicVar {" & Character'Val (10)
        & "    @builtin" & Character'Val (10)
        & "    fun get_value(): Entity[RootNode__]" & Character'Val (10)

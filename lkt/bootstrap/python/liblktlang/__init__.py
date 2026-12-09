@@ -564,7 +564,7 @@ _DesignatedEnvKind_py_to_c = {name: index for index, name in enumerate(_Designat
 
 class GrammarRule(str, enum.Enum):
     """
-    Gramar rule to use for parsing.
+    Grammar rule to use for parsing.
     """
 
     main_rule_rule = 'main_rule_rule'
@@ -635,7 +635,6 @@ class GrammarRule(str, enum.Enum):
     pattern_binding_rule = 'pattern_binding_rule'
     complex_pattern_rule = 'complex_pattern_rule'
     value_pattern_rule = 'value_pattern_rule'
-    regex_pattern_rule = 'regex_pattern_rule'
     bool_pattern_rule = 'bool_pattern_rule'
     ellipsis_pattern_rule = 'ellipsis_pattern_rule'
     integer_pattern_rule = 'integer_pattern_rule'
@@ -12704,11 +12703,12 @@ class Pattern(LktNode):
     The only patterns that are currently used and implemented in Lkt's IsA are
     ``OrPattern`` and ``TypePattern``.
 
-    Derived nodes: :py:class:`AnyTypePattern`, :py:class:`BindingPattern`,
-    :py:class:`BoolPattern`, :py:class:`IntegerPattern`,
+    Derived nodes: :py:class:`AnyTypePattern`, :py:class:`BaseStringPattern`,
+    :py:class:`BindingPattern`, :py:class:`BoolPattern`,
+    :py:class:`EnumLiteralPattern`, :py:class:`IntegerPattern`,
     :py:class:`ListPattern`, :py:class:`NullPattern`, :py:class:`OrPattern`,
-    :py:class:`ParenPattern`, :py:class:`RegexPattern`,
-    :py:class:`ScopedPattern`, :py:class:`TypePattern`
+    :py:class:`ParenPattern`, :py:class:`ScopedPattern`,
+    :py:class:`TypePattern`
     """
     __slots__ : Tuple[str, ...] = ()
 
@@ -12753,6 +12753,95 @@ class AnyTypePattern(Pattern):
     )
 
     _kind_name = 'AnyTypePattern'
+
+
+
+
+
+
+class BaseStringPattern(Pattern):
+    """
+    Subclass of :py:class:`Pattern`.
+
+    Base class for string/regexp patterns.
+
+    Derived nodes: :py:class:`RegexPattern`, :py:class:`StringPattern`
+    """
+    __slots__ : Tuple[str, ...] = ()
+
+    
+
+    
+    @property
+    def p_denoted_value(
+        self
+    ) -> DecodedStringValue:
+        """
+        Return the equivalent string for this pattern (denoted value for string
+        patterns, and regexp notation for regexp patterns).
+        """
+        
+
+        
+
+
+        
+        c_result = self._eval_field(DecodedStringValue._c_type(), _base_string_pattern_p_denoted_value)
+        result = DecodedStringValue._wrap(c_result)
+
+
+        return result
+
+    _field_names = Pattern._field_names + (
+    )
+
+
+
+
+
+
+
+class RegexPattern(BaseStringPattern):
+    """
+    Subclass of :py:class:`BaseStringPattern`.
+
+    Pattern that considers the value as text and matches it against the given
+    regular expression.
+
+    This node type has no derivation.
+    """
+    __slots__ : Tuple[str, ...] = ()
+
+    
+
+
+    _field_names = BaseStringPattern._field_names + (
+    )
+
+    _kind_name = 'RegexPattern'
+
+
+
+
+
+
+class StringPattern(BaseStringPattern):
+    """
+    Subclass of :py:class:`BaseStringPattern`.
+
+    Pattern to match a specific string value.
+
+    This node type has no derivation.
+    """
+    __slots__ : Tuple[str, ...] = ()
+
+    
+
+
+    _field_names = BaseStringPattern._field_names + (
+    )
+
+    _kind_name = 'StringPattern'
 
 
 
@@ -12834,10 +12923,11 @@ class ComplexPattern(BindingPattern):
     ) -> Pattern:
         """
         This field can contain one of the following nodes:
-        :py:class:`AnyTypePattern`, :py:class:`BoolPattern`,
+        :py:class:`AnyTypePattern`, :py:class:`BaseStringPattern`,
+        :py:class:`BoolPattern`, :py:class:`EnumLiteralPattern`,
         :py:class:`IntegerPattern`, :py:class:`ListPattern`,
         :py:class:`NullPattern`, :py:class:`ParenPattern`,
-        :py:class:`RegexPattern`, :py:class:`TypePattern`
+        :py:class:`TypePattern`
 
         This field may be null even when there are no parsing errors.
         """
@@ -13018,6 +13108,69 @@ class BoolPatternTrue(BoolPattern):
     )
 
     _kind_name = 'BoolPatternTrue'
+
+
+
+
+
+
+class EnumLiteralPattern(Pattern):
+    """
+    Subclass of :py:class:`Pattern`.
+
+    Pattern to match enum literals.
+
+    This node type has no derivation.
+    """
+    __slots__ : Tuple[str, ...] = ()
+
+    
+
+    
+    @property
+    def f_type_ref(
+        self
+    ) -> TypeRef:
+        """
+        This field can contain one of the following nodes:
+        :py:class:`FunctionTypeRef`, :py:class:`GenericTypeRef`,
+        :py:class:`SimpleTypeRef`
+
+        When there are no parsing errors, this field is never null.
+        """
+        
+
+        
+
+        result = self._eval_astnode_field(_enum_literal_pattern_f_type_ref)
+
+
+
+        return result
+    
+    @property
+    def f_member_ref(
+        self
+    ) -> RefId:
+        """
+        When there are no parsing errors, this field is never null.
+        """
+        
+
+        
+
+        result = self._eval_astnode_field(_enum_literal_pattern_f_member_ref)
+
+
+
+        return result
+
+    _field_names = Pattern._field_names + (
+        "f_type_ref",
+        "f_member_ref",
+    )
+
+    _kind_name = 'EnumLiteralPattern'
 
 
 
@@ -13219,49 +13372,6 @@ class ParenPattern(Pattern):
     )
 
     _kind_name = 'ParenPattern'
-
-
-
-
-
-
-class RegexPattern(Pattern):
-    """
-    Subclass of :py:class:`Pattern`.
-
-    Pattern that considers the value as text and matches it against the given
-    regular expression.
-
-    This node type has no derivation.
-    """
-    __slots__ : Tuple[str, ...] = ()
-
-    
-
-    
-    @property
-    def p_denoted_value(
-        self
-    ) -> DecodedStringValue:
-        """
-        Return the equivalent string for this regular expression.
-        """
-        
-
-        
-
-
-        
-        c_result = self._eval_field(DecodedStringValue._c_type(), _regex_pattern_p_denoted_value)
-        result = DecodedStringValue._wrap(c_result)
-
-
-        return result
-
-    _field_names = Pattern._field_names + (
-    )
-
-    _kind_name = 'RegexPattern'
 
 
 
@@ -16904,6 +17014,12 @@ _op_p_parsing_precedence = _import_func(
      ctypes.POINTER(ctypes.c_int)],
     ctypes.c_int
 )
+_base_string_pattern_p_denoted_value = _import_func(
+    'lkt_base_string_pattern_p_denoted_value',
+    [ctypes.POINTER(_Entity_c_type),
+     ctypes.POINTER(DecodedStringValue._c_type)],
+    ctypes.c_int
+)
 _binding_pattern_f_decl = _import_func(
     'lkt_binding_pattern_f_decl',
     [ctypes.POINTER(_Entity_c_type),
@@ -16924,6 +17040,18 @@ _complex_pattern_f_details = _import_func(
 )
 _complex_pattern_f_predicate = _import_func(
     'lkt_complex_pattern_f_predicate',
+    [ctypes.POINTER(_Entity_c_type),
+     ctypes.POINTER(_Entity_c_type)],
+    ctypes.c_int
+)
+_enum_literal_pattern_f_type_ref = _import_func(
+    'lkt_enum_literal_pattern_f_type_ref',
+    [ctypes.POINTER(_Entity_c_type),
+     ctypes.POINTER(_Entity_c_type)],
+    ctypes.c_int
+)
+_enum_literal_pattern_f_member_ref = _import_func(
+    'lkt_enum_literal_pattern_f_member_ref',
     [ctypes.POINTER(_Entity_c_type),
      ctypes.POINTER(_Entity_c_type)],
     ctypes.c_int
@@ -16950,12 +17078,6 @@ _paren_pattern_f_sub_pattern = _import_func(
     'lkt_paren_pattern_f_sub_pattern',
     [ctypes.POINTER(_Entity_c_type),
      ctypes.POINTER(_Entity_c_type)],
-    ctypes.c_int
-)
-_regex_pattern_p_denoted_value = _import_func(
-    'lkt_regex_pattern_p_denoted_value',
-    [ctypes.POINTER(_Entity_c_type),
-     ctypes.POINTER(DecodedStringValue._c_type)],
     ctypes.c_int
 )
 _scoped_pattern_f_sub_pattern = _import_func(
@@ -17377,28 +17499,30 @@ _kind_to_astnode_cls = {
     168: OpStreamConcat,
     169: OpStreamCons,
     170: AnyTypePattern,
-    171: ComplexPattern,
-    172: RenamingComplexPattern,
-    173: EllipsisPattern,
-    174: BoolPatternFalse,
-    175: BoolPatternTrue,
-    176: IntegerPattern,
-    177: ListPattern,
-    178: NullPattern,
-    179: OrPattern,
-    180: ParenPattern,
-    181: RegexPattern,
-    182: ScopedPattern,
-    183: NotPattern,
-    184: TypePattern,
-    185: DestructuringPatternDetail,
-    186: FieldPatternDetail,
-    187: PropertyPatternDetail,
-    188: DefaultListTypeRef,
-    189: FunctionTypeRef,
-    190: GenericTypeRef,
-    191: SimpleTypeRef,
-    192: VarBind,
+    171: RegexPattern,
+    172: StringPattern,
+    173: ComplexPattern,
+    174: RenamingComplexPattern,
+    175: EllipsisPattern,
+    176: BoolPatternFalse,
+    177: BoolPatternTrue,
+    178: EnumLiteralPattern,
+    179: IntegerPattern,
+    180: ListPattern,
+    181: NullPattern,
+    182: OrPattern,
+    183: ParenPattern,
+    184: ScopedPattern,
+    185: NotPattern,
+    186: TypePattern,
+    187: DestructuringPatternDetail,
+    188: FieldPatternDetail,
+    189: PropertyPatternDetail,
+    190: DefaultListTypeRef,
+    191: FunctionTypeRef,
+    192: GenericTypeRef,
+    193: SimpleTypeRef,
+    194: VarBind,
 }
 
 

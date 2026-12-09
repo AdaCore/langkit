@@ -1,9 +1,9 @@
-LangkitRoot[1:1-12:16]
+LangkitRoot[1:1-14:20]
 |f_doc: <null>
 |f_imports:
 |  BaseImportList[1:1-1:1]: <empty list>
 |f_decls:
-|  FullDeclList[1:1-12:16]
+|  FullDeclList[1:1-14:20]
 |  |  FullDecl[1:1-1:17]
 |  |  |f_doc: <null>
 |  |  |f_decl_annotations:
@@ -511,4 +511,46 @@ LangkitRoot[1:1-12:16]
 |  |  |  |  |  |  |  PatternList[12:15-12:15]: <empty list>
 |  |  |  |  |  |f_details:
 |  |  |  |  |  |  PatternDetailList[12:16-12:16]: <empty list>
+|  |  |  |  |  |f_predicate: <null>
+|  |  FullDecl[13:1-13:19]
+|  |  |f_doc: <null>
+|  |  |f_decl_annotations:
+|  |  |  DeclAnnotationList[12:16-12:16]: <empty list>
+|  |  |f_decl:
+|  |  |  ValDecl[13:1-13:19]
+|  |  |  |f_syn_name:
+|  |  |  |  DefId[13:5-13:6]: _
+|  |  |  |f_decl_type: <null>
+|  |  |  |f_expr:
+|  |  |  |  Isa[13:9-13:19]
+|  |  |  |  |f_expr:
+|  |  |  |  |  RefId[13:9-13:10]: a
+|  |  |  |  |f_pattern:
+|  |  |  |  |  ComplexPattern[13:14-13:19]
+|  |  |  |  |  |f_decl: <null>
+|  |  |  |  |  |f_pattern:
+|  |  |  |  |  |  StringPattern[13:14-13:19]: "foo"
+|  |  |  |  |  |f_details:
+|  |  |  |  |  |  PatternDetailList[13:19-13:19]: <empty list>
+|  |  |  |  |  |f_predicate: <null>
+|  |  FullDecl[14:1-14:20]
+|  |  |f_doc: <null>
+|  |  |f_decl_annotations:
+|  |  |  DeclAnnotationList[13:19-13:19]: <empty list>
+|  |  |f_decl:
+|  |  |  ValDecl[14:1-14:20]
+|  |  |  |f_syn_name:
+|  |  |  |  DefId[14:5-14:6]: _
+|  |  |  |f_decl_type: <null>
+|  |  |  |f_expr:
+|  |  |  |  Isa[14:9-14:20]
+|  |  |  |  |f_expr:
+|  |  |  |  |  RefId[14:9-14:10]: a
+|  |  |  |  |f_pattern:
+|  |  |  |  |  ComplexPattern[14:14-14:20]
+|  |  |  |  |  |f_decl: <null>
+|  |  |  |  |  |f_pattern:
+|  |  |  |  |  |  RegexPattern[14:14-14:20]: p"foo"
+|  |  |  |  |  |f_details:
+|  |  |  |  |  |  PatternDetailList[14:20-14:20]: <empty list>
 |  |  |  |  |  |f_predicate: <null>

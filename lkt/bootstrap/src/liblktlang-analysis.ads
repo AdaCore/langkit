@@ -273,11 +273,12 @@ package Liblktlang.Analysis is
       --  IsA are ``OrPattern`` and ``TypePattern``.
       --
       --  Derived nodes: :ada:ref:`Any_Type_Pattern`,
-      --  :ada:ref:`Binding_Pattern`, :ada:ref:`Bool_Pattern`,
+      --  :ada:ref:`Base_String_Pattern`, :ada:ref:`Binding_Pattern`,
+      --  :ada:ref:`Bool_Pattern`, :ada:ref:`Enum_Literal_Pattern`,
       --  :ada:ref:`Integer_Pattern`, :ada:ref:`List_Pattern`,
       --  :ada:ref:`Null_Pattern`, :ada:ref:`Or_Pattern`,
-      --  :ada:ref:`Paren_Pattern`, :ada:ref:`Regex_Pattern`,
-      --  :ada:ref:`Scoped_Pattern`, :ada:ref:`Type_Pattern`
+      --  :ada:ref:`Paren_Pattern`, :ada:ref:`Scoped_Pattern`,
+      --  :ada:ref:`Type_Pattern`
 
       type Any_Type_Pattern is new Pattern with private
          with First_Controlling_Parameter
@@ -406,6 +407,13 @@ package Liblktlang.Analysis is
       --  List of BaseMatchBranch.
       --
       --  This node type has no derivation.
+
+      type Base_String_Pattern is new Pattern with private
+         with First_Controlling_Parameter
+      ;
+      --  Base class for string/regexp patterns.
+      --
+      --  Derived nodes: :ada:ref:`Regex_Pattern`, :ada:ref:`String_Pattern`
 
       type Base_Val_Decl is new Decl with private
          with First_Controlling_Parameter
@@ -839,6 +847,13 @@ package Liblktlang.Analysis is
                            Element     => Enum_Lit_Decl_List_Element)
       ;
       --  List of EnumLitDecl.
+      --
+      --  This node type has no derivation.
+
+      type Enum_Literal_Pattern is new Pattern with private
+         with First_Controlling_Parameter
+      ;
+      --  Pattern to match enum literals.
       --
       --  This node type has no derivation.
 
@@ -1808,7 +1823,7 @@ package Liblktlang.Analysis is
       --
       --  This node type has no derivation.
 
-      type Regex_Pattern is new Pattern with private
+      type Regex_Pattern is new Base_String_Pattern with private
          with First_Controlling_Parameter
       ;
       --  Pattern that considers the value as text and matches it against the
@@ -1836,6 +1851,13 @@ package Liblktlang.Analysis is
          with First_Controlling_Parameter
       ;
       --  Simple reference to a type.
+      --
+      --  This node type has no derivation.
+
+      type String_Pattern is new Base_String_Pattern with private
+         with First_Controlling_Parameter
+      ;
+      --  Pattern to match a specific string value.
       --
       --  This node type has no derivation.
 
@@ -2030,6 +2052,8 @@ package Liblktlang.Analysis is
       --  @exclude
       No_Base_Match_Branch_List : constant Base_Match_Branch_List;
       --  @exclude
+      No_Base_String_Pattern : constant Base_String_Pattern;
+      --  @exclude
       No_Base_Val_Decl : constant Base_Val_Decl;
       --  @exclude
       No_Named_Type_Decl : constant Named_Type_Decl;
@@ -2129,6 +2153,8 @@ package Liblktlang.Analysis is
       No_Enum_Lit_Decl : constant Enum_Lit_Decl;
       --  @exclude
       No_Enum_Lit_Decl_List : constant Enum_Lit_Decl_List;
+      --  @exclude
+      No_Enum_Literal_Pattern : constant Enum_Literal_Pattern;
       --  @exclude
       No_Enum_Type_Decl : constant Enum_Type_Decl;
       --  @exclude
@@ -2391,6 +2417,8 @@ package Liblktlang.Analysis is
       No_Self_Decl : constant Self_Decl;
       --  @exclude
       No_Simple_Type_Ref : constant Simple_Type_Ref;
+      --  @exclude
+      No_String_Pattern : constant String_Pattern;
       --  @exclude
       No_Struct_Decl : constant Struct_Decl;
       --  @exclude
@@ -4200,6 +4228,18 @@ package Liblktlang.Analysis is
 
 
 
+         
+   function P_Denoted_Value
+     (Node : Base_String_Pattern'Class) return Decoded_String_Value;
+   --  Return the equivalent string for this pattern (denoted value for string
+   --  patterns, and regexp notation for regexp patterns).
+   --  @belongs-to Base_String_Pattern
+
+
+
+
+
+
 
 
 
@@ -4572,10 +4612,11 @@ package Liblktlang.Analysis is
    function F_Pattern
      (Node : Complex_Pattern'Class) return Pattern;
    --  This field can contain one of the following nodes:
-   --  :ada:ref:`Any_Type_Pattern`, :ada:ref:`Bool_Pattern`,
+   --  :ada:ref:`Any_Type_Pattern`, :ada:ref:`Base_String_Pattern`,
+   --  :ada:ref:`Bool_Pattern`, :ada:ref:`Enum_Literal_Pattern`,
    --  :ada:ref:`Integer_Pattern`, :ada:ref:`List_Pattern`,
    --  :ada:ref:`Null_Pattern`, :ada:ref:`Paren_Pattern`,
-   --  :ada:ref:`Regex_Pattern`, :ada:ref:`Type_Pattern`
+   --  :ada:ref:`Type_Pattern`
    --
    --  This field may be null even when there are no parsing errors.
    --  @belongs-to Complex_Pattern
@@ -5094,6 +5135,33 @@ package Liblktlang.Analysis is
            (Node : Enum_Lit_Decl_List; Cursor : Positive)
             return Enum_Lit_Decl'Class;
          --  Implementation detail for the Iterable aspect
+
+
+
+
+
+
+         
+   
+
+   function F_Type_Ref
+     (Node : Enum_Literal_Pattern'Class) return Type_Ref;
+   --  This field can contain one of the following nodes:
+   --  :ada:ref:`Function_Type_Ref`, :ada:ref:`Generic_Type_Ref`,
+   --  :ada:ref:`Simple_Type_Ref`
+   --
+   --  When there are no parsing errors, this field is never null.
+   --  @belongs-to Enum_Literal_Pattern
+
+
+         
+   
+
+   function F_Member_Ref
+     (Node : Enum_Literal_Pattern'Class) return Ref_Id;
+   --  When there are no parsing errors, this field is never null.
+   --  @belongs-to Enum_Literal_Pattern
+
 
 
 
@@ -7327,12 +7395,6 @@ package Liblktlang.Analysis is
 
 
 
-         
-   function P_Denoted_Value
-     (Node : Regex_Pattern'Class) return Decoded_String_Value;
-   --  Return the equivalent string for this regular expression.
-   --  @belongs-to Regex_Pattern
-
 
 
 
@@ -7357,6 +7419,11 @@ package Liblktlang.Analysis is
    --
    --  When there are no parsing errors, this field is never null.
    --  @belongs-to Simple_Type_Ref
+
+
+
+
+
 
 
 
@@ -7965,6 +8032,9 @@ package Liblktlang.Analysis is
       function As_Base_Match_Branch_List
         (Node : Lkt_Node'Class) return Base_Match_Branch_List;
       --  @exclude
+      function As_Base_String_Pattern
+        (Node : Lkt_Node'Class) return Base_String_Pattern;
+      --  @exclude
       function As_Base_Val_Decl
         (Node : Lkt_Node'Class) return Base_Val_Decl;
       --  @exclude
@@ -8114,6 +8184,9 @@ package Liblktlang.Analysis is
       --  @exclude
       function As_Enum_Lit_Decl_List
         (Node : Lkt_Node'Class) return Enum_Lit_Decl_List;
+      --  @exclude
+      function As_Enum_Literal_Pattern
+        (Node : Lkt_Node'Class) return Enum_Literal_Pattern;
       --  @exclude
       function As_Enum_Type_Decl
         (Node : Lkt_Node'Class) return Enum_Type_Decl;
@@ -8508,6 +8581,9 @@ package Liblktlang.Analysis is
       function As_Simple_Type_Ref
         (Node : Lkt_Node'Class) return Simple_Type_Ref;
       --  @exclude
+      function As_String_Pattern
+        (Node : Lkt_Node'Class) return String_Pattern;
+      --  @exclude
       function As_Struct_Decl
         (Node : Lkt_Node'Class) return Struct_Decl;
       --  @exclude
@@ -8694,6 +8770,10 @@ private
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Base_Match_Branch_List is new Lkt_Node_Base_List with null record;
       No_Base_Match_Branch_List : constant Base_Match_Branch_List :=
+        (Internal   => Implementation.No_Entity,
+         Safety_Net => Implementation.No_Node_Safety_Net);
+         type Base_String_Pattern is new Pattern with null record;
+      No_Base_String_Pattern : constant Base_String_Pattern :=
         (Internal   => Implementation.No_Entity,
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Base_Val_Decl is new Decl with null record;
@@ -8894,6 +8974,10 @@ private
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Enum_Lit_Decl_List is new Lkt_Node_Base_List with null record;
       No_Enum_Lit_Decl_List : constant Enum_Lit_Decl_List :=
+        (Internal   => Implementation.No_Entity,
+         Safety_Net => Implementation.No_Node_Safety_Net);
+         type Enum_Literal_Pattern is new Pattern with null record;
+      No_Enum_Literal_Pattern : constant Enum_Literal_Pattern :=
         (Internal   => Implementation.No_Entity,
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Enum_Type_Decl is new Named_Type_Decl with null record;
@@ -9404,7 +9488,7 @@ private
       No_Ref_Id_List : constant Ref_Id_List :=
         (Internal   => Implementation.No_Entity,
          Safety_Net => Implementation.No_Node_Safety_Net);
-         type Regex_Pattern is new Pattern with null record;
+         type Regex_Pattern is new Base_String_Pattern with null record;
       No_Regex_Pattern : constant Regex_Pattern :=
         (Internal   => Implementation.No_Entity,
          Safety_Net => Implementation.No_Node_Safety_Net);
@@ -9418,6 +9502,10 @@ private
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Simple_Type_Ref is new Type_Ref with null record;
       No_Simple_Type_Ref : constant Simple_Type_Ref :=
+        (Internal   => Implementation.No_Entity,
+         Safety_Net => Implementation.No_Node_Safety_Net);
+         type String_Pattern is new Base_String_Pattern with null record;
+      No_String_Pattern : constant String_Pattern :=
         (Internal   => Implementation.No_Entity,
          Safety_Net => Implementation.No_Node_Safety_Net);
          type Struct_Decl is new Named_Type_Decl with null record;
