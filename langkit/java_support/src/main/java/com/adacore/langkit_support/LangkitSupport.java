@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.function.Function;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -122,13 +123,21 @@ public class LangkitSupport {
          * @param doc Documentation of this field, if there is one.
          * @param type Java class representing the type of the field.
          * @param defaultValue Default value of this field, if there is one.
+         * @param accessor Functional value used to read this field from a
+         *                 struct instance.
          */
         public record StructField(
             String name,
             Optional<String> doc,
             Class<?> type,
-            Optional<Object> defaultValue
-        ) {}
+            Optional<Object> defaultValue,
+            Function<StructInterface, Object> accessor
+        ) {
+            /** Return this field's value from the given struct. */
+            public Object read(StructInterface struct) {
+                return accessor.apply(struct);
+            }
+        }
 
         /**
         * This class represents the description of a node.
@@ -410,7 +419,10 @@ public class LangkitSupport {
     }
 
     /** Base interface for all structs defined in a Langkit spec. */
-    public interface StructInterface {}
+    public interface StructInterface {
+        /** Return the description of this struct's type. */
+        Reflection.Struct getDescription();
+    }
 
     public interface NodeKindInterface extends EnumInterface {
         Reflection.Node getDescription();

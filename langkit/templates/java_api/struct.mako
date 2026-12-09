@@ -36,6 +36,11 @@
                 new ArrayList<>()
             );
 
+        @Override
+        public LangkitSupport.Reflection.Struct getDescription() {
+            return description;
+        }
+
     % if not cls.is_empty:
 
         /** Singleton that represents the none value for the structure. */
@@ -60,10 +65,11 @@
                     )}.class,
 
                     % if field.default_value is not None:
-                    Optional.ofNullable(${field.default_value})
+                    Optional.ofNullable(${field.default_value}),
                     % else:
-                    Optional.empty()
+                    Optional.empty(),
                     % endif
+                    struct -> ((${java_type}) struct).${field.name}
                 )
             );
             % endfor

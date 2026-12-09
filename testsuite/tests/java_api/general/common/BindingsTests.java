@@ -756,6 +756,14 @@ public final class BindingsTests {
             BareNodeStruct bareNodeStruct = root.pMyNode();
             FooNode bareNode = bareNodeStruct.bareNode;
             System.out.println("root.pMyNode().bareNode = " + bareNode);
+            var bareNodeField = bareNodeStruct.getDescription().fields()
+                .stream()
+                .filter(field -> field.name().equals("bare_node"))
+                .findFirst().orElseThrow();
+            System.out.println(
+                "bare_node preserves the node: "
+                + (bareNodeField.read(bareNodeStruct) == bareNode)
+            );
 
             // Test a struct with other structs and builtin type in it
             WithInner withInner = root.pNewStructWithInner();
