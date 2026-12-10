@@ -1,4 +1,4 @@
-main.py: Running...
+main.adb: Running...
 p_match_binding_1(False) =
    30
 p_match_binding_1(True) =
@@ -17,19 +17,19 @@ p_match_int(10) =
    100
 p_match_int(20) =
    0
-p_match_enum(<MyEnum.a: 'a'>) =
+p_match_enum(MyEnum.A) =
    10
-p_match_enum(<MyEnum.b: 'b'>) =
+p_match_enum(MyEnum.B) =
    20
-p_match_enum(<MyEnum.c: 'c'>) =
+p_match_enum(MyEnum.C) =
    30
-p_match_string('foo') =
+p_match_string("foo") =
    10
-p_match_string('bar') =
+p_match_string("bar") =
    20
-p_match_string('') =
+p_match_string("") =
    0
-p_match_string('unknown') =
+p_match_string("unknown") =
    0
 p_match_null(None) =
    10
@@ -157,5 +157,5 @@ p_match_list_many_ellipsis([1, 2, 3]) =
    0
 p_match_list_many_ellipsis([0, 1, 2, 3]) =
    1
-main.py: Done.
+main.adb: Done.
 Done
