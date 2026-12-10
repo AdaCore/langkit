@@ -19,6 +19,11 @@ struct MyStruct {
     y: Int
 }
 
+struct MyStruct2 {
+    x: String
+    y: String
+}
+
 @abstract
 class FooNode implements Node[FooNode] {
 
@@ -197,6 +202,14 @@ class FooNode implements Node[FooNode] {
     fun match_list_many_ellipsis(a: Array[Int]): Int = match a {
         case [0, 1, 2, ...] => 1
         case _ => 0
+    }
+
+    # Check the absence of memory issues when matching an array whose element
+    # type is ref-counted.
+    @exported
+    fun match_list_refcount(a: Array[String]): MyStruct2 = match a {
+        case [s1@"foo", s2@"bar", ...] => MyStruct2(x=s1, y=s2)
+        case _ => MyStruct2(x="", y="")
     }
 }
 

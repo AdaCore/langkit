@@ -4168,21 +4168,15 @@ class ExpressionCompiler:
                             location=syn_sub_pattern,
                         )
                     else:
-                        # Generate a direct access to the array element:
-                        #
-                        # * The guard we are generating already checks that the
-                        #   input array is big enough.
-                        #
-                        # * The corresponding binding can only be used as part
-                        #   of the pattern matching, so there is no need to
-                        #   create a new ownership share for it.
+                        # Generate a direct access to the array element: the
+                        # guard we are generating already checks that the input
+                        # array is big enough.
                         element_expr = E.BasicExpr(
                             debug_info=None,
                             result_var_name="Item",
                             template=f"{input_expr_template}.Items ({i + 1})",
                             type=input_type.element_type,
                             operands=[input_expr],
-                            requires_incref=False,
                         )
                         sub_pattern = self.lower_pattern(
                             element_expr.result_var.ref_expr,

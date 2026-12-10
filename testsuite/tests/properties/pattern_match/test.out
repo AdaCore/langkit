@@ -157,5 +157,7 @@ p_match_list_many_ellipsis([1, 2, 3]) =
    0
 p_match_list_many_ellipsis([0, 1, 2, 3]) =
    1
+p_match_list_refcount(["foo", "bar"]) =
+   <MyStruct x="foo" y="bar">
 main.adb: Done.
 Done

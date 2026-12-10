@@ -2,8 +2,9 @@ with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;           use Ada.Text_IO;
 
-with Libfoolang.Analysis; use Libfoolang.Analysis;
-with Libfoolang.Common;   use Libfoolang.Common;
+with Langkit_Support.Text;
+with Libfoolang.Analysis;  use Libfoolang.Analysis;
+with Libfoolang.Common;    use Libfoolang.Common;
 
 procedure Main is
    Ctx : constant Analysis_Context := Create_Context;
@@ -37,10 +38,24 @@ procedure Main is
    A_1_2_3   : constant Integer_Array := (1, 2, 3);
    A_2       : constant Integer_Array := (1 => 2);
 
+   A_Foo_Bar : constant Text_Type_Array :=
+     (Langkit_Support.Text.To_Unbounded_Text ("foo"),
+      Langkit_Support.Text.To_Unbounded_Text ("bar"));
+
    function Image (Self : Integer) return String
    is (Ada.Strings.Fixed.Trim (Self'Image, Ada.Strings.Both));
 
+   function Image (Self : Langkit_Support.Text.Text_Type) return String
+   is (Langkit_Support.Text.Image (Self, With_Quotes => True));
+
+   function Image
+     (Self : Langkit_Support.Text.Unbounded_Text_Type) return String
+   is (Image (Langkit_Support.Text.To_Text (Self)));
+
    function Image (Self : My_Struct) return String
+   is ("<MyStruct x=" & Image (X (Self)) & " y=" & Image (Y (Self)) & ">");
+
+   function Image (Self : My_Struct2) return String
    is ("<MyStruct x=" & Image (X (Self)) & " y=" & Image (Y (Self)) & ">");
 
    generic
@@ -68,6 +83,8 @@ procedure Main is
    end Array_Image;
 
    function Image is new Array_Image (Integer, Integer_Array);
+   function Image is new Array_Image
+     (Langkit_Support.Text.Unbounded_Text_Type, Text_Type_Array);
 
 begin
    Put_Line ("main.adb: Running...");
@@ -275,6 +292,9 @@ begin
    Put_Line ("   " & Image (N.P_Match_List_Many_Ellipsis (A_1_2_3)));
    Put_Line ("p_match_list_many_ellipsis(" & Image (A_0_1_2_3) & ") =");
    Put_Line ("   " & Image (N.P_Match_List_Many_Ellipsis (A_0_1_2_3)));
+
+   Put_Line ("p_match_list_refcount(" & Image (A_Foo_Bar) & ") =");
+   Put_Line ("   " & Image (N.P_Match_List_Refcount (A_Foo_Bar)));
 
    Put_Line ("main.adb: Done.");
 end Main;
