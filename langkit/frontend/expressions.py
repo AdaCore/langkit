@@ -4467,41 +4467,6 @@ class ExpressionCompiler:
         assert self.prop is not None
         assert self.local_vars is not None
 
-        @dataclasses.dataclass(frozen=True)
-        class Matcher:
-            """
-            Description of a single matcher in the match expression.
-            """
-
-            guard: E.Expr
-            """
-            Boolean expression that determines whether this matcher is
-            activated.
-            """
-
-            env: Scope
-            """
-            Lkt scope of bindings available in the sub-expression.
-            """
-
-            expr: E.Expr
-            """
-            Sub-expression to evaluate when this matcher is activated.
-            """
-
-            inner_scope: LocalVars.Scope
-            """
-            Code generation scope for this matcher.
-            """
-
-            def to_binding_scope_expr(self) -> E.Expr:
-                return E.BindingScope(
-                    debug_info=None,
-                    expr=self.expr,
-                    bindings=[],
-                    scope=self.inner_scope,
-                )
-
         outer_scope = self.prop.get_scope()
 
         # The match expression starts evaluating its controlling expression
@@ -4512,7 +4477,7 @@ class ExpressionCompiler:
         )
 
         # Compile each matcher separately
-        matchers: list[Matcher] = []
+        matchers: list[E.PatternMatchExpr.Matcher] = []
         others_found = False
         for branch in expr.f_branches:
             if not isinstance(branch, L.PatternMatchBranch):
@@ -4545,8 +4510,8 @@ class ExpressionCompiler:
                 # (i.e. no default matcher appeared before).
                 if not others_found:
                     matchers.append(
-                        Matcher(
-                            pattern.guard, inner_env, sub_expr, inner_scope
+                        E.PatternMatchExpr.Matcher(
+                            pattern.guard, sub_expr, inner_scope
                         )
                     )
                     others_found = pattern.guard_always_true
@@ -4554,31 +4519,14 @@ class ExpressionCompiler:
         if not others_found:
             error("default matcher missing", location=expr)
 
-        # Fold all matchers in a tree of IfExpr. For the last matchers
-        # (supposed to be the default one), make sure the guard expression gets
-        # evaluated even though we know it is going to be true so that
-        # necessary side effects (bindings) happen before the sub-expression
-        # evaluation starts.
-        last_matcher = matchers.pop()
-        matchers_expr: E.Expr = E.SequenceExpr(
-            debug_info=None,
-            pre_expr=last_matcher.guard,
-            post_expr=last_matcher.to_binding_scope_expr(),
-        )
-        for m in reversed(matchers):
-            matchers_expr = E.IfExpr(
-                debug_info=None,
-                cond=m.guard,
-                then=m.to_binding_scope_expr(),
-                else_then=matchers_expr,
-            )
-
         # The final expression should first evaluate the match control
         # expression, then evaluate the matchers.
         return E.SequenceExpr(
             debug_info=None,
             pre_expr=prefix_expr,
-            post_expr=matchers_expr,
+            post_expr=E.PatternMatchExpr(
+                debug_info(expr, "pattern match"), matchers
+            ),
         )
 
     def lower_new(

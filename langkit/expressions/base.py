@@ -3654,6 +3654,21 @@ class LocalVars:
             PropertyDef.get_scope().add(result)
         return result
 
+    def create_unique_id(self, name: str | names.Name) -> names.Name:
+        """
+        Return an Ada identifier based on ``name`` that is unique in the
+        current property.
+        """
+        name = names.Name.get(name)
+
+        i = 0
+        orig_name = name.base_name
+        while name in self.names:
+            i += 1
+            name = names.Name(f"{orig_name}_{i}")
+        self.names.add(name)
+        return name
+
     def create_scopeless(
         self,
         location: Location,
@@ -3666,18 +3681,11 @@ class LocalVars:
         Like ``create`` but do not assign a scope for the new local variable.
         The scope will have to be initialized later.
         """
-        name = names.Name.get(codegen_name)
-
-        i = 0
-        orig_name = name.base_name
-        while name in self.names:
-            i += 1
-            name = names.Name(f"{orig_name}_{i}")
+        name = self.create_unique_id(codegen_name)
         ret = LocalVars.LocalVar(
             location, self, name, type, spec_name, manual_decl
         )
         self.local_vars[name] = ret
-        self.names.add(name)
         return ret
 
     def check_scopes(self) -> None:
