@@ -36,4 +36,11 @@ print("u.root.p_example_items = {}".format(example_items))
 res_array = u.root.p_count(example_items)
 print("u.root.p_count(u.root.p_example_items) = {}".format(res_array))
 
+for items in [[], ["foo", "bar"]]:
+    res_array = u.root.p_count(example_items)
+    print(
+        f"u.root.p_string_array_id({items})"
+        f" = {u.root.p_string_array_id(items)}"
+    )
+
 print("main.py: Done.")
