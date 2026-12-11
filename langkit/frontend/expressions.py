@@ -114,6 +114,15 @@ def pattern_matches_input_type(
     )
 
 
+def warn_redundant_pattern(pattern: L.Pattern) -> None:
+    """
+    Warn the user that the given pattern is unreachable.
+    """
+    emit_error(
+        "redundant pattern", location=pattern, severity=Severity.warning
+    )
+
+
 def reject_param_names(args: L.ArgumentList, context: str) -> None:
     """
     If the ``args`` argument list contain named associations, emit an error.
@@ -4406,9 +4415,11 @@ class ExpressionCompiler:
                 if left_pattern.guard_always_true:
                     result = left_pattern.guard
                     guard_always_true = True
+                    warn_redundant_pattern(pattern.f_right_sub_pattern)
                 elif right_pattern.guard_always_true:
                     result = right_pattern.guard
                     guard_always_true = True
+                    warn_redundant_pattern(pattern.f_left_sub_pattern)
                 else:
                     result = E.IfExpr(
                         debug_info=None,
@@ -4502,7 +4513,15 @@ class ExpressionCompiler:
 
                 # Add it to the list of matchers unless it is known dead code
                 # (i.e. no default matcher appeared before).
-                if not others_found:
+                if others_found:
+                    loc = branch.token_start
+                    assert loc is not None
+                    emit_error(
+                        "unreachable branch",
+                        location=Location.from_lkt_tokens(branch, loc, loc),
+                        severity=Severity.warning,
+                    )
+                else:
                     matchers.append(
                         E.PatternMatchExpr.Matcher(
                             pattern.guard, sub_expr, inner_scope

@@ -23,6 +23,10 @@ test.lkt:7:48: error: no entity called 'b' in scope for match branch at test.lkt
 
 
 == default_in_or/test.lkt ==
+test.lkt:10:14: warning: redundant pattern
+10 |         case false | _ => 0
+   |              ^^^^^
+
 Code generation was successful
 
 == default_missing/test.lkt ==
@@ -213,5 +217,26 @@ test.lkt:11:14: error: Invalid pattern for input type Bool
 11 |         case BodyNode => 0
    |              ^^^^^^^^
 
+
+== unreachable_1/test.lkt ==
+test.lkt:8:9: warning: unreachable branch
+8 |         case _ => 0
+  |         ^^^^
+
+Code generation was successful
+
+== unreachable_2/test.lkt ==
+test.lkt:7:21: warning: redundant pattern
+7 |         case Bool | _ => 0
+  |                     ^
+
+Code generation was successful
+
+== unreachable_3/test.lkt ==
+test.lkt:7:14: warning: redundant pattern
+7 |         case true | _ => 0
+  |              ^^^^
+
+Code generation was successful
 
 lkt_compile: Done
