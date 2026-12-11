@@ -129,7 +129,8 @@ begin
 
    --  PLE still not forced, but source buffers are changed so that
    --  helper1.txt's parse tree (previously a list of multiple PLE roots) is
-   --  now a single PLE root, and conversely for helper2.txt.
+   --  now a single PLE root (which will not be populated), and conversely for
+   --  helper2.txt.
 
    Process ("alt", Alt, PLE_All => False);
 
