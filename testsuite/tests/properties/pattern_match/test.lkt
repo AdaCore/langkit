@@ -1,0 +1,243 @@
+from lexer_example import foo_lexer
+
+@with_lexer(foo_lexer)
+grammar foo_grammar {
+    @main_rule main_rule <- list+(or(Def("def" Name(@Identifier) expr) | expr))
+    expr <- or(atom | plus)
+    atom <- or(lit | ref)
+    lit <- Lit(@Number)
+    ref <- Ref(@Identifier)
+    plus <- pick("(" Plus(expr "+" expr) ")")
+}
+
+enum MyEnum {
+    case a, b, c
+}
+
+struct MyStruct {
+    x: Int
+    y: Int
+}
+
+struct MyStruct2 {
+    x: String
+    y: String
+}
+
+@abstract
+class FooNode implements Node[FooNode] {
+
+    # Check that pattern bindings can be used in predicates
+    @exported
+    fun match_binding_1(b: Bool): Int = match b {
+        case bb when bb and not b => 10
+        case bb when bb => 20
+        case _ => 30
+    }
+
+    # Check that pattern bindings can be used in match sub-expressions
+    @exported
+    fun match_binding_2(b: Bool): Int = match b {
+        case (bb) => if bb then 10 else 20
+    }
+
+    @exported
+    fun match_bool(b: Bool): Int = match b {
+        case false => 5
+        case true => 10
+        case _ => 20
+    }
+
+    @exported
+    fun match_int(i: Int): Int = match i {
+        case 5 => 50
+        case 10 => 100
+        case _ => 0
+    }
+
+    @exported
+    fun match_enum(e: MyEnum): Int = match e {
+        case MyEnum.a => 10
+        case MyEnum.b => 20
+        case MyEnum.c => 30
+        case _ => 0
+    }
+
+    @exported
+    fun match_string(s: String): Int = match s {
+        case "foo" => 10
+        case "bar" => 20
+        case _ => 0
+    }
+
+    @exported
+    fun match_null(n: FooNode): Int = match n {
+        case null => 10
+        case _ => 0
+    }
+
+    @exported
+    fun match_not(i: Int): Int = match i {
+        case not 0 => 10
+        case _ => 0
+    }
+
+    @exported
+    fun match_or(i: Int): Int = match i {
+        case 1 | 10 | 100 => 1
+        case 2 | 20 | 200 => 2
+        case _ => 0
+    }
+
+    @exported
+    fun match_type_node(n: Entity[FooNode]): Int = match n.node {
+        case Def => 1
+        case Expr | Atom => 2
+        case FooNode => 3
+        case _ => 0
+    }
+
+    @exported
+    fun match_type_entity(n: Entity[FooNode]): Int = match n {
+        case Def => 1
+        case Expr => 2
+        case FooNode => 3
+        case _ => 0
+    }
+
+    # Check that type patterns refine the type of bindings. Below: the "d"
+    # binding should be a Def thanks to the "Def" type pattern
+    # associated to it.
+    @exported
+    fun match_type_refined_node(n: Entity[FooNode]): Entity[Name] = {
+        val result = match n.node {
+            case d@Def => d.name
+            case _ => null[Name]
+        };
+
+        result.as_bare_entity
+    }
+
+    # Likewise for entities inputs with a bare node type pattern. In this case,
+    # "d" should be an Entity[Def] even though the type pattern desigantes the
+    # bare node (Def). If "d" was a Def, we would have a typing error as
+    # "d.name" would be a bare Name whereas an Entity[Name] is expected.
+    @exported
+    fun match_type_refined_entity(n: Entity[FooNode]): Entity[Name] =
+        match n {
+            case d@Def => d.name
+            case _ => null[Entity[Name]]
+        }
+
+    @exported
+    fun match_details_node(n: Entity[FooNode]): Int = match n {
+        case Def(name: n@Name) when n.symbol == s"a" => 1
+        case Def(expr: Plus(lhs: _, rhs: Lit(text: "30"))) => 2
+        case _ => 0
+    }
+
+    @exported
+    fun match_details_entity(n: Entity[FooNode]): Entity[Name] = match n {
+        case Def(name: n@Name) => n
+        case _ => null[Entity[Name]]
+    }
+
+    @exported
+    fun match_details_call(n: Entity[FooNode], x: Int, y: Int): Int = match n {
+        case Def(expr: Expr(add(x, y): 3)) => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_details_multi(n: Entity[FooNode], x: Int, y: Int): Int =
+        match n {
+            case Def(expr: Expr(identity(x): 1, identity(y): 2)) => 1
+            case _ => 0
+        }
+
+    @exported
+    fun match_details_destruct(s: MyStruct): Int = match s {
+        case MyStruct(1, 2) => -1
+        case MyStruct(x, 100) => x + 10
+        case MyStruct(200, y) => y + 20
+        case MyStruct(x, y) => x + y + 100
+    }
+
+    @exported
+    fun match_any_type(n: Entity[FooNode], x: Int): Int = match n {
+        case Def(expr: *(identity(x): 0)) => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_empty(a: Array[Int]): Int = match a {
+        case [] => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_empty_ellipsis(a: Array[Int]): Int = match a {
+        case [...] => 1
+    }
+
+    @exported
+    fun match_list_one(a: Array[Int]): Int = match a {
+        case [x] => x
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_one_ellipsis(a: Array[Int]): Int = match a {
+        case [x, ...] => x
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_many(a: Array[Int]): Int = match a {
+        case [0, 1, 2] => 1
+        case _ => 0
+    }
+
+    @exported
+    fun match_list_many_ellipsis(a: Array[Int]): Int = match a {
+        case [0, 1, 2, ...] => 1
+        case _ => 0
+    }
+
+    # Check the absence of memory issues when matching an array whose element
+    # type is ref-counted.
+    @exported
+    fun match_list_refcount(a: Array[String]): MyStruct2 = match a {
+        case [s1@"foo", s2@"bar", ...] => MyStruct2(x=s1, y=s2)
+        case _ => MyStruct2(x="", y="")
+    }
+}
+
+class Def: FooNode {
+    @parse_field name: Name
+    @parse_field expr: Expr
+}
+
+@abstract
+class Expr: FooNode {
+    fun identity(x: Int): Int = x
+    fun add(x: Int, y: Int): Int = x + y
+}
+
+@abstract
+class Atom: Expr implements TokenNode {
+}
+
+class Lit: Atom implements TokenNode {
+}
+
+class Ref: Atom implements TokenNode {
+}
+
+class Plus: Expr {
+    @parse_field lhs: Expr
+    @parse_field rhs: Expr
+}
+
+class Name: FooNode implements TokenNode {
+}

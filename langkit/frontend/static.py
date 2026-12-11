@@ -33,9 +33,11 @@ def check_no_decoding_error(
         error(result.error_message, location=Location(filename, line, column))
 
 
-def denoted_str(strlit: L.StringLit | L.TokenLit | L.TokenPatternLit) -> str:
+def denoted_str(
+    strlit: L.StringLit | L.TokenLit | L.TokenPatternLit | L.StringPattern,
+) -> str:
     """
-    Return the string value that this literal denotes.
+    Return the string value that this literal/pattern denotes.
     """
     result = strlit.p_denoted_value
     check_no_decoding_error(strlit, result)

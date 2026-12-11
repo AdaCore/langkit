@@ -738,12 +738,19 @@ class IsAExpr(ComputingExpr):
         target = ("{}.Node" if self.expr.type.is_entity_type else "{}").format(
             self.expr.render_expr()
         )
-        result_expr = (
-            "{target} /= null \nand then {target}.Kind in {nodes}".format(
+        result_expr = f"{target} /= null"
+
+        # As an attempt to avoid GNAT warrnings, omit the kind check if it is
+        # statically known to be true.
+        types = TypeSet(self.types)
+        if T.root_node not in types:
+            result_expr += "\nand then {target}.Kind in {nodes}".format(
                 target=target,
-                nodes=" | ".join(a.ada_kind_range_name for a in self.types),
+                nodes=" | ".join(
+                    t.ada_kind_range_name for t in types.minimal_matched_types
+                ),
             )
-        )
+
         return "{}\n{}".format(
             self.expr.render_pre(),
             assign_var(self.result_var.ref_expr, result_expr),
@@ -764,53 +771,10 @@ class IsAExpr(ComputingExpr):
 
 class MatchExpr(ComputingExpr):
     """
-    Evaluate various expressions depending on `node_or_entity`'s kind.
-
-    `matchers` must be a sequence of functions that return the expressions to
-    evaluate depending on the kind. There are two cases.
-
-    1.  Either they all must accept one optional argument whose default values
-        are the types to match. In this case, the set of types to match must
-        cover all possible kinds. For instance, given the following type tree::
-
-            Statement
-            Expr:
-                BinaryOp:
-                    PlusOp
-                    MinusOp
-                Call
-
-        Then given an ``expr`` parameter that yields an ``Expr`` value, the
-        following matchers are valid::
-
-            Match(expr,
-                  lambda e=PlusOp: X,
-                  lambda e=MinusOp: Y,
-                  lambda e=Call: Z)
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e=Call: Y)
-
-        But the following are not::
-
-            # MinusOp not handled:
-            Match(expr,
-                  lambda e=PlusOp: X,
-                  lambda e=Call: Z)
-
-            # Expr nodes can never be Statement
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e=Call: Y,
-                  lambda e=Statement: Z)
-
-    2.  Otherwise, all but one must accept such an optional argument.  The only
-        other one must accept a mandatory argument and will match the remaining
-        cases. For instance::
-
-            Match(expr,
-                  lambda e=BinaryOp: X,
-                  lambda e: Y)
+    Evaluate a controlling expression (a node or an entity), then evaluate one
+    of several sub-expressions depending on the obtained dynamic type. Each
+    sub-expression is associated to a matcher, which determines when this
+    sub-expression is evaluated.
     """
 
     class Matcher:

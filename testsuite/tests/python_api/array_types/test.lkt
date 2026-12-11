@@ -1,4 +1,4 @@
-# Test that Symbol bindings in the Python API are properly working
+# Test that bindings for Array types in the Python API are properly working
 
 from lexer_example import foo_lexer
 
@@ -28,6 +28,10 @@ class Sequence: ASTList[FooNode] {
     fun example_items(): Array[Entity[Example]] = self.filtermap(
         (i) => i.as![Example], (i) => i is Example
     )
+
+    @exported
+    fun string_array_id(items: Array[String]): Array[String] =
+        items.map((s) => s)
 }
 
 class NullNode: FooNode {

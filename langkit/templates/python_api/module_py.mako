@@ -462,7 +462,7 @@ class _String:
 
     def __del__(self):
         self.dec_ref(self.c_value)
-        self.c_value = None
+        self.clear()
 
     @classmethod
     def unwrap(cls, value: AnyStr) -> _String:
@@ -481,6 +481,9 @@ class _String:
         content = ctypes.pointer(ctypes.c_char.from_address(content_addr))
 
         return _text._decode_buffer(content, struct.length)
+
+    def clear(self) -> None:
+        self.c_value = None
 
     create = staticmethod(_import_func(
         '${capi.get_name("create_string")}',

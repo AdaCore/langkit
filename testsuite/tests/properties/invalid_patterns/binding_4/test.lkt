@@ -1,0 +1,10 @@
+from common import BodyNode, FooNode
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun prop(): Int = match true {
+        case b@false when b | b@true when b => b
+        case _ => 1
+    }
+}

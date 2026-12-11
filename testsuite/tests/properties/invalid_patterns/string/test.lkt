@@ -1,0 +1,14 @@
+from common import BodyNode, FooNode
+
+enum MyEnum {
+    case a, b, c
+}
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun prop(): Int = match node.body {
+        case "foo" => 0
+        case _ => 1
+    }
+}

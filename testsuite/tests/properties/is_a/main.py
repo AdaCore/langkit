@@ -13,7 +13,18 @@ if u.diagnostics:
     sys.exit(1)
 
 n = u.root[0]
-print(".is_null_a_def = {}".format(n.p_is_null_a_def))
-print(".is_null_a_def_or_example = {}".format(n.p_is_null_a_def_or_example))
+
+for name, *args in [
+    ("p_is_null_a_def", n),
+    ("p_is_null_a_def_or_example", n),
+    ("p_is_a_pattern", libfoolang.MyStruct(None, 1)),
+    ("p_is_a_pattern", libfoolang.MyStruct(n.f_example, 1)),
+    ("p_is_a_pattern", libfoolang.MyStruct(n, 1)),
+    ("p_is_a_pattern", libfoolang.MyStruct(n, 2)),
+]:
+    print(
+        f"{name}({', '.join(str(a) for a in args)})"
+        f" = {getattr(n, name)(*args)}"
+    )
 
 print("main.py: Done.")

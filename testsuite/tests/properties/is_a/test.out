@@ -1,5 +1,13 @@
+test.lkt:41:53: warning: this pattern matches all possible input values
+41 |     fun check_always_true(s: MyStruct): Bool = s is MyStruct(_, _)
+   |                                                     ^^^^^^^^^^^^^^
+
 main.py: Running...
-.is_null_a_def = False
-.is_null_a_def_or_example = False
+p_is_null_a_def(<Def main.txt:1:1-1:12>) = False
+p_is_null_a_def_or_example(<Def main.txt:1:1-1:12>) = False
+p_is_a_pattern(<MyStruct n=None i=1>) = False
+p_is_a_pattern(<MyStruct n=<Example main.txt:1:5-1:12> i=1>) = False
+p_is_a_pattern(<MyStruct n=<Def main.txt:1:1-1:12> i=1>) = True
+p_is_a_pattern(<MyStruct n=<Def main.txt:1:1-1:12> i=2>) = False
 main.py: Done.
 Done

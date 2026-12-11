@@ -1,0 +1,163 @@
+main.adb: Running...
+p_match_binding_1(False) =
+   30
+p_match_binding_1(True) =
+   20
+p_match_binding_2(False) =
+   20
+p_match_binding_2(True) =
+   10
+p_match_bool(False) =
+   5
+p_match_bool(True) =
+   10
+p_match_int(5) =
+   50
+p_match_int(10) =
+   100
+p_match_int(20) =
+   0
+p_match_enum(MyEnum.A) =
+   10
+p_match_enum(MyEnum.B) =
+   20
+p_match_enum(MyEnum.C) =
+   30
+p_match_string("foo") =
+   10
+p_match_string("bar") =
+   20
+p_match_string("") =
+   0
+p_match_string("unknown") =
+   0
+p_match_null(None) =
+   10
+p_match_null(<FooNodeList main.txt:2:1-7:8>) =
+   0
+p_match_not(0) =
+   0
+p_match_not(1) =
+   10
+p_match_or(0) =
+   0
+p_match_or(1) =
+   1
+p_match_or(20) =
+   2
+p_match_or(5) =
+   0
+p_match_type_node(None) =
+   0
+p_match_type_node(<Def main.txt:2:1-3:18>) =
+   1
+p_match_type_node(<Plus main.txt:3:6-3:17>) =
+   2
+p_match_type_node(<FooNodeList main.txt:2:1-7:8>) =
+   3
+p_match_type_entity(None) =
+   0
+p_match_type_entity(<Def main.txt:2:1-3:18>) =
+   1
+p_match_type_entity(<Plus main.txt:3:6-3:17>) =
+   2
+p_match_type_entity(<FooNodeList main.txt:2:1-7:8>) =
+   3
+p_match_type_refined_node(<Def main.txt:2:1-3:18>) =
+   <Name main.txt:2:5-2:6>
+p_match_type_refined_node(<FooNodeList main.txt:2:1-7:8>) =
+   None
+p_match_type_refined_entity(<Def main.txt:2:1-3:18>) =
+   <Name main.txt:2:5-2:6>
+p_match_type_refined_entity(<FooNodeList main.txt:2:1-7:8>) =
+   None
+p_match_details_node(<Def main.txt:2:1-3:18>) =
+   1
+p_match_details_node(<Def main.txt:4:1-5:27>) =
+   2
+p_match_details_node(<Def main.txt:6:1-7:8>) =
+   0
+p_match_details_entity(<Def main.txt:2:1-3:18>) =
+   <Name main.txt:2:5-2:6>
+p_match_details_entity(<FooNodeList main.txt:2:1-7:8>) =
+   None
+p_match_details_call(<Def main.txt:2:1-3:18>, 1, 0) =
+   0
+p_match_details_call(<Def main.txt:2:1-3:18>, 1, 2) =
+   1
+p_match_details_call(<FooNodeList main.txt:2:1-7:8>, 1, 2) =
+   0
+p_match_details_multi(<Def main.txt:2:1-3:18>, 1, 0) =
+   0
+p_match_details_multi(<Def main.txt:2:1-3:18>, 0, 2) =
+   0
+p_match_details_multi(<Def main.txt:2:1-3:18>, 1, 2) =
+   1
+p_match_details_destruct(<MyStruct x=1 y=2>) =
+   -1
+p_match_details_destruct(<MyStruct x=3 y=100>) =
+   13
+p_match_details_destruct(<MyStruct x=200 y=4>) =
+   24
+p_match_details_destruct(<MyStruct x=200 y=100>) =
+   210
+p_match_details_destruct(<MyStruct x=5 y=60>) =
+   165
+p_match_any_type(<Def main.txt:2:1-3:18>, 1) =
+   0
+p_match_any_type(<Def main.txt:2:1-3:18>, 0) =
+   1
+p_match_any_type(<FooNodeList main.txt:2:1-7:8>, 0) =
+   0
+p_match_list_empty([]) =
+   1
+p_match_list_empty([0]) =
+   0
+p_match_list_empty_ellipsis([]) =
+   1
+p_match_list_empty_ellipsis([0]) =
+   1
+p_match_list_one([]) =
+   0
+p_match_list_one([1]) =
+   1
+p_match_list_one([2]) =
+   2
+p_match_list_one([1, 2]) =
+   0
+p_match_list_one_ellipsis([]) =
+   0
+p_match_list_one_ellipsis([1]) =
+   1
+p_match_list_one_ellipsis([2]) =
+   2
+p_match_list_one_ellipsis([1, 2]) =
+   1
+p_match_list_many([]) =
+   0
+p_match_list_many([0]) =
+   0
+p_match_list_many([0, 1]) =
+   0
+p_match_list_many([0, 1, 2]) =
+   1
+p_match_list_many([1, 2, 3]) =
+   0
+p_match_list_many([0, 1, 2, 3]) =
+   0
+p_match_list_many_ellipsis([]) =
+   0
+p_match_list_many_ellipsis([0]) =
+   0
+p_match_list_many_ellipsis([0, 1]) =
+   0
+p_match_list_many_ellipsis([0, 1, 2]) =
+   1
+p_match_list_many_ellipsis([1, 2, 3]) =
+   0
+p_match_list_many_ellipsis([0, 1, 2, 3]) =
+   1
+p_match_list_refcount(["foo", "bar"]) =
+   <MyStruct x="foo" y="bar">
+main.adb: Done.
+Done

@@ -1,0 +1,242 @@
+== binding_1/test.lkt ==
+test.lkt:10:22: error: this declaration conflicts with the named value bb at test.lkt:10:18
+10 |             case bb@(bb@false) when not bb => 0
+   |                      ^^
+
+
+== binding_2/test.lkt ==
+test.lkt:11:26: error: no entity called 'b1' in scope for predicate at test.lkt:11:26
+11 |             case b2 when b1 => 1
+   |                          ^^
+
+
+== binding_3/test.lkt ==
+test.lkt:7:40: error: no entity called 'b' in scope for predicate at test.lkt:7:40
+7 |         case (not b@false when b) when b => 0
+  |                                        ^
+
+
+== binding_4/test.lkt ==
+test.lkt:7:48: error: no entity called 'b' in scope for match branch at test.lkt:7:9
+7 |         case b@false when b | b@true when b => b
+  |                                                ^
+
+
+== default_in_or/test.lkt ==
+test.lkt:10:14: warning: redundant pattern
+10 |         case false | _ => 0
+   |              ^^^^^
+
+Code generation was successful
+
+== default_missing/test.lkt ==
+test.lkt:6:23: error: default matcher missing
+6 |     fun prop(): Int = match true {
+
+
+== detail_bad_count_1/test.lkt ==
+test.lkt:12:16: error: S has 2 fields, but got 1 destructuring pattern details
+12 |         case S(x) => 0
+   |                ^
+
+
+== detail_bad_count_2/test.lkt ==
+test.lkt:12:22: error: S has 2 fields, but got 3 destructuring pattern details
+12 |         case S(x, y, z) => 0
+   |                      ^
+
+
+== detail_bad_name/test.lkt ==
+test.lkt:7:19: error: Type Bool has no 'foo' field or property
+7 |         case Bool(foo: _) => 0
+  |                   ^^^
+
+
+== detail_bad_sub_pattern/test.lkt ==
+test.lkt:7:32: error: Invalid pattern for input type BodyNode: Bool expected
+7 |         case ExampleNode(body: true) => 0
+  |                                ^^^^
+
+
+== detail_call_lazy/test.lkt ==
+test.lkt:9:27: error: cannot call a lazy field
+9 |         case ExampleNode(f(): 0) => 0
+  |                           ^^
+
+
+== detail_destr_not_struct/test.lkt ==
+test.lkt:7:19: error: destructuring is legal on struct types only, but got Bool
+7 |         case Bool(foo) => 0
+  |                   ^^^
+
+
+== detail_missing_actual/test.lkt ==
+test.lkt:9:26: error: Missing argument for parameter y
+9 |         case ExampleNode(helper(1): 1) => 0
+  |                          ^^^^^^
+
+
+== detail_mix/test.lkt ==
+test.lkt:12:19: error: illegal mix of positional and named pattern details
+12 |         case S(x, y: y) => 0
+   |                   ^^^^
+
+
+== detail_non_struct/test.lkt ==
+test.lkt:7:26: error: destructuring is legal on struct types only, but got ExampleNode
+7 |         case ExampleNode(body) => 0
+  |                          ^^^^
+
+
+== detail_not_default/test.lkt ==
+test.lkt:11:23: error: default matcher missing
+11 |     fun prop(): Int = match S(x=1, y=2) {
+
+
+== enum_invalid_type_1/test.lkt ==
+test.lkt:7:14: error: enum type expected
+7 |         case Bool.my_value => 0
+  |              ^^^^
+
+
+== enum_invalid_type_2/test.lkt ==
+test.lkt:15:14: error: Invalid pattern for input type MyEnum1: MyEnum2 expected
+15 |         case MyEnum2.a => 0
+   |              ^^^^^^^^^
+
+
+== enum_invalid_value/test.lkt ==
+test.lkt:11:21: error: no such enum value
+11 |         case MyEnum.my_value => 0
+   |                     ^^^^^^^^
+
+
+== false_input_type/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
+7 |         case false => 0
+  |              ^^^^^
+
+
+== int_input_type/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: Int expected
+7 |         case 42 => 0
+  |              ^^
+
+
+== list_bad_elt/test.lkt ==
+test.lkt:7:15: error: Invalid pattern for input type Int: Bool expected
+7 |         case [true] => 0
+  |               ^^^^
+
+
+== list_ellipsis_bind/test.lkt ==
+test.lkt:7:15: error: ellipsis binding not supported
+7 |         case [a@...] => 0
+  |               ^^^^^
+
+
+== list_empty_not_default/test.lkt ==
+test.lkt:6:23: error: default matcher missing
+6 |     fun prop(): Int = match [0] {
+
+
+== list_multi_ellipsis/test.lkt ==
+test.lkt:7:23: error: at most one ellipsis per list pattern allowed
+7 |         case [x, ..., ...] => 0
+  |                       ^^^
+
+
+== list_non_array/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: array expected
+7 |         case [] => 0
+  |              ^^
+
+
+== list_non_trail_ellipsis/test.lkt ==
+test.lkt:7:23: error: ellipsis must come last in list patterns
+7 |         case [x, ..., y] => 0
+  |                       ^
+
+
+== null/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type Equation, which is not nullable
+7 |         case null => 0
+  |              ^^^^
+
+
+== old_mix/test.lkt ==
+test.lkt:8:9: error: mixing old-style and new-style matchers is not allowed
+8 |         case n: Bool => 1
+  |         ^^^^^^^^^^^^^^^^^
+
+
+== regex/test.lkt ==
+test.lkt:11:14: error: regular expression patterns are not yet supported in Lkt
+11 |         case p"f.*" => 0
+   |              ^^^^^^
+
+
+== string/test.lkt ==
+test.lkt:11:14: error: Invalid pattern for input type BodyNode: String expected
+11 |         case "foo" => 0
+   |              ^^^^^
+
+
+== true_input_type/test.lkt ==
+test.lkt:7:14: error: Invalid pattern for input type BodyNode: Bool expected
+7 |         case true => 0
+  |              ^^^^
+
+
+== type_1/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type BodyNode
+11 |         case _@Int => 0
+   |                ^^^
+
+
+== type_2/test.lkt ==
+test.lkt:11:16: error: BodyNode parent type or subtype expected
+11 |         case _@ExampleNode => 0
+   |                ^^^^^^^^^^^
+
+
+== type_3/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type BodyNode
+11 |         case _@Entity[FooNode] => 0
+   |                ^^^^^^^^^^^^^^^
+
+
+== type_4/test.lkt ==
+test.lkt:11:16: error: Invalid pattern for input type Entity[BodyNode]
+11 |         case _@Entity[FooNode] => 0
+   |                ^^^^^^^^^^^^^^^
+
+
+== type_5/test.lkt ==
+test.lkt:11:14: error: Invalid pattern for input type Bool
+11 |         case BodyNode => 0
+   |              ^^^^^^^^
+
+
+== unreachable_1/test.lkt ==
+test.lkt:8:9: warning: unreachable branch
+8 |         case _ => 0
+  |         ^^^^
+
+Code generation was successful
+
+== unreachable_2/test.lkt ==
+test.lkt:7:21: warning: redundant pattern
+7 |         case Bool | _ => 0
+  |                     ^
+
+Code generation was successful
+
+== unreachable_3/test.lkt ==
+test.lkt:7:14: warning: redundant pattern
+7 |         case true | _ => 0
+  |              ^^^^
+
+Code generation was successful
+
+lkt_compile: Done

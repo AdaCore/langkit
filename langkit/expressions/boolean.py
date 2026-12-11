@@ -1,14 +1,17 @@
 from __future__ import annotations
 
+import dataclasses
 import enum
 
 from langkit.compiled_types import T
+from langkit.diagnostics import Location
 from langkit.expressions.base import (
     BasicExpr,
     CallExpr,
     ComputingExpr,
     Expr,
     ExprDebugInfo,
+    LocalVars,
     PropertyDef,
     VariableExpr,
     render,
@@ -161,6 +164,97 @@ class IfExpr(ComputingExpr):
 
     def __repr__(self) -> str:
         return "<IfExpr>"
+
+
+class PatternMatchExpr(ComputingExpr):
+    """
+    Specialized if/elsif/.../else expression for pattern matching branches.
+
+    This expression allows representing control flow equivalent to::
+
+       if guard_1
+       then sub_expr_1
+
+       elif guard_2
+       then sub_expr_2
+
+       ...
+
+       else (last_guard; last_sub_expr)
+
+    Note that scope for matcher 1 (to cover the evaluation of ``guard_1`` and
+    ``$sub_expr_1``) must be finalized either when done evaluating
+    ``sub_expr_1`` or just before falling back to ``guard_2``: this cannot be
+    done with trees of ``IfExpr`` nodes, hence the need for this dedicated
+    node.
+
+    Also note that the last guard is evaluated even though we know it is going
+    to be true so that necessary side effects (bindings) happen before the
+    sub-expression evaluation starts.
+    """
+
+    @dataclasses.dataclass(frozen=True)
+    class Matcher:
+        guard: Expr
+        """
+        Boolean expression that initializes bindings for the matcher and
+        evaluates to whether the matcher accepts the input value.
+        """
+
+        expr: Expr
+        """
+        Sub-expression that evaluates the result of the pattern match
+        expression as a whole when the guard accepted the input value.
+        """
+
+        scope: LocalVars.Scope
+        """
+        Scope of local variables for the guard and the sub-expression. Must be
+        finalized when the guard failed or when the sub-expression evaluation
+        has completed.
+        """
+
+    def __init__(
+        self,
+        debug_info: ExprDebugInfo | None,
+        matchers: list[PatternMatchExpr.Matcher],
+    ):
+        vars = PropertyDef.get().vars
+        self.static_type = matchers[0].expr.type
+        self.matchers = matchers
+
+        self.done_var = vars.create(
+            location=Location.builtin,
+            codegen_name="Pattern_Match_Done",
+            type=T.Bool,
+        )
+        """
+        Local boolean variable used to track when one matcher accepted the
+        input value.
+        """
+
+        self.end_label = vars.create_unique_id("Pattern_Match_End")
+        """
+        Label in the Ada code so that matcher code can jump to it after one
+        matcher has accepted the input, in order to skip the evaluation of the
+        remaining matchers.
+        """
+
+        super().__init__(debug_info, "Pattern_Match_Result")
+
+    def _render_pre(self) -> str:
+        return render("properties/pattern_match_ada", expr=self)
+
+    @property
+    def subexprs(self) -> dict:
+        result = {}
+        for i, m in enumerate(self.matchers):
+            result[f"{i}-guard"] = m.guard
+            result[f"{i}-expr"] = m.expr
+        return result
+
+    def __repr__(self) -> str:
+        return "<PatternMatchExpr>"
 
 
 def make_not_expr(debug_info: ExprDebugInfo | None, expr: Expr) -> Expr:

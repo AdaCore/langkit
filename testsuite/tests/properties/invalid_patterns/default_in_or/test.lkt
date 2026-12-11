@@ -1,0 +1,12 @@
+from common import BodyNode, FooNode
+
+class ExampleNode: FooNode {
+    @parse_field body: BodyNode
+
+    fun prop(): Int = match true {
+        # Check that the presence of "_" as a sub-pattern makes the "case"
+        # considered to be the default matcher: if it was not, the compiler
+        # would complain that a default matcher is missing.
+        case false | _ => 0
+    }
+}
