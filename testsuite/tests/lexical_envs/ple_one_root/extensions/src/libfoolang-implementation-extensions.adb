@@ -12,30 +12,26 @@ package body Libfoolang.Implementation.Extensions is
           then raise Property_Error with Message
           else null);
 
-      Unit : constant Internal_Unit :=
-        Get_From_File
-          (Context  => Node.Unit.Context,
-           Filename => "helper.txt",
-           Charset  => "",
-           Reparse  => False,
-           Rule     => Default_Grammar_Rule);
-      Root : constant Bare_Foo_Node := Unit.Ast_Root;
+      Name           : constant Text_Type := +Get_Symbol (Node);
+      Kind           : Analysis_Unit_Kind := Unit_Specification;
+      Unit           : Internal_Unit;
+      PLE_Root_Index : Positive;
+      Root           : Bare_Foo_Node;
    begin
-      --  For the purpose of this test, assume that the only scope we will ever
-      --  have to resolve is "a". If the unit has only one element, it's that
-      --  scope. If it's a list of scope, it's the second one.
+      Get_Unit_And_PLE_Root
+        (Node.Unit.Context, Name, Kind, Unit, PLE_Root_Index);
+      Populate_Lexical_Env (Unit, PLE_Root_Index);
 
-      if +Get_Symbol (Node) /= "a" then
-         raise Program_Error;
-      end if;
-
-      Populate_Lexical_Env (Unit, 2);
+      Root := Unit.Ast_Root;
       if Root = null then
          return Error ("empty unit");
-      elsif Root.Kind = Foo_Scope then
+      elsif Root.Kind = Foo_Scope and then PLE_Root_Index = 1 then
          return Root;
-      elsif Root.Kind = Foo_Scope_List and then Children_Count (Root) >= 2 then
-         return Child (Root, 2);
+      elsif
+         Root.Kind = Foo_Scope_List
+         and then Children_Count (Root) >= PLE_Root_Index
+      then
+         return Child (Root, PLE_Root_Index);
       else
          return Error ("scope not found");
       end if;

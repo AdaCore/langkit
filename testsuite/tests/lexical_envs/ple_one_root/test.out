@@ -1,29 +1,41 @@
 == empty ==
 
+  s1 -> None
+  s2 -> None
   a -> None
   b -> None
   c -> None
   d -> None
+  e -> None
 
-== single ==
+== regular ==
 
-  a -> <Scope helper.txt:1:1-1:13>
-  b -> <Def helper.txt:1:9-1:10>
+  s1 -> <Scope helper1.txt:2:1-2:16>
+  s2 -> <Scope helper2.txt:1:1-1:14>
+  a -> <Def helper1.txt:2:10-2:11>
+  b -> None
+  c -> <Def helper1.txt:2:12-2:13>
+  d -> None
+  e -> <Def helper2.txt:1:10-1:11>
+
+== alt ==
+
+  s1 -> None
+  s2 -> <Scope helper2.txt:1:1-1:14>
+  a -> None
+  b -> None
   c -> None
   d -> None
+  e -> <Def helper2.txt:1:10-1:11>
 
-== complete ==
+== full ==
 
-  a -> <Scope helper.txt:2:1-2:13>
-  b -> <Def helper.txt:2:9-2:10>
-  c -> None
+  s1 -> <Scope helper1.txt:1:1-1:16>
+  s2 -> <Scope helper1.txt:4:1-4:14>
+  a -> None
+  b -> <Def helper1.txt:1:10-1:11>
+  c -> <Def helper1.txt:1:12-1:13>
   d -> None
-
-== complete - PLE all ==
-
-  a -> <Scope helper.txt:1:1-1:15>
-  b -> <Def helper.txt:1:9-1:10>
-  c -> <Def helper.txt:1:11-1:12>
-  d -> None
+  e -> <Def helper1.txt:4:10-4:11>
 
 Done

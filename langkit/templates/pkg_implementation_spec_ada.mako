@@ -2056,6 +2056,16 @@ private package ${ada_lib_name}.Implementation is
 
    package Boolean_Vectors is new Langkit_Support.Vectors (Boolean);
 
+   procedure Set (Self : in out Boolean_Vectors.Vector; Index : Positive);
+   --  Treating ``Self`` as a set of flags, where out-of-range items are
+   --  considered as unset flags, arrange to mark the flag at ``Index`` as set.
+
+   function Is_Set
+     (Self : Boolean_Vectors.Vector; Index : Positive) return Boolean
+   is (Self.Last_Index >= Index and then Self.Get (Index));
+   --  Treating ``Self`` as a set of flags, where out-of-range items are
+   --  considered as unset flags, return whether the flag at ``Index`` is set.
+
    type Analysis_Unit_Type is limited record
       --  Start of ABI area. In order to perform fast checks from foreign
       --  languages, we maintain minimal ABI for analysis context: this allows
